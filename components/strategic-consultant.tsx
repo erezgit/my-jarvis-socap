@@ -277,7 +277,10 @@ export function StrategicConsultantPage({ onNavigate }: { onNavigate: (pageId: s
       {/* Navigation */}
       <div className="flex justify-center">
         <button
-          onClick={() => onNavigate("about-jarvis")}
+          onClick={() => {
+            onNavigate("about-jarvis");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
           className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
         >
           Back to About Jarvis

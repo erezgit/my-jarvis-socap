@@ -287,7 +287,10 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
 
       {/* Navigation Link */}
       <button
-        onClick={() => onNavigate('written-answers')}
+        onClick={() => {
+          onNavigate('written-answers');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         className="text-sm text-primary hover:underline flex items-center gap-1"
       >
         Continue to meeting preparation
