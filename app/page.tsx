@@ -1,10 +1,42 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList } from "lucide-react";
+import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList, Play, Pause, Volume2, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// Voice messages for the homepage
+const voiceMessages = [
+  {
+    id: "welcome",
+    title: "Welcome to Collaborative Intelligence",
+    description: "Introduction to Jarvis and how we work together",
+    audioFile: "/voice-message-1.mp3",
+    duration: "1:02"
+  },
+  {
+    id: "answers",
+    title: "Your Three Questions Answered",
+    description: "Strategic insights discovered through our exercise",
+    audioFile: "/voice-message-2.mp3",
+    duration: "1:05"
+  },
+  {
+    id: "opportunity",
+    title: "The Meta-Opportunity",
+    description: "What this means for you and your portfolio",
+    audioFile: "/voice-message-3.mp3",
+    duration: "1:03"
+  }
+];
+
+// Pages for the knowledge base
 const pages = [
+  {
+    id: "voice-home",
+    title: "Voice Introduction",
+    icon: Home,
+    isVoicePage: true
+  },
   {
     id: "advisory-overview",
     title: "Advisory Overview",
@@ -80,45 +112,6 @@ const pages = [
             "Strategic Positioning - Maximizing leverage in negotiations",
             "Network Access - Connections to Israeli tech and investment community",
             "Exit Strategy - Experience with value realization and exit planning"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    id: "opportunities",
-    title: "Opportunities",
-    icon: Briefcase,
-    content: {
-      title: "Active Opportunities",
-      sections: [
-        {
-          heading: "To be documented",
-          items: [
-            "Jarvis Project details",
-            "Glassworks negotiation status",
-            "Plan Prompt partnership structure",
-            "Quantum Machines opportunity",
-            "Other emerging opportunities"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    id: "networking",
-    title: "Networking",
-    icon: Network,
-    content: {
-      title: "Networking Strategy",
-      sections: [
-        {
-          heading: "Asaf's Core Advice",
-          items: [
-            "Go and meet with people",
-            "Network actively to discover opportunities",
-            "You're ready now - have product and understand core value proposition",
-            "Core capability: AI orchestration creating massive business value"
           ]
         }
       ]
@@ -206,6 +199,121 @@ const pages = [
   }
 ];
 
+function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void }) {
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const [audioElements, setAudioElements] = useState<{ [key: string]: HTMLAudioElement }>({});
+
+  const handlePlayPause = (message: typeof voiceMessages[0]) => {
+    const audioId = message.id;
+    
+    let audio = audioElements[audioId];
+    if (!audio) {
+      audio = new Audio(message.audioFile);
+      audio.addEventListener('ended', () => {
+        setPlayingId(null);
+      });
+      setAudioElements(prev => ({ ...prev, [audioId]: audio }));
+    }
+
+    if (playingId === audioId) {
+      audio.pause();
+      setPlayingId(null);
+    } else {
+      if (playingId && audioElements[playingId]) {
+        audioElements[playingId].pause();
+      }
+      audio.play();
+      setPlayingId(audioId);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 py-8">
+      {/* Jarvis Logo */}
+      <div className="mb-8 flex flex-col items-center">
+        <div className="w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full shadow-lg mb-6 animate-pulse" />
+        <h1 className="text-2xl font-semibold text-primary mb-2">Growth Advisory Project</h1>
+        <div className="text-sm text-muted-foreground text-center space-y-1">
+          <p>Strategic Advisor: Asaf Frumerman</p>
+          <p>Seeker: Erez Fern</p>
+          <p>AI Partner: Jarvis</p>
+        </div>
+      </div>
+
+      {/* Voice Messages */}
+      <div className="w-full max-w-md space-y-4 mb-8">
+        {voiceMessages.map((message) => {
+          const isPlaying = playingId === message.id;
+          
+          return (
+            <button
+              key={message.id}
+              onClick={() => handlePlayPause(message)}
+              className={cn(
+                "w-full p-6 rounded-lg border transition-all duration-200",
+                "hover:shadow-lg hover:border-primary/50",
+                "flex items-start gap-4 text-left",
+                isPlaying && "bg-primary/5 border-primary shadow-md"
+              )}
+            >
+              <div className={cn(
+                "flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center",
+                "bg-primary/10 text-primary transition-all",
+                isPlaying && "bg-primary text-primary-foreground animate-pulse"
+              )}>
+                {isPlaying ? (
+                  <Pause className="w-5 h-5" />
+                ) : (
+                  <Play className="w-5 h-5 ml-0.5" />
+                )}
+              </div>
+              
+              <div className="flex-1">
+                <div className="flex items-start justify-between mb-1">
+                  <h3 className="font-semibold text-foreground">
+                    {message.title}
+                  </h3>
+                  <span className="text-xs text-muted-foreground ml-2">
+                    {message.duration}
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {message.description}
+                </p>
+                {isPlaying && (
+                  <div className="mt-3 flex items-center gap-2">
+                    <Volume2 className="w-4 h-4 text-primary animate-pulse" />
+                    <span className="text-xs text-primary">Playing...</span>
+                  </div>
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Navigation Link */}
+      <button
+        onClick={() => onNavigate('advisory-overview')}
+        className="text-sm text-primary hover:underline flex items-center gap-1"
+      >
+        Continue to detailed insights
+        <ChevronRight className="w-4 h-4" />
+      </button>
+
+      {/* Footer */}
+      <div className="mt-12 text-center">
+        <p className="text-sm text-muted-foreground">
+          Experience the future of collaborative intelligence
+        </p>
+        <p className="text-xs text-muted-foreground mt-2">
+          Created with Jarvis • Demonstrating AI orchestration in action
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const [selectedPage, setSelectedPage] = useState(pages[0]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -220,7 +328,6 @@ export default function Home() {
 
     if (mobileMenuOpen) {
       document.addEventListener('keydown', handleEscape);
-      // Prevent body scroll when menu is open
       document.body.style.overflow = 'hidden';
     }
 
@@ -229,6 +336,18 @@ export default function Home() {
       document.body.style.overflow = 'unset';
     };
   }, [mobileMenuOpen]);
+
+  const handleNavigate = (pageId: string) => {
+    const page = pages.find(p => p.id === pageId);
+    if (page) {
+      setSelectedPage(page);
+    }
+  };
+
+  // Show voice homepage if selected
+  if (selectedPage.id === 'voice-home') {
+    return <VoiceHomePage onNavigate={handleNavigate} />;
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -242,11 +361,11 @@ export default function Home() {
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
           <h1 className="font-semibold text-lg">Growth KB</h1>
-          <div className="w-9" /> {/* Spacer for centering */}
+          <div className="w-9" />
         </div>
       </div>
 
-      {/* Mobile Menu Overlay - Higher z-index than header */}
+      {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm fade-in" onClick={() => setMobileMenuOpen(false)}>
           <div 
@@ -277,7 +396,7 @@ export default function Home() {
                     <Icon className="h-4 w-4 flex-shrink-0" />
                     <span className="text-sm font-medium">{page.title}</span>
                     {selectedPage.id === page.id && (
-                      <ChevronRight className="h-4 w-4 ml-auto" />
+                      <ChevronRight className="h-4 w-4 ml-auto flex-shrink-0" />
                     )}
                   </button>
                 );
@@ -287,14 +406,15 @@ export default function Home() {
         </div>
       )}
 
-      <div className="flex">
-        {/* Desktop Sidebar */}
-        <aside className="hidden lg:block w-64 border-r bg-card min-h-screen sticky top-0">
+      {/* Desktop Layout */}
+      <div className="hidden lg:flex h-screen">
+        {/* Sidebar */}
+        <div className="w-64 bg-card border-r flex flex-col">
           <div className="p-6 border-b">
-            <h2 className="font-semibold text-xl text-primary">Growth KB</h2>
-            <p className="text-sm text-muted-foreground mt-1">Strategic Advisory</p>
+            <h2 className="font-semibold text-lg text-primary">Growth Knowledge Base</h2>
+            <p className="text-sm text-muted-foreground mt-1">Advisory with Asaf Frumerman</p>
           </div>
-          <nav className="p-4 space-y-1">
+          <nav className="flex-1 p-4 space-y-1">
             {pages.map((page) => {
               const Icon = page.icon;
               return (
@@ -311,54 +431,67 @@ export default function Home() {
                   <Icon className="h-4 w-4 flex-shrink-0" />
                   <span className="text-sm font-medium">{page.title}</span>
                   {selectedPage.id === page.id && (
-                    <ChevronRight className="h-4 w-4 ml-auto" />
+                    <ChevronRight className="h-4 w-4 ml-auto flex-shrink-0" />
                   )}
                 </button>
               );
             })}
           </nav>
-        </aside>
+        </div>
 
         {/* Main Content */}
-        <main className="flex-1 p-4 lg:p-8 max-w-4xl mx-auto w-full">
-          <div className="space-y-6">
-            <div>
-              <h1 className="text-2xl lg:text-3xl font-bold text-foreground">
-                {selectedPage.content.title}
-              </h1>
-              <div className="h-1 w-20 bg-primary mt-2 rounded-full" />
-            </div>
-
-            {selectedPage.content.sections.map((section, idx) => (
-              <div key={idx} className="space-y-3">
-                <h2 className="text-lg lg:text-xl font-semibold text-foreground">
+        <div className="flex-1 overflow-y-auto">
+          <div className="max-w-4xl mx-auto p-8">
+            <h1 className="text-3xl font-bold mb-8">{selectedPage.content?.title}</h1>
+            {selectedPage.content?.sections.map((section, sectionIndex) => (
+              <div key={sectionIndex} className="mb-8">
+                <h2 className="text-xl font-semibold mb-4 text-primary">
                   {section.heading}
                 </h2>
                 <ul className="space-y-2">
-                  {section.items.map((item, itemIdx) => (
-                    <li 
-                      key={itemIdx}
-                      className="flex items-start gap-2 text-sm lg:text-base text-foreground/80"
+                  {section.items.map((item, itemIndex) => (
+                    <li
+                      key={itemIndex}
+                      className={cn(
+                        "text-muted-foreground",
+                        item.startsWith("•") ? "ml-4" : "",
+                        item === "" ? "h-2" : ""
+                      )}
                     >
-                      <span className="text-primary mt-1.5 flex-shrink-0">•</span>
-                      <span>{item}</span>
+                      {item}
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
-
-            {/* Mobile-optimized card for key info */}
-            {selectedPage.id === "advisory-overview" && (
-              <div className="mt-8 p-4 lg:p-6 bg-primary/10 border border-primary/20 rounded-lg">
-                <h3 className="font-semibold text-primary mb-2">Goal</h3>
-                <p className="text-sm lg:text-base text-foreground/80">
-                  Leverage weekly advisory sessions to make strategic decisions that could lead to <span className="font-semibold text-primary">$20M+ in value creation</span> within the next year.
-                </p>
-              </div>
-            )}
           </div>
-        </main>
+        </div>
+      </div>
+
+      {/* Mobile Content */}
+      <div className="lg:hidden p-4">
+        <h1 className="text-2xl font-bold mb-6">{selectedPage.content?.title}</h1>
+        {selectedPage.content?.sections.map((section, sectionIndex) => (
+          <div key={sectionIndex} className="mb-6">
+            <h2 className="text-lg font-semibold mb-3 text-primary">
+              {section.heading}
+            </h2>
+            <ul className="space-y-2">
+              {section.items.map((item, itemIndex) => (
+                <li
+                  key={itemIndex}
+                  className={cn(
+                    "text-sm text-muted-foreground",
+                    item.startsWith("•") ? "ml-4" : "",
+                    item === "" ? "h-2" : ""
+                  )}
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   );
