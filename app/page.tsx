@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList, Play, Pause, Volume2, Home, ChevronDown, ChevronUp, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { JarvisOrb } from "@/components/jarvis-orb";
@@ -13,7 +13,7 @@ const voiceMessages = [
     id: "intro",
     title: "Introduction & Context",
     description: "Jarvis introduces the preparation process",
-    audioFile: "/message1.mp3",
+    audioFile: "/audio/growth/message1.mp3",
     duration: "0:48",
     transcript: "Hello Asaf. This is Jarvis, working with Erez to prepare for Tuesday. We've been exploring your three questions, and I want to share what we discovered. Your questions helped us understand better what we want from this advisory - specifically about which people to meet, what Erez wants to do, and what we expect from working together. Let me walk you through our thinking."
   },
@@ -21,7 +21,7 @@ const voiceMessages = [
     id: "people",
     title: "Which People to Meet",
     description: "Two types of people - clients for Jarvis and entrepreneurs to learn from",
-    audioFile: "/message2.mp3",
+    audioFile: "/audio/growth/message2.mp3",
     duration: "0:51",
     transcript: "Your first question - who should Erez meet? Two types of people emerged. First, individuals with resources who could benefit from having Jarvis as their personal AI intelligence system. People who want an AI partner that remembers everything, documents everything, and can be their strategic consultant, application builder, financial manager - whatever they need. We can sit with them and configure Jarvis to their specific needs. These are people who can afford to pay significant amounts for this personalized setup and ongoing support. Second type - successful entrepreneurs who've already built companies. Not to sell them anything, but to learn from them. People who've done this before and can share their experience. We don't know exactly who these people are yet, but that's part of what we'll figure out together."
   },
@@ -29,7 +29,7 @@ const voiceMessages = [
     id: "goals",
     title: "Things I Want to Do",
     description: "Glassworks, Plan Prompt, consulting, and the My Jarvis dream",
-    audioFile: "/message3.mp3",
+    audioFile: "/audio/growth/message3.mp3",
     duration: "0:49",
     transcript: "What does Erez want to do? Several things actually. First, make sure existing assets like Glassworks succeed. Then there's the opportunity with Paul in India with Plan Prompt that we're thinking through. I want to do more consulting when it's a really good opportunity - like with Yonatan, showing how Jarvis can enhance knowledge workers and help them achieve more with this collaborative intelligence framework. But my real dream is to make My Jarvis a successful product. That's what I'm investing everything into. Everything else - the consulting, the development work, using Jarvis daily - it all builds toward that vision. I want to maximize all these opportunities while building great connections with people I'll enjoy working with, collaborating with, and learning from."
   },
@@ -37,7 +37,7 @@ const voiceMessages = [
     id: "expectations",
     title: "Expectations from This Advisory",
     description: "How you can help maximize opportunities and experience Jarvis",
-    audioFile: "/message4.mp3",
+    audioFile: "/audio/growth/message4.mp3",
     duration: "0:44",
     transcript: "What do we expect from working together? Your questions already helped us think more clearly - that's exactly the kind of strategic thinking we need. We expect you'll help us look at all these opportunities and figure out how to maximize them. That's what you're amazing at. We also wanted to demonstrate Jarvis capabilities to you through this website and voice experience - to show you what collaborative intelligence can do and see if it might help your business too. Most importantly, we need your help thinking through how to maximize all these opportunities - the consulting, the products, the connections. Looking forward to thinking through all of this with you on Tuesday. See you then."
   }
@@ -73,79 +73,88 @@ const pages = [
 
 function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void }) {
   const [playingId, setPlayingId] = useState<string | null>(null);
-  const [audioElements, setAudioElements] = useState<{ [key: string]: HTMLAudioElement }>({});
   const [progress, setProgress] = useState<{ [key: string]: number }>({});
   const [duration, setDuration] = useState<{ [key: string]: number }>({});
   const [currentTime, setCurrentTime] = useState<{ [key: string]: number }>({});
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Handle audio playback with useEffect (Plan Prompt pattern)
   useEffect(() => {
-    const updateProgress = () => {
-      Object.entries(audioElements).forEach(([id, audio]) => {
-        if (!audio.paused) {
-          setCurrentTime(prev => ({ ...prev, [id]: audio.currentTime }));
-          setProgress(prev => ({ ...prev, [id]: (audio.currentTime / audio.duration) * 100 }));
-        }
-      });
-    };
-
-    const interval = setInterval(updateProgress, 100);
-    return () => clearInterval(interval);
-  }, [audioElements]);
-
-  const handlePlayPause = (message: typeof voiceMessages[0]) => {
-    const audioId = message.id;
-    
-    let audio = audioElements[audioId];
-    if (!audio) {
-      // Only create Audio object on client side
-      if (typeof window !== 'undefined') {
-        try {
-          audio = new Audio(message.audioFile);
-          audio.addEventListener('ended', () => {
-            setPlayingId(null);
-            setProgress(prev => ({ ...prev, [audioId]: 0 }));
-            setCurrentTime(prev => ({ ...prev, [audioId]: 0 }));
-          });
-          audio.addEventListener('loadedmetadata', () => {
-            setDuration(prev => ({ ...prev, [audioId]: audio.duration }));
-          });
-          audio.addEventListener('error', (e) => {
-            console.error('Error loading audio:', e);
-            setPlayingId(null);
-          });
-          setAudioElements(prev => ({ ...prev, [audioId]: audio }));
-        } catch (error) {
-          console.error('Error creating audio element:', error);
-          return;
-        }
-      } else {
-        return;
-      }
+    // Clear any existing audio and interval
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    if (progressIntervalRef.current) {
+      clearInterval(progressIntervalRef.current);
+      progressIntervalRef.current = null;
     }
 
-    if (playingId === audioId) {
-      audio.pause();
+    // Find the currently playing message
+    const currentMessage = voiceMessages.find(msg => msg.id === playingId);
+    if (!currentMessage) {
+      return;
+    }
+
+    // Create and play the audio
+    audioRef.current = new Audio(currentMessage.audioFile);
+    
+    audioRef.current.addEventListener('loadedmetadata', () => {
+      if (audioRef.current) {
+        setDuration(prev => ({ ...prev, [currentMessage.id]: audioRef.current!.duration }));
+      }
+    });
+
+    audioRef.current.addEventListener('ended', () => {
+      setPlayingId(null);
+      setProgress(prev => ({ ...prev, [currentMessage.id]: 0 }));
+      setCurrentTime(prev => ({ ...prev, [currentMessage.id]: 0 }));
+    });
+
+    audioRef.current.play().catch(e => {
+      console.error('Error playing audio:', e);
+      setPlayingId(null);
+    });
+
+    // Update progress
+    progressIntervalRef.current = setInterval(() => {
+      if (audioRef.current && !audioRef.current.paused) {
+        setCurrentTime(prev => ({ ...prev, [currentMessage.id]: audioRef.current!.currentTime }));
+        setProgress(prev => ({ ...prev, [currentMessage.id]: (audioRef.current!.currentTime / audioRef.current!.duration) * 100 }));
+      }
+    }, 100);
+
+    // Cleanup function
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+      if (progressIntervalRef.current) {
+        clearInterval(progressIntervalRef.current);
+        progressIntervalRef.current = null;
+      }
+    };
+  }, [playingId]);
+
+  const handlePlayPause = (message: typeof voiceMessages[0]) => {
+    if (playingId === message.id) {
+      // Stop playing
       setPlayingId(null);
     } else {
-      if (playingId && audioElements[playingId]) {
-        audioElements[playingId].pause();
-      }
-      audio.play().catch(error => {
-        console.error('Error playing audio:', error);
-        setPlayingId(null);
-      });
-      setPlayingId(audioId);
+      // Start playing this message
+      setPlayingId(message.id);
     }
   };
 
-  const handleSeek = (audioId: string, value: number[]) => {
-    const audio = audioElements[audioId];
-    if (audio) {
-      const newTime = (value[0] / 100) * audio.duration;
-      audio.currentTime = newTime;
-      setCurrentTime(prev => ({ ...prev, [audioId]: newTime }));
-      setProgress(prev => ({ ...prev, [audioId]: value[0] }));
+  const handleSeek = (messageId: string, value: number[]) => {
+    if (audioRef.current && playingId === messageId) {
+      const newTime = (value[0] / 100) * audioRef.current.duration;
+      audioRef.current.currentTime = newTime;
+      setCurrentTime(prev => ({ ...prev, [messageId]: newTime }));
+      setProgress(prev => ({ ...prev, [messageId]: value[0] }));
     }
   };
 
@@ -222,7 +231,7 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
                       max={100}
                       step={0.1}
                       className="w-full"
-                      disabled={!audioElements[message.id]}
+                      disabled={playingId !== message.id}
                       onClick={(e) => e.stopPropagation()}
                     />
                     <div className="flex items-center justify-between">
