@@ -2,7 +2,7 @@
 
 import { ChevronRight } from "lucide-react";
 
-// Written Answers Page Component
+// First Meeting Preparation Page Component
 export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string) => void }) {
   return (
     <div className="min-h-screen bg-background">
@@ -80,7 +80,7 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
               <div className="p-4 bg-muted/30 rounded-lg">
                 <h3 className="font-semibold mb-2">Jarvis Demonstration</h3>
                 <p className="text-muted-foreground">
-                  This website and voice experience demonstrates collaborative intelligence in action. We want to explore if and how Jarvis could help your business and portfolio companies.
+                  This website and voice experience demonstrates collaborative intelligence in action. We want to explore if and how Jarvis could help Erez in his growth journey, acting as a facilitator to this consulting with you.
                 </p>
               </div>
               <div className="p-4 bg-muted/30 rounded-lg">
@@ -100,7 +100,7 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
             className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1"
           >
             <ChevronRight className="w-4 h-4 rotate-180" />
-            Voice Experience
+            Welcome to Jarvis
           </button>
           <button
             onClick={() => onNavigate('about-jarvis')}
@@ -199,7 +199,7 @@ export function AboutJarvisPage({ onNavigate }: { onNavigate: (pageId: string) =
             className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1"
           >
             <ChevronRight className="w-4 h-4 rotate-180" />
-            Written Answers
+            First Meeting Preparation
           </button>
           <button
             onClick={() => onNavigate('how-we-made-this')}

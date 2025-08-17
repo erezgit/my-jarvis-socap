@@ -47,13 +47,13 @@ const voiceMessages = [
 const pages = [
   {
     id: "voice-home",
-    title: "Voice Experience",
+    title: "Welcome to Jarvis",
     icon: Volume2,
     isVoicePage: true
   },
   {
     id: "written-answers",
-    title: "Written Answers",
+    title: "First Meeting Preparation",
     icon: FileText,
     isWrittenAnswers: true
   },
@@ -282,7 +282,7 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
         onClick={() => onNavigate('written-answers')}
         className="text-sm text-primary hover:underline flex items-center gap-1"
       >
-        Continue to written answers
+        Continue to meeting preparation
         <ChevronRight className="w-4 h-4" />
       </button>
 
