@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, ChevronRight, Target, User, Briefcase, Network } from "lucide-react";
+import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const pages = [
@@ -119,6 +119,86 @@ const pages = [
             "Network actively to discover opportunities",
             "You're ready now - have product and understand core value proposition",
             "Core capability: AI orchestration creating massive business value"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: "meeting-prep",
+    title: "Meeting Preparation",
+    icon: ClipboardList,
+    content: {
+      title: "Asaf's Three Strategic Questions - Answered",
+      sections: [
+        {
+          heading: "1. Which People Are Relevant to Meet?",
+          items: [
+            "Category A: Premium Consulting Clients",
+            "• CEOs/Executives of 50-500 person companies drowning in AI complexity",
+            "• Value: Teach AI orchestration for $10-50K/month",
+            "• Purpose: Immediate revenue + validation + case studies",
+            "",
+            "Category B: Successful AI Entrepreneurs",
+            "• Founders who've built $100M+ AI companies",
+            "• Already financially successful, doing 'crazy things' with AI",
+            "• Purpose: Peer learning, partnerships, scaling insights",
+            "",
+            "NOT Looking For: Random investors, generic networkers, money without strategic value"
+          ]
+        },
+        {
+          heading: "2. What Do You Want?",
+          items: [
+            "The Mission: Digital Liberation",
+            "• Democratize AI ownership - people own their digital souls",
+            "• Teach the world their collaborative intelligence should belong to them",
+            "• Provide the tool (My Jarvis) and the vault to keep it safe",
+            "",
+            "Surface Goals:",
+            "• Recognition as the AI orchestration expert",
+            "• Financial freedom ($20M → $100M → $1B pathway)",
+            "• Legacy and impact in the world",
+            "",
+            "Deep Purpose:",
+            "• Be a positive force in chaotic world (war, AI confusion)",
+            "• Bring clarity and ownership to humanity",
+            "• Ensure My Jarvis stays 'in the right hands for eternity'",
+            "• Not just building a product - leading a movement"
+          ]
+        },
+        {
+          heading: "3. What Do You Expect from Advisory?",
+          items: [
+            "Tactical Expectations:",
+            "• IP Protection Strategy - what to share vs. protect",
+            "• People Prioritization - analyze and rank networking targets",
+            "• Scale Strategy - path from $20M to potentially $1B",
+            "• Deal Structuring - leveraging activist investor expertise",
+            "",
+            "Strategic Expectations:",
+            "• Continuous refinement of approach",
+            "• Israeli tech ecosystem navigation",
+            "• Growth acceleration insights",
+            "",
+            "Meta-Expectation:",
+            "• Asaf experiencing Jarvis through this preparation",
+            "• Demonstrating AI orchestration value in real-time",
+            "• Showing how Jarvis could transform his business",
+            "• Original goal: help Asaf maximize with AI"
+          ]
+        },
+        {
+          heading: "Key Breakthrough from This Exercise",
+          items: [
+            "Your three questions catalyzed profound discoveries:",
+            "",
+            "• Identity Clarity: Former champion swimmer mentality - only show up when ready to win",
+            "• Mission Discovery: Not just building AI tools, but liberating digital souls",
+            "• Strategy Insight: Don't need everyone, need specific high-value connections",
+            "• Meta-Demonstration: Using Jarvis to prepare IS the product demo",
+            "",
+            "'This is one of our biggest moments' - These questions already delivered more value than expected"
           ]
         }
       ]
