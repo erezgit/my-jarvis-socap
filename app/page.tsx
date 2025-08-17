@@ -27,11 +27,11 @@ const voiceMessages = [
   },
   {
     id: "goals",
-    title: "Things I Want to Do",
+    title: "Things Erez Wants to Do",
     description: "Glassworks, Plan Prompt, consulting, and the My Jarvis dream",
     audioFile: "/audio/growth/message3.mp3",
     duration: "0:49",
-    transcript: "What does Erez want to do? Several things actually. First, make sure existing assets like Glassworks succeed. Then there's the opportunity with Paul in India with Plan Prompt that we're thinking through. I want to do more consulting when it's a really good opportunity - like with Yonatan, showing how Jarvis can enhance knowledge workers and help them achieve more with this collaborative intelligence framework. But my real dream is to make My Jarvis a successful product. That's what I'm investing everything into. Everything else - the consulting, the development work, using Jarvis daily - it all builds toward that vision. I want to maximize all these opportunities while building great connections with people I'll enjoy working with, collaborating with, and learning from."
+    transcript: "What does Erez want to do? Several things actually. First, make sure existing assets like Glassworks succeed. Then there's the opportunity with Paul in India with Plan Prompt that we're thinking through. Erez wants to do more consulting when it's a really good opportunity - like with Yonatan, showing how Jarvis can enhance knowledge workers and help them achieve more with this collaborative intelligence framework. But Erez's real dream is to make My Jarvis a successful product. That's what he's investing everything into. Everything else - the consulting, the development work, using Jarvis daily - it all builds toward that vision. Erez wants to maximize all these opportunities while building great connections with people he'll enjoy working with, collaborating with, and learning from."
   },
   {
     id: "expectations",
