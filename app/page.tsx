@@ -5,6 +5,7 @@ import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList,
 import { cn } from "@/lib/utils";
 import { JarvisOrb } from "@/components/jarvis-orb";
 import { Slider } from "@/components/ui/slider";
+import { WrittenAnswersPage, AboutJarvisPage, HowWeMadeThisPage } from "@/components/page-components";
 
 // Voice messages for the homepage
 const voiceMessages = [
@@ -46,169 +47,27 @@ const voiceMessages = [
 const pages = [
   {
     id: "voice-home",
-    title: "Voice Introduction",
-    icon: Home,
+    title: "Voice Experience",
+    icon: Volume2,
     isVoicePage: true
   },
   {
-    id: "advisory-overview",
-    title: "Advisory Overview",
+    id: "written-answers",
+    title: "Written Answers",
+    icon: FileText,
+    isWrittenAnswers: true
+  },
+  {
+    id: "about-jarvis",
+    title: "About Jarvis",
     icon: Target,
-    content: {
-      title: "Growth Advisory Opportunity",
-      sections: [
-        {
-          heading: "Current Situation",
-          items: [
-            "Jarvis Project - AI orchestration platform nearing beta release",
-            "Glassworks - Ongoing negotiation about role and equity position",
-            "Plan Prompt - Joint venture with Ariel and Paul (percentages under negotiation)",
-            "Quantum Machines - Consulting opportunity with potential full-time position",
-            "Open Market - Unexplored opportunities requiring networking"
-          ]
-        },
-        {
-          heading: "Key Decision Points",
-          items: [
-            "Whether to stay with Glassworks and in what capacity",
-            "How to negotiate optimal terms with Glassworks",
-            "Percentage allocation in Plan Prompt venture",
-            "Whether to pursue full-time role at Quantum Machines",
-            "How to balance multiple opportunities vs. focusing on one"
-          ]
-        },
-        {
-          heading: "Success Metrics",
-          items: [
-            "Clear decision framework for evaluating opportunities",
-            "Active networking pipeline established",
-            "Strategic clarity on Glassworks negotiation",
-            "Optimized equity/role positions across ventures",
-            "Path to $20M+ value creation identified"
-          ]
-        }
-      ]
-    }
+    isAboutJarvis: true
   },
   {
-    id: "asaf-profile",
-    title: "Asaf Frumerman",
-    icon: User,
-    content: {
-      title: "Asaf Frumerman - Advisor Profile",
-      sections: [
-        {
-          heading: "Professional Background",
-          items: [
-            "Partner at Brosh Capital Partners (Since 2013)",
-            "Focus: Activist investing in Israeli and Israeli-related companies",
-            "Specialization: Distressed corporate bonds and special situation equities",
-            "Previous: Analyst at The Dragon Variation Fund",
-            "Previous: Consultant at Ernst & Young (Israel)"
-          ]
-        },
-        {
-          heading: "Investment Philosophy",
-          items: [
-            "Companies with distressed situations due to poor management",
-            "Weak corporate governance opportunities",
-            "Liquidity difficulties that create value opportunities",
-            "Temporary business issues that can be resolved",
-            "Taking significant stakes to influence positive change"
-          ]
-        },
-        {
-          heading: "Advisory Value",
-          items: [
-            "Deal Structuring - Experience negotiating significant stakes",
-            "Opportunity Assessment - Identifying undervalued situations",
-            "Strategic Positioning - Maximizing leverage in negotiations",
-            "Network Access - Connections to Israeli tech and investment community",
-            "Exit Strategy - Experience with value realization and exit planning"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    id: "meeting-prep",
-    title: "Meeting Preparation",
-    icon: ClipboardList,
-    content: {
-      title: "Asaf's Three Strategic Questions - Answered",
-      sections: [
-        {
-          heading: "1. Which People Are Relevant to Meet?",
-          items: [
-            "Category A: Premium Consulting Clients",
-            "• CEOs/Executives of 50-500 person companies drowning in AI complexity",
-            "• Value: Teach AI orchestration for $10-50K/month",
-            "• Purpose: Immediate revenue + validation + case studies",
-            "",
-            "Category B: Successful AI Entrepreneurs",
-            "• Founders who've built $100M+ AI companies",
-            "• Already financially successful, doing 'crazy things' with AI",
-            "• Purpose: Peer learning, partnerships, scaling insights",
-            "",
-            "NOT Looking For: Random investors, generic networkers, money without strategic value"
-          ]
-        },
-        {
-          heading: "2. What Do You Want?",
-          items: [
-            "The Mission: Democratizing AI Intelligence Ownership",
-            "• Enable ownership of AI-generated intellectual property",
-            "• Build infrastructure for proprietary AI knowledge systems",
-            "• Create the ownership layer between users and AI",
-            "",
-            "Surface Goals:",
-            "• Recognition as the AI orchestration expert",
-            "• Financial freedom ($20M → $100M → $1B pathway)",
-            "• Build lasting impact in AI industry",
-            "",
-            "Business Opportunity:",
-            "• Enterprises need proprietary AI systems, not shared models",
-            "• Knowledge workers want to own their AI workflows",
-            "• Data sovereignty and IP control in the AI age",
-            "• Think 'GitHub for AI intelligence' - version control for thinking"
-          ]
-        },
-        {
-          heading: "3. What Do You Expect from Advisory?",
-          items: [
-            "Tactical Expectations:",
-            "• IP Protection Strategy - what to share vs. protect",
-            "• People Prioritization - analyze and rank networking targets",
-            "• Scale Strategy - path from $20M to potentially $1B",
-            "• Deal Structuring - leveraging activist investor expertise",
-            "",
-            "Strategic Expectations:",
-            "• Continuous refinement of approach",
-            "• Israeli tech ecosystem navigation",
-            "• Growth acceleration insights",
-            "",
-            "Meta-Expectation:",
-            "• Asaf experiencing Jarvis through this preparation",
-            "• Demonstrating AI orchestration value in real-time",
-            "• Showing how Jarvis could transform his business",
-            "• Original goal: help Asaf maximize with AI"
-          ]
-        },
-        {
-          heading: "Key Breakthrough from This Exercise",
-          items: [
-            "Your three questions catalyzed profound discoveries:",
-            "",
-            "• Identity Clarity: Former champion swimmer mentality - only show up when ready to win",
-            "• Mission Discovery: Building the ownership infrastructure for AI intelligence",
-            "• Strategy Insight: Don't need everyone, need specific high-value connections",
-            "• Meta-Demonstration: Using Jarvis to prepare IS the product demo",
-            "",
-            "'This is one of our biggest moments' - These questions already delivered more value than expected"
-          ]
-        }
-      ]
-    }
+    id: "how-we-made-this",
+    title: "How We Made This",
+    icon: Briefcase,
+    isHowWeMadeThis: true
   }
 ];
 
@@ -239,16 +98,30 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
     
     let audio = audioElements[audioId];
     if (!audio) {
-      audio = new Audio(message.audioFile);
-      audio.addEventListener('ended', () => {
-        setPlayingId(null);
-        setProgress(prev => ({ ...prev, [audioId]: 0 }));
-        setCurrentTime(prev => ({ ...prev, [audioId]: 0 }));
-      });
-      audio.addEventListener('loadedmetadata', () => {
-        setDuration(prev => ({ ...prev, [audioId]: audio.duration }));
-      });
-      setAudioElements(prev => ({ ...prev, [audioId]: audio }));
+      // Only create Audio object on client side
+      if (typeof window !== 'undefined') {
+        try {
+          audio = new Audio(message.audioFile);
+          audio.addEventListener('ended', () => {
+            setPlayingId(null);
+            setProgress(prev => ({ ...prev, [audioId]: 0 }));
+            setCurrentTime(prev => ({ ...prev, [audioId]: 0 }));
+          });
+          audio.addEventListener('loadedmetadata', () => {
+            setDuration(prev => ({ ...prev, [audioId]: audio.duration }));
+          });
+          audio.addEventListener('error', (e) => {
+            console.error('Error loading audio:', e);
+            setPlayingId(null);
+          });
+          setAudioElements(prev => ({ ...prev, [audioId]: audio }));
+        } catch (error) {
+          console.error('Error creating audio element:', error);
+          return;
+        }
+      } else {
+        return;
+      }
     }
 
     if (playingId === audioId) {
@@ -258,7 +131,10 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
       if (playingId && audioElements[playingId]) {
         audioElements[playingId].pause();
       }
-      audio.play();
+      audio.play().catch(error => {
+        console.error('Error playing audio:', error);
+        setPlayingId(null);
+      });
       setPlayingId(audioId);
     }
   };
@@ -394,10 +270,10 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
 
       {/* Navigation Link */}
       <button
-        onClick={() => onNavigate('advisory-overview')}
+        onClick={() => onNavigate('written-answers')}
         className="text-sm text-primary hover:underline flex items-center gap-1"
       >
-        Continue to detailed insights
+        Continue to written answers
         <ChevronRight className="w-4 h-4" />
       </button>
 
@@ -444,14 +320,26 @@ export default function HomePage() {
     }
   };
 
-  // Show voice homepage if selected
-  if (selectedPage.id === 'voice-home') {
-    return <VoiceHomePage onNavigate={handleNavigate} />;
-  }
+  // Function to render the current page content
+  const renderPageContent = () => {
+    if (selectedPage.id === 'voice-home') {
+      return <VoiceHomePage onNavigate={handleNavigate} />;
+    }
+    if (selectedPage.id === 'written-answers') {
+      return <WrittenAnswersPage onNavigate={handleNavigate} />;
+    }
+    if (selectedPage.id === 'about-jarvis') {
+      return <AboutJarvisPage onNavigate={handleNavigate} />;
+    }
+    if (selectedPage.id === 'how-we-made-this') {
+      return <HowWeMadeThisPage onNavigate={handleNavigate} />;
+    }
+    return null;
+  };
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Mobile Header */}
+      {/* Mobile Header - Always visible on mobile */}
       <div className="lg:hidden sticky top-0 z-40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
         <div className="flex items-center justify-between px-4 h-14">
           <button
@@ -460,8 +348,8 @@ export default function HomePage() {
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <h1 className="font-semibold text-lg">Growth KB</h1>
-          <div className="w-9" />
+          <h1 className="font-semibold text-lg text-primary">Growth Consulting</h1>
+          <div className="w-11" />
         </div>
       </div>
 
@@ -508,10 +396,10 @@ export default function HomePage() {
 
       {/* Desktop Layout */}
       <div className="hidden lg:flex h-screen">
-        {/* Sidebar */}
+        {/* Sidebar - Always visible on desktop */}
         <div className="w-64 bg-card border-r flex flex-col">
           <div className="p-6 border-b">
-            <h2 className="font-semibold text-lg text-primary">Growth Knowledge Base</h2>
+            <h2 className="font-semibold text-lg text-primary">Growth Consulting</h2>
             <p className="text-sm text-muted-foreground mt-1">Advisory with Asaf Frumerman</p>
           </div>
           <nav className="flex-1 p-4 space-y-1">
@@ -538,60 +426,16 @@ export default function HomePage() {
             })}
           </nav>
         </div>
-
-        {/* Main Content */}
+        
+        {/* Main Content Area - Desktop */}
         <div className="flex-1 overflow-y-auto">
-          <div className="max-w-4xl mx-auto p-8">
-            <h1 className="text-3xl font-bold mb-8">{selectedPage.content?.title}</h1>
-            {selectedPage.content?.sections.map((section, sectionIndex) => (
-              <div key={sectionIndex} className="mb-8">
-                <h2 className="text-xl font-semibold mb-4 text-primary">
-                  {section.heading}
-                </h2>
-                <ul className="space-y-2">
-                  {section.items.map((item, itemIndex) => (
-                    <li
-                      key={itemIndex}
-                      className={cn(
-                        "text-muted-foreground",
-                        item.startsWith("•") ? "ml-4" : "",
-                        item === "" ? "h-2" : ""
-                      )}
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {renderPageContent()}
         </div>
       </div>
 
-      {/* Mobile Content */}
-      <div className="lg:hidden p-4">
-        <h1 className="text-2xl font-bold mb-6">{selectedPage.content?.title}</h1>
-        {selectedPage.content?.sections.map((section, sectionIndex) => (
-          <div key={sectionIndex} className="mb-6">
-            <h2 className="text-lg font-semibold mb-3 text-primary">
-              {section.heading}
-            </h2>
-            <ul className="space-y-2">
-              {section.items.map((item, itemIndex) => (
-                <li
-                  key={itemIndex}
-                  className={cn(
-                    "text-sm text-muted-foreground",
-                    item.startsWith("•") ? "ml-4" : "",
-                    item === "" ? "h-2" : ""
-                  )}
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      {/* Mobile Content - Below header */}
+      <div className="lg:hidden">
+        {renderPageContent()}
       </div>
     </div>
   );
