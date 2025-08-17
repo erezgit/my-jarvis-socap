@@ -28,8 +28,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
       insights: [
         { icon: "🏛️", text: "Partner at Brosh Capital - activist investor" },
         { icon: "💡", text: "Special situations expert - finds value in chaos" },
-        { icon: "🔧", text: "Distressed corporate bonds & governance expert" },
-        { icon: "🌍", text: "Deep Israeli tech ecosystem connections" }
+        { icon: "🔧", text: "Distressed corporate bonds & governance expert" }
       ],
       outcome: "Understanding Asaf's unique perspective and value"
     },
