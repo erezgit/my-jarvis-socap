@@ -15,19 +15,43 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
           <h2 className="text-xl font-semibold text-primary mb-4">1. Which people are relevant to meet?</h2>
           <div className="prose prose-neutral dark:prose-invert max-w-none">
             <p className="text-foreground mb-4">
-              Two distinct groups emerged from our analysis:
+              Three categories of strategic learning opportunities:
             </p>
             <div className="mb-6 p-4 bg-muted/30 rounded-lg border-l-4 border-primary">
-              <h3 className="font-semibold mb-2">High-Value Individuals</h3>
-              <p className="text-muted-foreground">
-                Individuals with resources who need personalized AI intelligence management. These are people who can benefit from having Jarvis as their strategic consultant, application builder, and knowledge manager. They can afford significant investment in a personalized AI system that remembers everything, documents everything, and evolves with their needs.
+              <h3 className="font-semibold mb-2">The Validators</h3>
+              <p className="text-muted-foreground mb-2">
+                AI builders who can validate or challenge our core assumptions about Jarvis:
               </p>
+              <ul className="text-sm text-muted-foreground space-y-1">
+                <li>• Harrison Chase (LangChain) - AI memory and orchestration systems</li>
+                <li>• Michael Truell (Cursor) - AI pair programming economics</li>
+                <li>• Amjad Masad (Replit) - Production AI that writes working code</li>
+                <li>• Teams from Humane/Rabbit - Voice interface lessons from failure</li>
+              </ul>
             </div>
             <div className="mb-6 p-4 bg-muted/30 rounded-lg border-l-4 border-primary">
-              <h3 className="font-semibold mb-2">Successful Entrepreneurs</h3>
-              <p className="text-muted-foreground">
-                People who've built and scaled AI companies. Not to sell them anything, but to learn from their experience. These are the connections Asaf has been encouraging - people who've navigated similar challenges and can share insights about building teams, scaling products, and creating value.
+              <h3 className="font-semibold mb-2">The Amplifiers</h3>
+              <p className="text-muted-foreground mb-2">
+                Leaders who could take Jarvis to massive scale:
               </p>
+              <ul className="text-sm text-muted-foreground space-y-1">
+                <li>• Des Traynor (Intercom) - Enterprise AI deployment at scale</li>
+                <li>• Platform owners (Figma, Notion, Linear) - Integration opportunities</li>
+                <li>• Ori Goshen (AI21 Labs) - Israeli startup to global platform</li>
+                <li>• Enterprise innovation leaders - Fortune 500 AI adoption</li>
+              </ul>
+            </div>
+            <div className="mb-6 p-4 bg-muted/30 rounded-lg border-l-4 border-primary">
+              <h3 className="font-semibold mb-2">The Visionaries</h3>
+              <p className="text-muted-foreground mb-2">
+                Researchers and thinkers 5-10 years ahead:
+              </p>
+              <ul className="text-sm text-muted-foreground space-y-1">
+                <li>• DeepMind/Anthropic researchers - AGI trajectory and safety</li>
+                <li>• Mustafa Suleyman (Microsoft AI) - Long-term AI economics</li>
+                <li>• Unconventional builders (George Hotz, Andrej Karpathy)</li>
+                <li>• Game AI developers (Inworld) - Personality persistence</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -37,28 +61,32 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
           <h2 className="text-xl font-semibold text-primary mb-4">2. What things do you want?</h2>
           <div className="prose prose-neutral dark:prose-invert max-w-none">
             <p className="text-foreground mb-4">
-              Multiple opportunities, all building toward a unified vision:
+              Strategic intelligence that de-risks our $100M opportunity:
             </p>
             <ul className="space-y-3 text-muted-foreground">
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>Glassworks Success:</strong> Ensure the existing e-commerce platform thrives</span>
+                <span><strong>Technical Validation:</strong> Confirm our AI orchestration approach is fundamentally sound, not built on quicksand</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>Plan Prompt Opportunity:</strong> The India fintech venture with Paul needs strategic thinking</span>
+                <span><strong>Economic Insights:</strong> Learn unit economics from teams like Cursor who've made AI profitable</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>Strategic Consulting:</strong> High-value opportunities like Quantum Machines, showing how Jarvis enhances knowledge workers</span>
+                <span><strong>Failure Lessons:</strong> Understand why Humane, Rabbit, and others failed - that knowledge is gold</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>My Jarvis Product:</strong> The ultimate dream - helping people learn to create co-intelligence in the best way that exists today</span>
+                <span><strong>Scaling Patterns:</strong> Discover what breaks at 10K users, at 1M users, at enterprise scale</span>
+              </li>
+              <li className="flex items-start">
+                <span className="text-primary mr-2">•</span>
+                <span><strong>Partnership Opportunities:</strong> Transform learning conversations into integration and acquisition discussions</span>
               </li>
             </ul>
             <p className="text-muted-foreground mt-4">
-              The real opportunity is teaching people how to build and own their collaborative intelligence - creating enormous value while they actually own that intellectual property. This creates massive value for them and financial success for Erez.
+              Each meeting fills knowledge gaps that could save months of wrong directions. We're not asking for advice - we're comparing notes with peers exploring the AI frontier from different angles.
             </p>
           </div>
         </div>
@@ -68,25 +96,31 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
           <h2 className="text-xl font-semibold text-primary mb-4">3. What do you expect from meetings?</h2>
           <div className="prose prose-neutral dark:prose-invert max-w-none">
             <p className="text-foreground mb-4">
-              Clear expectations for maximizing value:
+              Transformative outcomes through demonstration and learning:
             </p>
             <div className="space-y-4">
               <div className="p-4 bg-muted/30 rounded-lg">
-                <h3 className="font-semibold mb-2">Strategic Maximization</h3>
+                <h3 className="font-semibold mb-2">Live Demonstration Impact</h3>
                 <p className="text-muted-foreground">
-                  Your ability to look at opportunities and figure out how to maximize them is exactly what we need. Help us see the bigger picture and optimize across all opportunities.
+                  Using Jarvis during meetings transforms conversations. When I show AI orchestration in real-time - pulling research, synthesizing insights, making connections - the dynamic shifts from "interesting idea" to "I want that."
                 </p>
               </div>
               <div className="p-4 bg-muted/30 rounded-lg">
-                <h3 className="font-semibold mb-2">Jarvis Demonstration</h3>
+                <h3 className="font-semibold mb-2">Knowledge That Changes Direction</h3>
                 <p className="text-muted-foreground">
-                  This website and voice experience demonstrates collaborative intelligence in action. We want to explore if and how Jarvis could help Erez in his growth journey, acting as a facilitator to this consulting with you.
+                  Each meeting should teach us something that fundamentally changes our approach. Whether it's validation that we're on track or discovery that we need to pivot, the insights must be actionable.
                 </p>
               </div>
               <div className="p-4 bg-muted/30 rounded-lg">
-                <h3 className="font-semibold mb-2">Thinking Partnership</h3>
+                <h3 className="font-semibold mb-2">Network Effects & Introductions</h3>
                 <p className="text-muted-foreground">
-                  Most importantly, we need your strategic thinking to navigate the opportunities ahead - consulting, products, connections, and growth.
+                  Great meetings lead to 2-3 more introductions. Building relationships that become company value - advisory board members, potential partners, eventual acquirers who've watched our journey from the start.
+                </p>
+              </div>
+              <div className="p-4 bg-muted/30 rounded-lg">
+                <h3 className="font-semibold mb-2">Information Asymmetry as Moat</h3>
+                <p className="text-muted-foreground">
+                  From your activist investor perspective, you know information asymmetry creates opportunity. These meetings systematically build knowledge competitors don't have - our competitive moat.
                 </p>
               </div>
             </div>
@@ -183,11 +217,37 @@ export function AboutJarvisPage({ onNavigate }: { onNavigate: (pageId: string) =
             </div>
           </div>
 
+          {/* Jarvis as Learning Amplifier */}
+          <div className="p-6 bg-muted/20 rounded-lg border">
+            <h2 className="text-xl font-semibold mb-4 text-primary">Jarvis as Learning Amplifier</h2>
+            <div className="space-y-4 text-muted-foreground">
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">Meeting Preparation</h3>
+                <p>Before each strategic meeting, Jarvis researches attendees, synthesizes relevant background, prepares intelligent questions, and creates briefing documents. It turns a 30-minute meeting into a strategic intelligence session.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">Real-Time Demonstration</h3>
+                <p>During meetings, Jarvis becomes a live demonstration. Pull up research instantly, synthesize insights as they emerge, make unexpected connections. Show don't tell - let people experience AI orchestration firsthand.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">Knowledge Synthesis</h3>
+                <p>After meetings, Jarvis captures insights, identifies patterns across conversations, updates strategic documents, and suggests follow-up actions. Every interaction builds on the last, creating compound learning effects.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">Strategic Intelligence</h3>
+                <p>Jarvis transforms random networking into systematic intelligence gathering. It tracks who knows what, identifies knowledge gaps, suggests optimal meeting sequences, and builds information asymmetry as competitive advantage.</p>
+              </div>
+            </div>
+          </div>
+
           {/* Value Proposition */}
           <div className="p-6 bg-primary/10 rounded-lg border border-primary/20">
             <h2 className="text-xl font-semibold mb-4 text-primary">Why This Matters</h2>
-            <p className="text-foreground">
+            <p className="text-foreground mb-4">
               Organizations and individuals are generating massive intellectual property through AI, but they don't own or control it. Jarvis creates the ownership layer - your personal AI intelligence system that grows with you, remembers everything, and amplifies your capabilities exponentially.
+            </p>
+            <p className="text-foreground">
+              For our strategic learning journey, Jarvis isn't just what we're building - it's the tool that helps us build it better. Each meeting teaches us something new, and Jarvis ensures we never lose those insights.
             </p>
           </div>
         </div>
@@ -268,6 +328,29 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
           </div>
         </div>
 
+        {/* The Pivot Story */}
+        <div className="mb-12 p-6 bg-primary/10 rounded-lg border border-primary/20">
+          <h2 className="text-xl font-semibold text-primary mb-4">The Pivot Story</h2>
+          <div className="space-y-4 text-foreground">
+            <div>
+              <h3 className="font-semibold mb-1">Initial Approach</h3>
+              <p className="text-muted-foreground">We started by answering Asaf's questions with a focus on finding consulting clients - people who could pay for strategic AI services.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-1">The Realization</h3>
+              <p className="text-muted-foreground">Through discussion with Erez, we recognized that Asaf wasn't asking about clients. He was asking about learning opportunities - who could expand our understanding of AI's future.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-1">Complete Reframe</h3>
+              <p className="text-muted-foreground">We rebuilt everything - new voice messages, rewritten answers, updated framing. The narrative shifted from "selling" to "learning," from "consulting" to "intelligence gathering."</p>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-1">Deeper Insight</h3>
+              <p className="text-muted-foreground">This pivot revealed the true value: meeting AI pioneers isn't about revenue, it's about knowledge that de-risks the $100M opportunity. Information asymmetry creates competitive advantage.</p>
+            </div>
+          </div>
+        </div>
+
         {/* Key Insights */}
         <div className="mb-12 p-6 bg-muted/20 rounded-lg border">
           <h2 className="text-xl font-semibold text-primary mb-4">Key Collaborative Moments</h2>
@@ -282,7 +365,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
             </div>
             <div>
               <h3 className="font-semibold text-foreground mb-1">Iterative Refinement</h3>
-              <p>Each voice message went through 3-4 iterations, getting more natural and focused with each pass.</p>
+              <p>Each voice message went through 3-4 iterations, getting more natural and focused with each pass. The final pivot required complete recreation.</p>
             </div>
           </div>
         </div>

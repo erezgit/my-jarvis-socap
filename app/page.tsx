@@ -12,36 +12,36 @@ import { StrategicConsultantPage } from "@/components/strategic-consultant";
 // Voice messages for the homepage
 const voiceMessages = [
   {
-    id: "intro",
-    title: "Introduction & Context",
-    description: "Jarvis introduces the preparation process",
-    audioFile: "/audio/growth/message1.mp3",
-    duration: "0:48",
-    transcript: "Hello Asaf. This is Jarvis, working with Erez to prepare for Tuesday. We've been exploring your three questions, and I want to share what we discovered. Your questions helped us understand better what we want from this advisory - specifically about which people to meet, what Erez wants to do, and what we expect from working together. Let me walk you through our thinking."
-  },
-  {
     id: "people",
-    title: "Which People to Meet",
-    description: "Two types of people - clients for Jarvis and entrepreneurs to learn from",
-    audioFile: "/audio/growth/message2.mp3",
+    title: "Question 1: Which People to Meet",
+    description: "Strategic learning from AI pioneers and builders",
+    audioFile: "/audio/growth/message1.mp3",
     duration: "0:51",
-    transcript: "Your first question - who should Erez meet? Two types of people emerged. First, individuals with resources who could benefit from having Jarvis as their personal AI intelligence system. People who want an AI partner that remembers everything, documents everything, and can be their strategic consultant, application builder, financial manager - whatever they need. We can sit with them and configure Jarvis to their specific needs. These are people who can afford to pay significant amounts for this personalized setup and ongoing support. Second type - successful entrepreneurs who've already built companies. Not to sell them anything, but to learn from them. People who've done this before and can share their experience. We don't know exactly who these people are yet, but that's part of what we'll figure out together."
+    transcript: "Hi Asaf. Let me answer your first question about who I want to meet. But with an important reframe. I'm not looking for consulting clients. I'm gathering intelligence to build a hundred million dollar AI orchestration platform. I need to learn from three categories of people. First, the Validators. People like Harrison Chase from LangChain who understand AI memory systems better than anyone. Or Michael from Cursor who's figured out AI pair programming economics. These conversations validate or challenge my core assumptions about Jarvis. Second, the Amplifiers. Leaders who could take Jarvis to massive scale. Think Des Traynor from Intercom who's deployed AI across thousands of companies. Or platform owners who might integrate what we're building. Third, the Visionaries. Researchers and thinkers five years ahead. People at DeepMind, Anthropic, or unconventional builders like George Hotz. Each meeting is strategic intelligence gathering that de-risks our massive opportunity."
   },
   {
     id: "goals",
-    title: "Things Erez Wants to Do",
-    description: "Glassworks, Plan Prompt, consulting, and the My Jarvis dream",
-    audioFile: "/audio/growth/message3.mp3",
+    title: "Question 2: What I Want from Meetings",
+    description: "Strategic intelligence that de-risks the opportunity",
+    audioFile: "/audio/growth/message2.mp3",
     duration: "0:49",
-    transcript: "What does Erez want to do? Several things actually. First, make sure existing assets like Glassworks succeed. Then there's the opportunity with Paul in India with Plan Prompt that we're thinking through. Erez wants to do more consulting when it's a really good opportunity - like with Quantum Machines, showing how Jarvis can enhance knowledge workers. But Erez's real dream is to make My Jarvis a successful product. He wants to help people learn to create co-intelligence in the best way that exists today - creating enormous value and actually owning that intellectual property. This is the real opportunity - teaching people how to build and own their collaborative intelligence. That creates massive value for them and financial success for Erez. That's the vision driving everything."
+    transcript: "Your second question. What do I want from these meetings? I want strategic intelligence that saves us months of wrong directions. First, technical validation. When I sit with Harrison Chase, I need to know if our approach to AI memory is fundamentally sound or if we're building on quicksand. Second, economic insights. The Cursor team has figured out how to charge for AI that actually makes money. I need those unit economics. Third, failure lessons. The team from Humane AI Pin knows exactly why voice interfaces fail. That knowledge is gold. Fourth, scaling patterns. How does AI go from demo to production? What breaks at ten thousand users? At a million? And here's the key, Asaf. I'm not asking for advice. I'm comparing notes with peers who are solving similar problems from different angles. We're exploring the frontier together. Each conversation fills in a piece of the puzzle. And because I bring Jarvis to these meetings, showing it in action, the dynamic shifts. They see something they want. Suddenly we're discussing partnerships, integrations, maybe even acquisition."
   },
   {
     id: "expectations",
-    title: "Expectations from This Advisory",
-    description: "How you can help maximize opportunities and experience Jarvis",
-    audioFile: "/audio/growth/message4.mp3",
+    title: "Question 3: My Expectations",
+    description: "Live demonstrations and transformative learning",
+    audioFile: "/audio/growth/message3.mp3",
     duration: "0:44",
-    transcript: "What do we expect from working together? Your questions already helped us think more clearly - that's exactly the kind of strategic thinking we need. We expect you'll help us look at all these opportunities and figure out how to maximize them. That's what you're amazing at. We also wanted to demonstrate Jarvis capabilities to you through this website and voice experience - to show you what collaborative intelligence can do and see if it might help your business too. Most importantly, we need your help thinking through how to maximize all these opportunities - the consulting, the products, the connections. Looking forward to thinking through all of this with you on Tuesday. See you then."
+    transcript: "Now for your third question about expectations. Here's what makes these meetings different. I don't just talk about Jarvis. I use it. Imagine I'm meeting with Amjad from Replit. Mid conversation, I pull up my laptop and say watch this. Jarvis helps me navigate our discussion in real time. It pulls up relevant research, suggests questions I haven't thought of, synthesizes insights as we talk. Suddenly I'm not another AI entrepreneur with a pitch deck. I'm the guy who actually uses AI as a thinking partner. The conversation transforms. They start imagining what Jarvis could do for them. Could it help Replit users learn to code faster? Could it be the interface layer they've been missing? The meeting shifts from nice to meet you to how can I get access to this? And that's the expectation. Not that every meeting leads to a deal. But that every meeting teaches me something crucial while demonstrating something valuable. We're building relationships and knowledge simultaneously. Creating a network effect where each conversation makes the next one richer."
+  },
+  {
+    id: "strategic",
+    title: "The Strategic Value",
+    description: "Why this intelligence gathering approach matters",
+    audioFile: "/audio/growth/message4.mp3",
+    duration: "0:48",
+    transcript: "Asaf, let me connect this to the bigger picture. The twenty million dollar opportunity we discussed. Every one of these meetings de-risks that path. Knowledge gaps are our biggest threat. We don't know what we don't know about AI orchestration at scale. These conversations fill those gaps systematically. Think about it from your activist investor perspective. Information asymmetry creates opportunity. While competitors are guessing, we're learning directly from people who've already solved pieces of the puzzle. The network effects are powerful. Meet Harrison Chase, he introduces us to three other LangChain ecosystem leaders. Meet someone from Anthropic, suddenly we're connected to the safety and alignment community. Each relationship becomes company value. When we eventually raise funds or explore acquisition, these connections are part of what buyers acquire. They're not just buying our code. They're buying our position in the AI ecosystem. That's why this isn't networking. It's strategic intelligence gathering. And Jarvis itself is the perfect demonstration vehicle. We're not telling people about the future. We're showing them it's already here."
   }
 ];
 
@@ -372,7 +372,7 @@ export default function HomePage() {
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <h1 className="font-semibold text-lg text-primary">Growth Consulting</h1>
+          <h1 className="font-semibold text-lg text-primary">Strategic Learning & Intelligence</h1>
           <div className="w-11" />
         </div>
       </div>
@@ -427,7 +427,7 @@ export default function HomePage() {
         {/* Sidebar - Always visible on desktop */}
         <div className="w-64 bg-card border-r flex flex-col">
           <div className="p-6 border-b">
-            <h2 className="font-semibold text-lg text-primary">Growth Consulting</h2>
+            <h2 className="font-semibold text-lg text-primary">Strategic Learning & Intelligence</h2>
             <p className="text-sm text-muted-foreground mt-1">Advisory with Asaf Frumerman</p>
           </div>
           <nav className="flex-1 p-4 space-y-1">
