@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList, Play, Pause, Volume2, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { JarvisOrb } from "@/components/jarvis-orb";
+import { Slider } from "@/components/ui/slider";
 
 // Voice messages for the homepage
 const voiceMessages = [
@@ -203,6 +204,23 @@ const pages = [
 function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void }) {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [audioElements, setAudioElements] = useState<{ [key: string]: HTMLAudioElement }>({});
+  const [progress, setProgress] = useState<{ [key: string]: number }>({});
+  const [duration, setDuration] = useState<{ [key: string]: number }>({});
+  const [currentTime, setCurrentTime] = useState<{ [key: string]: number }>({});
+
+  useEffect(() => {
+    const updateProgress = () => {
+      Object.entries(audioElements).forEach(([id, audio]) => {
+        if (!audio.paused) {
+          setCurrentTime(prev => ({ ...prev, [id]: audio.currentTime }));
+          setProgress(prev => ({ ...prev, [id]: (audio.currentTime / audio.duration) * 100 }));
+        }
+      });
+    };
+
+    const interval = setInterval(updateProgress, 100);
+    return () => clearInterval(interval);
+  }, [audioElements]);
 
   const handlePlayPause = (message: typeof voiceMessages[0]) => {
     const audioId = message.id;
@@ -212,6 +230,11 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
       audio = new Audio(message.audioFile);
       audio.addEventListener('ended', () => {
         setPlayingId(null);
+        setProgress(prev => ({ ...prev, [audioId]: 0 }));
+        setCurrentTime(prev => ({ ...prev, [audioId]: 0 }));
+      });
+      audio.addEventListener('loadedmetadata', () => {
+        setDuration(prev => ({ ...prev, [audioId]: audio.duration }));
       });
       setAudioElements(prev => ({ ...prev, [audioId]: audio }));
     }
@@ -226,6 +249,23 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
       audio.play();
       setPlayingId(audioId);
     }
+  };
+
+  const handleSeek = (audioId: string, value: number[]) => {
+    const audio = audioElements[audioId];
+    if (audio) {
+      const newTime = (value[0] / 100) * audio.duration;
+      audio.currentTime = newTime;
+      setCurrentTime(prev => ({ ...prev, [audioId]: newTime }));
+      setProgress(prev => ({ ...prev, [audioId]: value[0] }));
+    }
+  };
+
+  const formatTime = (seconds: number) => {
+    if (isNaN(seconds)) return "0:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   return (
@@ -277,18 +317,30 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
                     {message.title}
                   </h3>
                   <span className="text-xs text-muted-foreground ml-2">
-                    {message.duration}
+                    {formatTime(currentTime[message.id] || 0)} / {formatTime(duration[message.id] || 0)}
                   </span>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground mb-3">
                   {message.description}
                 </p>
-                {isPlaying && (
-                  <div className="mt-3 flex items-center gap-2">
-                    <Volume2 className="w-4 h-4 text-primary animate-pulse" />
-                    <span className="text-xs text-primary">Playing...</span>
-                  </div>
-                )}
+                
+                {/* Progress Bar */}
+                <div className="space-y-2">
+                  <Slider
+                    value={[progress[message.id] || 0]}
+                    onValueChange={(value) => handleSeek(message.id, value)}
+                    max={100}
+                    step={0.1}
+                    className="w-full"
+                    disabled={!audioElements[message.id]}
+                  />
+                  {isPlaying && (
+                    <div className="flex items-center gap-2">
+                      <Volume2 className="w-4 h-4 text-primary animate-pulse" />
+                      <span className="text-xs text-primary">Playing...</span>
+                    </div>
+                  )}
+                </div>
               </div>
             </button>
           );
