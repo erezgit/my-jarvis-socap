@@ -9,25 +9,32 @@ import { Slider } from "@/components/ui/slider";
 // Voice messages for the homepage
 const voiceMessages = [
   {
-    id: "context",
+    id: "intro",
     title: "Introduction & Context",
     description: "Jarvis introduces the preparation process",
     audioFile: "/message1.mp3",
-    duration: "0:58"
+    duration: "0:48"
   },
   {
-    id: "answers",
-    title: "Your Three Questions Answered",
-    description: "Concrete answers about who to meet, what Erez wants, and advisory expectations",
+    id: "people",
+    title: "Which People to Meet",
+    description: "Two types of people - clients for Jarvis and entrepreneurs to learn from",
     audioFile: "/message2.mp3",
-    duration: "1:02"
+    duration: "0:51"
   },
   {
-    id: "vision",
-    title: "The Vision Taking Shape",
-    description: "Strategic AI consulting opportunity and path forward",
+    id: "goals",
+    title: "Things I Want to Do",
+    description: "Glassworks, Plan Prompt, consulting, and the My Jarvis dream",
     audioFile: "/message3.mp3",
-    duration: "0:56"
+    duration: "0:49"
+  },
+  {
+    id: "expectations",
+    title: "Expectations from This Advisory",
+    description: "How you can help maximize opportunities and experience Jarvis",
+    audioFile: "/message4.mp3",
+    duration: "0:44"
   }
 ];
 
