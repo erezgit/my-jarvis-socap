@@ -9,8 +9,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
       number: "001",
       title: "Growth Advisory Opportunity",
       icon: <Target className="w-5 h-5" />,
-      date: "Aug 17, 2:00 PM",
-      duration: "2 hours",
+      phase: "Foundation",
       status: "foundation",
       insights: [
         { icon: "💰", text: "Identified $20M+ value creation opportunity" },
@@ -24,8 +23,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
       number: "002",
       title: "Deep Advisor Research",
       icon: <Search className="w-5 h-5" />,
-      date: "Aug 17, 4:00 PM",
-      duration: "1.5 hours",
+      phase: "Research",
       status: "research",
       insights: [
         { icon: "🏛️", text: "Partner at Brosh Capital - activist investor" },
@@ -39,8 +37,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
       number: "003",
       title: "Initial Knowledge Base",
       icon: <Code className="w-5 h-5" />,
-      date: "Aug 17, 5:30 PM",
-      duration: "1 hour",
+      phase: "Build",
       status: "build",
       insights: [
         { icon: "📱", text: "Mobile-first design requirement identified" },
@@ -54,8 +51,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
       number: "004",
       title: "Strategic Deep Dive",
       icon: <Brain className="w-5 h-5" />,
-      date: "Aug 17, 7:00 PM",
-      duration: "3 hours",
+      phase: "Breakthrough",
       status: "breakthrough",
       insights: [
         { icon: "🔮", text: "Discovered profound mission: Digital Liberation" },
@@ -75,8 +71,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
       number: "005",
       title: "Voice-First Pivot",
       icon: <Mic className="w-5 h-5" />,
-      date: "Aug 17, 10:00 PM",
-      duration: "2 hours",
+      phase: "Innovation",
       status: "innovation",
       insights: [
         { icon: "🎙️", text: "Pivoted to voice as primary interface" },
@@ -96,8 +91,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
       number: "006",
       title: "Implementation & Refinement",
       icon: <Rocket className="w-5 h-5" />,
-      date: "Aug 18, 12:00 AM",
-      duration: "4+ hours",
+      phase: "Deployment",
       status: "deployment",
       insights: [
         { icon: "🔊", text: "Audio players with seekable progress bars" },
@@ -132,25 +126,25 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
     },
     {
       icon: <Zap className="w-5 h-5 text-purple-500" />,
-      title: "Rapid Execution",
-      description: "From concept to deployed solution in under 12 hours through focused collaboration"
+      title: "Single Session Power",
+      description: "Accomplished everything in one focused collaborative session with Jarvis"
     }
   ];
 
   const processMetrics = {
-    totalTime: "~12 hours",
     tickets: 6,
     documents: 10,
     voiceMessages: 4,
     iterations: 15,
-    insights: 30
+    insights: 30,
+    breakthroughs: 3
   };
 
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold mb-2">How We Made This</h1>
-        <p className="text-muted-foreground mb-8">The complete journey of collaborative intelligence in action</p>
+        <p className="text-muted-foreground mb-8">One collaborative session - from strategic questions to deployed solution</p>
 
         {/* Process Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
@@ -205,8 +199,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
                         <h3 className="font-semibold text-foreground mt-1">{ticket.title}</h3>
                       </div>
                       <div className="text-right">
-                        <div className="text-xs text-muted-foreground">{ticket.date}</div>
-                        <div className="text-xs font-medium">{ticket.duration}</div>
+                        <span className="text-xs px-2 py-1 bg-muted/50 rounded font-medium">{ticket.phase}</span>
                       </div>
                     </div>
                     
@@ -331,7 +324,7 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
         <div className="mb-12 p-6 bg-gradient-to-r from-primary/10 to-purple-500/10 rounded-lg border">
           <h2 className="text-xl font-semibold text-primary mb-3">The Meta Insight</h2>
           <p className="text-foreground mb-3">
-            This page itself demonstrates collaborative intelligence. Every ticket, every insight, every iteration was captured and synthesized by Jarvis working with Erez. The ability to transform 12 hours of complex work into this coherent narrative - that's the power of owning your collaborative intelligence.
+            This page itself demonstrates collaborative intelligence. Every ticket, every insight, every iteration was captured and synthesized by Jarvis working with Erez in a single session. The ability to transform strategic questions into this comprehensive solution - that's the power of owning your collaborative intelligence.
           </p>
           <p className="text-sm text-muted-foreground italic">
             "We didn't just build a website. We demonstrated a new way of working where human creativity and AI capabilities amplify each other, creating outcomes neither could achieve alone."
