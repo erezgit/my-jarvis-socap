@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList, Play, Pause, Volume2, Home, ChevronDown, ChevronUp, FileText } from "lucide-react";
+import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList, Play, Pause, Volume2, Home, ChevronDown, ChevronUp, FileText, Brain } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { JarvisOrb } from "@/components/jarvis-orb";
 import { Slider } from "@/components/ui/slider";
 import { WrittenAnswersPage, AboutJarvisPage } from "@/components/page-components";
 import { HowWeMadeThisPage } from "@/components/how-we-made-this";
+import { StrategicConsultantPage } from "@/components/strategic-consultant";
 
 // Voice messages for the homepage
 const voiceMessages = [
@@ -63,6 +64,12 @@ const pages = [
     title: "About Jarvis",
     icon: Target,
     isAboutJarvis: true
+  },
+  {
+    id: "strategic-consultant",
+    title: "Jarvis as Strategic Consultant",
+    icon: Brain,
+    isStrategicConsultant: true
   },
   {
     id: "how-we-made-this",
@@ -340,6 +347,9 @@ export default function HomePage() {
     }
     if (selectedPage.id === 'about-jarvis') {
       return <AboutJarvisPage onNavigate={handleNavigate} />;
+    }
+    if (selectedPage.id === 'strategic-consultant') {
+      return <StrategicConsultantPage onNavigate={handleNavigate} />;
     }
     if (selectedPage.id === 'how-we-made-this') {
       return <HowWeMadeThisPage onNavigate={handleNavigate} />;
