@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList, Play, Pause, Volume2, Home } from "lucide-react";
+import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList, Play, Pause, Volume2, Home, ChevronDown, ChevronUp, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { JarvisOrb } from "@/components/jarvis-orb";
 import { Slider } from "@/components/ui/slider";
@@ -13,28 +13,32 @@ const voiceMessages = [
     title: "Introduction & Context",
     description: "Jarvis introduces the preparation process",
     audioFile: "/message1.mp3",
-    duration: "0:48"
+    duration: "0:48",
+    transcript: "Hello Asaf. This is Jarvis, working with Erez to prepare for Tuesday. We've been exploring your three questions, and I want to share what we discovered. Your questions helped us understand better what we want from this advisory - specifically about which people to meet, what Erez wants to do, and what we expect from working together. Let me walk you through our thinking."
   },
   {
     id: "people",
     title: "Which People to Meet",
     description: "Two types of people - clients for Jarvis and entrepreneurs to learn from",
     audioFile: "/message2.mp3",
-    duration: "0:51"
+    duration: "0:51",
+    transcript: "Your first question - who should Erez meet? Two types of people emerged. First, individuals with resources who could benefit from having Jarvis as their personal AI intelligence system. People who want an AI partner that remembers everything, documents everything, and can be their strategic consultant, application builder, financial manager - whatever they need. We can sit with them and configure Jarvis to their specific needs. These are people who can afford to pay significant amounts for this personalized setup and ongoing support. Second type - successful entrepreneurs who've already built companies. Not to sell them anything, but to learn from them. People who've done this before and can share their experience. We don't know exactly who these people are yet, but that's part of what we'll figure out together."
   },
   {
     id: "goals",
     title: "Things I Want to Do",
     description: "Glassworks, Plan Prompt, consulting, and the My Jarvis dream",
     audioFile: "/message3.mp3",
-    duration: "0:49"
+    duration: "0:49",
+    transcript: "What does Erez want to do? Several things actually. First, make sure existing assets like Glassworks succeed. Then there's the opportunity with Paul in India with Plan Prompt that we're thinking through. I want to do more consulting when it's a really good opportunity - like with Yonatan, showing how Jarvis can enhance knowledge workers and help them achieve more with this collaborative intelligence framework. But my real dream is to make My Jarvis a successful product. That's what I'm investing everything into. Everything else - the consulting, the development work, using Jarvis daily - it all builds toward that vision. I want to maximize all these opportunities while building great connections with people I'll enjoy working with, collaborating with, and learning from."
   },
   {
     id: "expectations",
     title: "Expectations from This Advisory",
     description: "How you can help maximize opportunities and experience Jarvis",
     audioFile: "/message4.mp3",
-    duration: "0:44"
+    duration: "0:44",
+    transcript: "What do we expect from working together? Your questions already helped us think more clearly - that's exactly the kind of strategic thinking we need. We expect you'll help us look at all these opportunities and figure out how to maximize them. That's what you're amazing at. We also wanted to demonstrate Jarvis capabilities to you through this website and voice experience - to show you what collaborative intelligence can do and see if it might help your business too. Most importantly, we need your help thinking through how to maximize all these opportunities - the consulting, the products, the connections. Looking forward to thinking through all of this with you on Tuesday. See you then."
   }
 ];
 
@@ -214,6 +218,7 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
   const [progress, setProgress] = useState<{ [key: string]: number }>({});
   const [duration, setDuration] = useState<{ [key: string]: number }>({});
   const [currentTime, setCurrentTime] = useState<{ [key: string]: number }>({});
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
     const updateProgress = () => {
@@ -296,60 +301,93 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
           const isPlaying = playingId === message.id;
           
           return (
-            <button
+            <div
               key={message.id}
-              onClick={() => handlePlayPause(message)}
               className={cn(
-                "w-full p-6 rounded-lg border transition-all duration-200",
+                "w-full rounded-lg border transition-all duration-200",
                 "hover:shadow-lg hover:border-primary/50",
-                "flex items-start gap-4 text-left",
                 isPlaying && "bg-primary/5 border-primary shadow-md"
               )}
             >
-              <div className={cn(
-                "flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center",
-                "bg-primary/10 text-primary transition-all",
-                isPlaying && "bg-primary text-primary-foreground animate-pulse"
-              )}>
-                {isPlaying ? (
-                  <Pause className="w-5 h-5" />
-                ) : (
-                  <Play className="w-5 h-5 ml-0.5" />
-                )}
-              </div>
-              
-              <div className="flex-1">
-                <div className="flex items-start justify-between mb-1">
-                  <h3 className="font-semibold text-foreground">
-                    {message.title}
-                  </h3>
-                  <span className="text-xs text-muted-foreground ml-2">
-                    {formatTime(currentTime[message.id] || 0)} / {formatTime(duration[message.id] || 0)}
-                  </span>
-                </div>
-                <p className="text-sm text-muted-foreground mb-3">
-                  {message.description}
-                </p>
-                
-                {/* Progress Bar */}
-                <div className="space-y-2">
-                  <Slider
-                    value={[progress[message.id] || 0]}
-                    onValueChange={(value) => handleSeek(message.id, value)}
-                    max={100}
-                    step={0.1}
-                    className="w-full"
-                    disabled={!audioElements[message.id]}
-                  />
-                  {isPlaying && (
-                    <div className="flex items-center gap-2">
-                      <Volume2 className="w-4 h-4 text-primary animate-pulse" />
-                      <span className="text-xs text-primary">Playing...</span>
-                    </div>
+              <div 
+                className="p-6 flex items-start gap-4 cursor-pointer"
+                onClick={() => handlePlayPause(message)}
+              >
+                <div className={cn(
+                  "flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center",
+                  "bg-primary/10 text-primary transition-all",
+                  isPlaying && "bg-primary text-primary-foreground animate-pulse"
+                )}>
+                  {isPlaying ? (
+                    <Pause className="w-5 h-5" />
+                  ) : (
+                    <Play className="w-5 h-5 ml-0.5" />
                   )}
                 </div>
+                
+                <div className="flex-1">
+                  <div className="flex items-start justify-between mb-1">
+                    <h3 className="font-semibold text-foreground">
+                      {message.title}
+                    </h3>
+                    <span className="text-xs text-muted-foreground ml-2">
+                      {formatTime(currentTime[message.id] || 0)} / {formatTime(duration[message.id] || 0)}
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-3">
+                    {message.description}
+                  </p>
+                  
+                  {/* Progress Bar */}
+                  <div className="space-y-2">
+                    <Slider
+                      value={[progress[message.id] || 0]}
+                      onValueChange={(value) => handleSeek(message.id, value)}
+                      max={100}
+                      step={0.1}
+                      className="w-full"
+                      disabled={!audioElements[message.id]}
+                      onClick={(e) => e.stopPropagation()}
+                    />
+                    <div className="flex items-center justify-between">
+                      {isPlaying && (
+                        <div className="flex items-center gap-2">
+                          <Volume2 className="w-4 h-4 text-primary animate-pulse" />
+                          <span className="text-xs text-primary">Playing...</span>
+                        </div>
+                      )}
+                      {!isPlaying && <div />}
+                      
+                      {/* Transcript Toggle Button */}
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setExpandedId(expandedId === message.id ? null : message.id);
+                        }}
+                        className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        <FileText className="w-3 h-3" />
+                        <span>Transcript</span>
+                        {expandedId === message.id ? (
+                          <ChevronUp className="w-3 h-3" />
+                        ) : (
+                          <ChevronDown className="w-3 h-3" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </button>
+              
+              {/* Expandable Transcript */}
+              {expandedId === message.id && (
+                <div className="mx-6 mb-6 p-4 bg-muted/50 rounded-lg border border-border">
+                  <p className="text-sm text-foreground leading-relaxed">
+                    {message.transcript}
+                  </p>
+                </div>
+              )}
+            </div>
           );
         })}
       </div>
