@@ -8,25 +8,25 @@ import { JarvisOrb } from "@/components/jarvis-orb";
 // Voice messages for the homepage
 const voiceMessages = [
   {
-    id: "welcome",
-    title: "Welcome to Collaborative Intelligence",
-    description: "Introduction to Jarvis and how we work together",
-    audioFile: "/voice-message-1.mp3",
-    duration: "1:02"
+    id: "context",
+    title: "Introduction & Context",
+    description: "Jarvis introduces the preparation process",
+    audioFile: "/message1.mp3",
+    duration: "0:58"
   },
   {
     id: "answers",
     title: "Your Three Questions Answered",
-    description: "Strategic insights discovered through our exercise",
-    audioFile: "/voice-message-2.mp3",
-    duration: "1:05"
+    description: "Concrete answers about who to meet, what Erez wants, and advisory expectations",
+    audioFile: "/message2.mp3",
+    duration: "1:02"
   },
   {
-    id: "opportunity",
-    title: "The Meta-Opportunity",
-    description: "What this means for you and your portfolio",
-    audioFile: "/voice-message-3.mp3",
-    duration: "1:03"
+    id: "vision",
+    title: "The Vision Taking Shape",
+    description: "Strategic AI consulting opportunity and path forward",
+    audioFile: "/message3.mp3",
+    duration: "0:56"
   }
 ];
 
