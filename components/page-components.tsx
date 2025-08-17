@@ -50,15 +50,15 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>Strategic Consulting:</strong> High-value opportunities like with Yonatan, showing how Jarvis enhances knowledge workers</span>
+                <span><strong>Strategic Consulting:</strong> High-value opportunities like Quantum Machines, showing how Jarvis enhances knowledge workers</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>My Jarvis Product:</strong> The ultimate dream - making My Jarvis a successful product that democratizes AI intelligence ownership</span>
+                <span><strong>My Jarvis Product:</strong> The ultimate dream - helping people learn to create co-intelligence in the best way that exists today</span>
               </li>
             </ul>
             <p className="text-muted-foreground mt-4">
-              Everything - the consulting, the development work, using Jarvis daily - builds toward this vision of making collaborative AI intelligence accessible and powerful.
+              The real opportunity is teaching people how to build and own their collaborative intelligence - creating enormous value while they actually own that intellectual property. This creates massive value for them and financial success for Erez.
             </p>
           </div>
         </div>
