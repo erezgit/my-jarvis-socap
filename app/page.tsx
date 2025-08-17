@@ -150,21 +150,21 @@ const pages = [
         {
           heading: "2. What Do You Want?",
           items: [
-            "The Mission: Digital Liberation",
-            "• Democratize AI ownership - people own their digital souls",
-            "• Teach the world their collaborative intelligence should belong to them",
-            "• Provide the tool (My Jarvis) and the vault to keep it safe",
+            "The Mission: Democratizing AI Intelligence Ownership",
+            "• Enable ownership of AI-generated intellectual property",
+            "• Build infrastructure for proprietary AI knowledge systems",
+            "• Create the ownership layer between users and AI",
             "",
             "Surface Goals:",
             "• Recognition as the AI orchestration expert",
             "• Financial freedom ($20M → $100M → $1B pathway)",
-            "• Legacy and impact in the world",
+            "• Build lasting impact in AI industry",
             "",
-            "Deep Purpose:",
-            "• Be a positive force in chaotic world (war, AI confusion)",
-            "• Bring clarity and ownership to humanity",
-            "• Ensure My Jarvis stays 'in the right hands for eternity'",
-            "• Not just building a product - leading a movement"
+            "Business Opportunity:",
+            "• Enterprises need proprietary AI systems, not shared models",
+            "• Knowledge workers want to own their AI workflows",
+            "• Data sovereignty and IP control in the AI age",
+            "• Think 'GitHub for AI intelligence' - version control for thinking"
           ]
         },
         {
@@ -194,7 +194,7 @@ const pages = [
             "Your three questions catalyzed profound discoveries:",
             "",
             "• Identity Clarity: Former champion swimmer mentality - only show up when ready to win",
-            "• Mission Discovery: Not just building AI tools, but liberating digital souls",
+            "• Mission Discovery: Building the ownership infrastructure for AI intelligence",
             "• Strategy Insight: Don't need everyone, need specific high-value connections",
             "• Meta-Demonstration: Using Jarvis to prepare IS the product demo",
             "",
