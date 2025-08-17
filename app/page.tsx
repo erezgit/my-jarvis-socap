@@ -5,7 +5,8 @@ import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList,
 import { cn } from "@/lib/utils";
 import { JarvisOrb } from "@/components/jarvis-orb";
 import { Slider } from "@/components/ui/slider";
-import { WrittenAnswersPage, AboutJarvisPage, HowWeMadeThisPage } from "@/components/page-components";
+import { WrittenAnswersPage, AboutJarvisPage } from "@/components/page-components";
+import { HowWeMadeThisPage } from "@/components/how-we-made-this";
 
 // Voice messages for the homepage
 const voiceMessages = [
