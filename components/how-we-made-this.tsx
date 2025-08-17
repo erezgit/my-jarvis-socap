@@ -105,6 +105,24 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
         { issue: "First-person voice issues", solution: "Corrected to Jarvis perspective" }
       ],
       outcome: "Production-ready demonstration of collaborative intelligence"
+    },
+    {
+      number: "007",
+      title: "Strategic Consultant Page",
+      icon: <Brain className="w-5 h-5" />,
+      phase: "Enhancement",
+      status: "enhancement",
+      insights: [
+        { icon: "🤝", text: "Emphasized co-intelligence over automation" },
+        { icon: "📊", text: "Focused on measurable deliverables" },
+        { icon: "⚡", text: "Real-time collaborative sessions" },
+        { icon: "🎯", text: "Better decisions through partnership" }
+      ],
+      documents: [
+        "essence_of_jarvis.md referenced",
+        "strategic-consultant.tsx created"
+      ],
+      outcome: "Articulated the true value of collaborative intelligence"
     }
   ];
 
@@ -132,12 +150,12 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
   ];
 
   const processMetrics = {
-    tickets: 6,
-    documents: 10,
+    tickets: 7,
+    documents: 12,
     voiceMessages: 4,
-    iterations: 15,
-    insights: 30,
-    breakthroughs: 3
+    iterations: 17,
+    insights: 34,
+    breakthroughs: 4
   };
 
   return (
