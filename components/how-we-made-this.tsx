@@ -351,20 +351,14 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
         {/* Navigation */}
         <div className="flex justify-between items-center pt-8 border-t">
           <button
-            onClick={() => {
-              onNavigate('about-jarvis');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => onNavigate('about-jarvis')}
             className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1"
           >
             <ChevronRight className="w-4 h-4 rotate-180" />
             About Jarvis
           </button>
           <button
-            onClick={() => {
-              onNavigate('voice-home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => onNavigate('voice-home')}
             className="text-sm text-primary hover:underline flex items-center gap-1"
           >
             Back to Welcome

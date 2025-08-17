@@ -96,20 +96,14 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
         {/* Navigation */}
         <div className="flex justify-between items-center pt-8 border-t">
           <button
-            onClick={() => {
-              onNavigate('voice-home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => onNavigate('voice-home')}
             className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1"
           >
             <ChevronRight className="w-4 h-4 rotate-180" />
             Welcome to Jarvis
           </button>
           <button
-            onClick={() => {
-              onNavigate('about-jarvis');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => onNavigate('about-jarvis')}
             className="text-sm text-primary hover:underline flex items-center gap-1"
           >
             About Jarvis
@@ -201,20 +195,14 @@ export function AboutJarvisPage({ onNavigate }: { onNavigate: (pageId: string) =
         {/* Navigation */}
         <div className="flex justify-between items-center mt-12 pt-8 border-t">
           <button
-            onClick={() => {
-              onNavigate('written-answers');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => onNavigate('written-answers')}
             className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1"
           >
             <ChevronRight className="w-4 h-4 rotate-180" />
             First Meeting Preparation
           </button>
           <button
-            onClick={() => {
-              onNavigate('how-we-made-this');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => onNavigate('how-we-made-this')}
             className="text-sm text-primary hover:underline flex items-center gap-1"
           >
             How We Made This
@@ -333,20 +321,14 @@ export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string)
         {/* Navigation */}
         <div className="flex justify-between items-center mt-12 pt-8 border-t">
           <button
-            onClick={() => {
-              onNavigate('about-jarvis');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => onNavigate('about-jarvis')}
             className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1"
           >
             <ChevronRight className="w-4 h-4 rotate-180" />
             About Jarvis
           </button>
           <button
-            onClick={() => {
-              onNavigate('voice-home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => onNavigate('voice-home')}
             className="text-sm text-primary hover:underline flex items-center gap-1"
           >
             Back to Voice

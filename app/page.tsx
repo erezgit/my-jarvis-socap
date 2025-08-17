@@ -287,10 +287,7 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
 
       {/* Navigation Link */}
       <button
-        onClick={() => {
-          onNavigate('written-answers');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onClick={() => onNavigate('written-answers')}
         className="text-sm text-primary hover:underline flex items-center gap-1"
       >
         Continue to meeting preparation
@@ -337,8 +334,10 @@ export default function HomePage() {
     const page = pages.find(p => p.id === pageId);
     if (page) {
       setSelectedPage(page);
-      // Scroll to top when navigating to a new page
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Scroll to top after state update
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 0);
     }
   };
 
@@ -398,8 +397,10 @@ export default function HomePage() {
                     onClick={() => {
                       setSelectedPage(page);
                       setMobileMenuOpen(false);
-                      // Scroll to top when navigating via mobile menu
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      // Scroll handled by handleNavigate
+                      setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: 'instant' });
+                      }, 0);
                     }}
                     className={cn(
                       "w-full flex items-center gap-3 px-3 py-2 rounded-md transition-colors text-left",
@@ -437,8 +438,10 @@ export default function HomePage() {
                   key={page.id}
                   onClick={() => {
                     setSelectedPage(page);
-                    // Scroll to top when navigating via desktop sidebar
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    // Scroll to top after state update
+                    setTimeout(() => {
+                      window.scrollTo({ top: 0, behavior: 'instant' });
+                    }, 0);
                   }}
                   className={cn(
                     "w-full flex items-center gap-3 px-3 py-2 rounded-md transition-colors text-left",
