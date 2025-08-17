@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList, Play, Pause, Volume2, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { JarvisOrb } from "@/components/jarvis-orb";
 
 // Voice messages for the homepage
 const voiceMessages = [
@@ -231,7 +232,9 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
     <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 py-8">
       {/* Jarvis Logo */}
       <div className="mb-8 flex flex-col items-center">
-        <div className="w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full shadow-lg mb-6 animate-pulse" />
+        <div className="mb-6 shadow-xl rounded-full">
+          <JarvisOrb size="medium" />
+        </div>
         <h1 className="text-2xl font-semibold text-primary mb-2">Growth Advisory Project</h1>
         <div className="text-sm text-muted-foreground text-center space-y-1">
           <p>Strategic Advisor: Asaf Frumerman</p>
@@ -314,7 +317,7 @@ function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void })
   );
 }
 
-export default function Home() {
+export default function HomePage() {
   const [selectedPage, setSelectedPage] = useState(pages[0]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
