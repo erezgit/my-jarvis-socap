@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import { JarvisOrb } from "@/components/jarvis-orb";
 import { Slider } from "@/components/ui/slider";
 import { WrittenAnswersPage, AboutJarvisPage, IsraeliAILeadersPage } from "@/components/page-components";
-import { HowWeMadeThisPage } from "@/components/how-we-made-this";
 import { StrategicConsultantPage } from "@/components/strategic-consultant";
 
 // Voice messages for the homepage
@@ -77,12 +76,6 @@ const pages = [
     icon: Brain,
     isStrategicConsultant: true
   },
-  {
-    id: "how-we-made-this",
-    title: "How We Made This",
-    icon: Briefcase,
-    isHowWeMadeThis: true
-  }
 ];
 
 function VoiceHomePage({ onNavigate }: { onNavigate: (pageId: string) => void }) {
@@ -363,9 +356,6 @@ export default function HomePage() {
     }
     if (selectedPage.id === 'strategic-consultant') {
       return <StrategicConsultantPage onNavigate={handleNavigate} />;
-    }
-    if (selectedPage.id === 'how-we-made-this') {
-      return <HowWeMadeThisPage onNavigate={handleNavigate} />;
     }
     return null;
   };
