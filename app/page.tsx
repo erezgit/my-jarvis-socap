@@ -22,10 +22,10 @@ const voiceMessages = [
   {
     id: "people",
     title: "Question 1: Which People to Meet",
-    description: "Strategic learning from AI pioneers and builders",
+    description: "Experienced builders who can accelerate My Jarvis",
     audioFile: "/audio/growth/message2.mp3",
-    duration: "0:51",
-    transcript: "Hi Asaf. Let me answer your first question about who I want to meet. But with an important reframe. I'm not looking for consulting clients. I'm gathering intelligence to build a hundred million dollar AI orchestration platform. I need to learn from three categories of people. First, the Validators. People like Harrison Chase from LangChain who understand AI memory systems better than anyone. Or Michael from Cursor who's figured out AI pair programming economics. These conversations validate or challenge my core assumptions about Jarvis. Second, the Amplifiers. Leaders who could take Jarvis to massive scale. Think Des Traynor from Intercom who's deployed AI across thousands of companies. Or platform owners who might integrate what we're building. Third, the Visionaries. Researchers and thinkers five years ahead. People at DeepMind, Anthropic, or unconventional builders like George Hotz. Each meeting is strategic intelligence gathering that de-risks our massive opportunity."
+    duration: "0:44",
+    transcript: "For your question about who Erez wants to meet - he wants to meet people who can help make My Jarvis really great. These are experienced builders here in Tel Aviv who've exited startups and are now doing interesting things with AI, building products that are actually working and making money. They could be founders applying AI to their new ventures, or developers creating AI products in different verticals. What matters is they're actively building with AI, creating real value. Erez is looking for mutual exchange. He'll demonstrate how Jarvis orchestrates AI tools and creates collaborative intelligence, and they'll show him what they're building. Learning from seeing each other's approaches and challenges. As you mentioned, these people are accessible - they're willing to meet for coffee and share experiences, yet few take advantage of this. Erez wants to connect with these builders, learn from their journey, get feedback on Jarvis, and understand how they're solving AI challenges in their domains. These Tel Aviv connections could really accelerate My Jarvis development."
   },
   {
     id: "goals",
@@ -41,7 +41,7 @@ const voiceMessages = [
     description: "Strategic thinking and opportunity maximization",
     audioFile: "/audio/growth/message4.mp3",
     duration: "0:44",
-    transcript: "What do we expect from working together? Your questions already helped us think more clearly - that's exactly the kind of strategic thinking we need. We expect you'll help us look at all these opportunities and figure out how to maximize them. That's what you're amazing at. We also wanted to demonstrate Jarvis capabilities to you through this website and voice experience - to show you what collaborative intelligence can do and see if it might help your business too. Most importantly, we need your help thinking through how to maximize all these opportunities - the consulting, the products, the connections. Looking forward to thinking through all of this with you on Tuesday. See you then."
+    transcript: "What does Erez expect from working with you? Your questions already helped us think more clearly - that's exactly the kind of strategic thinking he needs. Erez expects you'll help him look at all these opportunities and figure out how to maximize them. That's what you're amazing at. We also wanted to demonstrate Jarvis capabilities to you through this website and voice experience - to show you what collaborative intelligence can do and see if it might help your business too. Most importantly, Erez needs your help thinking through how to maximize all these opportunities - the consulting, the products, the connections. He's looking forward to thinking through all of this with you on Tuesday."
   }
 ];
 

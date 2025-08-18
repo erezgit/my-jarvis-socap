@@ -15,43 +15,39 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
           <h2 className="text-xl font-semibold text-primary mb-4">1. Which people are relevant to meet?</h2>
           <div className="prose prose-neutral dark:prose-invert max-w-none">
             <p className="text-foreground mb-4">
-              Three categories of strategic learning opportunities:
+              People who can help make My Jarvis really great:
             </p>
             <div className="mb-6 p-4 bg-muted/30 rounded-lg border-l-4 border-primary">
-              <h3 className="font-semibold mb-2">The Validators</h3>
-              <p className="text-muted-foreground mb-2">
-                AI builders who can validate or challenge our core assumptions about Jarvis:
+              <h3 className="font-semibold mb-2">Experienced Builders in Tel Aviv</h3>
+              <p className="text-muted-foreground mb-3">
+                The core group I want to connect with are builders who've already succeeded and are now working with AI:
               </p>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                <li>• Harrison Chase (LangChain) - AI memory and orchestration systems</li>
-                <li>• Michael Truell (Cursor) - AI pair programming economics</li>
-                <li>• Amjad Masad (Replit) - Production AI that writes working code</li>
-                <li>• Teams from Humane/Rabbit - Voice interface lessons from failure</li>
+              <ul className="text-sm text-muted-foreground space-y-2">
+                <li>• <strong className="text-foreground">Successful Exits:</strong> People who've built and sold startups, understand the journey</li>
+                <li>• <strong className="text-foreground">Active AI Builders:</strong> Currently creating AI products that work and make money</li>
+                <li>• <strong className="text-foreground">Different Verticals:</strong> Applying AI in fintech, health, education, enterprise</li>
+                <li>• <strong className="text-foreground">Tel Aviv Accessible:</strong> Available for coffee meetings and real conversations</li>
               </ul>
             </div>
             <div className="mb-6 p-4 bg-muted/30 rounded-lg border-l-4 border-primary">
-              <h3 className="font-semibold mb-2">The Amplifiers</h3>
-              <p className="text-muted-foreground mb-2">
-                Leaders who could take Jarvis to massive scale:
-              </p>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                <li>• Des Traynor (Intercom) - Enterprise AI deployment at scale</li>
-                <li>• Platform owners (Figma, Notion, Linear) - Integration opportunities</li>
-                <li>• Ori Goshen (AI21 Labs) - Israeli startup to global platform</li>
-                <li>• Enterprise innovation leaders - Fortune 500 AI adoption</li>
-              </ul>
+              <h3 className="font-semibold mb-2">What Makes These Meetings Valuable</h3>
+              <div className="space-y-3 text-muted-foreground">
+                <p>
+                  <strong className="text-foreground">Mutual Exchange:</strong> I demonstrate Jarvis orchestration, they show their AI implementations. We both learn from different approaches.
+                </p>
+                <p>
+                  <strong className="text-foreground">Real Feedback:</strong> People who've built successful products can provide actionable insights on My Jarvis.
+                </p>
+                <p>
+                  <strong className="text-foreground">Acceleration:</strong> Each conversation could save months of wrong directions and open new possibilities.
+                </p>
+              </div>
             </div>
             <div className="mb-6 p-4 bg-muted/30 rounded-lg border-l-4 border-primary">
-              <h3 className="font-semibold mb-2">The Visionaries</h3>
-              <p className="text-muted-foreground mb-2">
-                Researchers and thinkers 5-10 years ahead:
+              <h3 className="font-semibold mb-2">The Tel Aviv Advantage</h3>
+              <p className="text-muted-foreground">
+                As you mentioned, these people are accessible - willing to meet and share experiences, yet few take advantage of this. The concentration of AI talent in Tel Aviv, combined with the Israeli directness and willingness to help, creates unique learning opportunities. These connections could really accelerate My Jarvis development.
               </p>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                <li>• DeepMind/Anthropic researchers - AGI trajectory and safety</li>
-                <li>• Mustafa Suleyman (Microsoft AI) - Long-term AI economics</li>
-                <li>• Unconventional builders (George Hotz, Andrej Karpathy)</li>
-                <li>• Game AI developers (Inworld) - Personality persistence</li>
-              </ul>
             </div>
           </div>
         </div>
