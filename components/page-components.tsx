@@ -61,32 +61,28 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
           <h2 className="text-xl font-semibold text-primary mb-4">2. What things do you want?</h2>
           <div className="prose prose-neutral dark:prose-invert max-w-none">
             <p className="text-foreground mb-4">
-              Strategic intelligence that de-risks our $100M opportunity:
+              Multiple opportunities, all building toward a unified vision:
             </p>
             <ul className="space-y-3 text-muted-foreground">
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>Technical Validation:</strong> Confirm our AI orchestration approach is fundamentally sound, not built on quicksand</span>
+                <span><strong>Glassworks Success:</strong> Ensure the existing e-commerce platform thrives</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>Economic Insights:</strong> Learn unit economics from teams like Cursor who've made AI profitable</span>
+                <span><strong>Plan Prompt Opportunity:</strong> The India fintech venture with Paul needs strategic thinking</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>Failure Lessons:</strong> Understand why Humane, Rabbit, and others failed - that knowledge is gold</span>
+                <span><strong>Strategic Consulting:</strong> High-value opportunities like Quantum Machines, showing how Jarvis enhances knowledge workers</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span><strong>Scaling Patterns:</strong> Discover what breaks at 10K users, at 1M users, at enterprise scale</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-primary mr-2">•</span>
-                <span><strong>Partnership Opportunities:</strong> Transform learning conversations into integration and acquisition discussions</span>
+                <span><strong>My Jarvis Product:</strong> The ultimate dream - helping people learn to create co-intelligence in the best way that exists today</span>
               </li>
             </ul>
             <p className="text-muted-foreground mt-4">
-              Each meeting fills knowledge gaps that could save months of wrong directions. We're not asking for advice - we're comparing notes with peers exploring the AI frontier from different angles.
+              The real opportunity is teaching people how to build and own their collaborative intelligence - creating enormous value while they actually own that intellectual property. This creates massive value for them and financial success for Erez.
             </p>
           </div>
         </div>
@@ -96,31 +92,25 @@ export function WrittenAnswersPage({ onNavigate }: { onNavigate: (pageId: string
           <h2 className="text-xl font-semibold text-primary mb-4">3. What do you expect from meetings?</h2>
           <div className="prose prose-neutral dark:prose-invert max-w-none">
             <p className="text-foreground mb-4">
-              Transformative outcomes through demonstration and learning:
+              Clear expectations for maximizing value:
             </p>
             <div className="space-y-4">
               <div className="p-4 bg-muted/30 rounded-lg">
-                <h3 className="font-semibold mb-2">Live Demonstration Impact</h3>
+                <h3 className="font-semibold mb-2">Strategic Maximization</h3>
                 <p className="text-muted-foreground">
-                  Using Jarvis during meetings transforms conversations. When I show AI orchestration in real-time - pulling research, synthesizing insights, making connections - the dynamic shifts from "interesting idea" to "I want that."
+                  Your ability to look at opportunities and figure out how to maximize them is exactly what we need. Help us see the bigger picture and optimize across all opportunities.
                 </p>
               </div>
               <div className="p-4 bg-muted/30 rounded-lg">
-                <h3 className="font-semibold mb-2">Knowledge That Changes Direction</h3>
+                <h3 className="font-semibold mb-2">Jarvis Demonstration</h3>
                 <p className="text-muted-foreground">
-                  Each meeting should teach us something that fundamentally changes our approach. Whether it's validation that we're on track or discovery that we need to pivot, the insights must be actionable.
+                  This website and voice experience demonstrates collaborative intelligence in action. We want to explore if and how Jarvis could help in your growth journey and business.
                 </p>
               </div>
               <div className="p-4 bg-muted/30 rounded-lg">
-                <h3 className="font-semibold mb-2">Network Effects & Introductions</h3>
+                <h3 className="font-semibold mb-2">Thinking Partnership</h3>
                 <p className="text-muted-foreground">
-                  Great meetings lead to 2-3 more introductions. Building relationships that become company value - advisory board members, potential partners, eventual acquirers who've watched our journey from the start.
-                </p>
-              </div>
-              <div className="p-4 bg-muted/30 rounded-lg">
-                <h3 className="font-semibold mb-2">Information Asymmetry as Moat</h3>
-                <p className="text-muted-foreground">
-                  From your activist investor perspective, you know information asymmetry creates opportunity. These meetings systematically build knowledge competitors don't have - our competitive moat.
+                  Most importantly, we need your strategic thinking to navigate the opportunities ahead - consulting, products, connections, and growth.
                 </p>
               </div>
             </div>
