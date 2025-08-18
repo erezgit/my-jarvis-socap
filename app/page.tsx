@@ -5,7 +5,7 @@ import { Menu, X, ChevronRight, Target, User, Briefcase, Network, ClipboardList,
 import { cn } from "@/lib/utils";
 import { JarvisOrb } from "@/components/jarvis-orb";
 import { Slider } from "@/components/ui/slider";
-import { WrittenAnswersPage, AboutJarvisPage } from "@/components/page-components";
+import { WrittenAnswersPage, AboutJarvisPage, IsraeliAILeadersPage } from "@/components/page-components";
 import { HowWeMadeThisPage } from "@/components/how-we-made-this";
 import { StrategicConsultantPage } from "@/components/strategic-consultant";
 
@@ -58,6 +58,12 @@ const pages = [
     title: "First Meeting Preparation",
     icon: FileText,
     isWrittenAnswers: true
+  },
+  {
+    id: "israeli-ai-leaders",
+    title: "Tel Aviv AI Leaders",
+    icon: User,
+    isIsraeliLeaders: true
   },
   {
     id: "about-jarvis",
@@ -348,6 +354,9 @@ export default function HomePage() {
     }
     if (selectedPage.id === 'written-answers') {
       return <WrittenAnswersPage onNavigate={handleNavigate} />;
+    }
+    if (selectedPage.id === 'israeli-ai-leaders') {
+      return <IsraeliAILeadersPage onNavigate={handleNavigate} />;
     }
     if (selectedPage.id === 'about-jarvis') {
       return <AboutJarvisPage onNavigate={handleNavigate} />;

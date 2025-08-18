@@ -274,6 +274,168 @@ export function AboutJarvisPage({ onNavigate }: { onNavigate: (pageId: string) =
   );
 }
 
+// Israeli AI Leaders Page Component
+export function IsraeliAILeadersPage({ onNavigate }: { onNavigate: (pageId: string) => void }) {
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="max-w-3xl mx-auto px-4 py-12">
+        <h1 className="text-3xl font-bold mb-2">Tel Aviv AI Leaders</h1>
+        <p className="text-muted-foreground mb-12">Physical meetings in your backyard</p>
+
+        {/* Why Tel Aviv */}
+        <div className="mb-12 p-6 bg-primary/10 rounded-lg border border-primary/20">
+          <h2 className="text-xl font-semibold text-primary mb-4">Why Tel Aviv Changes Everything</h2>
+          <div className="space-y-3 text-foreground">
+            <p>Physical proximity transforms the equation. Coffee on Rothschild beats Zoom calls.</p>
+            <p>Israeli directness ("dugri") accelerates learning - no sugar-coating, just truth.</p>
+            <p>The concentration of AI talent from Unit 8200, Technion, and successful exits creates unmatched learning density.</p>
+          </div>
+        </div>
+
+        {/* Key People to Meet */}
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold text-primary mb-6">Priority Tel Aviv Meetings</h2>
+          
+          <div className="space-y-6">
+            {/* AI21 Labs */}
+            <div className="p-6 bg-muted/20 rounded-lg border">
+              <h3 className="font-semibold text-lg mb-1">Ori Goshen - AI21 Labs CEO</h3>
+              <p className="text-sm text-primary mb-3">Competing with OpenAI from Tel Aviv</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p><strong className="text-foreground">Background:</strong> Former Unit 8200, serial entrepreneur, sold to Amazon</p>
+                <p><strong className="text-foreground">Company:</strong> Valued at $664M, one of OpenAI's main competitors</p>
+                <p><strong className="text-foreground">What to Learn:</strong> Building global AI platform from small market, enterprise adoption, competing with giants</p>
+                <p><strong className="text-foreground">Access:</strong> Tel Aviv offices with ~40 employees, active in local ecosystem</p>
+              </div>
+            </div>
+
+            {/* Amir Shevat */}
+            <div className="p-6 bg-muted/20 rounded-lg border">
+              <h3 className="font-semibold text-lg mb-1">Amir Shevat - Darkmode Ventures</h3>
+              <p className="text-sm text-primary mb-3">Bridge between Israeli & Silicon Valley</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p><strong className="text-foreground">Background:</strong> Built developer relations at Google, Slack, Twitter, Twitch</p>
+                <p><strong className="text-foreground">Israeli Connection:</strong> Started Google Campus Tel Aviv, one of first Israeli Googlers</p>
+                <p><strong className="text-foreground">What to Learn:</strong> Platform strategy, developer ecosystems, scaling globally</p>
+                <p><strong className="text-foreground">Key Insight:</strong> "Israeli startup: built time machine, needs $1M and clients"</p>
+              </div>
+            </div>
+
+            {/* Tabnine */}
+            <div className="p-6 bg-muted/20 rounded-lg border">
+              <h3 className="font-semibold text-lg mb-1">Dror Weiss & Eran Yahav - Tabnine</h3>
+              <p className="text-sm text-primary mb-3">AI code assistant for 1M+ developers</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p><strong className="text-foreground">Recent:</strong> Raised $25M Series B in 2023</p>
+                <p><strong className="text-foreground">What to Learn:</strong> Developer tools economics, competing with GitHub Copilot</p>
+                <p><strong className="text-foreground">Unique Angle:</strong> Private, secure AI for enterprises</p>
+              </div>
+            </div>
+
+            {/* SSI */}
+            <div className="p-6 bg-muted/20 rounded-lg border">
+              <h3 className="font-semibold text-lg mb-1">Ilya Sutskever's Tel Aviv Team - SSI</h3>
+              <p className="text-sm text-primary mb-3">$30B valuation AI safety startup</p>
+              <div className="space-y-2 text-muted-foreground">
+                <p><strong className="text-foreground">Status:</strong> Operating in stealth from Tel Aviv & Silicon Valley</p>
+                <p><strong className="text-foreground">What to Learn:</strong> AGI development, safety-first approach</p>
+                <p><strong className="text-foreground">Challenge:</strong> Extremely secretive, but Tel Aviv presence means local connections</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* VC Connections */}
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold text-primary mb-4">Venture Capital Gateways</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 bg-muted/30 rounded-lg">
+              <h3 className="font-semibold mb-2">TPY Capital</h3>
+              <p className="text-sm text-muted-foreground">Early stage, sees all AI deals in Israel</p>
+            </div>
+            <div className="p-4 bg-muted/30 rounded-lg">
+              <h3 className="font-semibold mb-2">TLV Partners</h3>
+              <p className="text-sm text-muted-foreground">Category-defining companies focus</p>
+            </div>
+            <div className="p-4 bg-muted/30 rounded-lg">
+              <h3 className="font-semibold mb-2">Grove Ventures</h3>
+              <p className="text-sm text-muted-foreground">Deep tech, AI infrastructure</p>
+            </div>
+            <div className="p-4 bg-muted/30 rounded-lg">
+              <h3 className="font-semibold mb-2">StageOne Ventures</h3>
+              <p className="text-sm text-muted-foreground">Complex enterprise challenges</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Israeli Advantages */}
+        <div className="mb-12 p-6 bg-muted/20 rounded-lg border">
+          <h2 className="text-xl font-semibold text-primary mb-4">Unique Israeli Learning Advantages</h2>
+          <div className="space-y-4">
+            <div>
+              <h3 className="font-semibold text-foreground mb-1">The Chutzpah Factor</h3>
+              <p className="text-muted-foreground">Direct feedback, no sugar-coating, challenge assumptions aggressively</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-foreground mb-1">8200 Network Effect</h3>
+              <p className="text-muted-foreground">Shared military tech background creates instant connection and trust</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-foreground mb-1">Global from Day One</h3>
+              <p className="text-muted-foreground">Small domestic market forces international thinking immediately</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-foreground mb-1">Speed as Survival</h3>
+              <p className="text-muted-foreground">Resource constraints create innovative solutions and rapid execution</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Meeting Locations */}
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold text-primary mb-4">Where to Meet in Tel Aviv</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div className="p-4 bg-muted/30 rounded-lg">
+              <h3 className="font-semibold mb-2">Rothschild Boulevard</h3>
+              <p className="text-muted-foreground">Heart of startup scene, Cafe Rothschild 12</p>
+            </div>
+            <div className="p-4 bg-muted/30 rounded-lg">
+              <h3 className="font-semibold mb-2">Sarona Market</h3>
+              <p className="text-muted-foreground">Google, Facebook offices nearby</p>
+            </div>
+            <div className="p-4 bg-muted/30 rounded-lg">
+              <h3 className="font-semibold mb-2">Google Campus TLV</h3>
+              <p className="text-muted-foreground">Events and networking hub</p>
+            </div>
+            <div className="p-4 bg-muted/30 rounded-lg">
+              <h3 className="font-semibold mb-2">Tel Aviv Port</h3>
+              <p className="text-muted-foreground">New tech campus area</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <div className="flex justify-between items-center pt-8 border-t">
+          <button
+            onClick={() => onNavigate('how-we-made-this')}
+            className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1"
+          >
+            <ChevronRight className="w-4 h-4 rotate-180" />
+            How We Made This
+          </button>
+          <button
+            onClick={() => onNavigate('voice-home')}
+            className="text-sm text-primary hover:underline flex items-center gap-1"
+          >
+            Back to Voice Experience
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // How We Made This Page Component
 export function HowWeMadeThisPage({ onNavigate }: { onNavigate: (pageId: string) => void }) {
   const steps = [
