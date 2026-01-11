@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 
 // Sample ticket data - in a real app this would come from an API
 const allTickets = [
+  { id: 190, title: "190 📄 Jarvis KB Docs Sync", done: false },
+  { id: 189, title: "189 🔧 Vite Docker Preview Research", done: false },
   { id: 188, title: "188 🎨 Dynamic UI Rendering Research", done: false },
   { id: 187, title: "187 ✅ Agent-Controlled UI Research", done: true },
   { id: 185, title: "185 ✅ Admin Panel Version Display", done: true },
@@ -34,35 +36,54 @@ interface ActiveTicket {
 
 const activeTickets: ActiveTicket[] = [
   {
-    id: 188,
-    title: "188 🎨 Dynamic UI Rendering Research",
+    id: 190,
+    title: "190 📄 Jarvis KB Docs Sync",
     syncStatus: "ahead",
-    desc: "Find best way for agents to dynamically render React UIs - WebContainers, Sandpack, Lovable-style",
+    desc: "Sync all documentation from docs/ directory into jarvis-kb pages with correct content and styling",
     status: "active",
     statusLabel: "Agent Running",
     progress: [
-      { text: "Research WebContainers (StackBlitz)", done: false },
-      { text: "Research Sandpack (CodeSandbox)", done: false },
-      { text: "Analyze how Lovable/v0 work", done: false },
-      { text: "Evaluate Vite-in-Docker option", done: false },
-      { text: "Create comparison table", done: false },
-      { text: "Write recommendation", done: false },
+      { text: "Read all docs in docs/ directory", done: false },
+      { text: "Update /deployment page with real content", done: false },
+      { text: "Update /architecture page", done: false },
+      { text: "Update /product page", done: false },
+      { text: "Update /research page", done: false },
+      { text: "Ensure consistent header styling", done: false },
+      { text: "Verify build passes", done: false },
     ],
     files: [],
   },
   {
-    id: 184,
-    title: "184-3 🖥️ Jarvis KB Restyle Pages",
+    id: 189,
+    title: "189 🔧 Vite Docker Preview Research",
     syncStatus: "ahead",
-    desc: "Add architecture, product, research, users pages with dark grey/blue styling",
+    desc: "Research best practices for running Vite dev server in Docker for live React preview",
     status: "active",
     statusLabel: "Agent Running",
     progress: [
-      { text: "Create architecture page", done: false },
-      { text: "Create product page", done: false },
-      { text: "Create research page", done: false },
-      { text: "Create users page", done: false },
-      { text: "Update sidebar navigation", done: false },
+      { text: "Research Vite in Docker best practices", done: false },
+      { text: "Research live preview architecture", done: false },
+      { text: "Research Fly.io specific setup", done: false },
+      { text: "Research agent-controlled file writing", done: false },
+      { text: "Research performance optimization", done: false },
+      { text: "Create findings document", done: false },
+    ],
+    files: [],
+  },
+  {
+    id: 188,
+    title: "188 🎨 Dynamic UI Rendering Research",
+    syncStatus: "synced",
+    desc: "Find best way for agents to dynamically render React UIs - WebContainers, Sandpack, Lovable-style",
+    status: "review",
+    statusLabel: "In Review",
+    progress: [
+      { text: "Research WebContainers (StackBlitz)", done: true },
+      { text: "Research Sandpack (CodeSandbox)", done: true },
+      { text: "Analyze how Lovable/v0 work", done: true },
+      { text: "Evaluate Vite-in-Docker option", done: true },
+      { text: "Create comparison table", done: true },
+      { text: "Write recommendation", done: true },
     ],
     files: [],
   },
@@ -140,7 +161,7 @@ export default function TicketsDashboard() {
           {/* Active Now Section */}
           <div className="mb-6">
             <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-              🔥 Active Now (2 Agents Running)
+              🔥 Active Now (3 Tickets)
             </h2>
             {activeTickets.map((ticket, idx) => (
               <div key={ticket.id} className="flex items-start gap-3 p-3 bg-card rounded-lg mb-2">
