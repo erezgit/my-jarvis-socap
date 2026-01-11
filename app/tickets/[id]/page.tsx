@@ -1,0 +1,247 @@
+import Link from "next/link";
+
+// Sample ticket data - in a real app this would come from a database or API
+const ticketData: Record<string, {
+  title: string;
+  status: string;
+  statusColor: string;
+  summary: string;
+  rootCause?: { title: string; description: string };
+  solution?: { title: string; description: string; steps?: string[] };
+  prompts?: { title: string; userPrompt: string; why: string; code?: string }[];
+  testingPlan?: { prompt: string; expected: string; result: string }[];
+  streamingFix?: { current: string; fix: string }[];
+  files: string[];
+  nextSteps: string[];
+}> = {
+  "173": {
+    title: "173-⏸️ Streaming & Delay Capabilities",
+    status: "Experimenting",
+    statusColor: "bg-[#3b3b00] text-[#fbbf24]",
+    summary: "Two related issues discovered while building presentation mode:\n1. Streaming batching: Text appears in clumps instead of character-by-character (useState re-render issue)\n2. Delay capability: Agent can't pause between actions because sleep kills the connection\n\nThe agent CAN show file previews (FILE_OPERATION works). The missing piece is timed delays.",
+    rootCause: {
+      title: "The Problem",
+      description: "When agent runs sleep 20, the SSE stream goes silent for 20 seconds. Vercel/proxies have idle timeouts and kill the connection before sleep finishes.\n\nWe have keep-alive pings, but they only fire when chunks are flowing. During sleep, no chunks flow, so no pings."
+    },
+    solution: {
+      title: "Key Insight",
+      description: "Replace silent sleep 20 with commands that produce periodic output. The stream stays active, connection stays alive, delay happens."
+    },
+    prompts: [
+      {
+        title: "Prompt 1: Countdown Loop",
+        userPrompt: "Show me the architecture diagram. Then count down from 20 to 1 out loud, one number per second, using a bash loop that echoes each number. After the countdown, show me the implementation guide.",
+        why: "The loop outputs every second, keeping the stream alive. Each echo is a chunk that flows through.",
+        code: 'for i in $(seq 20 -1 1); do echo "⏳ $i..."; sleep 1; done'
+      },
+      {
+        title: "Prompt 2: Progress Dots",
+        userPrompt: "Display the first slide. Then show me a 20-second progress indicator by printing a dot every second. When done, display the second slide.",
+        why: "Continuous output of dots keeps connection alive.",
+        code: 'for i in $(seq 1 20); do printf "."; sleep 1; done; echo " Done!"'
+      },
+      {
+        title: "Prompt 3: Ping Localhost",
+        userPrompt: "Open the overview document. Run a network connectivity test by pinging localhost 20 times (one per second). After the test completes, open the details document.",
+        why: "Ping outputs every second, naturally keeps stream flowing.",
+        code: "ping -c 20 localhost"
+      },
+      {
+        title: "Prompt 4: Thinking Out Loud",
+        userPrompt: "Show me slide 1. Now I want you to think about the content for 20 seconds - write your thoughts out loud, one sentence every 2 seconds, about what makes this architecture interesting. Then show slide 2.",
+        why: "Agent generates text output continuously, no bash needed. Natural delay through conversation."
+      }
+    ],
+    testingPlan: [
+      { prompt: "Countdown Loop", expected: "Numbers appear 1/sec, then next file", result: "🔲 Not tested" },
+      { prompt: "Progress Dots", expected: "Dots appear 1/sec, then next file", result: "🔲 Not tested" },
+      { prompt: "Ping Localhost", expected: "Ping output 1/sec, then next file", result: "🔲 Not tested" },
+      { prompt: "Thinking Out Loud", expected: "Agent writes thoughts, then next file", result: "🔲 Not tested" },
+    ],
+    streamingFix: [
+      { current: "useState for messages", fix: "useRef + requestAnimationFrame" },
+      { current: "Re-render per chunk", fix: "Render once per frame (60fps)" }
+    ],
+    files: [
+      "1-roadmap.html - This document (consolidated)",
+      "2-presentation-mode.html - Full presentation mode architecture",
+      "archive/ - Investigation history (6 documents)"
+    ],
+    nextSteps: [
+      "Test the 4 delay prompts in my-jarvis-web",
+      "Find which approach works best",
+      "Document the winning pattern in agent's CLAUDE.md",
+      "Optionally: implement the streaming fix (useRef) later"
+    ]
+  }
+};
+
+interface PageProps {
+  params: Promise<{ id: string }>;
+}
+
+export default async function TicketPage({ params }: PageProps) {
+  const { id } = await params;
+  const ticket = ticketData[id];
+
+  if (!ticket) {
+    return (
+      <div className="min-h-screen p-5">
+        <Link href="/" className="text-[#58a6ff] hover:underline mb-4 inline-block">
+          ← Back to Dashboard
+        </Link>
+        <div className="bg-card rounded-lg p-6">
+          <h1 className="text-xl font-bold text-[#e0e0e0]">Ticket not found</h1>
+          <p className="text-[#7d8590] mt-2">Ticket #{id} does not exist.</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen p-5 max-w-[1000px] mx-auto">
+      {/* Header */}
+      <div className="flex justify-between items-center px-5 py-4 border-b border-[#333] mb-6">
+        <div className="flex items-center gap-4">
+          <Link href="/" className="text-[#58a6ff] hover:underline text-sm">
+            ← Dashboard
+          </Link>
+          <h1 className="text-lg font-bold text-[#e0e0e0]">
+            {ticket.title} <span className="file-tag ml-2">1-roadmap.html</span>
+          </h1>
+        </div>
+        <span className={`text-xs px-3 py-1 rounded-xl ${ticket.statusColor}`}>
+          {ticket.status}
+        </span>
+      </div>
+
+      {/* Summary Section */}
+      <div className="bg-card rounded-lg p-5 mb-5">
+        <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Summary</h2>
+        <div className="whitespace-pre-line text-sm text-[#c9d1d9]">{ticket.summary}</div>
+      </div>
+
+      {/* Root Cause Section */}
+      {ticket.rootCause && (
+        <div className="bg-card rounded-lg p-5 mb-5">
+          <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">
+            Root Cause: Why Sleep Kills Connection
+          </h2>
+          <div className="finding">
+            <div className="finding-title">{ticket.rootCause.title}</div>
+            <p className="text-sm text-[#c9d1d9] whitespace-pre-line">{ticket.rootCause.description}</p>
+          </div>
+        </div>
+      )}
+
+      {/* Solution Section */}
+      {ticket.solution && (
+        <div className="bg-card rounded-lg p-5 mb-5">
+          <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">
+            Creative Solution: Delay Prompts
+          </h2>
+          <p className="text-sm text-[#c9d1d9] mb-4">
+            Instead of fixing infrastructure, trick the agent with prompts that create delays using commands that <strong>keep outputting</strong>.
+          </p>
+          <div className="finding success">
+            <div className="finding-title">{ticket.solution.title}</div>
+            <p className="text-sm text-[#c9d1d9]">{ticket.solution.description}</p>
+          </div>
+
+          {/* Prompts */}
+          {ticket.prompts?.map((prompt, idx) => (
+            <div key={idx} className="mt-6">
+              <h3 className="text-[#a78bfa] text-sm font-semibold mb-3">{prompt.title}</h3>
+              <div className="bg-[#1e1e1e] border border-[#333] rounded-lg p-4">
+                <h4 className="text-[#fbbf24] text-sm font-semibold mb-2">User Prompt</h4>
+                <div className="code-block text-[#a5d6ff] whitespace-pre-wrap">{prompt.userPrompt}</div>
+                <p className="text-[#8b949e] text-[13px] mt-3">
+                  <strong>Why it works:</strong> {prompt.why}
+                </p>
+                {prompt.code && (
+                  <div className="code-block mt-3">{prompt.code}</div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Testing Plan Section */}
+      {ticket.testingPlan && (
+        <div className="bg-card rounded-lg p-5 mb-5">
+          <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Testing Plan</h2>
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-[#333]">
+                <th className="text-left py-3 px-3 text-[#60a5fa] bg-[#1e1e1e]">Prompt</th>
+                <th className="text-left py-3 px-3 text-[#60a5fa] bg-[#1e1e1e]">Expected Behavior</th>
+                <th className="text-left py-3 px-3 text-[#60a5fa] bg-[#1e1e1e]">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ticket.testingPlan.map((row, idx) => (
+                <tr key={idx} className="border-b border-[#333]">
+                  <td className="py-3 px-3 text-[#c9d1d9]">{row.prompt}</td>
+                  <td className="py-3 px-3 text-[#c9d1d9]">{row.expected}</td>
+                  <td className="py-3 px-3 text-[#c9d1d9]">{row.result}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* Streaming Fix Section */}
+      {ticket.streamingFix && (
+        <div className="bg-card rounded-lg p-5 mb-5">
+          <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">
+            Streaming Fix (Separate Issue)
+          </h2>
+          <p className="text-sm text-[#c9d1d9] mb-4">
+            Text appearing in clumps is caused by <code className="bg-[#1e1e1e] px-1.5 py-0.5 rounded">useState</code> triggering re-renders on every chunk.
+          </p>
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-[#333]">
+                <th className="text-left py-3 px-3 text-[#60a5fa] bg-[#1e1e1e]">Current</th>
+                <th className="text-left py-3 px-3 text-[#60a5fa] bg-[#1e1e1e]">Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ticket.streamingFix.map((row, idx) => (
+                <tr key={idx} className="border-b border-[#333]">
+                  <td className="py-3 px-3 text-[#c9d1d9]"><code className="bg-[#1e1e1e] px-1.5 py-0.5 rounded">{row.current}</code></td>
+                  <td className="py-3 px-3 text-[#c9d1d9]"><code className="bg-[#1e1e1e] px-1.5 py-0.5 rounded">{row.fix}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-sm text-[#7d8590] mt-4">
+            This is a ~4 hour fix in <code className="bg-[#1e1e1e] px-1.5 py-0.5 rounded">useChatState.ts</code>. See archive/5-quick-fix-detailed.html for code.
+          </p>
+        </div>
+      )}
+
+      {/* Files Section */}
+      <div className="bg-card rounded-lg p-5 mb-5">
+        <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Files</h2>
+        <ul className="list-disc pl-6 text-sm text-[#c9d1d9] space-y-2">
+          {ticket.files.map((file, idx) => (
+            <li key={idx}><strong>{file.split(" - ")[0]}</strong> - {file.split(" - ")[1]}</li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Next Steps Section */}
+      <div className="bg-card rounded-lg p-5 mb-5">
+        <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Next Steps</h2>
+        <ol className="list-decimal pl-6 text-sm text-[#c9d1d9] space-y-2">
+          {ticket.nextSteps.map((step, idx) => (
+            <li key={idx}>{step}</li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
