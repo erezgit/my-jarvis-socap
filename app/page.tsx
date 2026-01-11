@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 // Sample ticket data - in a real app this would come from an API
 const allTickets = [
-  { id: 190, title: "190 📄 Jarvis KB Docs Sync", done: false },
+  { id: 190, title: "190 ✅ Jarvis KB Docs Sync", done: true },
   { id: 189, title: "189 🔧 Vite Docker Preview Research", done: false },
   { id: 188, title: "188 ✅ Dynamic UI Rendering Research", done: true },
   { id: 187, title: "187 ✅ Agent-Controlled UI Research", done: true },
@@ -36,24 +36,6 @@ interface ActiveTicket {
 
 const activeTickets: ActiveTicket[] = [
   {
-    id: 190,
-    title: "190 📄 Jarvis KB Docs Sync",
-    syncStatus: "ahead",
-    desc: "Sync all documentation from docs/ directory into jarvis-kb pages with correct content and styling",
-    status: "active",
-    statusLabel: "Agent Running",
-    progress: [
-      { text: "Read all docs in docs/ directory", done: false },
-      { text: "Update /deployment page with real content", done: false },
-      { text: "Update /architecture page", done: false },
-      { text: "Update /product page", done: false },
-      { text: "Update /research page", done: false },
-      { text: "Ensure consistent header styling", done: false },
-      { text: "Verify build passes", done: false },
-    ],
-    files: [],
-  },
-  {
     id: 189,
     title: "189 🔧 Vite Docker Preview Research",
     syncStatus: "synced",
@@ -73,6 +55,7 @@ const activeTickets: ActiveTicket[] = [
 ];
 
 const completedTickets = [
+  "190 Jarvis KB Docs Sync",
   "188 Dynamic UI Rendering Research",
   "187 Agent-Controlled UI Research",
   "185 Admin Panel Version Display",
@@ -145,7 +128,7 @@ export default function TicketsDashboard() {
           {/* Active Now Section */}
           <div className="mb-6">
             <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-              🔥 Active Now (2 Tickets)
+              🔥 Active Now (1 Ticket)
             </h2>
             {activeTickets.map((ticket, idx) => (
               <div key={ticket.id} className="flex items-start gap-3 p-3 bg-card rounded-lg mb-2">
