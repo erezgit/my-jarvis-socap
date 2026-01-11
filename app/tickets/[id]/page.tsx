@@ -6,6 +6,9 @@ const ticketData: Record<string, {
   status: string;
   statusColor: string;
   summary: string;
+  decisions?: { label: string; value: string }[];
+  implementationSteps?: { text: string; done: boolean }[];
+  technicalNotes?: string[];
   rootCause?: { title: string; description: string };
   solution?: { title: string; description: string; steps?: string[] };
   prompts?: { title: string; userPrompt: string; why: string; code?: string }[];
@@ -14,6 +17,42 @@ const ticketData: Record<string, {
   files: string[];
   nextSteps: string[];
 }> = {
+  "191": {
+    title: "191-🎨 Vite Live Preview",
+    status: "Todo",
+    statusColor: "bg-[#6e7681] text-white",
+    summary: "Implement live Vite preview in the file preview panel for React projects. When the agent creates or modifies React code, users see live updates in an iframe showing the running Vite dev server.",
+    decisions: [
+      { label: "Location", value: "Preview renders in existing file preview component" },
+      { label: "Container", value: "Runs in same container (no separate container)" },
+      { label: "Activation", value: "Vite auto-starts when React project is detected" },
+    ],
+    implementationSteps: [
+      { text: "Add Vite dev server to container Dockerfile", done: false },
+      { text: "Configure Vite for Docker (usePolling, host 0.0.0.0)", done: false },
+      { text: "Expose Vite port (5173) alongside existing ports", done: false },
+      { text: "Add iframe component to file preview panel", done: false },
+      { text: "Auto-detect React projects and start Vite", done: false },
+      { text: "Handle CORS for iframe embedding", done: false },
+      { text: "Test cold start performance", done: false },
+    ],
+    technicalNotes: [
+      "File writing already works via Claude SDK - no new API needed",
+      "Use usePolling: true in Vite config (Docker volumes don't forward native events)",
+      "Cold start realistic: 5-10 seconds (Fly wake 2-3s + container 1-2s + Vite 2-5s)",
+      "Memory: ~500MB for Vite process",
+      "Multiple ports on Fly.io require dedicated IPv4 (~$2/month extra)",
+    ],
+    files: [
+      "1-roadmap.html - Implementation roadmap and progress",
+      "../189-✅-vite-docker-preview-research/2-findings.html - Research with architecture diagram",
+    ],
+    nextSteps: [
+      "Dispatch agent to implement Dockerfile changes",
+      "Test Vite in Docker locally first",
+      "Deploy to Fly.io and test cold start",
+    ],
+  },
   "173": {
     title: "173-⏸️ Streaming & Delay Capabilities",
     status: "Experimenting",
@@ -120,6 +159,56 @@ export default async function TicketPage({ params }: PageProps) {
         <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Summary</h2>
         <div className="whitespace-pre-line text-sm text-[#c9d1d9]">{ticket.summary}</div>
       </div>
+
+      {/* Decisions Section */}
+      {ticket.decisions && (
+        <div className="bg-card rounded-lg p-5 mb-5">
+          <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Implementation Decisions</h2>
+          <div className="bg-[#1a3a1a] border-l-4 border-[#3fb950] rounded-r-lg p-4">
+            <div className="text-[#3fb950] text-sm font-semibold mb-3">Confirmed by User</div>
+            <ul className="space-y-2">
+              {ticket.decisions.map((d, idx) => (
+                <li key={idx} className="text-sm text-[#c9d1d9]">
+                  <strong className="text-[#8b949e]">{d.label}:</strong> {d.value}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      {/* Implementation Steps Section */}
+      {ticket.implementationSteps && (
+        <div className="bg-card rounded-lg p-5 mb-5">
+          <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Implementation Steps</h2>
+          <div className="space-y-2">
+            {ticket.implementationSteps.map((step, idx) => (
+              <div key={idx} className="flex items-center gap-3 py-2 border-b border-[#333] last:border-0">
+                <span className={step.done ? "text-[#3fb950]" : "text-[#6e7681]"}>
+                  {step.done ? "✓" : "○"}
+                </span>
+                <span className={`text-sm ${step.done ? "text-[#7d8590]" : "text-[#c9d1d9]"}`}>
+                  {idx + 1}. {step.text}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Technical Notes Section */}
+      {ticket.technicalNotes && (
+        <div className="bg-card rounded-lg p-5 mb-5">
+          <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Technical Notes</h2>
+          <div className="space-y-3">
+            {ticket.technicalNotes.map((note, idx) => (
+              <div key={idx} className="bg-[#2d333b] rounded-lg p-3 text-sm text-[#c9d1d9]">
+                {note}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Root Cause Section */}
       {ticket.rootCause && (
