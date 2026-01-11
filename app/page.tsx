@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 const allTickets = [
   { id: 190, title: "190 📄 Jarvis KB Docs Sync", done: false },
   { id: 189, title: "189 🔧 Vite Docker Preview Research", done: false },
-  { id: 188, title: "188 🎨 Dynamic UI Rendering Research", done: false },
+  { id: 188, title: "188 ✅ Dynamic UI Rendering Research", done: true },
   { id: 187, title: "187 ✅ Agent-Controlled UI Research", done: true },
   { id: 185, title: "185 ✅ Admin Panel Version Display", done: true },
   { id: 184, title: "184 ✅ Jarvis KB Dashboard Conversion", done: true },
@@ -70,26 +70,10 @@ const activeTickets: ActiveTicket[] = [
     ],
     files: [],
   },
-  {
-    id: 188,
-    title: "188 🎨 Dynamic UI Rendering Research",
-    syncStatus: "synced",
-    desc: "Find best way for agents to dynamically render React UIs - WebContainers, Sandpack, Lovable-style",
-    status: "review",
-    statusLabel: "In Review",
-    progress: [
-      { text: "Research WebContainers (StackBlitz)", done: true },
-      { text: "Research Sandpack (CodeSandbox)", done: true },
-      { text: "Analyze how Lovable/v0 work", done: true },
-      { text: "Evaluate Vite-in-Docker option", done: true },
-      { text: "Create comparison table", done: true },
-      { text: "Write recommendation", done: true },
-    ],
-    files: [],
-  },
 ];
 
 const completedTickets = [
+  "188 Dynamic UI Rendering Research",
   "187 Agent-Controlled UI Research",
   "185 Admin Panel Version Display",
   "184 Jarvis KB Dashboard Conversion",
@@ -161,7 +145,7 @@ export default function TicketsDashboard() {
           {/* Active Now Section */}
           <div className="mb-6">
             <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-              🔥 Active Now (3 Tickets)
+              🔥 Active Now (2 Tickets)
             </h2>
             {activeTickets.map((ticket, idx) => (
               <div key={ticket.id} className="flex items-start gap-3 p-3 bg-card rounded-lg mb-2">
