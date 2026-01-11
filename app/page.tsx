@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 // Sample ticket data - in a real app this would come from an API
@@ -109,14 +110,16 @@ export default function TicketsDashboard() {
               📂 All Tickets (Last 10)
             </h2>
             {allTickets.map((ticket) => (
-              <div key={ticket.id} className="flex items-start gap-3 p-3 bg-card rounded-lg mb-2">
-                <span className={`text-lg font-bold min-w-[24px] ${ticket.done ? "text-[#3fb950]" : "text-[#6e7681]"}`}>
-                  {ticket.done ? "✓" : "○"}
-                </span>
-                <div className="flex-1">
-                  <div className="text-sm font-medium text-[#e6edf3]">{ticket.title}</div>
+              <Link key={ticket.id} href={`/tickets/${ticket.id}`}>
+                <div className="flex items-start gap-3 p-3 bg-card rounded-lg mb-2 hover:bg-[#2a2a2a] cursor-pointer transition-colors">
+                  <span className={`text-lg font-bold min-w-[24px] ${ticket.done ? "text-[#3fb950]" : "text-[#6e7681]"}`}>
+                    {ticket.done ? "✓" : "○"}
+                  </span>
+                  <div className="flex-1">
+                    <div className="text-sm font-medium text-[#e6edf3]">{ticket.title}</div>
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
