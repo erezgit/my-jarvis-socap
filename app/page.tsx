@@ -16,7 +16,23 @@ const allTickets = [
   { id: 170, title: "170 🚧 Client-Side Keepalive", done: false },
 ];
 
-const activeTickets = [
+interface TicketFile {
+  name: string;
+  href: string;
+}
+
+interface ActiveTicket {
+  id: number;
+  title: string;
+  syncStatus: string;
+  desc: string;
+  status: string;
+  statusLabel: string;
+  progress: { text: string; done: boolean }[];
+  files: TicketFile[];
+}
+
+const activeTickets: ActiveTicket[] = [
   {
     id: 188,
     title: "188 🎨 Dynamic UI Rendering Research",

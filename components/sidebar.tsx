@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Rocket, Ticket, Settings } from "lucide-react";
+import { LayoutDashboard, Rocket, Box, Package, Search, Users, Settings } from "lucide-react";
 
 const navItems = [
-  { href: "/", icon: LayoutDashboard, label: "Tickets" },
+  { href: "/", icon: LayoutDashboard, label: "Tickets Dashboard" },
+  { href: "/architecture", icon: Box, label: "Architecture" },
+  { href: "/product", icon: Package, label: "Product" },
+  { href: "/research", icon: Search, label: "Research" },
+  { href: "/users", icon: Users, label: "Users" },
   { href: "/deployment", icon: Rocket, label: "Deployment" },
-  { href: "/tickets/173", icon: Ticket, label: "Ticket 173" },
 ];
 
 export function Sidebar() {

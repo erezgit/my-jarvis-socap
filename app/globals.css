@@ -172,3 +172,152 @@
     transform: scale(1.05);
   }
 }
+
+/* ========================================
+   Component Styles - Jarvis KB Dashboard
+   ======================================== */
+
+/* File tag - small pill for filenames */
+.file-tag {
+  display: inline-block;
+  background: #252525;
+  color: #8b949e;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* Sync status badges */
+.sync-status {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.sync-status.ahead {
+  background: #3b3b00;
+  color: #fbbf24;
+}
+
+.sync-status.synced {
+  background: #1a3b1a;
+  color: #3fb950;
+}
+
+/* Priority status badges */
+.priority-status {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.priority-status.active {
+  background: #1a3b5c;
+  color: #58a6ff;
+}
+
+.priority-status.paused {
+  background: #333;
+  color: #6e7681;
+}
+
+/* Step indicators */
+.step {
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step::before {
+  font-size: 14px;
+}
+
+.step.done {
+  color: #3fb950;
+}
+
+.step.done::before {
+  content: "✓";
+}
+
+.step.pending {
+  color: #6e7681;
+}
+
+.step.pending::before {
+  content: "○";
+}
+
+/* Finding boxes */
+.finding {
+  background: #1e1e1e;
+  border-left: 3px solid #58a6ff;
+  padding: 12px 16px;
+  margin: 8px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.finding.success {
+  border-left-color: #3fb950;
+}
+
+.finding.warning {
+  border-left-color: #d29922;
+}
+
+.finding.error {
+  border-left-color: #f85149;
+}
+
+.finding-title {
+  color: #58a6ff;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.finding.success .finding-title {
+  color: #3fb950;
+}
+
+/* Code blocks */
+.code-block {
+  background: #161b22;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: monospace;
+  font-size: 13px;
+  color: #c9d1d9;
+  overflow-x: auto;
+}
+
+/* Tag styles for kanban */
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.tag.active {
+  background: #1a3b5c;
+  color: #58a6ff;
+}
+
+.tag.review {
+  background: #3b3b00;
+  color: #d29922;
+}
+
+.tag.done {
+  background: #1a3b1a;
+  color: #3fb950;
+}
