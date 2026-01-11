@@ -5,118 +5,66 @@ import { Button } from "@/components/ui/button";
 
 // Sample ticket data - in a real app this would come from an API
 const allTickets = [
-  { id: 170, title: "170 🚧 Client-Side Keepalive", done: false },
-  { id: 171, title: "171 ✅ Agent Orchestration Workflow", done: true },
-  { id: 172, title: "172 ✅ Persistent Memory System", done: true },
+  { id: 188, title: "188 🎨 Dynamic UI Rendering Research", done: false },
+  { id: 187, title: "187 ✅ Agent-Controlled UI Research", done: true },
+  { id: 185, title: "185 ✅ Admin Panel Version Display", done: true },
+  { id: 184, title: "184 ✅ Jarvis KB Dashboard Conversion", done: true },
+  { id: 183, title: "183 ✅ Version Validation Audit", done: true },
+  { id: 177, title: "177 ⏸️ Always-On Jarvis Vibe Kanban", done: false },
+  { id: 178, title: "178 ⏸️ Vibe Kanban Notification Hook", done: false },
   { id: 173, title: "173 ⏸️ Agent Message Streaming Pause", done: false },
-  { id: 174, title: "174 ✅ Admin Version Management", done: true },
-  { id: 175, title: "175 ✅ Orchestration Infographics", done: true },
-  { id: 176, title: "176 ✅ Vibe Kanban Cross-Session", done: true },
-  { id: 177, title: "177 🤖 Always-On Jarvis Vibe Kanban", done: false },
-  { id: 178, title: "178 🔔 Vibe Kanban Notification Hook", done: false },
-  { id: 179, title: "179 ✅ Users Table Update", done: true },
-  { id: 180, title: "180 🚀 Deploy to Dev", done: false },
+  { id: 170, title: "170 🚧 Client-Side Keepalive", done: false },
 ];
 
 const activeTickets = [
   {
-    id: 182,
-    title: "182 🔍 VK Chat Streaming Research",
+    id: 188,
+    title: "188 🎨 Dynamic UI Rendering Research",
     syncStatus: "ahead",
-    desc: "NEW: Find how Vibe Kanban handles streaming - compare to our implementation",
+    desc: "Find best way for agents to dynamically render React UIs - WebContainers, Sandpack, Lovable-style",
     status: "active",
     statusLabel: "Agent Running",
     progress: [
-      { text: "Find VK source code on GitHub", done: false },
-      { text: "Locate chat/streaming components", done: false },
-      { text: "Analyze SSE/fetch streaming approach", done: false },
-      { text: "Identify key difference from our code", done: false },
+      { text: "Research WebContainers (StackBlitz)", done: false },
+      { text: "Research Sandpack (CodeSandbox)", done: false },
+      { text: "Analyze how Lovable/v0 work", done: false },
+      { text: "Evaluate Vite-in-Docker option", done: false },
+      { text: "Create comparison table", done: false },
+      { text: "Write recommendation", done: false },
     ],
     files: [],
   },
   {
-    id: 173,
-    title: "173 ⏸️ Agent Message Streaming Pause",
-    syncStatus: "synced",
-    desc: "KEY FINDING: VK uses WebSocket + JSON Patch, we use bundled NDJSON. Fix: message queue with delay.",
-    status: "research",
-    statusLabel: "Research Done",
+    id: 184,
+    title: "184-3 🖥️ Jarvis KB Restyle Pages",
+    syncStatus: "ahead",
+    desc: "Add architecture, product, research, users pages with dark grey/blue styling",
+    status: "active",
+    statusLabel: "Agent Running",
     progress: [
-      { text: "Confirmed: same SDK, VK streams correctly", done: true },
-      { text: "Tested sleep pattern in VK - delays visible", done: true },
-      { text: "Found key difference: WebSocket + JSON Patch vs NDJSON", done: true },
-      { text: "Solution identified: message queue with 50ms delay", done: true },
+      { text: "Create architecture page", done: false },
+      { text: "Create product page", done: false },
+      { text: "Create research page", done: false },
+      { text: "Create users page", done: false },
+      { text: "Update sidebar navigation", done: false },
     ],
-    files: [
-      { name: "1-roadmap.html", href: "/tickets/173" },
-      { name: "2-investigation.html", href: "#" },
-      { name: "3-batching.html", href: "#" },
-      { name: "4-vk-research.html", href: "#" },
-    ],
+    files: [],
   },
 ];
 
 const completedTickets = [
-  "179 Users Table HTML Update",
-  "181 Web Speech API Research",
+  "187 Agent-Controlled UI Research",
+  "185 Admin Panel Version Display",
+  "184 Jarvis KB Dashboard Conversion",
+  "183 Version Validation Audit",
   "172 Persistent Memory System",
   "171 Agent Orchestration Workflow",
-  "176 Vibe Kanban Notification Research",
+  "176 Vibe Kanban Cross-Session",
   "175 Orchestration Infographics",
   "174 Admin Version Management",
-  "167 Agent File Preview Control",
 ];
 
-const kanbanColumns = [
-  {
-    title: "To Do",
-    dotColor: "bg-[#6e7681]",
-    tickets: [
-      {
-        title: "172 🧠 Persistent Memory System",
-        desc: "Yaron's PR - code analyzed, pending discussion",
-        tag: "waiting",
-        tagLabel: "Waiting on Yaron",
-      },
-    ],
-  },
-  {
-    title: "In Progress",
-    dotColor: "bg-[#58a6ff]",
-    tickets: [],
-  },
-  {
-    title: "In Review",
-    dotColor: "bg-[#d29922]",
-    tickets: [
-      {
-        title: "173 ⏸️ Agent Message Streaming Pause",
-        desc: "Testing prompt-based single-tool approach",
-        tag: "active",
-        tagLabel: "Active - Testing",
-      },
-      {
-        title: "181 🎙️ Web Speech API",
-        desc: "Research complete. Ready for implementation.",
-        tag: "research",
-        tagLabel: "Research Done",
-      },
-    ],
-  },
-  {
-    title: "Done",
-    dotColor: "bg-[#3fb950]",
-    tickets: [
-      { title: "171 ✅ Agent Orchestration", desc: "", tag: "", tagLabel: "" },
-      { title: "176 ✅ Notification Research", desc: "", tag: "", tagLabel: "" },
-      { title: "175 ✅ Infographics", desc: "", tag: "", tagLabel: "" },
-      { title: "174 ✅ Version Management", desc: "", tag: "", tagLabel: "" },
-      { title: "167 ✅ File Preview", desc: "", tag: "", tagLabel: "" },
-    ],
-  },
-];
-
-type View = "all" | "priority" | "board";
+type View = "all" | "priority";
 
 export default function TicketsDashboard() {
   const [currentView, setCurrentView] = useState<View>("priority");
@@ -126,7 +74,7 @@ export default function TicketsDashboard() {
       {/* Header */}
       <div className="flex justify-between items-center px-5 py-4 border-b border-[#333]">
         <h1 className="text-lg font-bold text-[#e0e0e0]">Tickets Dashboard</h1>
-        <span className="text-xs text-[#6e7681]">Updated: Jan 11, 2026 07:45</span>
+        <span className="text-xs text-[#6e7681]">Updated: Jan 12, 2026 01:55</span>
       </div>
 
       {/* View Toggle */}
@@ -135,7 +83,7 @@ export default function TicketsDashboard() {
           variant={currentView === "all" ? "default" : "outline"}
           size="sm"
           onClick={() => setCurrentView("all")}
-          className={currentView === "all" ? "bg-[#238636] border-[#238636] text-white hover:bg-[#2ea043]" : "bg-transparent border-[#444] text-[#8b949e] hover:bg-[#333]"}
+          className={currentView === "all" ? "bg-[#58a6ff] border-[#58a6ff] text-white hover:bg-[#4a90e0]" : "bg-transparent border-[#444] text-[#8b949e] hover:bg-[#333]"}
         >
           All Tickets
         </Button>
@@ -143,17 +91,9 @@ export default function TicketsDashboard() {
           variant={currentView === "priority" ? "default" : "outline"}
           size="sm"
           onClick={() => setCurrentView("priority")}
-          className={currentView === "priority" ? "bg-[#238636] border-[#238636] text-white hover:bg-[#2ea043]" : "bg-transparent border-[#444] text-[#8b949e] hover:bg-[#333]"}
+          className={currentView === "priority" ? "bg-[#58a6ff] border-[#58a6ff] text-white hover:bg-[#4a90e0]" : "bg-transparent border-[#444] text-[#8b949e] hover:bg-[#333]"}
         >
           Priority List
-        </Button>
-        <Button
-          variant={currentView === "board" ? "default" : "outline"}
-          size="sm"
-          onClick={() => setCurrentView("board")}
-          className={currentView === "board" ? "bg-[#238636] border-[#238636] text-white hover:bg-[#2ea043]" : "bg-transparent border-[#444] text-[#8b949e] hover:bg-[#333]"}
-        >
-          Kanban Board
         </Button>
       </div>
 
@@ -259,36 +199,6 @@ export default function TicketsDashboard() {
         </div>
       )}
 
-      {/* Kanban Board View */}
-      {currentView === "board" && (
-        <div className="grid grid-cols-4 h-[calc(100vh-120px)]">
-          {kanbanColumns.map((column) => (
-            <div key={column.title} className="border-r border-[#333] last:border-r-0 overflow-y-auto">
-              {/* Column Header */}
-              <div className="flex items-center justify-between px-4 py-3 sticky top-0 bg-background z-10">
-                <div className="flex items-center gap-2">
-                  <span className={`w-2.5 h-2.5 rounded-full ${column.dotColor}`}></span>
-                  <span className="text-sm text-[#8b949e]">{column.title}</span>
-                </div>
-                <span className="text-xs text-[#6e7681] bg-[#333] px-2 py-0.5 rounded-lg">
-                  {column.tickets.length}
-                </span>
-              </div>
-
-              {/* Tickets */}
-              <div className="p-2">
-                {column.tickets.map((ticket, idx) => (
-                  <div key={idx} className="bg-card rounded-lg p-3 mb-2">
-                    <div className="text-sm font-medium text-[#e6edf3] mb-2">{ticket.title}</div>
-                    {ticket.desc && <div className="text-[13px] text-[#7d8590] leading-relaxed">{ticket.desc}</div>}
-                    {ticket.tag && <span className={`tag ${ticket.tag}`}>{ticket.tagLabel}</span>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
