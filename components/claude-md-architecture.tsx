@@ -6,6 +6,7 @@ import ReactFlow, {
   Edge,
   Controls,
   Background,
+  BackgroundVariant,
   applyNodeChanges,
   applyEdgeChanges,
   NodeChange,
@@ -239,7 +240,7 @@ export default function ClaudeMdArchitecture() {
           }}
           className="bg-white/90"
         />
-        <Background variant="dots" gap={20} size={1} />
+        <Background variant={BackgroundVariant.Dots} gap={20} size={1} />
       </ReactFlow>
     </div>
   );

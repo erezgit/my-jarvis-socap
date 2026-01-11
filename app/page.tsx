@@ -111,7 +111,7 @@ export default function TicketsDashboard() {
       {/* Header */}
       <div className="flex justify-between items-center px-5 py-4 border-b border-[#333]">
         <h1 className="text-lg font-bold text-[#e0e0e0]">Tickets Dashboard</h1>
-        <span className="text-xs text-[#6e7681]">Updated: Jan 12, 2026 01:55</span>
+        <span className="text-xs text-[#6e7681]">Updated: Jan 12, 2026</span>
       </div>
 
       {/* View Toggle */}

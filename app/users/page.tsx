@@ -59,11 +59,8 @@ export default function UsersPage() {
     <div className="min-h-screen">
       {/* Header */}
       <div className="flex justify-between items-center px-5 py-4 border-b border-[#333]">
-        <div className="flex items-center gap-3">
-          <Users className="w-5 h-5 text-[#58a6ff]" />
-          <h1 className="text-lg font-bold text-[#e0e0e0]">User Management</h1>
-        </div>
-        <span className="text-xs text-[#6e7681]">{sampleUsers.length} users</span>
+        <h1 className="text-lg font-bold text-[#e0e0e0]">User Management</h1>
+        <span className="text-xs text-[#6e7681]">Updated: Jan 12, 2026</span>
       </div>
 
       {/* Search and Filters */}
