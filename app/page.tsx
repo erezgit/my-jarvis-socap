@@ -67,7 +67,7 @@ const completedTickets = [
 type View = "all" | "priority";
 
 export default function TicketsDashboard() {
-  const [currentView, setCurrentView] = useState<View>("priority");
+  const [currentView, setCurrentView] = useState<View>("all");
 
   return (
     <div className="min-h-screen">
@@ -146,13 +146,20 @@ export default function TicketsDashboard() {
                   <div className="text-xs text-[#7d8590]">{ticket.desc}</div>
                   <div className="mt-2 text-xs leading-relaxed">
                     {ticket.progress.map((step, i) => (
-                      <div key={i} className={`step ${step.done ? "done" : "pending"}`}>
-                        {step.text}
+                      <div key={i} className="flex items-center gap-2 py-0.5">
+                        <span className={step.done ? "text-[#3fb950]" : "text-[#6e7681]"}>
+                          {step.done ? "✓" : "○"}
+                        </span>
+                        <span className={step.done ? "text-[#7d8590]" : "text-[#8b949e]"}>
+                          {step.text}
+                        </span>
                       </div>
                     ))}
                   </div>
                 </div>
-                <span className={`priority-status ${ticket.status}`}>{ticket.statusLabel}</span>
+                <span className="bg-[#238636] text-white text-xs px-2 py-1 rounded-md font-medium">
+                  {ticket.statusLabel}
+                </span>
               </div>
             ))}
           </div>
