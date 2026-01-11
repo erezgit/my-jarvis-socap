@@ -6,8 +6,9 @@ import { Button } from "@/components/ui/button";
 
 // Sample ticket data - in a real app this would come from an API
 const allTickets = [
+  { id: 191, title: "191 🎨 Vite Live Preview", done: false },
   { id: 190, title: "190 ✅ Jarvis KB Docs Sync", done: true },
-  { id: 189, title: "189 🔧 Vite Docker Preview Research", done: false },
+  { id: 189, title: "189 ✅ Vite Docker Preview Research", done: true },
   { id: 188, title: "188 ✅ Dynamic UI Rendering Research", done: true },
   { id: 187, title: "187 ✅ Agent-Controlled UI Research", done: true },
   { id: 185, title: "185 ✅ Admin Panel Version Display", done: true },
@@ -37,25 +38,26 @@ interface ActiveTicket {
 
 const activeTickets: ActiveTicket[] = [
   {
-    id: 189,
-    title: "189 🔧 Vite Docker Preview Research",
+    id: 191,
+    title: "191 🎨 Vite Live Preview",
     syncStatus: "synced",
-    desc: "Research best practices for running Vite dev server in Docker for live React preview",
-    status: "review",
-    statusLabel: "In Review",
+    desc: "Implement live Vite preview in file preview panel for React projects",
+    status: "todo",
+    statusLabel: "Todo",
     progress: [
-      { text: "Research Vite in Docker best practices", done: true },
-      { text: "Research live preview architecture", done: true },
-      { text: "Research Fly.io specific setup", done: true },
-      { text: "Research agent-controlled file writing", done: true },
-      { text: "Research performance optimization", done: true },
-      { text: "Create findings document", done: true },
+      { text: "Add Vite dev server to container Dockerfile", done: false },
+      { text: "Configure Vite for Docker (usePolling, host 0.0.0.0)", done: false },
+      { text: "Expose Vite port (5173) alongside existing ports", done: false },
+      { text: "Add iframe component to file preview panel", done: false },
+      { text: "Auto-detect React projects and start Vite", done: false },
+      { text: "Handle CORS for iframe embedding", done: false },
     ],
     files: [],
   },
 ];
 
 const completedTickets = [
+  "189 Vite Docker Preview Research",
   "190 Jarvis KB Docs Sync",
   "188 Dynamic UI Rendering Research",
   "187 Agent-Controlled UI Research",
