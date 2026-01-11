@@ -9,6 +9,8 @@ const ticketData: Record<string, {
   decisions?: { label: string; value: string }[];
   implementationSteps?: { text: string; done: boolean }[];
   technicalNotes?: string[];
+  architectureFlow?: { from: string; action: string; to: string }[];
+  codeSnippets?: { title: string; language: string; code: string }[];
   rootCause?: { title: string; description: string };
   solution?: { title: string; description: string; steps?: string[] };
   prompts?: { title: string; userPrompt: string; why: string; code?: string }[];
@@ -42,6 +44,33 @@ const ticketData: Record<string, {
       "Cold start realistic: 5-10 seconds (Fly wake 2-3s + container 1-2s + Vite 2-5s)",
       "Memory: ~500MB for Vite process",
       "Multiple ports on Fly.io require dedicated IPv4 (~$2/month extra)",
+    ],
+    architectureFlow: [
+      { from: "Agent", action: "writes file via Claude SDK", to: "User Volume" },
+      { from: "Vite", action: "detects change (polling)", to: "HMR Update" },
+      { from: "HMR Update", action: "pushes to browser", to: "User's Preview" },
+    ],
+    codeSnippets: [
+      {
+        title: "vite.config.ts",
+        language: "typescript",
+        code: `export default defineConfig({
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    watch: {
+      usePolling: true,
+      interval: 100
+    }
+  }
+})`
+      },
+      {
+        title: "Dockerfile addition",
+        language: "dockerfile",
+        code: `RUN npm install -g vite
+EXPOSE 5173`
+      },
     ],
     files: [
       "1-roadmap.html - Implementation roadmap and progress",
@@ -204,6 +233,48 @@ export default async function TicketPage({ params }: PageProps) {
             {ticket.technicalNotes.map((note, idx) => (
               <div key={idx} className="bg-[#2d333b] rounded-lg p-3 text-sm text-[#c9d1d9]">
                 {note}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Architecture Flow Section */}
+      {ticket.architectureFlow && (
+        <div className="bg-card rounded-lg p-5 mb-5">
+          <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Architecture Flow</h2>
+          <div className="flex flex-wrap items-center gap-2 py-4">
+            {ticket.architectureFlow.map((step, idx) => (
+              <div key={idx} className="flex items-center gap-2">
+                <div className="bg-[#1a3a5c] border border-[#58a6ff] rounded-lg px-4 py-2 text-sm text-[#58a6ff] font-medium">
+                  {step.from}
+                </div>
+                <div className="flex flex-col items-center">
+                  <span className="text-[#6e7681] text-xs">{step.action}</span>
+                  <span className="text-[#58a6ff]">→</span>
+                </div>
+                {idx === ticket.architectureFlow!.length - 1 && (
+                  <div className="bg-[#1a3a1a] border border-[#3fb950] rounded-lg px-4 py-2 text-sm text-[#3fb950] font-medium">
+                    {step.to}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Code Snippets Section */}
+      {ticket.codeSnippets && (
+        <div className="bg-card rounded-lg p-5 mb-5">
+          <h2 className="text-[#60a5fa] text-base font-semibold mb-4 pb-2 border-b border-[#333]">Code Reference</h2>
+          <div className="space-y-4">
+            {ticket.codeSnippets.map((snippet, idx) => (
+              <div key={idx}>
+                <h3 className="text-[#a78bfa] text-sm font-semibold mb-2">{snippet.title}</h3>
+                <pre className="code-block overflow-x-auto">
+                  <code>{snippet.code}</code>
+                </pre>
               </div>
             ))}
           </div>
