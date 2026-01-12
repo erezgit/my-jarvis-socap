@@ -35,21 +35,18 @@ const phases: Phase[] = [
       { text: "File upload functionality", done: true },
       { text: "Voice responses (TTS)", done: true },
       { text: "Double-click to add file to chat", done: true },
-      { text: "Vibe Kanban MCP integration", done: true },
       { text: "Composio MCP for external apps", done: true },
     ],
     description: (
       <>
-        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Foundation Complete</h3>
-        <p className="text-sm text-[#8b949e] mb-4">
-          The core infrastructure is in place. Users can interact with a Claude-powered agent through a web interface with file management capabilities.
-        </p>
-        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Tech Stack</h3>
-        <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] space-y-1">
-          <div>Frontend: Next.js + React + Tailwind</div>
-          <div>Backend: Hono.js + Claude Agent SDK</div>
-          <div>Deployment: Fly.io (per-user containers)</div>
-          <div>MCP Servers: Vibe Kanban, Composio</div>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Problems</h3>
+        <div className="space-y-3">
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-sm text-[#8b949e]"><span className="text-[#e6edf3] font-medium">1.</span> New users don&apos;t understand what My Jarvis can do - both in general and for them specifically.</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-sm text-[#8b949e]"><span className="text-[#e6edf3] font-medium">2.</span> Users don&apos;t understand how to speak to Jarvis. Solved by internal voice recording + better onboarding explaining conversation-first interaction.</p>
+          </div>
         </div>
       </>
     ),
@@ -62,10 +59,13 @@ const phases: Phase[] = [
     iconColor: "text-[#58a6ff]",
     features: [
       { text: "Automatic Opus/Sonnet switching", done: false },
-      { text: "Memory system (persistent context)", done: false },
+      { text: "Auto memory system via Vibe Kanban", done: false },
       { text: "Internal voice recording (replace Wispr Flow)", done: false },
-      { text: "Background agent execution (via Vibe Kanban)", done: false },
-      { text: "Auto-save memory in background", done: false },
+      { text: "Fix large PDF reading", done: false },
+      { text: "Define general purpose CLAUDE.md and skills", done: false },
+      { text: "Define general skills for users", done: false },
+      { text: "Define new user onboarding", done: false },
+      { text: "Download any file from Jarvis", done: false },
     ],
     description: (
       <>
@@ -86,10 +86,6 @@ const phases: Phase[] = [
           <div className="bg-[#1e1e1e] rounded-lg p-3">
             <h4 className="text-sm font-medium text-[#58a6ff] mb-1">Voice Input</h4>
             <p className="text-xs text-[#8b949e]">Built-in voice recording to replace external tools like Wispr Flow. Native browser API integration.</p>
-          </div>
-          <div className="bg-[#1e1e1e] rounded-lg p-3">
-            <h4 className="text-sm font-medium text-[#58a6ff] mb-1">Background Agents</h4>
-            <p className="text-xs text-[#8b949e]">Jarvis can dispatch agents via Vibe Kanban to work on tasks in parallel while you continue chatting.</p>
           </div>
         </div>
       </>
