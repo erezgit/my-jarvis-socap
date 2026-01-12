@@ -1,22 +1,21 @@
-# Jarvis Knowledge Base
+# My Jarvis App
 
-## Internal Documentation Hub for Jarvis Team
+## The Jarvis Dashboard & Ticket Management System
 
-This is the internal knowledge base for the Jarvis CPO and CTO team. It contains:
+This is the central dashboard for Jarvis - managing tickets, tracking agent work, and visualizing system architecture.
 
-- Product documentation
-- Architecture diagrams
-- Development guides
-- Internal tools
-- Team resources
+## Features
+
+- **Tickets Dashboard** - View and manage all tickets
+- **Ticket Detail Pages** - Full ticket information with implementation steps
+- **Architecture Diagrams** - Brain architecture visualization
+- **Agent Progress Tracking** - Monitor Vibe Kanban agents
 
 ## Pages
 
-- `/` - Home page with navigation
-- `/architecture` - Brain architecture visualization
-- `/product-management` - Kanban board for tickets
-- `/mobile-analysis` - Mobile architecture analysis
-- `/chat-history` - Chat session viewer
+- `/` - Dashboard with all tickets and active work
+- `/tickets/[id]` - Individual ticket detail pages
+- `/architecture` - System architecture visualization
 
 ## Development
 
@@ -24,23 +23,23 @@ This is the internal knowledge base for the Jarvis CPO and CTO team. It contains
 # Install dependencies
 npm install
 
-# Run development server (port 4567)
+# Run development server (port 3200)
 npm run dev
 
 # Build for production
 npm run build
 ```
 
-Open [http://localhost:4567](http://localhost:4567) to view the knowledge base.
+Open [http://localhost:3200](http://localhost:3200) to view the app.
 
-## Purpose
+## Repository
 
-This KB is separate from the main My Jarvis application to:
-1. Keep customer-facing app clean and focused
-2. Provide internal tools without affecting production
-3. Create a central hub for team knowledge
-4. Enable rapid documentation updates
+- **GitHub**: https://github.com/erezgit/my-jarvis-app
+- **Location**: `spaces/my-jarvis/my-jarvis-app`
 
-## Access
+## Stack
 
-This is an internal tool for the Jarvis development team only.
+- Next.js 15 with Turbopack
+- React 19
+- Tailwind CSS 4
+- shadcn/ui components
