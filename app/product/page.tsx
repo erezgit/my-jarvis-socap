@@ -241,36 +241,33 @@ export default function ProductPage() {
         <div className="w-1/3 border-r border-[#333] flex flex-col overflow-hidden">
           <div className="flex-1 overflow-y-auto">
             {/* Product Documents Section */}
-            <div className="p-4">
-              <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-                Product Documents ({productDocs.length})
-              </h2>
-              <div className="space-y-2">
+            <div>
+              <div className="px-4 pt-4">
+                <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
+                  Product Documents ({productDocs.length})
+                </h2>
+              </div>
+              <div>
                 {productDocs.map((doc) => (
                   <div
                     key={doc.id}
                     onClick={() => setSelectedDoc({ ...doc, category: "product" })}
-                    className={`p-3 rounded-lg cursor-pointer transition-colors ${
+                    className={`flex items-center gap-3 p-4 cursor-pointer transition-colors border-b border-[#333] ${
                       selectedDoc.id === doc.id
-                        ? "bg-[#1a3b5c] border border-[#58a6ff]"
-                        : "bg-card hover:bg-[#2a2a2a]"
+                        ? "bg-[#252525]"
+                        : "hover:bg-[#1e1e1e]"
                     }`}
                   >
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded bg-[#1a3b5c] flex items-center justify-center flex-shrink-0">
-                        <FileText className="w-4 h-4 text-[#58a6ff]" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-sm font-medium text-[#e6edf3] truncate">
-                          {doc.title}
-                        </h3>
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-xs text-[#6e7681]">{doc.tag}</span>
-                          <span className={`px-1.5 py-0.5 rounded text-[10px] ${getStatusColor(doc.status)}`}>
-                            {doc.status}
-                          </span>
-                        </div>
-                      </div>
+                    <FileText className={`w-5 h-5 flex-shrink-0 ${
+                      selectedDoc.id === doc.id ? "text-[#58a6ff]" : "text-[#6e7681]"
+                    }`} />
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-sm font-medium text-[#e6edf3] truncate">
+                        {doc.title}
+                      </h3>
+                      <span className={`inline-block mt-1 px-2 py-0.5 rounded text-[10px] ${getStatusColor(doc.status)}`}>
+                        {doc.tag}
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -278,33 +275,33 @@ export default function ProductPage() {
             </div>
 
             {/* Brand Documents Section */}
-            <div className="p-4 pt-0">
-              <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-                Brand & Identity ({brandDocs.length})
-              </h2>
-              <div className="space-y-2">
+            <div>
+              <div className="px-4 pt-4">
+                <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
+                  Brand & Identity ({brandDocs.length})
+                </h2>
+              </div>
+              <div>
                 {brandDocs.map((doc) => (
                   <div
                     key={doc.id}
                     onClick={() => setSelectedDoc({ ...doc, category: "brand" })}
-                    className={`p-3 rounded-lg cursor-pointer transition-colors ${
+                    className={`flex items-center gap-3 p-4 cursor-pointer transition-colors border-b border-[#333] ${
                       selectedDoc.id === doc.id
-                        ? "bg-[#3b2e1a] border border-[#f59e0b]"
-                        : "bg-card hover:bg-[#2a2a2a]"
+                        ? "bg-[#252525]"
+                        : "hover:bg-[#1e1e1e]"
                     }`}
                   >
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded bg-[#3b2e1a] flex items-center justify-center flex-shrink-0">
-                        <Target className="w-4 h-4 text-[#f59e0b]" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-sm font-medium text-[#e6edf3] truncate">
-                          {doc.title}
-                        </h3>
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-xs text-[#6e7681]">{doc.tag}</span>
-                        </div>
-                      </div>
+                    <Target className={`w-5 h-5 flex-shrink-0 ${
+                      selectedDoc.id === doc.id ? "text-[#f59e0b]" : "text-[#6e7681]"
+                    }`} />
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-sm font-medium text-[#e6edf3] truncate">
+                        {doc.title}
+                      </h3>
+                      <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] bg-[#3b2e1a] text-[#f59e0b]">
+                        {doc.tag}
+                      </span>
                     </div>
                   </div>
                 ))}
