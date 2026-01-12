@@ -19,6 +19,34 @@ const ticketData: Record<string, {
   files: string[];
   nextSteps: string[];
 }> = {
+  "192": {
+    title: "192-🔍 Claude Code Skills Research",
+    status: "In Progress",
+    statusColor: "bg-[#1a3b5c] text-[#58a6ff]",
+    summary: "Research Anthropic Claude Code Skills to understand how we can migrate our current /guides/ system to Skills. Skills provide a more integrated way to load context and procedures into Claude Code.",
+    implementationSteps: [
+      { text: "Search for Claude Code Skills documentation", done: false },
+      { text: "Find official Anthropic docs on Skills", done: false },
+      { text: "Look for examples of custom Skills", done: false },
+      { text: "Compare Skills vs our guides approach", done: false },
+      { text: "Document migration strategy", done: false },
+      { text: "Create findings report (2-findings.html)", done: false },
+    ],
+    technicalNotes: [
+      "Current guides are loaded via CLAUDE.md trigger words",
+      "Skills may provide better integration with Claude Code CLI",
+      "Goal: Move 6 guides to Skills format",
+    ],
+    files: [
+      "1-roadmap.html - Research roadmap",
+      "2-findings.html - Agent research output (pending)",
+    ],
+    nextSteps: [
+      "Agent is researching Claude Code Skills",
+      "Pull agent changes when complete",
+      "Review findings and plan migration",
+    ],
+  },
   "191": {
     title: "191-🎨 Vite Live Preview",
     status: "Todo",
