@@ -173,32 +173,37 @@ export default function SkillsPage() {
               <p className="text-[#8b949e] text-sm">No skills found</p>
             </div>
           ) : (
-            <div className="p-2">
+            <div>
               {skills.map((skill) => (
                 <button
                   key={skill.slug}
                   onClick={() => setSelectedSkill(skill)}
-                  className={`w-full text-left p-3 rounded-lg mb-1 transition-colors ${
+                  className={`w-full text-left p-4 border-b border-[#333] transition-colors ${
                     selectedSkill?.slug === skill.slug
-                      ? "bg-[#1a3b5c] border border-[#58a6ff]"
-                      : "hover:bg-[#252525] border border-transparent"
+                      ? "bg-[#252525]"
+                      : "hover:bg-[#1e1e1e]"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                      selectedSkill?.slug === skill.slug
-                        ? "bg-[#58a6ff] text-white"
-                        : "bg-[#1a3b5c] text-[#58a6ff]"
-                    }`}>
-                      <BookOpen className="w-4 h-4" />
+                    <div className="flex items-center justify-center">
+                      <BookOpen className={`w-5 h-5 ${
+                        selectedSkill?.slug === skill.slug
+                          ? "text-[#58a6ff]"
+                          : "text-[#6e7681]"
+                      }`} />
                     </div>
-                    <span className={`text-sm font-medium capitalize ${
-                      selectedSkill?.slug === skill.slug
-                        ? "text-white"
-                        : "text-[#e0e0e0]"
-                    }`}>
-                      {skill.name}
-                    </span>
+                    <div className="flex-1">
+                      <div className={`text-sm font-medium capitalize ${
+                        selectedSkill?.slug === skill.slug
+                          ? "text-[#e6edf3]"
+                          : "text-[#e6edf3]"
+                      }`}>
+                        {skill.name}
+                      </div>
+                      <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded bg-[#1a3b5c] text-[#58a6ff]">
+                        Skill
+                      </span>
+                    </div>
                   </div>
                 </button>
               ))}
