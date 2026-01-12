@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 
 // Sample ticket data - in a real app this would come from an API
 const allTickets = [
+  { id: 193, title: "193 🎯 Vibe Kanban Orchestration Process", done: false },
   { id: 192, title: "192 🔍 Claude Code Skills Research", done: false },
   { id: 191, title: "191 🎨 Vite Live Preview", done: false },
   { id: 190, title: "190 ✅ Jarvis KB Docs Sync", done: true },
@@ -38,6 +39,26 @@ interface ActiveTicket {
 }
 
 const activeTickets: ActiveTicket[] = [
+  {
+    id: 193,
+    title: "193 🎯 Vibe Kanban Orchestration Process",
+    syncStatus: "synced",
+    desc: "Document the complete agent orchestration workflow step-by-step",
+    status: "inprogress",
+    statusLabel: "In Progress",
+    progress: [
+      { text: "Step 1: Create ticket in my-jarvis-app", done: true },
+      { text: "Step 2: Commit ticket to git (agent needs it)", done: false },
+      { text: "Step 3: Create VK task with instructions", done: false },
+      { text: "Step 4: Dispatch agent (start_workspace_session)", done: false },
+      { text: "Step 5: Agent clones repo into worktree", done: false },
+      { text: "Step 6: Agent does work, commits to branch", done: false },
+      { text: "Step 7: Jarvis checks worktree or sends follow-up", done: false },
+      { text: "Step 8: Merge agent branch to main", done: false },
+      { text: "Step 9: Cleanup worktree (after user confirms)", done: false },
+    ],
+    files: [],
+  },
   {
     id: 192,
     title: "192 🔍 Claude Code Skills Research",
