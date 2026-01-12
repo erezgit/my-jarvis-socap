@@ -1423,10 +1423,10 @@ export function ProductManagementPage() {
   return (
     <div className="flex h-full">
       {/* Documents List */}
-      <div className="w-80 border-r bg-card/50 flex flex-col">
-        <div className="p-4 border-b">
-          <h1 className="text-xl font-semibold text-foreground">Product Documentation</h1>
-          <p className="text-sm text-muted-foreground mt-1">
+      <div className="w-80 border-r border-[#333] flex flex-col">
+        <div className="p-4 border-b border-[#333]">
+          <h1 className="text-xl font-semibold text-[#e0e0e0]">Product</h1>
+          <p className="text-sm text-[#6e7681] mt-1">
             Core documents and specifications
           </p>
         </div>

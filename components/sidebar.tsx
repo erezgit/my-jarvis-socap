@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Rocket, Box, Package, Search, Users, Settings, TicketCheck, BookOpen } from "lucide-react";
+import { LayoutDashboard, Box, Package, Users, Settings, TicketCheck, BookOpen } from "lucide-react";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
@@ -10,9 +10,7 @@ const navItems = [
   { href: "/skills", icon: BookOpen, label: "Skills" },
   { href: "/architecture", icon: Box, label: "Architecture" },
   { href: "/product", icon: Package, label: "Product" },
-  { href: "/research", icon: Search, label: "Research" },
   { href: "/users", icon: Users, label: "Users" },
-  { href: "/deployment", icon: Rocket, label: "Deployment" },
 ];
 
 export function Sidebar() {

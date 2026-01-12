@@ -155,16 +155,17 @@ export default function SkillsPage() {
   }, []);
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-[#1a1a1a]">
-      {/* Fixed Header */}
-      <div className="flex-shrink-0 px-5 py-4 border-b border-[#333]">
-        <h1 className="text-lg font-bold text-[#e0e0e0]">Skills</h1>
-      </div>
+    <div className="flex h-full">
+      {/* Left Panel - Skills List */}
+      <div className="w-80 border-r border-[#333] flex flex-col">
+        {/* Sidebar Header */}
+        <div className="p-4 border-b border-[#333]">
+          <h1 className="text-xl font-semibold text-[#e0e0e0]">Skills</h1>
+          <p className="text-sm text-[#6e7681] mt-1">Claude Code skill definitions</p>
+        </div>
 
-      {/* Main Content - Master Detail Layout */}
-      <div className="flex-1 flex overflow-hidden">
-        {/* Left Panel - Skills List (1/3) */}
-        <div className="w-1/3 border-r border-[#333] overflow-y-auto">
+        {/* Skills List */}
+        <div className="flex-1 overflow-y-auto">
           {loading ? (
             <div className="p-4 text-[#8b949e]">Loading skills...</div>
           ) : skills.length === 0 ? (
@@ -193,11 +194,7 @@ export default function SkillsPage() {
                       }`} />
                     </div>
                     <div className="flex-1">
-                      <div className={`text-sm font-medium capitalize ${
-                        selectedSkill?.slug === skill.slug
-                          ? "text-[#e6edf3]"
-                          : "text-[#e6edf3]"
-                      }`}>
+                      <div className="text-sm font-medium capitalize text-[#e6edf3]">
                         {skill.name}
                       </div>
                       <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded bg-[#1a3b5c] text-[#58a6ff]">
@@ -210,27 +207,22 @@ export default function SkillsPage() {
             </div>
           )}
         </div>
+      </div>
 
-        {/* Right Panel - Skill Content (2/3) */}
-        <div className="flex-1 overflow-y-auto">
-          {selectedSkill ? (
-            <div className="p-6">
+      {/* Right Panel - Skill Content */}
+      <div className="flex-1 overflow-hidden">
+        {selectedSkill ? (
+          <div className="h-full overflow-y-auto p-8">
+            <div className="max-w-4xl mx-auto">
               {/* Skill Header */}
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 rounded-lg bg-[#1a3b5c] flex items-center justify-center text-[#58a6ff]">
-                  <BookOpen className="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 className="text-xl font-bold text-white capitalize">
-                    {selectedSkill.name}
-                  </h2>
-                  {selectedSkill.description && (
-                    <p className="text-[#8b949e] text-sm mt-1">
-                      {selectedSkill.description}
-                    </p>
-                  )}
-                </div>
-              </div>
+              <h1 className="text-2xl font-bold text-[#60a5fa] capitalize mb-2">
+                {selectedSkill.name}
+              </h1>
+              {selectedSkill.description && (
+                <p className="text-[#8b949e] mb-6">
+                  {selectedSkill.description}
+                </p>
+              )}
 
               {/* Markdown Content */}
               <div className="bg-[#252525] border border-[#333] rounded-lg p-6">
@@ -242,12 +234,14 @@ export default function SkillsPage() {
                 </ReactMarkdown>
               </div>
             </div>
-          ) : (
-            <div className="flex items-center justify-center h-full text-[#8b949e]">
+          </div>
+        ) : (
+          <div className="h-full flex items-center justify-center">
+            <p className="text-[#8b949e]">
               {loading ? "Loading..." : "Select a skill to view its content"}
-            </div>
-          )}
-        </div>
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

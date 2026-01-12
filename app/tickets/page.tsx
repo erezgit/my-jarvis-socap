@@ -1,278 +1,365 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-// Sample ticket data - in a real app this would come from an API
-const allTickets = [
-  { id: 194, title: "194 📄 Skills Page - Render Markdown in App", done: false },
-  { id: 193, title: "193 🎯 Vibe Kanban Orchestration Process", done: false },
-  { id: 192, title: "192 ✅ Claude Code Skills Implementation", done: true },
-  { id: 191, title: "191 🎨 Vite Live Preview", done: false },
-  { id: 190, title: "190 ✅ Jarvis KB Docs Sync", done: true },
-  { id: 189, title: "189 ✅ Vite Docker Preview Research", done: true },
-  { id: 188, title: "188 ✅ Dynamic UI Rendering Research", done: true },
-  { id: 187, title: "187 ✅ Agent-Controlled UI Research", done: true },
-  { id: 185, title: "185 ✅ Admin Panel Version Display", done: true },
-  { id: 184, title: "184 ✅ Jarvis KB Dashboard Conversion", done: true },
-  { id: 183, title: "183 ✅ Version Validation Audit", done: true },
-  { id: 177, title: "177 ⏸️ Always-On Jarvis Vibe Kanban", done: false },
-  { id: 178, title: "178 ⏸️ Vibe Kanban Notification Hook", done: false },
-  { id: 173, title: "173 ⏸️ Agent Message Streaming Pause", done: false },
-  { id: 170, title: "170 🚧 Client-Side Keepalive", done: false },
-];
-
-interface TicketFile {
-  name: string;
-  href: string;
+interface Step {
+  text: string;
+  done: boolean;
 }
 
-interface ActiveTicket {
+interface Ticket {
   id: number;
   title: string;
-  syncStatus: string;
-  desc: string;
-  status: string;
-  statusLabel: string;
-  progress: { text: string; done: boolean }[];
-  files: TicketFile[];
+  status: "done" | "in-progress" | "todo" | "paused";
+  steps: Step[];
+  requirements: React.ReactNode;
+  architecture: React.ReactNode;
+  testing: React.ReactNode;
+  log: React.ReactNode;
 }
 
-const activeTickets: ActiveTicket[] = [
+const allTickets: Ticket[] = [
   {
     id: 194,
-    title: "194 📄 Skills Page - Render Markdown in App",
-    syncStatus: "no worktree",
-    desc: "Create /skills route in My Jarvis App that reads and renders skill markdown files from .claude/skills/ with styled components",
-    status: "inprogress",
-    statusLabel: "In Progress",
-    progress: [
-      { text: "Create /skills page listing all skills", done: false },
-      { text: "Create /skills/[slug] dynamic route", done: false },
-      { text: "Read markdown from ../../.claude/skills/[slug]/SKILL.md", done: false },
-      { text: "Install react-markdown for rendering", done: false },
-      { text: "Style markdown with custom components (headers, code, tables)", done: false },
-      { text: "Test with deployment skill", done: false },
+    title: "Skills Page - Render Markdown in App",
+    status: "done",
+    steps: [
+      { text: "Create /skills page listing all skills", done: true },
+      { text: "Create /skills/[slug] dynamic route", done: true },
+      { text: "Install react-markdown and remark-gfm", done: true },
+      { text: "Style markdown with custom components", done: true },
+      { text: "Add Skills link to sidebar", done: true },
+      { text: "Test with all existing skills", done: true },
     ],
-    files: [],
+    requirements: (
+      <>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Goal</h3>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Create /skills route in My Jarvis App that reads and renders skill markdown files from .claude/skills/ with styled components.
+        </p>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">User Stories</h3>
+        <ul className="list-disc list-inside text-sm text-[#8b949e] space-y-1">
+          <li>As a user, I can see a list of all available skills</li>
+          <li>As a user, I can click on a skill to see its full documentation</li>
+          <li>As a user, I can navigate back to the skills list</li>
+        </ul>
+      </>
+    ),
+    architecture: (
+      <>
+        <div className="bg-[#1e1e1e] rounded-lg p-4 mb-4">
+          <h4 className="text-sm font-medium text-[#a78bfa] mb-2">/skills/page.tsx</h4>
+          <ul className="list-disc list-inside text-sm text-[#8b949e] space-y-1">
+            <li>Server component - reads .claude/skills/ directory</li>
+            <li>Extracts title from SKILL.md frontmatter</li>
+            <li>Renders grid of skill cards</li>
+          </ul>
+        </div>
+        <div className="bg-[#1e1e1e] rounded-lg p-4 mb-4">
+          <h4 className="text-sm font-medium text-[#a78bfa] mb-2">/skills/[slug]/page.tsx</h4>
+          <ul className="list-disc list-inside text-sm text-[#8b949e] space-y-1">
+            <li>Dynamic route with react-markdown</li>
+            <li>Custom styled components for headers, code, tables</li>
+          </ul>
+        </div>
+        <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Dependencies</h4>
+        <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e]">
+          react-markdown ^10.1.0 | remark-gfm ^4.0.1 | gray-matter ^4.0.3
+        </div>
+      </>
+    ),
+    testing: (
+      <>
+        <div className="space-y-2 text-sm">
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Skills page loads without error</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">All skills appear in list</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Click skill → navigates to detail</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Markdown renders correctly</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Empty folder shows &quot;No skills found&quot;</span></div>
+        </div>
+      </>
+    ),
+    log: (
+      <div className="border-l-2 border-[#333] pl-4 space-y-4">
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 12, 2026 - 16:00</div>
+          <div className="text-sm text-[#3fb950] font-medium">Verified Working</div>
+          <p className="text-sm text-[#8b949e]">Skills page working at localhost:3200/skills</p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 12, 2026 - 15:50</div>
+          <div className="text-sm text-[#f59e0b] font-medium">Issue Discovered</div>
+          <p className="text-sm text-[#8b949e]">Agent committed to main instead of vk branch</p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 12, 2026 - 14:30</div>
+          <div className="text-sm text-[#58a6ff] font-medium">Agent Dispatched</div>
+          <p className="text-sm text-[#8b949e]">Task ID: 194, Branch: vk/0901-194-skills-page</p>
+        </div>
+      </div>
+    ),
   },
   {
     id: 193,
-    title: "193 🎯 Vibe Kanban Orchestration Process",
-    syncStatus: "synced",
-    desc: "Document the complete agent orchestration workflow step-by-step",
-    status: "inprogress",
-    statusLabel: "In Progress",
-    progress: [
-      { text: "Step 1: Create ticket in my-jarvis-app", done: true },
-      { text: "Step 2: Commit ticket to git (agent needs it)", done: false },
-      { text: "Step 3: Create VK task with instructions", done: false },
-      { text: "Step 4: Dispatch agent (start_workspace_session)", done: false },
-      { text: "Step 5: Agent clones repo into worktree", done: false },
-      { text: "Step 6: Agent does work, commits to branch", done: false },
-      { text: "Step 7: Jarvis checks worktree or sends follow-up", done: false },
-      { text: "Step 8: Merge agent branch to main", done: false },
-      { text: "Step 9: Cleanup worktree (after user confirms)", done: false },
+    title: "Vibe Kanban Orchestration Process",
+    status: "in-progress",
+    steps: [
+      { text: "Create vibe-kanban-orchestration skill", done: true },
+      { text: "Document dispatch workflow", done: true },
+      { text: "Document follow-up patterns", done: true },
+      { text: "Document merge & cleanup process", done: false },
+      { text: "Add branch behavior rules", done: false },
+      { text: "Test full workflow end-to-end", done: false },
     ],
-    files: [],
+    requirements: (
+      <>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Goal</h3>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Document the complete agent orchestration workflow so it&apos;s repeatable and reliable.
+        </p>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">User Stories</h3>
+        <ul className="list-disc list-inside text-sm text-[#8b949e] space-y-1">
+          <li>As Jarvis, I can dispatch agents to work on tickets</li>
+          <li>As Jarvis, I can check agent progress via follow-ups</li>
+          <li>As Jarvis, I can merge agent work back to main</li>
+        </ul>
+      </>
+    ),
+    architecture: (
+      <>
+        <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Workflow</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4">
+          Ticket Created → Create VK Task → Dispatch Agent → Agent works in worktree → Follow-ups → Merge → Cleanup
+        </div>
+        <h4 className="text-sm font-medium text-[#e6edf3] mb-2">MCP Tools</h4>
+        <div className="bg-[#1e1e1e] rounded-lg p-3 font-mono text-xs text-[#58a6ff] space-y-1">
+          <div>mcp__vibe_kanban__create_task</div>
+          <div>mcp__vibe_kanban__start_workspace_session</div>
+          <div>mcp__vibe_kanban__update_task</div>
+        </div>
+      </>
+    ),
+    testing: (
+      <>
+        <div className="space-y-2 text-sm mb-4">
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Create ticket → VK task created</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Dispatch agent → worktree created</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Agent stays on vk branch</span></div>
+        </div>
+        <div className="bg-[#1e1e1e] border-l-3 border-[#f59e0b] p-3 rounded-r-lg">
+          <p className="text-sm text-[#f59e0b] font-medium">Known Issue</p>
+          <p className="text-sm text-[#8b949e]">Agent committed to main instead of vk branch - investigating</p>
+        </div>
+      </>
+    ),
+    log: (
+      <div className="border-l-2 border-[#333] pl-4 space-y-4">
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 12, 2026 - 15:50</div>
+          <div className="text-sm text-[#f59e0b] font-medium">Branch Issue Found</div>
+          <p className="text-sm text-[#8b949e]">Agent committed to main, not vk branch</p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 12, 2026 - 14:00</div>
+          <div className="text-sm text-[#3fb950] font-medium">Tested Dispatch</div>
+          <p className="text-sm text-[#8b949e]">Dispatched agent for ticket 194</p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 12, 2026 - 13:00</div>
+          <div className="text-sm text-[#58a6ff] font-medium">Skill Created</div>
+          <p className="text-sm text-[#8b949e]">Created vibe-kanban-orchestration skill</p>
+        </div>
+      </div>
+    ),
   },
+];
+
+const archivedTickets: Ticket[] = [
   {
     id: 192,
-    title: "192 🔍 Claude Code Skills Implementation",
-    syncStatus: "synced",
-    desc: "Set up Claude Code Skills to replace our /guides/ trigger system",
-    status: "inprogress",
-    statusLabel: "In Progress",
-    progress: [
-      { text: "Research complete - Skills are markdown files in .claude/skills/", done: true },
-      { text: "Create .claude/skills/ folder at root my-jarvis level", done: true },
-      { text: "Create first Skill: browser-control (navigate tabs)", done: true },
-      { text: "Create Skill: fly-io-operations (from guide 05)", done: true },
-      { text: "Create Skill: vibe-kanban-orchestration (from guide 06)", done: true },
-      { text: "Test Skills trigger automatically on relevant requests", done: true },
-      { text: "Remove Section 9 triggers from CLAUDE.md", done: true },
+    title: "Claude Code Skills Implementation",
+    status: "done",
+    steps: [
+      { text: "Research Skills system", done: true },
+      { text: "Create .claude/skills/ folder", done: true },
+      { text: "Migrate guides to skills", done: true },
     ],
-    files: [],
+    requirements: <p className="text-sm text-[#8b949e]">Set up Claude Code Skills to replace /guides/ system.</p>,
+    architecture: <p className="text-sm text-[#8b949e]">Skills are markdown in .claude/skills/[name]/SKILL.md</p>,
+    testing: <p className="text-sm text-[#8b949e]">All skills tested and working.</p>,
+    log: <p className="text-sm text-[#8b949e]">Completed Jan 11, 2026</p>,
   },
   {
     id: 191,
-    title: "191 🎨 Vite Live Preview",
-    syncStatus: "synced",
-    desc: "Implement live Vite preview in file preview panel for React projects",
-    status: "todo",
-    statusLabel: "Todo",
-    progress: [
-      { text: "Add Vite dev server to container Dockerfile", done: false },
-      { text: "Configure Vite for Docker (usePolling, host 0.0.0.0)", done: false },
-      { text: "Expose Vite port (5173) alongside existing ports", done: false },
-      { text: "Add iframe component to file preview panel", done: false },
-      { text: "Auto-detect React projects and start Vite", done: false },
-      { text: "Handle CORS for iframe embedding", done: false },
+    title: "Vite Live Preview",
+    status: "paused",
+    steps: [
+      { text: "Add Vite to container", done: false },
+      { text: "Configure for Docker", done: false },
+      { text: "Add iframe preview component", done: false },
     ],
-    files: [],
+    requirements: <p className="text-sm text-[#8b949e]">Implement live Vite preview in file preview panel.</p>,
+    architecture: <p className="text-sm text-[#8b949e]">Vite dev server in Docker container.</p>,
+    testing: <p className="text-sm text-[#8b949e]">Not started.</p>,
+    log: <p className="text-sm text-[#8b949e]">Paused - lower priority.</p>,
   },
 ];
 
-const completedTickets = [
-  "189 Vite Docker Preview Research",
-  "190 Jarvis KB Docs Sync",
-  "188 Dynamic UI Rendering Research",
-  "187 Agent-Controlled UI Research",
-  "185 Admin Panel Version Display",
-  "184 Jarvis KB Dashboard Conversion",
-  "183 Version Validation Audit",
-  "172 Persistent Memory System",
-  "171 Agent Orchestration Workflow",
-  "176 Vibe Kanban Cross-Session",
-  "175 Orchestration Infographics",
-  "174 Admin Version Management",
-];
+const statusConfig = {
+  "done": { icon: "✓", color: "text-[#3fb950]", badge: "bg-[#238636] text-white", label: "Done" },
+  "in-progress": { icon: "○", color: "text-[#58a6ff]", badge: "bg-[#1f6feb] text-white", label: "In Progress" },
+  "todo": { icon: "○", color: "text-[#6e7681]", badge: "bg-[#333] text-[#8b949e]", label: "Todo" },
+  "paused": { icon: "⏸", color: "text-[#f59e0b]", badge: "bg-[#9e6a03] text-white", label: "Paused" },
+};
 
-type View = "all" | "priority";
+type View = "tickets" | "archive";
 
 export default function TicketsDashboard() {
-  const [currentView, setCurrentView] = useState<View>("all");
+  const [currentView, setCurrentView] = useState<View>("tickets");
+  const [selectedTicketId, setSelectedTicketId] = useState<number | null>(allTickets[0]?.id || null);
+
+  const ticketList = currentView === "tickets" ? allTickets : archivedTickets;
+  const selectedTicket = ticketList.find(t => t.id === selectedTicketId) || ticketList[0];
+
+  const handleTicketClick = (ticketId: number) => {
+    setSelectedTicketId(ticketId);
+  };
 
   return (
-    <div className="min-h-screen">
-      {/* Header */}
-      <div className="flex justify-between items-center px-5 py-4 border-b border-[#333]">
-        <h1 className="text-lg font-bold text-[#e0e0e0]">Tickets Dashboard</h1>
-        <span className="text-xs text-[#6e7681]">Updated: Jan 12, 2026</span>
-      </div>
-
-      {/* View Toggle */}
-      <div className="flex gap-2 px-5 py-3 border-b border-[#333]">
-        <Button
-          variant={currentView === "all" ? "default" : "outline"}
-          size="sm"
-          onClick={() => setCurrentView("all")}
-          className={currentView === "all" ? "bg-[#58a6ff] border-[#58a6ff] text-white hover:bg-[#4a90e0]" : "bg-transparent border-[#444] text-[#8b949e] hover:bg-[#333]"}
-        >
-          All Tickets
-        </Button>
-        <Button
-          variant={currentView === "priority" ? "default" : "outline"}
-          size="sm"
-          onClick={() => setCurrentView("priority")}
-          className={currentView === "priority" ? "bg-[#58a6ff] border-[#58a6ff] text-white hover:bg-[#4a90e0]" : "bg-transparent border-[#444] text-[#8b949e] hover:bg-[#333]"}
-        >
-          Priority List
-        </Button>
-      </div>
-
-      {/* All Tickets View */}
-      {currentView === "all" && (
-        <div className="p-5 max-w-[800px]">
-          <div className="mb-6">
-            <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-              📂 All Tickets (Last 10)
-            </h2>
-            {allTickets.map((ticket) => (
-              <Link key={ticket.id} href={`/tickets/${ticket.id}`}>
-                <div className="flex items-start gap-3 p-3 bg-card rounded-lg mb-2 hover:bg-[#2a2a2a] cursor-pointer transition-colors">
-                  <span className={`text-lg font-bold min-w-[24px] ${ticket.done ? "text-[#3fb950]" : "text-[#6e7681]"}`}>
-                    {ticket.done ? "✓" : "○"}
-                  </span>
-                  <div className="flex-1">
-                    <div className="text-sm font-medium text-[#e6edf3]">{ticket.title}</div>
-                  </div>
-                </div>
-              </Link>
-            ))}
+    <div className="flex h-full">
+      {/* Left Panel - Ticket List */}
+      <div className="w-80 border-r border-[#333] flex flex-col">
+        {/* Sidebar Header */}
+        <div className="p-4 border-b border-[#333]">
+          <h1 className="text-xl font-semibold text-[#e0e0e0]">Tickets</h1>
+          <div className="flex gap-2 mt-3">
+            <Button
+              variant={currentView === "tickets" ? "default" : "outline"}
+              size="sm"
+              onClick={() => {
+                setCurrentView("tickets");
+                setSelectedTicketId(allTickets[0]?.id || null);
+              }}
+              className={currentView === "tickets" ? "bg-[#58a6ff] border-[#58a6ff] text-white hover:bg-[#4a90e0]" : "bg-transparent border-[#444] text-[#8b949e] hover:bg-[#333]"}
+            >
+              Tickets
+            </Button>
+            <Button
+              variant={currentView === "archive" ? "default" : "outline"}
+              size="sm"
+              onClick={() => {
+                setCurrentView("archive");
+                setSelectedTicketId(archivedTickets[0]?.id || null);
+              }}
+              className={currentView === "archive" ? "bg-[#58a6ff] border-[#58a6ff] text-white hover:bg-[#4a90e0]" : "bg-transparent border-[#444] text-[#8b949e] hover:bg-[#333]"}
+            >
+              Archive
+            </Button>
           </div>
         </div>
-      )}
 
-      {/* Priority List View */}
-      {currentView === "priority" && (
-        <div className="p-5 max-w-[800px]">
-          {/* Active Now Section */}
-          <div className="mb-6">
-            <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-              🔥 Active Now (1 Ticket)
-            </h2>
-            {activeTickets.map((ticket, idx) => (
-              <div key={ticket.id} className="flex items-start gap-3 p-3 bg-card rounded-lg mb-2">
-                <span className="text-lg font-bold text-[#58a6ff] min-w-[24px]">{idx + 1}</span>
-                <div className="flex-1">
-                  <div className="text-sm font-medium text-[#e6edf3] mb-1">
-                    {ticket.title}
-                    <span className={`sync-status ml-2 ${ticket.syncStatus}`}>{ticket.syncStatus === "ahead" ? "agent ahead" : "synced"}</span>
-                  </div>
-                  {ticket.files.length > 0 && (
-                    <div className="my-1">
-                      {ticket.files.map((file) => (
-                        <a key={file.name} href={file.href} className="file-tag">
-                          {file.name}
-                        </a>
-                      ))}
+        {/* Ticket List */}
+        <div className="flex-1 overflow-y-auto">
+          {ticketList.map((ticket) => {
+            const status = statusConfig[ticket.status];
+            return (
+              <div
+                key={ticket.id}
+                onClick={() => handleTicketClick(ticket.id)}
+                className={`p-4 cursor-pointer transition-colors border-b border-[#333] ${
+                  selectedTicketId === ticket.id
+                    ? "bg-[#252525]"
+                    : "hover:bg-[#1e1e1e]"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className={`text-lg font-bold min-w-[24px] ${status.color}`}>
+                    {status.icon}
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-medium text-[#e6edf3]">
+                      #{ticket.id} {ticket.title}
                     </div>
-                  )}
-                  <div className="text-xs text-[#7d8590]">{ticket.desc}</div>
-                  <div className="mt-2 text-xs leading-relaxed">
-                    {ticket.progress.map((step, i) => (
-                      <div key={i} className="flex items-center gap-2 py-0.5">
-                        <span className={step.done ? "text-[#3fb950]" : "text-[#6e7681]"}>
-                          {step.done ? "✓" : "○"}
-                        </span>
-                        <span className={step.done ? "text-[#7d8590]" : "text-[#8b949e]"}>
-                          {step.text}
-                        </span>
-                      </div>
-                    ))}
+                    <div className="mt-2">
+                      <span className="inline-block px-2 py-0.5 text-xs rounded bg-[#1a3b5c] text-[#58a6ff]">
+                        Roadmap
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <span className="bg-[#238636] text-white text-xs px-2 py-1 rounded-md font-medium">
-                  {ticket.statusLabel}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Right Panel - Roadmap */}
+      <div className="flex-1 overflow-hidden">
+        {selectedTicket ? (
+          <div className="h-full overflow-y-auto p-8">
+            <div className="max-w-4xl mx-auto space-y-8">
+              {/* Ticket Header */}
+              <div className="flex items-center justify-between">
+                <div>
+                  <h1 className="text-2xl font-bold text-[#60a5fa]">
+                    #{selectedTicket.id} {selectedTicket.title}
+                  </h1>
+                  <span className="text-sm text-[#6e7681]">Roadmap</span>
+                </div>
+                <span className={`px-2 py-0.5 text-xs font-medium rounded ${statusConfig[selectedTicket.status].badge}`}>
+                  {statusConfig[selectedTicket.status].label}
                 </span>
               </div>
-            ))}
-          </div>
 
-          {/* Up Next Section */}
-          <div className="mb-6">
-            <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-              📋 Up Next
-            </h2>
-            <div className="flex items-start gap-3 p-3 bg-card rounded-lg mb-2 opacity-70">
-              <span className="text-lg font-bold text-[#6e7681] min-w-[24px]">-</span>
-              <div className="flex-1">
-                <div className="text-sm font-medium text-[#8b949e]">No tickets queued</div>
-              </div>
+              {/* Implementation Steps */}
+              <section className="bg-[#1e1e1e] rounded-lg p-4">
+                <h2 className="text-xl font-semibold text-[#60a5fa] mb-3">Implementation Steps</h2>
+                <div className="space-y-3">
+                  {selectedTicket.steps.map((step, i) => (
+                    <div key={i} className="flex items-center gap-3">
+                      <span className={`text-lg ${step.done ? "text-[#3fb950]" : "text-[#6e7681]"}`}>
+                        {step.done ? "✓" : "○"}
+                      </span>
+                      <span className={`text-sm ${step.done ? "text-[#8b949e]" : "text-[#e6edf3]"}`}>
+                        {step.text}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Requirements */}
+              <section className="bg-[#1e1e1e] rounded-lg p-4">
+                <h2 className="text-xl font-semibold text-[#60a5fa] mb-3">Requirements</h2>
+                {selectedTicket.requirements}
+              </section>
+
+              {/* Architecture */}
+              <section className="bg-[#1e1e1e] rounded-lg p-4">
+                <h2 className="text-xl font-semibold text-[#60a5fa] mb-3">Architecture</h2>
+                {selectedTicket.architecture}
+              </section>
+
+              {/* Testing */}
+              <section className="bg-[#1e1e1e] rounded-lg p-4">
+                <h2 className="text-xl font-semibold text-[#60a5fa] mb-3">Testing</h2>
+                {selectedTicket.testing}
+              </section>
+
+              {/* Log */}
+              <section className="bg-[#1e1e1e] rounded-lg p-4">
+                <h2 className="text-xl font-semibold text-[#60a5fa] mb-3">Log</h2>
+                {selectedTicket.log}
+              </section>
             </div>
           </div>
-
-          {/* Backlog Section */}
-          <div className="mb-6">
-            <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-              📦 Backlog
-            </h2>
-            <div className="flex items-start gap-3 p-3 bg-card rounded-lg mb-2 opacity-70">
-              <span className="text-lg font-bold text-[#6e7681] min-w-[24px]">-</span>
-              <div className="flex-1">
-                <div className="text-sm font-medium text-[#8b949e]">Ideas and future work go here</div>
-                <div className="text-xs text-[#7d8590]">Not in Vibe Kanban yet - just tracked locally</div>
-              </div>
-            </div>
+        ) : (
+          <div className="h-full flex items-center justify-center">
+            <p className="text-[#6e7681]">Select a ticket to view details</p>
           </div>
-
-          {/* Recently Completed Section */}
-          <div className="mb-6 mt-8 opacity-70">
-            <h2 className="text-xs uppercase tracking-wider text-[#6e7681] mb-3 pb-2 border-b border-[#333]">
-              ✅ Recently Completed
-            </h2>
-            {completedTickets.map((ticket) => (
-              <div key={ticket} className="flex items-center gap-2 px-3 py-2 text-[13px] text-[#7d8590]">
-                <span className="text-[#3fb950]">✓</span>
-                {ticket}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
+        )}
+      </div>
     </div>
   );
 }

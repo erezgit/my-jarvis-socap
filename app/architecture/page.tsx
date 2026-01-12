@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileText, Clock, Tag, Book } from "lucide-react";
+import { FileText } from "lucide-react";
 
 interface ArchitectureDoc {
   id: string;
@@ -2112,84 +2112,60 @@ export default function ArchitecturePage() {
   };
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden">
-      {/* Fixed Header */}
-      <div className="flex-shrink-0 flex justify-between items-center px-5 py-4 border-b border-[#333] bg-[#161616]">
-        <h1 className="text-lg font-bold text-[#e0e0e0]">Architecture</h1>
-        <span className="text-xs text-[#6e7681]">Updated: Jan 12, 2026</span>
-      </div>
-
-      {/* Master-Detail Layout */}
-      <div className="flex flex-1 overflow-hidden">
-        {/* Left Panel - Document List (1/3 width) */}
-        <div className="w-1/3 border-r border-[#333] flex flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto">
-            {architectureDocs.map((doc, index) => (
-              <div
-                key={doc.id}
-                onClick={() => setSelectedDoc(doc)}
-                className={`p-4 cursor-pointer transition-colors flex items-center gap-3 ${
-                  selectedDoc.id === doc.id
-                    ? "bg-[#252525]"
-                    : "hover:bg-[#1e1e1e]"
-                } ${index < architectureDocs.length - 1 ? "border-b border-[#333]" : ""}`}
-              >
-                <FileText className={`w-5 h-5 flex-shrink-0 ${
-                  selectedDoc.id === doc.id ? "text-[#58a6ff]" : "text-[#6e7681]"
-                }`} />
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-medium text-[#e6edf3]">
-                    #{doc.id.split("-")[0]} {doc.title}
-                  </h3>
-                  <span className={`inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] ${getStatusColor(doc.status)}`}>
-                    {doc.tags[0]}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+    <div className="flex h-full">
+      {/* Left Panel - Document List */}
+      <div className="w-80 border-r border-[#333] flex flex-col">
+        {/* Sidebar Header */}
+        <div className="p-4 border-b border-[#333]">
+          <h1 className="text-xl font-semibold text-[#e0e0e0]">Architecture</h1>
+          <p className="text-sm text-[#6e7681] mt-1">System design documents</p>
         </div>
 
-        {/* Right Panel - Document Content (2/3 width) */}
-        <div className="w-2/3 flex flex-col overflow-hidden">
-          {/* Document Header */}
-          <div className="flex-shrink-0 px-6 py-4 border-b border-[#333] bg-[#1a1a1a]">
-            <div className="flex items-start justify-between">
+        {/* Document List */}
+        <div className="flex-1 overflow-y-auto">
+          {architectureDocs.map((doc, index) => (
+            <div
+              key={doc.id}
+              onClick={() => setSelectedDoc(doc)}
+              className={`p-4 cursor-pointer transition-colors flex items-center gap-3 ${
+                selectedDoc.id === doc.id
+                  ? "bg-[#252525]"
+                  : "hover:bg-[#1e1e1e]"
+              } ${index < architectureDocs.length - 1 ? "border-b border-[#333]" : ""}`}
+            >
+              <FileText className={`w-5 h-5 flex-shrink-0 ${
+                selectedDoc.id === doc.id ? "text-[#58a6ff]" : "text-[#6e7681]"
+              }`} />
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-medium text-[#e6edf3]">
+                  {doc.title}
+                </h3>
+                <span className={`inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] ${getStatusColor(doc.status)}`}>
+                  {doc.tags[0]}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Right Panel - Document Content */}
+      <div className="flex-1 overflow-hidden">
+        <div className="h-full overflow-y-auto p-8">
+          <div className="max-w-4xl mx-auto">
+            {/* Document Header */}
+            <div className="flex items-start justify-between mb-6">
               <div>
-                <h2 className="text-xl font-semibold text-[#e6edf3]">{selectedDoc.title}</h2>
-                <p className="text-sm text-[#7d8590] mt-1">{selectedDoc.description}</p>
+                <h1 className="text-2xl font-bold text-[#60a5fa]">{selectedDoc.title}</h1>
+                <p className="text-sm text-[#8b949e] mt-1">{selectedDoc.description}</p>
               </div>
               <span className={`px-2 py-1 rounded text-xs ${getStatusColor(selectedDoc.status)}`}>
                 {selectedDoc.status}
               </span>
             </div>
-            <div className="flex items-center gap-4 mt-3 text-xs text-[#6e7681]">
-              <div className="flex items-center gap-1">
-                <Clock className="w-3 h-3" />
-                <span>Updated {selectedDoc.lastUpdated}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <Book className="w-3 h-3" />
-                <span>{selectedDoc.id}.md</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <Tag className="w-3 h-3" />
-                <div className="flex gap-1">
-                  {selectedDoc.tags.map((tag) => (
-                    <span key={tag} className="px-1.5 py-0.5 bg-[#333] rounded text-[10px]">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
 
-          {/* Document Content */}
-          <div className="flex-1 overflow-y-auto">
-            <div className="p-6">
-              {selectedDoc.content}
-            </div>
+            {/* Document Content */}
+            {selectedDoc.content}
           </div>
         </div>
       </div>
