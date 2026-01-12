@@ -1,97 +1,248 @@
-import fs from 'fs';
-import path from 'path';
-import Link from 'next/link';
-import matter from 'gray-matter';
-import { BookOpen } from 'lucide-react';
+"use client";
+
+import { useState, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { BookOpen } from "lucide-react";
+import type { Components } from "react-markdown";
 
 interface SkillInfo {
   slug: string;
   name: string;
   description: string;
+  content: string;
 }
 
-async function getSkills(): Promise<SkillInfo[]> {
-  const skillsDir = path.join(process.cwd(), '..', '..', '.claude', 'skills');
+const markdownComponents: Components = {
+  h1: ({ children }) => (
+    <h1 className="text-2xl font-bold text-[#60a5fa] mb-4 mt-6 first:mt-0">
+      {children}
+    </h1>
+  ),
+  h2: ({ children }) => (
+    <h2 className="text-xl font-semibold text-[#60a5fa] mb-3 mt-6">
+      {children}
+    </h2>
+  ),
+  h3: ({ children }) => (
+    <h3 className="text-lg font-medium text-[#60a5fa] mb-2 mt-4">
+      {children}
+    </h3>
+  ),
+  p: ({ children }) => (
+    <p className="text-[#e0e0e0] mb-4 leading-relaxed">
+      {children}
+    </p>
+  ),
+  ul: ({ children }) => (
+    <ul className="list-disc list-inside mb-4 space-y-1 text-[#e0e0e0]">
+      {children}
+    </ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="list-decimal list-inside mb-4 space-y-1 text-[#e0e0e0]">
+      {children}
+    </ol>
+  ),
+  li: ({ children }) => (
+    <li className="text-[#e0e0e0]">
+      {children}
+    </li>
+  ),
+  a: ({ href, children }) => (
+    <a
+      href={href}
+      className="text-[#58a6ff] hover:underline"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {children}
+    </a>
+  ),
+  code: ({ className, children }) => {
+    const isInline = !className;
+    if (isInline) {
+      return (
+        <code className="bg-[#1e1e1e] text-[#e0e0e0] px-1.5 py-0.5 rounded text-sm font-mono">
+          {children}
+        </code>
+      );
+    }
+    return (
+      <code className="text-[#c9d1d9]">
+        {children}
+      </code>
+    );
+  },
+  pre: ({ children }) => (
+    <pre className="bg-[#0d1117] border border-[#333] rounded-lg p-4 mb-4 overflow-x-auto text-sm font-mono">
+      {children}
+    </pre>
+  ),
+  blockquote: ({ children }) => (
+    <blockquote className="border-l-4 border-[#58a6ff] pl-4 my-4 text-[#8b949e] italic">
+      {children}
+    </blockquote>
+  ),
+  table: ({ children }) => (
+    <div className="overflow-x-auto mb-4">
+      <table className="w-full border-collapse">
+        {children}
+      </table>
+    </div>
+  ),
+  thead: ({ children }) => (
+    <thead className="bg-[#252525]">
+      {children}
+    </thead>
+  ),
+  tbody: ({ children }) => (
+    <tbody className="divide-y divide-[#333]">
+      {children}
+    </tbody>
+  ),
+  tr: ({ children }) => (
+    <tr className="border-b border-[#333]">
+      {children}
+    </tr>
+  ),
+  th: ({ children }) => (
+    <th className="px-4 py-2 text-left text-[#e0e0e0] font-medium border border-[#333]">
+      {children}
+    </th>
+  ),
+  td: ({ children }) => (
+    <td className="px-4 py-2 text-[#8b949e] border border-[#333]">
+      {children}
+    </td>
+  ),
+  hr: () => (
+    <hr className="border-[#333] my-6" />
+  ),
+  strong: ({ children }) => (
+    <strong className="font-semibold text-white">
+      {children}
+    </strong>
+  ),
+  em: ({ children }) => (
+    <em className="italic text-[#8b949e]">
+      {children}
+    </em>
+  ),
+};
 
-  try {
-    const folders = fs.readdirSync(skillsDir, { withFileTypes: true })
-      .filter(dirent => dirent.isDirectory())
-      .map(dirent => dirent.name);
+export default function SkillsPage() {
+  const [skills, setSkills] = useState<SkillInfo[]>([]);
+  const [selectedSkill, setSelectedSkill] = useState<SkillInfo | null>(null);
+  const [loading, setLoading] = useState(true);
 
-    const skills: SkillInfo[] = [];
-
-    for (const folder of folders) {
-      const skillFile = path.join(skillsDir, folder, 'SKILL.md');
-
-      if (fs.existsSync(skillFile)) {
-        const content = fs.readFileSync(skillFile, 'utf-8');
-        const { data, content: markdown } = matter(content);
-
-        // Extract first paragraph as description if no frontmatter description
-        const lines = markdown.trim().split('\n');
-        const titleLine = lines.find(l => l.startsWith('# '));
-        const descLine = lines.find(l => l.trim() && !l.startsWith('#'));
-
-        skills.push({
-          slug: folder,
-          name: data.title || titleLine?.replace('# ', '') || folder.replace(/-/g, ' '),
-          description: data.description || descLine || ''
-        });
+  useEffect(() => {
+    async function fetchSkills() {
+      try {
+        const response = await fetch("/api/skills");
+        const data = await response.json();
+        setSkills(data);
+        if (data.length > 0) {
+          setSelectedSkill(data[0]);
+        }
+      } catch (error) {
+        console.error("Error fetching skills:", error);
+      } finally {
+        setLoading(false);
       }
     }
-
-    return skills.sort((a, b) => a.name.localeCompare(b.name));
-  } catch (error) {
-    console.error('Error reading skills directory:', error);
-    return [];
-  }
-}
-
-export default async function SkillsPage() {
-  const skills = await getSkills();
+    fetchSkills();
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] p-8">
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-white mb-2">Skills</h1>
-          <p className="text-[#8b949e]">
-            Available Claude Code skills in this workspace
-          </p>
+    <div className="h-screen overflow-hidden flex flex-col bg-[#1a1a1a]">
+      {/* Fixed Header */}
+      <div className="flex-shrink-0 px-5 py-4 border-b border-[#333]">
+        <h1 className="text-lg font-bold text-[#e0e0e0]">Skills</h1>
+      </div>
+
+      {/* Main Content - Master Detail Layout */}
+      <div className="flex-1 flex overflow-hidden">
+        {/* Left Panel - Skills List (1/3) */}
+        <div className="w-1/3 border-r border-[#333] overflow-y-auto">
+          {loading ? (
+            <div className="p-4 text-[#8b949e]">Loading skills...</div>
+          ) : skills.length === 0 ? (
+            <div className="p-4 text-center">
+              <BookOpen className="w-8 h-8 text-[#6e7681] mx-auto mb-2" />
+              <p className="text-[#8b949e] text-sm">No skills found</p>
+            </div>
+          ) : (
+            <div className="p-2">
+              {skills.map((skill) => (
+                <button
+                  key={skill.slug}
+                  onClick={() => setSelectedSkill(skill)}
+                  className={`w-full text-left p-3 rounded-lg mb-1 transition-colors ${
+                    selectedSkill?.slug === skill.slug
+                      ? "bg-[#1a3b5c] border border-[#58a6ff]"
+                      : "hover:bg-[#252525] border border-transparent"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                      selectedSkill?.slug === skill.slug
+                        ? "bg-[#58a6ff] text-white"
+                        : "bg-[#1a3b5c] text-[#58a6ff]"
+                    }`}>
+                      <BookOpen className="w-4 h-4" />
+                    </div>
+                    <span className={`text-sm font-medium capitalize ${
+                      selectedSkill?.slug === skill.slug
+                        ? "text-white"
+                        : "text-[#e0e0e0]"
+                    }`}>
+                      {skill.name}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Skills Grid */}
-        {skills.length === 0 ? (
-          <div className="text-center py-16">
-            <BookOpen className="w-12 h-12 text-[#6e7681] mx-auto mb-4" />
-            <p className="text-[#8b949e]">No skills found</p>
-          </div>
-        ) : (
-          <div className="grid gap-4">
-            {skills.map((skill) => (
-              <Link
-                key={skill.slug}
-                href={`/skills/${skill.slug}`}
-                className="block bg-[#252525] border border-[#333] rounded-lg p-5 hover:border-[#58a6ff] transition-colors group"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#1a3b5c] flex items-center justify-center text-[#58a6ff] group-hover:bg-[#58a6ff] group-hover:text-white transition-colors">
-                    <BookOpen className="w-5 h-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-white font-medium capitalize mb-1">
-                      {skill.name}
-                    </h2>
-                    <p className="text-[#8b949e] text-sm line-clamp-2">
-                      {skill.description}
-                    </p>
-                  </div>
+        {/* Right Panel - Skill Content (2/3) */}
+        <div className="flex-1 overflow-y-auto">
+          {selectedSkill ? (
+            <div className="p-6">
+              {/* Skill Header */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 rounded-lg bg-[#1a3b5c] flex items-center justify-center text-[#58a6ff]">
+                  <BookOpen className="w-6 h-6" />
                 </div>
-              </Link>
-            ))}
-          </div>
-        )}
+                <div>
+                  <h2 className="text-xl font-bold text-white capitalize">
+                    {selectedSkill.name}
+                  </h2>
+                  {selectedSkill.description && (
+                    <p className="text-[#8b949e] text-sm mt-1">
+                      {selectedSkill.description}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* Markdown Content */}
+              <div className="bg-[#252525] border border-[#333] rounded-lg p-6">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={markdownComponents}
+                >
+                  {selectedSkill.content}
+                </ReactMarkdown>
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-center justify-center h-full text-[#8b949e]">
+              {loading ? "Loading..." : "Select a skill to view its content"}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
