@@ -59,31 +59,51 @@ const ticketData: Record<string, {
     ],
   },
   "192": {
-    title: "192-🔍 Claude Code Skills Research",
+    title: "192-🔍 Claude Code Skills Implementation",
     status: "In Progress",
-    statusColor: "bg-[#1a3b5c] text-[#58a6ff]",
-    summary: "Research Anthropic Claude Code Skills to understand how we can migrate our current /guides/ system to Skills. Skills provide a more integrated way to load context and procedures into Claude Code.",
+    statusColor: "bg-[#238636] text-white",
+    summary: "Set up Claude Code Skills to replace our /guides/ trigger system in CLAUDE.md Section 9. Skills are markdown files that Claude automatically applies based on your request - no manual 'load guide' needed.",
     implementationSteps: [
-      { text: "Search for Claude Code Skills documentation", done: false },
-      { text: "Find official Anthropic docs on Skills", done: false },
-      { text: "Look for examples of custom Skills", done: false },
-      { text: "Compare Skills vs our guides approach", done: false },
-      { text: "Document migration strategy", done: false },
-      { text: "Create findings report (2-findings.html)", done: false },
+      { text: "Research complete - understand Skill structure", done: true },
+      { text: "Create .claude/skills/ folder in my-jarvis-app", done: false },
+      { text: "Create browser-control Skill (AppleScript navigation)", done: false },
+      { text: "Create fly-io-operations Skill (from guide 05)", done: false },
+      { text: "Create vibe-kanban-orchestration Skill (from guide 06)", done: false },
+      { text: "Test Skills trigger automatically", done: false },
+      { text: "Remove Section 9 triggers from CLAUDE.md", done: false },
     ],
     technicalNotes: [
-      "Current guides are loaded via CLAUDE.md trigger words",
-      "Skills may provide better integration with Claude Code CLI",
-      "Goal: Move 6 guides to Skills format",
+      "Skills location: .claude/skills/skill-name/SKILL.md",
+      "YAML frontmatter: name, description (triggers activation)",
+      "Description is KEY - Claude uses it to decide when to apply Skill",
+      "Skills are model-invoked: Claude decides, not user",
+      "Personal skills: ~/.claude/skills/ | Project skills: .claude/skills/",
+      "Can restrict tools with allowed-tools field",
     ],
-    files: [
-      "1-roadmap.html - Research roadmap",
-      "2-findings.html - Agent research output (pending)",
+    codeSnippets: [
+      {
+        title: "Skill Structure Example",
+        language: "markdown",
+        code: `---
+name: browser-control
+description: Navigate browser tabs, open URLs, control Chrome. Use when user says "open", "show me", "navigate to", or mentions viewing pages.
+allowed-tools: Bash
+---
+
+# Browser Control
+
+Use AppleScript to control Chrome:
+
+\`\`\`bash
+osascript -e 'tell application "Google Chrome" to set URL of active tab of front window to "URL_HERE"'
+\`\`\``
+      },
     ],
+    files: [],
     nextSteps: [
-      "Agent is researching Claude Code Skills",
-      "Pull agent changes when complete",
-      "Review findings and plan migration",
+      "Create .claude/skills/browser-control/SKILL.md",
+      "Test with 'open ticket 193' - should auto-trigger",
+      "Convert remaining guides to Skills",
     ],
   },
   "191": {
