@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 
 // Sample ticket data - in a real app this would come from an API
 const allTickets = [
+  { id: 192, title: "192 🔍 Claude Code Skills Research", done: false },
   { id: 191, title: "191 🎨 Vite Live Preview", done: false },
   { id: 190, title: "190 ✅ Jarvis KB Docs Sync", done: true },
   { id: 189, title: "189 ✅ Vite Docker Preview Research", done: true },
@@ -37,6 +38,23 @@ interface ActiveTicket {
 }
 
 const activeTickets: ActiveTicket[] = [
+  {
+    id: 192,
+    title: "192 🔍 Claude Code Skills Research",
+    syncStatus: "ahead",
+    desc: "Research Claude Code Skills to migrate our guides system",
+    status: "inprogress",
+    statusLabel: "In Progress",
+    progress: [
+      { text: "Search for Claude Code Skills documentation", done: false },
+      { text: "Find official Anthropic docs on Skills", done: false },
+      { text: "Look for examples of custom Skills", done: false },
+      { text: "Compare Skills vs our guides approach", done: false },
+      { text: "Document migration strategy", done: false },
+      { text: "Create findings report (2-findings.html)", done: false },
+    ],
+    files: [],
+  },
   {
     id: 191,
     title: "191 🎨 Vite Live Preview",
