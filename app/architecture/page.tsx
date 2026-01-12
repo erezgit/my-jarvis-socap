@@ -307,45 +307,29 @@ export default function ArchitecturePage() {
         {/* Left Panel - Document List (1/3 width) */}
         <div className="w-1/3 border-r border-[#333] flex flex-col overflow-hidden">
           <div className="flex-1 overflow-y-auto">
-            <div className="p-3 space-y-1">
-              {architectureDocs.map((doc) => (
-                <div
-                  key={doc.id}
-                  onClick={() => setSelectedDoc(doc)}
-                  className={`p-3 rounded-lg cursor-pointer transition-colors ${
-                    selectedDoc.id === doc.id
-                      ? "bg-[#2a3f5f] border border-[#58a6ff]"
-                      : "bg-card hover:bg-[#2a2a2a] border border-transparent"
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    <div className={`w-8 h-8 rounded flex items-center justify-center flex-shrink-0 ${
-                      selectedDoc.id === doc.id ? "bg-[#58a6ff]" : "bg-[#1a3b5c]"
-                    }`}>
-                      <FileText className={`w-4 h-4 ${
-                        selectedDoc.id === doc.id ? "text-white" : "text-[#58a6ff]"
-                      }`} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className={`text-sm font-medium truncate ${
-                        selectedDoc.id === doc.id ? "text-[#58a6ff]" : "text-[#e6edf3]"
-                      }`}>
-                        {doc.title}
-                      </h3>
-                      <p className="text-xs text-[#7d8590] mt-0.5 line-clamp-2">
-                        {doc.description}
-                      </p>
-                      <div className="flex items-center gap-2 mt-2">
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] ${getStatusColor(doc.status)}`}>
-                          {doc.status}
-                        </span>
-                        <span className="text-[10px] text-[#6e7681]">{doc.lastUpdated}</span>
-                      </div>
-                    </div>
-                  </div>
+            {architectureDocs.map((doc, index) => (
+              <div
+                key={doc.id}
+                onClick={() => setSelectedDoc(doc)}
+                className={`p-4 cursor-pointer transition-colors flex items-center gap-3 ${
+                  selectedDoc.id === doc.id
+                    ? "bg-[#252525]"
+                    : "hover:bg-[#1e1e1e]"
+                } ${index < architectureDocs.length - 1 ? "border-b border-[#333]" : ""}`}
+              >
+                <FileText className={`w-5 h-5 flex-shrink-0 ${
+                  selectedDoc.id === doc.id ? "text-[#58a6ff]" : "text-[#6e7681]"
+                }`} />
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-sm font-medium text-[#e6edf3]">
+                    #{doc.id.split("-")[0]} {doc.title}
+                  </h3>
+                  <span className={`inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] ${getStatusColor(doc.status)}`}>
+                    {doc.tags[0]}
+                  </span>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
 
