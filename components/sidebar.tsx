@@ -2,11 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Box, Package, Users, Settings, TicketCheck, BookOpen } from "lucide-react";
+import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map } from "lucide-react";
+
+// Custom letter icons for ticket owners
+const LetterE = () => (
+  <div className="w-5 h-5 rounded text-xs font-bold flex items-center justify-center bg-[#58a6ff] text-white">
+    E
+  </div>
+);
+
+const LetterY = () => (
+  <div className="w-5 h-5 rounded text-xs font-bold flex items-center justify-center bg-[#a78bfa] text-white">
+    Y
+  </div>
+);
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/tickets", icon: TicketCheck, label: "Tickets" },
+  { href: "/roadmap", icon: Map, label: "Roadmap" },
+  { href: "/tickets/erez", icon: LetterE, label: "Erez Tickets" },
+  { href: "/tickets/yaron", icon: LetterY, label: "Yaron Tickets" },
   { href: "/skills", icon: BookOpen, label: "Skills" },
   { href: "/architecture", icon: Box, label: "Architecture" },
   { href: "/product", icon: Package, label: "Product" },
@@ -29,6 +44,9 @@ export function Sidebar() {
         const isActive = pathname === item.href ||
           (item.href !== "/" && pathname.startsWith(item.href));
 
+        // Check if it's a custom component (LetterE, LetterY) or lucide icon
+        const isCustomIcon = Icon === LetterE || Icon === LetterY;
+
         return (
           <Link
             key={item.href}
@@ -40,7 +58,7 @@ export function Sidebar() {
             }`}
             title={item.label}
           >
-            <Icon className="w-5 h-5" />
+            {isCustomIcon ? <Icon /> : <Icon className="w-5 h-5" />}
           </Link>
         );
       })}
