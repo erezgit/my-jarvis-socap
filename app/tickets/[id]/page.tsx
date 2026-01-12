@@ -65,8 +65,8 @@ const ticketData: Record<string, {
     summary: "Set up Claude Code Skills to replace our /guides/ trigger system in CLAUDE.md Section 9. Skills are markdown files that Claude automatically applies based on your request - no manual 'load guide' needed.",
     implementationSteps: [
       { text: "Research complete - understand Skill structure", done: true },
-      { text: "Create .claude/skills/ folder in my-jarvis-app", done: false },
-      { text: "Create browser-control Skill (AppleScript navigation)", done: false },
+      { text: "Create .claude/skills/ folder in my-jarvis-app", done: true },
+      { text: "Create browser-control Skill (AppleScript navigation)", done: true },
       { text: "Create fly-io-operations Skill (from guide 05)", done: false },
       { text: "Create vibe-kanban-orchestration Skill (from guide 06)", done: false },
       { text: "Test Skills trigger automatically", done: false },

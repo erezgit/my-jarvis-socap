@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Rocket, Box, Package, Search, Users, Settings } from "lucide-react";
+import { LayoutDashboard, Rocket, Box, Package, Search, Users, Settings, TicketCheck } from "lucide-react";
 
 const navItems = [
-  { href: "/", icon: LayoutDashboard, label: "Tickets Dashboard" },
+  { href: "/", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/tickets", icon: TicketCheck, label: "Tickets" },
   { href: "/architecture", icon: Box, label: "Architecture" },
   { href: "/product", icon: Package, label: "Product" },
   { href: "/research", icon: Search, label: "Research" },
