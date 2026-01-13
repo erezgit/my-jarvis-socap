@@ -17,6 +17,12 @@ const LetterY = () => (
   </div>
 );
 
+const LetterL = () => (
+  <div className="w-5 h-5 rounded text-xs font-bold flex items-center justify-center bg-[#f778ba] text-white">
+    L
+  </div>
+);
+
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/roadmap", icon: Map, label: "Roadmap" },
@@ -27,6 +33,7 @@ const navItems = [
   { href: "/claudemd-v10", icon: FileCode, label: "CLAUDE.md v10" },
   { href: "/tickets/erez", icon: LetterE, label: "Erez Tickets" },
   { href: "/tickets/yaron", icon: LetterY, label: "Yaron Tickets" },
+  { href: "/dashboard/lilah", icon: LetterL, label: "Lilah Dashboard" },
   { href: "/skills", icon: BookOpen, label: "Skills" },
   { href: "/analytics", icon: BarChart3, label: "User Analytics" },
   { href: "/architecture", icon: Box, label: "Architecture" },
@@ -50,8 +57,8 @@ export function Sidebar() {
         const isActive = pathname === item.href ||
           (item.href !== "/" && pathname.startsWith(item.href));
 
-        // Check if it's a custom component (LetterE, LetterY) or lucide icon
-        const isCustomIcon = Icon === LetterE || Icon === LetterY;
+        // Check if it's a custom component (LetterE, LetterY, LetterL) or lucide icon
+        const isCustomIcon = Icon === LetterE || Icon === LetterY || Icon === LetterL;
 
         return (
           <Link
