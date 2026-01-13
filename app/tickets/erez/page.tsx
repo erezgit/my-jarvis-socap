@@ -1074,86 +1074,924 @@ my-jarvis-web/                          vk-backend/ (new repo)
     ),
     architecture: (
       <>
-        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Target Architecture</h4>
+        {/* === OVERVIEW SECTION === */}
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Target Architecture Overview</h4>
         <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
           <pre className="whitespace-pre">{`
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                         MY JARVIS + VK ARCHITECTURE                          │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                             │
 │  BROWSER            VERCEL (static)           FLY.IO (per-user)             │
-│  ═══════            ══════════════            ═════════════════             │
-│                                                                             │
 │  ┌─────────────┐   ┌─────────────────┐       ┌─────────────────┐           │
 │  │ VK React    │   │ Static build    │       │ VK Rust Backend │           │
-│  │ (forked)    │   │ from forked     │       │                 │           │
-│  │             │   │ VK React        │       │ • Executors     │           │
-│  │ ┌─────────┐ │   │                 │       │   - Claude      │           │
-│  │ │FileTree │ │   │ Served by       │       │   - Codex       │           │
-│  │ ├─────────┤ │   │ Vercel CDN      │       │   - Gemini      │           │
-│  │ │Preview  │ │   │                 │       │   - Cursor      │           │
-│  │ ├─────────┤ │   │ (FREE)          │       │                 │           │
-│  │ │Chat     │ │   │                 │       │ • WebSocket API │           │
-│  │ │(always) │ │   └─────────────────┘       │ • JSON Patch    │           │
-│  │ └─────────┘ │                             │                 │           │
-│  │             │          │                  │ • NO worktrees  │           │
-│  │ (runs in    │          │                  │ • Main branch   │           │
-│  │  browser)   │          │                  │   only          │           │
-│  └─────────────┘          │                  │                 │           │
-│        │                  │                  │ • Auto-stop 5m  │           │
-│        │ 1. Login         │                  └─────────────────┘           │
-│        ▼                  ▼                          ▲                     │
-│  ┌─────────────────────────────────┐                 │                     │
-│  │           SUPABASE              │                 │                     │
-│  │                                 │                 │                     │
-│  │  Auth    │  user_apps table     │                 │                     │
-│  │  ────    │  ────────────────    │   3. WebSocket  │                     │
-│  │  JWT     │  user_id → fly_url   │      + JWT      │                     │
-│  │          │                      │─────────────────┘                     │
-│  │  2. Get fly_url for user        │                                       │
-│  └─────────────────────────────────┘                                       │
-│                                                                             │
-│  FLOW: Login → Get URL → Direct WebSocket to Fly.io (no proxy needed)     │
-│                                                                             │
+│  │ (forked)    │──▶│ Vercel CDN      │       │ • Executors     │           │
+│  │ FileTree    │   │ (FREE)          │       │ • WebSocket API │           │
+│  │ Preview     │   └────────┬────────┘       │ • NO worktrees  │           │
+│  │ Chat        │            │                └────────▲────────┘           │
+│  └─────────────┘            │  1. Login              │                     │
+│        │                    ▼                        │ 3. WebSocket        │
+│        │           ┌─────────────────┐               │    + JWT            │
+│        └──────────▶│    SUPABASE     │───────────────┘                     │
+│                    │ Auth + user_apps │  2. Get fly_url                    │
+│                    └─────────────────┘                                     │
 └─────────────────────────────────────────────────────────────────────────────┘
 `}</pre>
         </div>
 
-        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">UI Layout: Active Agents Strip</h4>
-        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
-          <pre className="whitespace-pre">{`
-NORMAL STATE (no agents running)        WHEN JARVIS DISPATCHES AGENTS
-════════════════════════════════        ════════════════════════════════
-
-┌─────────────────────────────┐        ┌───────────────────────────────────────┐
-│                             │        │ ACTIVE AGENTS ────────────────────────│
-│ Tree │ Preview  │   Chat    │        │ ┌─────────┐ ┌─────────┐ ┌─────────┐  │
-│      │          │  (Jarvis) │        │ │🔄 Agent1│ │🔄 Agent2│ │✓ Agent3 │  │
-│      │          │           │        │ │Research │ │Fix bug  │ │Done     │  │
-│      │          │           │        │ └─────────┘ └─────────┘ └─────────┘  │
-│      │          │           │        ├───────────────────────────────────────┤
-└─────────────────────────────┘        │ Tree │ Preview  │   Chat    │        │
-                                       │      │          │  (Jarvis) │        │
-Chat always visible                    │      │          │           │        │
-                                       └───────────────────────────────────────┘
-
-                                       Strip appears only when agents active
-                                       Click agent card → see its output
+        {/* === PHASE 1: LOCAL VK SETUP === */}
+        <details className="mb-4 bg-[#161b22] rounded-lg border border-[#30363d]">
+          <summary className="cursor-pointer p-3 text-sm font-semibold text-[#58a6ff] hover:bg-[#1c2128]">
+            📦 PHASE 1: Local VK Setup — Detailed Architecture
+          </summary>
+          <div className="p-4 border-t border-[#30363d]">
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">VK Crate Structure</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+vibe-kanban/
+├── Cargo.toml              # Workspace manifest
+├── crates/
+│   ├── server/             # Main HTTP server + WebSocket
+│   │   ├── src/main.rs     # Entry point (line 28: tokio::main)
+│   │   ├── src/lib.rs      # DeploymentImpl type alias
+│   │   └── src/routes/     # API endpoints
+│   │       ├── mod.rs      # Route registration
+│   │       ├── sessions/   # Session management
+│   │       └── tasks.rs    # Task CRUD
+│   │
+│   ├── db/                 # SQLite + SQLx models
+│   │   └── src/models/     # workspace.rs, session.rs, etc.
+│   │
+│   ├── executors/          # Multi-agent executor pattern
+│   │   └── src/executors/  # claude.rs, codex.rs, cursor.rs
+│   │
+│   ├── services/           # Business logic
+│   │   └── src/services/
+│   │       ├── workspace_manager.rs   # Creates workspaces
+│   │       ├── worktree_manager.rs    # Git worktree ops
+│   │       └── container.rs           # ContainerService trait
+│   │
+│   ├── local-deployment/   # LocalDeployment impl
+│   │   └── src/
+│   │       ├── lib.rs      # LocalDeployment struct
+│   │       └── container.rs # LocalContainerService
+│   │
+│   └── utils/              # Shared utilities
+│
+└── frontend/               # React app (Vite)
+    └── src/
+        ├── App.tsx         # Routes & providers
+        ├── components/     # UI components
+        ├── contexts/       # React contexts
+        └── hooks/          # Custom hooks
 `}</pre>
-        </div>
+            </div>
 
-        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Worktree Removal</h4>
-        <div className="bg-[#1e1e1e] rounded-lg p-3 mb-4">
-          <p className="text-xs text-[#8b949e] mb-2">Files to modify in VK Rust backend:</p>
-          <ul className="text-xs text-[#6e7681] space-y-1 font-mono">
-            <li>• workspace_manager.rs → skip create_worktree()</li>
-            <li>• container.rs → skip ensure_container_exists()</li>
-            <li>• sessions/mod.rs → skip restore_worktrees_to_process()</li>
-            <li>• workspace.rs → add use_main_branch: bool</li>
-          </ul>
-        </div>
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Boot Sequence</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+main.rs:29  → tokio::main async
+main.rs:53  → DeploymentImpl::new().await
+            ↓
+local-deployment/lib.rs:69 → Deployment::new()
+  → load_config_from_file()       # Read ~/.vk/config.json
+  → DBService::new().await?       # Open SQLite
+  → LocalContainerService::new()  # Setup execution tracking
+  → EventService::new()           # SSE events
+            ↓
+main.rs:96  → routes::router(deployment)  # Build Axum router
+main.rs:136 → axum::serve(listener, app)  # Start server
+`}</pre>
+            </div>
 
-        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Cost Model</h4>
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Environment Variables</h5>
+            <div className="bg-[#1e1e1e] rounded-lg p-3 text-xs">
+              <table className="w-full text-[#8b949e]">
+                <thead><tr className="text-[#e6edf3] border-b border-[#30363d]">
+                  <th className="text-left pb-2">Variable</th>
+                  <th className="text-left pb-2">Default</th>
+                  <th className="text-left pb-2">Purpose</th>
+                </tr></thead>
+                <tbody className="font-mono">
+                  <tr><td className="py-1">BACKEND_PORT</td><td>0 (auto)</td><td>Server port</td></tr>
+                  <tr><td className="py-1">HOST</td><td>127.0.0.1</td><td>Bind address</td></tr>
+                  <tr><td className="py-1">RUST_LOG</td><td>info</td><td>Log level</td></tr>
+                  <tr><td className="py-1">ANTHROPIC_API_KEY</td><td>—</td><td>Claude API</td></tr>
+                  <tr><td className="py-1">OPENAI_API_KEY</td><td>—</td><td>Codex API</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2 mt-3">Native Rust Setup Commands</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#58a6ff]">
+              <pre>{`# Install Rust
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# Clone VK
+git clone https://github.com/vibe-kanban/vibe-kanban.git
+cd vibe-kanban
+
+# Install deps and run
+pnpm install
+pnpm run dev  # Starts both backend and frontend`}</pre>
+            </div>
+          </div>
+        </details>
+
+        {/* === PHASE 2: REMOVE WORKTREE LOGIC === */}
+        <details className="mb-4 bg-[#161b22] rounded-lg border border-[#30363d]">
+          <summary className="cursor-pointer p-3 text-sm font-semibold text-[#58a6ff] hover:bg-[#1c2128]">
+            🔧 PHASE 2: Remove Worktree Logic — Detailed Architecture
+          </summary>
+          <div className="p-4 border-t border-[#30363d]">
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Current Worktree Flow (TO BE BYPASSED)</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+User creates workspace → workspace_manager.rs:59
+                              ↓
+                      WorkspaceManager::create_workspace()
+                              ↓
+                      WorktreeManager::create_worktree()  ← SKIP THIS
+                              ↓
+                      Creates: /tmp/vibe-kanban/worktrees/{uuid}-{title}/{repo}
+                              ↓
+                      Agent executes in worktree (isolated branch)
+`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Files to Modify</h5>
+
+            <div className="mb-3">
+              <p className="text-xs text-[#f0883e] font-mono mb-1">crates/db/src/models/workspace.rs</p>
+              <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e]">
+                <pre>{`// ADD new field to Workspace struct
+pub struct Workspace {
+    pub id: Uuid,
+    pub task_id: Uuid,
+    pub branch: String,
+    pub container_ref: Option<String>,
+    pub agent_working_dir: Option<String>,
+    pub use_main_branch: bool,  // ← NEW FIELD
+    // ...
+}
+
+// ADD to CreateWorkspace
+pub struct CreateWorkspace {
+    pub branch: String,
+    pub use_main_branch: Option<bool>,  // ← NEW
+}`}</pre>
+              </div>
+            </div>
+
+            <div className="mb-3">
+              <p className="text-xs text-[#f0883e] font-mono mb-1">crates/services/src/services/workspace_manager.rs:59-137</p>
+              <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e]">
+                <pre>{`// MODIFY create_workspace() - add bypass logic
+pub async fn create_workspace(
+    workspace_dir: &Path,
+    repos: &[RepoWorkspaceInput],
+    branch_name: &str,
+    use_main_branch: bool,  // ← NEW PARAM
+) -> Result<WorktreeContainer, WorkspaceError> {
+
+    // NEW: If use_main_branch, skip worktree creation
+    if use_main_branch {
+        info!("Skipping worktree creation - using main branch directly");
+        let worktrees = repos.iter().map(|input| {
+            RepoWorktree {
+                repo_id: input.repo.id,
+                repo_name: input.repo.name.clone(),
+                source_repo_path: input.repo.path.clone(),
+                worktree_path: input.repo.path.clone(), // USE ORIGINAL PATH
+            }
+        }).collect();
+
+        return Ok(WorktreeContainer {
+            workspace_dir: repos[0].repo.path.clone(),
+            worktrees,
+        });
+    }
+
+    // ... existing worktree logic ...
+}`}</pre>
+              </div>
+            </div>
+
+            <div className="mb-3">
+              <p className="text-xs text-[#f0883e] font-mono mb-1">crates/local-deployment/src/container.rs:912-970</p>
+              <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e]">
+                <pre>{`// MODIFY create() in ContainerService impl
+async fn create(&self, workspace: &Workspace) -> Result<ContainerRef, ContainerError> {
+    let task = workspace.parent_task(&self.db.pool).await?...;
+
+    // NEW: Check use_main_branch flag
+    if workspace.use_main_branch {
+        // Return the original repo path as container_ref
+        let repositories = WorkspaceRepo::find_repos_for_workspace(...).await?;
+        let primary_repo = &repositories[0];
+        let container_ref = primary_repo.path.to_string_lossy().to_string();
+
+        Workspace::update_container_ref(&self.db.pool, workspace.id, &container_ref).await?;
+        return Ok(container_ref);
+    }
+
+    // ... existing worktree creation logic ...
+}`}</pre>
+              </div>
+            </div>
+
+            <div className="mb-3">
+              <p className="text-xs text-[#f0883e] font-mono mb-1">crates/server/src/routes/sessions/mod.rs:177-186</p>
+              <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e]">
+                <pre>{`// MODIFY follow_up() - skip restore_worktrees_to_process for main branch
+if let Some(proc_id) = payload.retry_process_id {
+    // ... validation ...
+
+    // NEW: Skip git reset for main branch workspaces
+    if !workspace.use_main_branch {
+        let perform_git_reset = payload.perform_git_reset.unwrap_or(true);
+        restore_worktrees_to_process(...).await?;
+    }
+
+    // ... rest of logic ...
+}`}</pre>
+              </div>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2 mt-3">Migration Script (SQLite)</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#58a6ff]">
+              <pre>{`-- Add column to workspaces table
+ALTER TABLE workspaces ADD COLUMN use_main_branch BOOLEAN DEFAULT false;
+
+-- For new installations, this goes in migrations/`}</pre>
+            </div>
+          </div>
+        </details>
+
+        {/* === PHASE 3: FORK REACT & CHANGE LAYOUT === */}
+        <details className="mb-4 bg-[#161b22] rounded-lg border border-[#30363d]">
+          <summary className="cursor-pointer p-3 text-sm font-semibold text-[#58a6ff] hover:bg-[#1c2128]">
+            🎨 PHASE 3: Fork React & Change Layout — Detailed Architecture
+          </summary>
+          <div className="p-4 border-t border-[#30363d]">
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">VK React Component Architecture</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+frontend/src/
+├── App.tsx                   # Main router - MODIFY for new routes
+│   └── Uses: BrowserRouter, Routes from react-router-dom
+│
+├── components/
+│   ├── layout/
+│   │   ├── NormalLayout.tsx  # Current 3-column layout - REPLACE
+│   │   └── NewDesignLayout.tsx  # New design - USE AS BASE
+│   │
+│   ├── ui-new/              # New design system - KEEP
+│   │   ├── Sidebar/
+│   │   ├── ChatPanel/
+│   │   └── FileExplorer/
+│   │
+│   └── tasks/               # Task/Agent components - REUSE
+│       └── TaskRunner.tsx   # Executes agents - KEEP
+│
+├── contexts/
+│   ├── WorkspaceContext.tsx # Workspace state - KEEP
+│   ├── ExecutionProcessesContext.tsx  # Agent tracking - KEEP
+│   └── SearchContext.tsx    # Global search - KEEP
+│
+├── hooks/
+│   ├── useAttempt.ts        # Workspace data - KEEP
+│   ├── useWorkspaceSessions.ts  # Session mgmt - KEEP
+│   └── useDiffStream.ts     # File changes - KEEP
+│
+└── stores/                  # Zustand stores
+    └── Various state stores - KEEP
+`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">New Layout Component</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+// NEW FILE: src/components/layout/MyJarvisLayout.tsx
+
+import { Allotment } from 'allotment';
+import { FileExplorer } from '../ui-new/FileExplorer';
+import { CodePreview } from '../ui-new/CodePreview';
+import { ChatPanel } from '../ui-new/ChatPanel';
+import { ActiveAgentsStrip } from '../agents/ActiveAgentsStrip';
+import { useExecutionProcesses } from '@/contexts/ExecutionProcessesContext';
+
+export function MyJarvisLayout() {
+  const { runningProcesses } = useExecutionProcesses();
+  const hasActiveAgents = runningProcesses.length > 0;
+
+  return (
+    <div className="flex flex-col h-screen">
+      {/* Active Agents Strip - only when agents running */}
+      {hasActiveAgents && (
+        <ActiveAgentsStrip processes={runningProcesses} />
+      )}
+
+      {/* Main 3-panel layout */}
+      <Allotment className="flex-1">
+        <Allotment.Pane preferredSize={250} minSize={200}>
+          <FileExplorer />
+        </Allotment.Pane>
+
+        <Allotment.Pane preferredSize="50%">
+          <CodePreview />
+        </Allotment.Pane>
+
+        <Allotment.Pane preferredSize={400} minSize={300}>
+          <ChatPanel alwaysVisible={true} />
+        </Allotment.Pane>
+      </Allotment>
+    </div>
+  );
+}
+`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Active Agents Strip Component</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+// NEW FILE: src/components/agents/ActiveAgentsStrip.tsx
+
+import { ExecutionProcess, ExecutionProcessStatus } from 'shared/types';
+
+interface Props {
+  processes: ExecutionProcess[];
+}
+
+export function ActiveAgentsStrip({ processes }: Props) {
+  return (
+    <div className="h-20 bg-[#161b22] border-b border-[#30363d] flex items-center px-4 gap-3 overflow-x-auto">
+      <span className="text-xs text-[#8b949e] font-medium whitespace-nowrap">
+        ACTIVE AGENTS
+      </span>
+
+      {processes.map(proc => (
+        <AgentCard key={proc.id} process={proc} />
+      ))}
+    </div>
+  );
+}
+
+function AgentCard({ process }: { process: ExecutionProcess }) {
+  const isRunning = process.status === ExecutionProcessStatus.RUNNING;
+
+  return (
+    <div className="flex-shrink-0 w-32 h-14 bg-[#0d1117] rounded-lg p-2
+                    border border-[#30363d] hover:border-[#58a6ff] cursor-pointer">
+      <div className="flex items-center gap-2">
+        {isRunning ? (
+          <span className="animate-spin">🔄</span>
+        ) : (
+          <span>✓</span>
+        )}
+        <span className="text-xs text-[#e6edf3] truncate">
+          {process.summary || 'Agent'}
+        </span>
+      </div>
+    </div>
+  );
+}
+`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Key Dependencies (from VK)</h5>
+            <div className="bg-[#1e1e1e] rounded-lg p-3 text-xs">
+              <table className="w-full text-[#8b949e]">
+                <thead><tr className="text-[#e6edf3] border-b border-[#30363d]">
+                  <th className="text-left pb-2">Package</th>
+                  <th className="text-left pb-2">Purpose</th>
+                </tr></thead>
+                <tbody className="font-mono">
+                  <tr><td className="py-1">allotment</td><td>Resizable panels</td></tr>
+                  <tr><td className="py-1">@tanstack/react-query</td><td>Data fetching</td></tr>
+                  <tr><td className="py-1">zustand</td><td>State management</td></tr>
+                  <tr><td className="py-1">react-router-dom</td><td>Routing</td></tr>
+                  <tr><td className="py-1">rfc6902</td><td>JSON Patch (WebSocket)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        {/* === PHASE 4: ADD SUPABASE AUTH === */}
+        <details className="mb-4 bg-[#161b22] rounded-lg border border-[#30363d]">
+          <summary className="cursor-pointer p-3 text-sm font-semibold text-[#58a6ff] hover:bg-[#1c2128]">
+            🔐 PHASE 4: Add Supabase Auth — Detailed Architecture
+          </summary>
+          <div className="p-4 border-t border-[#30363d]">
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Auth Flow Diagram</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│  React Client   │     │    Supabase     │     │   VK Backend    │
+└────────┬────────┘     └────────┬────────┘     └────────┬────────┘
+         │                       │                       │
+         │ 1. Login (email/pw)   │                       │
+         │──────────────────────▶│                       │
+         │                       │                       │
+         │ 2. JWT + user_id      │                       │
+         │◀──────────────────────│                       │
+         │                       │                       │
+         │ 3. Query user_apps    │                       │
+         │──────────────────────▶│                       │
+         │                       │                       │
+         │ 4. Return fly_app_url │                       │
+         │◀──────────────────────│                       │
+         │                       │                       │
+         │ 5. WebSocket + JWT in header                  │
+         │──────────────────────────────────────────────▶│
+         │                       │                       │
+         │                       │     6. Verify JWT     │
+         │                       │◀──────────────────────│
+         │                       │                       │
+         │                       │     7. OK / 401       │
+         │                       │──────────────────────▶│
+         │                       │                       │
+         │ 8. Connection established                     │
+         │◀──────────────────────────────────────────────│
+`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Supabase Table Schema</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#58a6ff] mb-3">
+              <pre>{`-- user_apps table
+CREATE TABLE user_apps (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID REFERENCES auth.users(id) NOT NULL UNIQUE,
+  fly_app_name TEXT NOT NULL,        -- e.g., "my-jarvis-vk-erez"
+  fly_app_url TEXT NOT NULL,         -- e.g., "https://my-jarvis-vk-erez.fly.dev"
+  created_at TIMESTAMPTZ DEFAULT now(),
+  updated_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Enable RLS
+ALTER TABLE user_apps ENABLE ROW LEVEL SECURITY;
+
+-- Policy: users can only read their own row
+CREATE POLICY "Users can read own app" ON user_apps
+  FOR SELECT USING (auth.uid() = user_id);`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">React Auth Hook</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre>{`// NEW FILE: src/hooks/useSupabaseAuth.ts
+
+import { createClient } from '@supabase/supabase-js';
+import { useState, useEffect } from 'react';
+
+const supabase = createClient(
+  process.env.VITE_SUPABASE_URL!,
+  process.env.VITE_SUPABASE_ANON_KEY!
+);
+
+interface UserApp {
+  fly_app_url: string;
+}
+
+export function useSupabaseAuth() {
+  const [user, setUser] = useState(null);
+  const [flyAppUrl, setFlyAppUrl] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        setUser(session?.user ?? null);
+
+        if (session?.user) {
+          // Fetch user's Fly.io app URL
+          const { data } = await supabase
+            .from('user_apps')
+            .select('fly_app_url')
+            .eq('user_id', session.user.id)
+            .single();
+
+          setFlyAppUrl(data?.fly_app_url ?? null);
+        }
+        setLoading(false);
+      }
+    );
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const getAccessToken = async () => {
+    const { data } = await supabase.auth.getSession();
+    return data.session?.access_token;
+  };
+
+  return { user, flyAppUrl, loading, getAccessToken, supabase };
+}`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Rust JWT Verification Middleware</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre>{`// NEW FILE: crates/server/src/middleware/supabase_auth.rs
+
+use axum::{
+    extract::Request,
+    http::StatusCode,
+    middleware::Next,
+    response::Response,
+};
+use jsonwebtoken::{decode, DecodingKey, Validation, Algorithm};
+
+#[derive(Debug, Deserialize)]
+struct Claims {
+    sub: String,  // user_id
+    exp: usize,
+}
+
+pub async fn verify_supabase_jwt(
+    request: Request,
+    next: Next,
+) -> Result<Response, StatusCode> {
+    let auth_header = request
+        .headers()
+        .get("Authorization")
+        .and_then(|h| h.to_str().ok())
+        .ok_or(StatusCode::UNAUTHORIZED)?;
+
+    let token = auth_header
+        .strip_prefix("Bearer ")
+        .ok_or(StatusCode::UNAUTHORIZED)?;
+
+    let jwt_secret = std::env::var("SUPABASE_JWT_SECRET")
+        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+
+    let key = DecodingKey::from_secret(jwt_secret.as_bytes());
+    let validation = Validation::new(Algorithm::HS256);
+
+    decode::<Claims>(token, &key, &validation)
+        .map_err(|_| StatusCode::UNAUTHORIZED)?;
+
+    Ok(next.run(request).await)
+}`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Environment Variables</h5>
+            <div className="bg-[#1e1e1e] rounded-lg p-3 text-xs">
+              <table className="w-full text-[#8b949e]">
+                <thead><tr className="text-[#e6edf3] border-b border-[#30363d]">
+                  <th className="text-left pb-2">Variable</th>
+                  <th className="text-left pb-2">Where</th>
+                </tr></thead>
+                <tbody className="font-mono">
+                  <tr><td className="py-1">VITE_SUPABASE_URL</td><td>React (Vercel)</td></tr>
+                  <tr><td className="py-1">VITE_SUPABASE_ANON_KEY</td><td>React (Vercel)</td></tr>
+                  <tr><td className="py-1">SUPABASE_JWT_SECRET</td><td>Rust (Fly.io)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        {/* === PHASE 5: DEPLOY STATIC REACT TO VERCEL === */}
+        <details className="mb-4 bg-[#161b22] rounded-lg border border-[#30363d]">
+          <summary className="cursor-pointer p-3 text-sm font-semibold text-[#58a6ff] hover:bg-[#1c2128]">
+            🚀 PHASE 5: Deploy Static React to Vercel — Detailed Architecture
+          </summary>
+          <div className="p-4 border-t border-[#30363d]">
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Build & Deploy Flow</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+┌─────────────────────────────────────────────────────────────────────┐
+│                        VERCEL DEPLOYMENT                             │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  GitHub Push  ───▶  Vercel Build  ───▶  CDN Distribution            │
+│                                                                     │
+│  Build Process:                                                     │
+│  ┌───────────────────────────────────────────────────────────────┐ │
+│  │ 1. pnpm install                                                │ │
+│  │ 2. pnpm run generate-types  (if using shared types)            │ │
+│  │ 3. cd frontend && pnpm run build                               │ │
+│  │ 4. Output: frontend/dist/                                      │ │
+│  └───────────────────────────────────────────────────────────────┘ │
+│                                                                     │
+│  Output Structure:                                                  │
+│  dist/                                                              │
+│  ├── index.html                                                     │
+│  ├── assets/                                                        │
+│  │   ├── index-[hash].js                                           │
+│  │   └── index-[hash].css                                          │
+│  └── favicon.ico                                                    │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">vercel.json Configuration</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#58a6ff] mb-3">
+              <pre>{`{
+  "buildCommand": "cd frontend && pnpm run build",
+  "outputDirectory": "frontend/dist",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Vercel Environment Variables</h5>
+            <div className="bg-[#1e1e1e] rounded-lg p-3 text-xs mb-3">
+              <table className="w-full text-[#8b949e]">
+                <thead><tr className="text-[#e6edf3] border-b border-[#30363d]">
+                  <th className="text-left pb-2">Variable</th>
+                  <th className="text-left pb-2">Value</th>
+                </tr></thead>
+                <tbody className="font-mono">
+                  <tr><td className="py-1">VITE_SUPABASE_URL</td><td>https://xxx.supabase.co</td></tr>
+                  <tr><td className="py-1">VITE_SUPABASE_ANON_KEY</td><td>eyJ...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">CLI Commands</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#58a6ff]">
+              <pre>{`# Install Vercel CLI
+npm i -g vercel
+
+# Login
+vercel login
+
+# Deploy (from repo root)
+vercel --prod
+
+# Set environment variables
+vercel env add VITE_SUPABASE_URL
+vercel env add VITE_SUPABASE_ANON_KEY`}</pre>
+            </div>
+          </div>
+        </details>
+
+        {/* === PHASE 6: DEPLOY VK BACKEND TO FLY.IO === */}
+        <details className="mb-4 bg-[#161b22] rounded-lg border border-[#30363d]">
+          <summary className="cursor-pointer p-3 text-sm font-semibold text-[#58a6ff] hover:bg-[#1c2128]">
+            ☁️ PHASE 6: Deploy VK Backend to Fly.io — Detailed Architecture
+          </summary>
+          <div className="p-4 border-t border-[#30363d]">
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Fly.io Architecture</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+┌─────────────────────────────────────────────────────────────────────┐
+│                         FLY.IO DEPLOYMENT                            │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  ┌───────────────────────────────────────────────────────────────┐ │
+│  │                    Fly.io Machine                              │ │
+│  │  ┌─────────────────────────────────────────────────────────┐  │ │
+│  │  │                  VK Rust Server                          │  │ │
+│  │  │  • Axum HTTP + WebSocket                                 │  │ │
+│  │  │  • Executor processes (Claude, Codex, etc.)              │  │ │
+│  │  │  • SQLite DB at /data/vk.db                              │  │ │
+│  │  └─────────────────────────────────────────────────────────┘  │ │
+│  │                           │                                    │ │
+│  │                           ▼                                    │ │
+│  │  ┌─────────────────────────────────────────────────────────┐  │ │
+│  │  │           Persistent Volume (/data)                      │  │ │
+│  │  │  • SQLite database                                       │  │ │
+│  │  │  • Git repos (cloned once)                               │  │ │
+│  │  │  • Config files                                          │  │ │
+│  │  └─────────────────────────────────────────────────────────┘  │ │
+│  └───────────────────────────────────────────────────────────────┘ │
+│                                                                     │
+│  Auto-stop: Machine stops after 5 min idle (saves $$$)              │
+│  Auto-start: Wakes on first HTTP request                            │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">fly.toml Configuration</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#58a6ff] mb-3">
+              <pre>{`# fly.toml
+app = "my-jarvis-vk-erez"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "3000"
+  RUST_LOG = "info"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"    # Stop after idle
+  auto_start_machines = true     # Wake on request
+  min_machines_running = 0       # Allow full stop
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+[mounts]
+  source = "vk_data"
+  destination = "/data"`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Modified Dockerfile for Fly.io</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3">
+              <pre>{`# Dockerfile - modifications for Fly.io
+
+# ... (build stage same as existing) ...
+
+# Runtime stage
+FROM alpine:latest AS runtime
+
+RUN apk add --no-cache ca-certificates tini libgcc git
+
+# Create data directory for persistent volume
+RUN mkdir -p /data && chown -R appuser:appgroup /data
+
+# Set data paths
+ENV VK_DATA_DIR=/data
+ENV VK_DB_PATH=/data/vk.db
+ENV VK_REPOS_DIR=/data/repos
+
+WORKDIR /data
+CMD ["server"]`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">CORS Configuration</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3">
+              <pre>{`// crates/server/src/routes/mod.rs - CORS setup
+
+use tower_http::cors::{CorsLayer, Any};
+
+fn cors_layer() -> CorsLayer {
+    CorsLayer::new()
+        .allow_origin([
+            "https://my-jarvis.vercel.app".parse().unwrap(),
+            "http://localhost:3000".parse().unwrap(),  // Dev
+        ])
+        .allow_methods(Any)
+        .allow_headers(Any)
+        .allow_credentials(true)
+}`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Fly.io CLI Commands</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#58a6ff]">
+              <pre>{`# Install Fly CLI
+curl -L https://fly.io/install.sh | sh
+
+# Login
+fly auth login
+
+# Create app
+fly apps create my-jarvis-vk-erez
+
+# Create persistent volume
+fly volumes create vk_data --size 1 --region iad
+
+# Set secrets
+fly secrets set ANTHROPIC_API_KEY=sk-ant-...
+fly secrets set SUPABASE_JWT_SECRET=...
+
+# Deploy
+fly deploy
+
+# Check status
+fly status
+fly logs`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Fly.io Secrets</h5>
+            <div className="bg-[#1e1e1e] rounded-lg p-3 text-xs">
+              <table className="w-full text-[#8b949e]">
+                <thead><tr className="text-[#e6edf3] border-b border-[#30363d]">
+                  <th className="text-left pb-2">Secret</th>
+                  <th className="text-left pb-2">Purpose</th>
+                </tr></thead>
+                <tbody className="font-mono">
+                  <tr><td className="py-1">ANTHROPIC_API_KEY</td><td>Claude executor</td></tr>
+                  <tr><td className="py-1">OPENAI_API_KEY</td><td>Codex executor</td></tr>
+                  <tr><td className="py-1">SUPABASE_JWT_SECRET</td><td>Auth verification</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        {/* === PHASE 7: END-TO-END TESTING === */}
+        <details className="mb-4 bg-[#161b22] rounded-lg border border-[#30363d]">
+          <summary className="cursor-pointer p-3 text-sm font-semibold text-[#58a6ff] hover:bg-[#1c2128]">
+            🧪 PHASE 7: End-to-End Testing — Detailed Architecture
+          </summary>
+          <div className="p-4 border-t border-[#30363d]">
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">E2E Test Flow</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-3 overflow-x-auto">
+              <pre className="whitespace-pre">{`
+┌─────────────────────────────────────────────────────────────────────┐
+│                       END-TO-END TEST FLOW                           │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  TEST 1: Authentication Flow                                        │
+│  ───────────────────────────────────────────────────────────────   │
+│  1. Open https://my-jarvis.vercel.app                               │
+│  2. Login with Supabase credentials                                 │
+│  3. Verify JWT stored in localStorage                               │
+│  4. Verify fly_app_url fetched from user_apps                       │
+│  5. Verify WebSocket connection established                         │
+│                                                                     │
+│  TEST 2: Agent Execution (Claude)                                   │
+│  ───────────────────────────────────────────────────────────────   │
+│  1. Create new workspace (use_main_branch: true)                    │
+│  2. Send message: "Create a hello.txt file with 'Hello World'"      │
+│  3. Verify agent appears in Active Agents strip                     │
+│  4. Verify streaming output in agent card                           │
+│  5. Verify file appears in FileTree                                 │
+│  6. Verify file content in Preview panel                            │
+│                                                                     │
+│  TEST 3: Auto-Stop/Wake                                             │
+│  ───────────────────────────────────────────────────────────────   │
+│  1. Complete agent task, wait 5+ minutes                            │
+│  2. Verify Fly machine stops (fly status shows 'stopped')          │
+│  3. Send new message                                                │
+│  4. Verify machine wakes (may take 2-5 seconds)                     │
+│  5. Verify response received                                        │
+│                                                                     │
+│  TEST 4: Multiple Executors                                         │
+│  ───────────────────────────────────────────────────────────────   │
+│  1. Run task with Claude executor                                   │
+│  2. Switch to Codex executor in settings                            │
+│  3. Run same task                                                   │
+│  4. Verify both complete successfully                               │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+`}</pre>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2">Test Checklist</h5>
+            <div className="bg-[#1e1e1e] rounded-lg p-3 text-xs">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <p className="text-[#3fb950] font-medium mb-2">Frontend Tests</p>
+                  <ul className="text-[#8b949e] space-y-1">
+                    <li>○ Login page renders</li>
+                    <li>○ Auth redirect works</li>
+                    <li>○ Layout renders 3 panels</li>
+                    <li>○ Chat always visible</li>
+                    <li>○ Active Agents strip shows/hides</li>
+                    <li>○ File tree updates in real-time</li>
+                    <li>○ Preview shows file content</li>
+                  </ul>
+                </div>
+                <div>
+                  <p className="text-[#3fb950] font-medium mb-2">Backend Tests</p>
+                  <ul className="text-[#8b949e] space-y-1">
+                    <li>○ Health endpoint responds</li>
+                    <li>○ JWT validation works</li>
+                    <li>○ WebSocket connects</li>
+                    <li>○ Agent spawns correctly</li>
+                    <li>○ Main branch mode works</li>
+                    <li>○ File changes persist</li>
+                    <li>○ Auto-stop triggers</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <h5 className="text-xs font-medium text-[#e6edf3] mb-2 mt-3">Debug Commands</h5>
+            <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#58a6ff]">
+              <pre>{`# View Fly.io logs
+fly logs -a my-jarvis-vk-erez
+
+# SSH into running machine
+fly ssh console -a my-jarvis-vk-erez
+
+# Check machine status
+fly status -a my-jarvis-vk-erez
+
+# View Vercel deployment logs
+vercel logs my-jarvis.vercel.app
+
+# Test WebSocket connection
+websocat wss://my-jarvis-vk-erez.fly.dev/ws`}</pre>
+            </div>
+          </div>
+        </details>
+
+        {/* === COST MODEL === */}
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3 mt-4">Cost Model</h4>
         <div className="grid grid-cols-3 gap-2">
           <div className="bg-[#1e1e1e] rounded-lg p-2 text-center">
             <p className="text-xs text-[#3fb950] font-medium">Vercel</p>
