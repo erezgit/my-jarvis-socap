@@ -397,6 +397,858 @@ const allTickets: Ticket[] = [
       </div>
     ),
   },
+  {
+    id: 197,
+    title: "Architecture: My Jarvis + Vibe Kanban Migration",
+    status: "todo",
+    steps: [
+      { text: "Document current architecture (simplified)", done: true },
+      { text: "Document proposed VK-based architecture", done: true },
+      { text: "Deploy VK locally, explore features", done: false },
+      { text: "Test VK Docker on Fly.io", done: false },
+      { text: "Prototype auth gateway wrapping VK", done: false },
+      { text: "Evaluate voice injection approach", done: false },
+      { text: "Decision: Option A, B, or C", done: false },
+    ],
+    requirements: (
+      <>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Goal</h3>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Replace My Jarvis Agent (Claude-only) with Vibe Kanban (multi-agent) to gain support for Claude, Codex, Gemini, Cursor, and parallel execution.
+        </p>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Why Vibe Kanban?</h3>
+        <ul className="list-disc list-inside text-sm text-[#8b949e] space-y-1 mb-4">
+          <li>Multi-agent: Claude, Codex, Gemini, Cursor, OpenCode</li>
+          <li>Parallel execution with git worktree isolation</li>
+          <li>Built-in task management</li>
+          <li>Apache 2.0 license (commercial use OK)</li>
+          <li>Active development by Bloop AI</li>
+        </ul>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">What We Keep</h3>
+        <ul className="list-disc list-inside text-sm text-[#8b949e] space-y-1">
+          <li>Supabase auth + user management</li>
+          <li>Multi-tenant routing</li>
+          <li>Voice generation (add on top)</li>
+          <li>Fly.io deployment pattern</li>
+        </ul>
+      </>
+    ),
+    architecture: (
+      <>
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Current Architecture</h4>
+        <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-4 whitespace-pre">{`┌─────────────────┐     ┌─────────────────┐
+│ Next.js Web     │────▶│ My Jarvis Agent │
+│ (Vercel)        │     │ (Fly.io)        │
+│ • React UI      │◀────│ • Claude ONLY   │
+│ • Multi-tenant  │     │ • Single-tenant │
+└─────────────────┘     └─────────────────┘`}</div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Proposed Architecture</h4>
+        <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-4 whitespace-pre">{`┌─────────────────┐     ┌─────────────────┐
+│ Auth Gateway    │────▶│ VIBE KANBAN     │
+│ (thin layer)    │     │ (Fly.io)        │
+│ • Supabase auth │◀────│ • ALL agents    │
+│ • Voice inject  │     │ • Parallel exec │
+│ • User routing  │     │ • Task mgmt     │
+└─────────────────┘     └─────────────────┘`}</div>
+
+        <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Migration Options</h4>
+        <div className="space-y-2">
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#3fb950] font-medium">Option A: Full Replacement (Recommended)</p>
+            <p className="text-xs text-[#8b949e]">Use VK frontend + backend. Add thin auth layer.</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#f59e0b] font-medium">Option B: Backend Only</p>
+            <p className="text-xs text-[#8b949e]">Keep My Jarvis UI, replace agent with VK backend.</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#58a6ff] font-medium">Option C: Hybrid</p>
+            <p className="text-xs text-[#8b949e]">My Jarvis for auth/routing, VK for everything else.</p>
+          </div>
+        </div>
+      </>
+    ),
+    testing: (
+      <>
+        <div className="space-y-2 text-sm">
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">VK runs locally with all agents</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">VK Docker deploys on Fly.io</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Auth gateway routes to VK</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Voice injection works</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Multi-tenant isolation</span></div>
+        </div>
+      </>
+    ),
+    log: (
+      <div className="border-l-2 border-[#333] pl-4 space-y-4">
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 13, 2026 - 23:35</div>
+          <div className="text-sm text-[#58a6ff] font-medium">Ticket Created</div>
+          <p className="text-sm text-[#8b949e]">Documented current vs proposed architecture. VK is Apache 2.0 - commercial use allowed.</p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 13, 2026 - 23:30</div>
+          <div className="text-sm text-[#3fb950] font-medium">License Verified</div>
+          <p className="text-sm text-[#8b949e]">Vibe Kanban is Apache 2.0 licensed. Can fork, modify, deploy commercially.</p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 13, 2026 - 23:50</div>
+          <div className="text-sm text-[#a78bfa] font-medium">Option D Identified</div>
+          <p className="text-sm text-[#8b949e]">Same pattern as current: VK React in Next.js, VK Rust on Fly.io per-user. See ticket 198 for deep dive.</p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 13, 2026 - 23:00</div>
+          <div className="text-sm text-[#a78bfa] font-medium">Architecture Research</div>
+          <p className="text-sm text-[#8b949e]">Analyzed VK: Rust backend + React frontend, multi-agent Executor trait, SQLite state, git worktrees.</p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 198,
+    title: "Option D: VK Migration - Detailed Architecture",
+    status: "in-progress",
+    steps: [
+      { text: "Document current My Jarvis architecture in detail", done: true },
+      { text: "Map VK components to our pattern", done: true },
+      { text: "Design the integration architecture", done: true },
+      { text: "Identify API endpoints to proxy", done: false },
+      { text: "Plan React component migration", done: false },
+      { text: "Prototype the integration", done: false },
+    ],
+    requirements: (
+      <>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Option D: Same Pattern, Better Backend</h3>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Take VK&apos;s React components, put them inside our Next.js app on Vercel.
+          Deploy VK&apos;s Rust backend per-user on Fly.io. Same architecture pattern we already use.
+        </p>
+
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Why This Pattern Works</h3>
+        <ul className="list-disc list-inside text-sm text-[#8b949e] space-y-1 mb-4">
+          <li><strong>Proven:</strong> Already working with My Jarvis today</li>
+          <li><strong>Multi-tenant:</strong> One Next.js app serves all users</li>
+          <li><strong>Cost-efficient:</strong> Fly.io backends auto-stop after 5 min</li>
+          <li><strong>Scalable:</strong> Add users without changing frontend deployment</li>
+        </ul>
+
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">What Changes</h3>
+        <div className="bg-[#1e1e1e] rounded-lg p-3 mb-4">
+          <div className="grid grid-cols-2 gap-4 text-xs">
+            <div>
+              <p className="text-[#f59e0b] font-medium mb-1">REPLACE</p>
+              <p className="text-[#8b949e]">My Jarvis React → VK React</p>
+              <p className="text-[#8b949e]">My Jarvis Agent → VK Rust</p>
+            </div>
+            <div>
+              <p className="text-[#3fb950] font-medium mb-1">KEEP</p>
+              <p className="text-[#8b949e]">Next.js wrapper</p>
+              <p className="text-[#8b949e]">Supabase auth</p>
+              <p className="text-[#8b949e]">API route proxying</p>
+              <p className="text-[#8b949e]">Fly.io per-user pattern</p>
+            </div>
+          </div>
+        </div>
+      </>
+    ),
+    architecture: (
+      <>
+        {/* SECTION 1: CURRENT ARCHITECTURE */}
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4 border-b border-[#333] pb-2">1. Current My Jarvis Architecture</h3>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">High-Level Overview</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          CURRENT MY JARVIS ARCHITECTURE                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  BROWSER                VERCEL (server)              FLY.IO (per-user)      │
+│  ═══════                ═══════════════              ═════════════════      │
+│                                                                             │
+│  ┌─────────────┐       ┌─────────────────┐         ┌─────────────────┐     │
+│  │ React       │       │  Next.js        │         │ my-jarvis-erez  │     │
+│  │ Frontend    │       │  Backend        │   JWT   │ (Fly container) │     │
+│  │             │       │                 │ ──────▶ │                 │     │
+│  │ • ChatPage  │ ────▶ │  API Routes     │         │ Express/Hono    │     │
+│  │ • FileTree  │       │  /api/desktop/  │ ◀────── │                 │     │
+│  │ • Preview   │ ◀──── │                 │ NDJSON  │ ┌─────────────┐ │     │
+│  │             │       │  ┌───────────┐  │         │ │ Claude SDK  │ │     │
+│  │ (runs in    │       │  │ Static    │  │         │ │ (ONLY)      │ │     │
+│  │  browser)   │       │  │ Proxy     │──┼─────────│ └─────────────┘ │     │
+│  │             │       │  │ • JWT gen │  │         │                 │     │
+│  └─────────────┘       │  │ • Route   │  │         │ ┌─────────────┐ │     │
+│        │               │  │ • Stream  │  │         │ │ Voice Gen   │ │     │
+│        │               │  └───────────┘  │         │ └─────────────┘ │     │
+│        │               └─────────────────┘         └─────────────────┘     │
+│        │                       │                            │              │
+│        │                       │                   ┌─────────────────┐     │
+│        │                       │                   │ Persistent Vol  │     │
+│        │                       │                   │ • /workspace    │     │
+│        │                       │                   │ • git repos     │     │
+│        │                       │                   └─────────────────┘     │
+│        │                       │                                           │
+│        │                       ▼                                           │
+│        │               ┌─────────────────┐         ┌─────────────────┐     │
+│        │               │    Supabase     │         │ my-jarvis-yaron │     │
+│        └──────────────▶│ • auth.users    │         │ (another user)  │     │
+│          (auth only)   │ • user_instance │─────────│ ...             │     │
+│                        │ • token_usage   │ lookup  └─────────────────┘     │
+│                        └─────────────────┘                                 │
+│                                                                             │
+│  ═══════════════════════════════════════════════════════════════════════   │
+│  KEY POINT: React NEVER talks to Fly.io directly.                          │
+│  All requests go through Next.js API Routes which proxy to Fly.io.         │
+│  ═══════════════════════════════════════════════════════════════════════   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+`}</pre>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Request Flow (Current)</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+┌──────────────────────────────────────────────────────────────────────────┐
+│                         CURRENT REQUEST FLOW                              │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  USER types message                                                      │
+│       │                                                                  │
+│       ▼                                                                  │
+│  ┌─────────────┐    ┌──────────────┐    ┌─────────────┐    ┌─────────┐ │
+│  │ React       │───▶│ Next.js API  │───▶│ Static      │───▶│ Fly.io  │ │
+│  │ ChatPage    │    │ /api/desktop │    │ Proxy       │    │ Agent   │ │
+│  │             │    │ /[userId]/   │    │             │    │         │ │
+│  │ sendMessage │    │ chat         │    │ getUserApp()│    │ Claude  │ │
+│  │ ()          │    │              │    │ addJWT()    │    │ SDK     │ │
+│  └─────────────┘    └──────────────┘    └─────────────┘    └─────────┘ │
+│       ▲                                                         │       │
+│       │                                                         │       │
+│       │              NDJSON Stream Response                     │       │
+│       └─────────────────────────────────────────────────────────┘       │
+│                                                                          │
+│  Key Files:                                                              │
+│  • /app/api/desktop/[userId]/chat/route.ts  → API endpoint              │
+│  • /lib/desktop/static-proxy.ts             → Proxy logic               │
+│  • /lib/machines/static-apps-service.ts     → User→App lookup           │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+`}</pre>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Component Structure (Current)</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+my-jarvis-web/                          my-jarvis-agent/
+├── app/                                ├── lib/claude-webui-server/
+│   ├── page.tsx (main)                 │   ├── app.ts (Hono server)
+│   ├── api/                            │   ├── handlers/
+│   │   └── desktop/[userId]/           │   │   ├── chat.ts ◀── Claude SDK
+│   │       ├── chat/route.ts           │   │   └── files.ts
+│   │       └── projects/               │   ├── middleware/
+│   └── admin/                          │   │   └── auth.ts (JWT verify)
+├── components/                         │   └── cli/
+│   └── desktop/                        │       └── node.ts
+│       ├── ChatPage.tsx                │
+│       ├── FileTree.tsx                └── Dockerfile
+│       └── FilePreview.tsx
+├── lib/
+│   ├── desktop/static-proxy.ts
+│   └── machines/static-apps-service.ts
+└── contexts/
+    └── ChatStateContext.tsx
+`}</pre>
+        </div>
+
+        {/* SECTION 2: VIBE KANBAN ARCHITECTURE */}
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4 border-b border-[#333] pb-2 mt-8">2. Vibe Kanban Architecture</h3>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">VK Component Structure</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+vibe-kanban/
+├── frontend/                           ◀── React app (port to Next.js)
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── TaskBoard/              ◀── Kanban board UI
+│   │   │   ├── AgentRunner/            ◀── Agent execution UI
+│   │   │   ├── CodeReview/             ◀── Diff viewer
+│   │   │   └── Settings/               ◀── Agent selection
+│   │   ├── hooks/
+│   │   │   └── useWebSocket.ts         ◀── Real-time updates
+│   │   └── api/
+│   │       └── client.ts               ◀── API calls to Rust backend
+│   └── package.json
+│
+├── crates/                             ◀── Rust backend (deploy to Fly.io)
+│   ├── server/                         ◀── HTTP API (Axum)
+│   │   └── src/
+│   │       ├── main.rs
+│   │       ├── routes/
+│   │       │   ├── tasks.rs
+│   │       │   ├── agents.rs           ◀── Start/stop agents
+│   │       │   └── projects.rs
+│   │       └── handlers/
+│   ├── executors/                      ◀── Agent abstraction
+│   │   └── src/
+│   │       ├── lib.rs
+│   │       ├── claude.rs               ◀── Claude Code executor
+│   │       ├── codex.rs                ◀── Codex executor
+│   │       ├── gemini.rs               ◀── Gemini executor
+│   │       └── cursor.rs               ◀── Cursor executor
+│   ├── db/                             ◀── SQLite with SQLx
+│   └── services/                       ◀── Business logic
+│
+└── Dockerfile                          ◀── Builds Rust binary + serves React
+`}</pre>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">VK&apos;s Executor Pattern (Key Innovation)</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+┌──────────────────────────────────────────────────────────────────────────┐
+│                      VIBE KANBAN EXECUTOR PATTERN                         │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  Frontend sends:  { "agent": "claude", "task": "Fix bug in auth.ts" }   │
+│       │                                                                  │
+│       ▼                                                                  │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │                     Rust Backend (Axum)                          │    │
+│  │                                                                  │    │
+│  │   request ──▶ ┌─────────────────────────────────────────┐       │    │
+│  │               │         Executor Trait                   │       │    │
+│  │               │                                          │       │    │
+│  │               │   match agent {                          │       │    │
+│  │               │     "claude" => ClaudeExecutor::run()    │       │    │
+│  │               │     "codex"  => CodexExecutor::run()     │       │    │
+│  │               │     "gemini" => GeminiExecutor::run()    │       │    │
+│  │               │     "cursor" => CursorExecutor::run()    │       │    │
+│  │               │   }                                      │       │    │
+│  │               │                                          │       │    │
+│  │               └─────────────────────────────────────────┘       │    │
+│  │                              │                                   │    │
+│  │                              ▼                                   │    │
+│  │               ┌─────────────────────────────────────────┐       │    │
+│  │               │         Git Worktree                     │       │    │
+│  │               │   (Isolated branch per task)             │       │    │
+│  │               │   • Task 1 → /worktrees/task-1           │       │    │
+│  │               │   • Task 2 → /worktrees/task-2           │       │    │
+│  │               │   (Parallel execution, no conflicts)     │       │    │
+│  │               └─────────────────────────────────────────┘       │    │
+│  │                                                                  │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+`}</pre>
+        </div>
+
+        {/* SECTION 3: OPTION D ARCHITECTURE */}
+        <h3 className="text-lg font-semibold text-[#3fb950] mb-4 border-b border-[#333] pb-2 mt-8">3. Option D: The Integration Architecture</h3>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Full System Diagram</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    OPTION D: MY JARVIS + VIBE KANBAN                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  BROWSER            VERCEL (server)                FLY.IO (per-user)        │
+│  ═══════            ═══════════════                ═════════════════        │
+│                                                                             │
+│  ┌─────────────┐   ┌─────────────────────────┐    ┌─────────────────────┐  │
+│  │ VK React    │   │    my-jarvis-web        │    │  vk-erez            │  │
+│  │ Components  │   │    (Next.js 15)         │    │  (VK Rust backend)  │  │
+│  │ (in Next.js)│   │                         │    │                     │  │
+│  │             │   │  ┌───────────────────┐  │    │  ┌───────────────┐  │  │
+│  │ • TaskBoard │   │  │   API Routes      │  │    │  │ Axum Server   │  │  │
+│  │ • AgentRun  │──▶│  │   /api/vk/        │  │    │  │ (Rust)        │  │  │
+│  │ • CodeReview│   │  │   • tasks         │  │    │  │               │  │  │
+│  │ • Settings  │   │  │   • agents        │  │    │  │ ┌───────────┐ │  │  │
+│  │             │   │  │   • projects      │  │    │  │ │ Executors │ │  │  │
+│  │ (runs in    │   │  │   • stream        │  │    │  │ │ • Claude  │ │  │  │
+│  │  browser)   │◀──│  │                   │  │    │  │ │ • Codex   │ │  │  │
+│  └─────────────┘   │  └─────────┬─────────┘  │    │  │ │ • Gemini  │ │  │  │
+│                    │            │            │    │  │ │ • Cursor  │ │  │  │
+│                    │            ▼            │    │  │ └───────────┘ │  │  │
+│                    │  ┌───────────────────┐  │    │  │               │  │  │
+│                    │  │   VK Proxy Layer  │  │    │  │ ┌───────────┐ │  │  │
+│                    │  │   • JWT generation│  │JWT │  │ │ SQLite DB │ │  │  │
+│                    │  │   • User routing  │──┼────┼─▶│ │ (volume)  │ │  │  │
+│                    │  │   • Voice inject  │◀─┼────┼──│ └───────────┘ │  │  │
+│                    │  └───────────────────┘  │NDJSON │               │  │  │
+│                    │            │            │    │  │ ┌───────────┐ │  │  │
+│                    │            ▼            │    │  │ │Git Worktrs│ │  │  │
+│                    │  ┌───────────────────┐  │    │  │ │(parallel) │ │  │  │
+│                    │  │  Voice Generation │  │    │  │ └───────────┘ │  │  │
+│                    │  │  (stays in Next)  │  │    │  └───────────────┘  │  │
+│                    │  └───────────────────┘  │    │                     │  │
+│                    └─────────────────────────┘    │  Persistent Volume  │  │
+│                              │                    │  • /repos           │  │
+│                              ▼                    │  • /db.sqlite       │  │
+│                    ┌─────────────────────────┐    │  • /worktrees       │  │
+│                    │       Supabase          │    └─────────────────────┘  │
+│                    │  • user_instances table │                             │
+│                    │  • auth.users           │    ┌─────────────────────┐  │
+│                    └─────────────────────────┘    │  vk-yaron (user 2)  │  │
+│                              ▲                    │  (same pattern)     │  │
+│                              │                    └─────────────────────┘  │
+│                    Maps user_id → vk_app_url                               │
+│                                                                             │
+│  ═══════════════════════════════════════════════════════════════════════   │
+│  KEY: React (browser) → Next.js API Routes → VK Proxy → Fly.io backend    │
+│  React NEVER talks to Fly.io directly. All traffic goes through Next.js.  │
+│  ═══════════════════════════════════════════════════════════════════════   │
+│                                                                             │
+│  BENEFITS:                                                                  │
+│  ✓ Multi-agent support (Claude, Codex, Gemini, Cursor)                     │
+│  ✓ Parallel execution with git worktrees                                   │
+│  ✓ Same cost model (auto-stop after 5 min)                                 │
+│  ✓ Same multi-tenant pattern                                               │
+│  ✓ Voice generation preserved                                              │
+│  ✓ Supabase auth preserved                                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+`}</pre>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Request Flow (Option D)</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+┌──────────────────────────────────────────────────────────────────────────┐
+│                      OPTION D REQUEST FLOW                                │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  USER selects agent (e.g., "Gemini") and creates task                   │
+│       │                                                                  │
+│       ▼                                                                  │
+│  ┌─────────────┐    ┌──────────────┐    ┌─────────────┐    ┌─────────┐ │
+│  │ VK React    │───▶│ Next.js API  │───▶│ VK Proxy    │───▶│ Fly.io  │ │
+│  │ TaskBoard   │    │ /api/vk/     │    │ Layer       │    │ VK Rust │ │
+│  │ (in Next.js)│    │ tasks        │    │             │    │ Backend │ │
+│  │             │    │              │    │ getUserVK() │    │         │ │
+│  │ createTask()│    │              │    │ addJWT()    │    │ Executor│ │
+│  └─────────────┘    └──────────────┘    └─────────────┘    │ Pattern │ │
+│       ▲                                                     └─────────┘ │
+│       │                                                         │       │
+│       │              NDJSON Stream + Voice                      │       │
+│       │◀────────────────────────────────────────────────────────┘       │
+│       │                    │                                            │
+│       │                    ▼                                            │
+│       │         ┌─────────────────────┐                                 │
+│       │         │ Voice Injection     │                                 │
+│       │         │ (in Next.js proxy)  │                                 │
+│       │         │ • Intercept text    │                                 │
+│       └─────────│ • Generate audio    │                                 │
+│                 │ • Attach audioUrl   │                                 │
+│                 └─────────────────────┘                                 │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+`}</pre>
+        </div>
+
+        {/* SECTION 4: MAPPING */}
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4 border-b border-[#333] pb-2 mt-8">4. Component Mapping</h3>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">What Maps to What</h4>
+        <div className="bg-[#1e1e1e] rounded-lg p-4 mb-4">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="text-[#60a5fa]">
+                <th className="text-left p-2 border-b border-[#333]">Current (My Jarvis)</th>
+                <th className="text-left p-2 border-b border-[#333]">→</th>
+                <th className="text-left p-2 border-b border-[#333]">Option D (VK)</th>
+              </tr>
+            </thead>
+            <tbody className="text-[#8b949e]">
+              <tr><td className="p-2 border-b border-[#333]">ChatPage.tsx</td><td className="p-2 border-b border-[#333]">→</td><td className="p-2 border-b border-[#333]">TaskBoard + AgentRunner</td></tr>
+              <tr><td className="p-2 border-b border-[#333]">FileTree.tsx</td><td className="p-2 border-b border-[#333]">→</td><td className="p-2 border-b border-[#333]">VK&apos;s FileExplorer</td></tr>
+              <tr><td className="p-2 border-b border-[#333]">FilePreview.tsx</td><td className="p-2 border-b border-[#333]">→</td><td className="p-2 border-b border-[#333]">CodeReview (better!)</td></tr>
+              <tr><td className="p-2 border-b border-[#333]">/api/desktop/chat</td><td className="p-2 border-b border-[#333]">→</td><td className="p-2 border-b border-[#333]">/api/vk/agents/run</td></tr>
+              <tr><td className="p-2 border-b border-[#333]">static-proxy.ts</td><td className="p-2 border-b border-[#333]">→</td><td className="p-2 border-b border-[#333]">vk-proxy.ts (same pattern)</td></tr>
+              <tr><td className="p-2 border-b border-[#333]">Claude SDK only</td><td className="p-2 border-b border-[#333]">→</td><td className="p-2 border-b border-[#333]">Executor trait (all agents)</td></tr>
+              <tr><td className="p-2 border-b border-[#333]">Express/Hono (Node)</td><td className="p-2 border-b border-[#333]">→</td><td className="p-2 border-b border-[#333]">Axum (Rust)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">New File Structure</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+my-jarvis-web/                          vk-backend/ (new repo)
+├── app/                                ├── crates/
+│   ├── page.tsx                        │   ├── server/     ◀── Axum HTTP
+│   ├── api/                            │   ├── executors/  ◀── Agent abstraction
+│   │   └── vk/           ◀── NEW       │   ├── db/         ◀── SQLite
+│   │       ├── tasks/                  │   └── services/
+│   │       ├── agents/                 │
+│   │       ├── projects/               ├── Dockerfile      ◀── Rust only, no React
+│   │       └── stream/                 │
+│   └── admin/                          └── fly.toml
+├── components/
+│   └── vk/               ◀── VK React ported
+│       ├── TaskBoard.tsx
+│       ├── AgentRunner.tsx
+│       ├── CodeReview.tsx
+│       └── Settings.tsx
+├── lib/
+│   ├── vk/
+│   │   ├── vk-proxy.ts   ◀── Same pattern as static-proxy
+│   │   └── vk-service.ts ◀── Same pattern as static-apps-service
+│   └── voice/            ◀── Keep voice generation
+└── contexts/
+    └── VKStateContext.tsx
+`}</pre>
+        </div>
+
+        {/* SECTION 5: MIGRATION STEPS */}
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4 border-b border-[#333] pb-2 mt-8">5. Migration Steps</h3>
+
+        <div className="space-y-3">
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#3fb950] font-medium">Step 1: Fork VK Rust Backend</p>
+            <p className="text-xs text-[#8b949e]">Create vk-backend repo with just the Rust crates. Remove React frontend from Docker build.</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#3fb950] font-medium">Step 2: Deploy VK Rust to Fly.io</p>
+            <p className="text-xs text-[#8b949e]">Same pattern as my-jarvis-agent. Per-user apps, persistent volumes, auto-stop.</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#3fb950] font-medium">Step 3: Port VK React to Next.js</p>
+            <p className="text-xs text-[#8b949e]">Copy VK frontend/src/components into my-jarvis-web/components/vk/</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#3fb950] font-medium">Step 4: Create VK Proxy Layer</p>
+            <p className="text-xs text-[#8b949e]">Copy static-proxy.ts pattern. Add JWT, route to user&apos;s VK instance.</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#3fb950] font-medium">Step 5: Add Voice Injection</p>
+            <p className="text-xs text-[#8b949e]">Intercept responses in proxy, generate voice, attach audioUrl.</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#3fb950] font-medium">Step 6: Update Provisioning</p>
+            <p className="text-xs text-[#8b949e]">Admin page creates vk-{'{username}'} apps instead of my-jarvis-{'{username}'}</p>
+          </div>
+        </div>
+      </>
+    ),
+    testing: (
+      <>
+        <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Validation Checklist</h4>
+        <div className="space-y-2 text-sm">
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">VK Rust builds and runs standalone</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">VK Rust deploys to Fly.io</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">VK React components render in Next.js</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">API proxy routes correctly to VK backend</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Claude executor works through proxy</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Gemini executor works through proxy</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Codex executor works through proxy</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Voice injection works</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Auto-stop after 5 min works</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Wake on demand works</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Multi-user isolation works</span></div>
+        </div>
+      </>
+    ),
+    log: (
+      <div className="border-l-2 border-[#333] pl-4 space-y-4">
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 13, 2026 - 23:55</div>
+          <div className="text-sm text-[#58a6ff] font-medium">Detailed Architecture Created</div>
+          <p className="text-sm text-[#8b949e]">Full diagrams showing current state, VK structure, and Option D integration.</p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 199,
+    title: "VK Migration: Multi-Agent Architecture MVP",
+    status: "todo",
+    steps: [
+      { text: "PHASE 1: Local VK Setup", done: false },
+      { text: "Clone Vibe Kanban repo locally", done: false },
+      { text: "Run VK locally (Docker or native Rust)", done: false },
+      { text: "Understand VK file structure and components", done: false },
+      { text: "Test creating a project and running an agent", done: false },
+
+      { text: "PHASE 2: Remove Worktree Logic", done: false },
+      { text: "Add use_main_branch: bool to Workspace model", done: false },
+      { text: "Skip worktree creation in workspace_manager.rs", done: false },
+      { text: "Skip worktree restore in sessions/mod.rs", done: false },
+      { text: "Test agent execution on main branch directly", done: false },
+
+      { text: "PHASE 3: Fork React & Change Layout", done: false },
+      { text: "Create my-jarvis-vk-frontend repo (fork VK React)", done: false },
+      { text: "Create new layout: FileTree | Preview | Chat (always visible)", done: false },
+      { text: "Reframe Kanban as 'Active Agents' strip (horizontal, collapsible)", done: false },
+      { text: "Active Agents strip only appears when agents are running", done: false },
+      { text: "Strip shows next to chat panel when active", done: false },
+      { text: "Click agent card → expand to see output", done: false },
+      { text: "Keep AgentRunner, FileExplorer, CodeReview components", done: false },
+      { text: "Test new layout connects to local VK backend", done: false },
+
+      { text: "PHASE 4: Add Supabase Auth", done: false },
+      { text: "Add @supabase/supabase-js to React app", done: false },
+      { text: "Create user_apps table in Supabase", done: false },
+      { text: "Create login page with Supabase Auth", done: false },
+      { text: "Fetch user's fly_app_url after login", done: false },
+      { text: "Add JWT verification to VK Rust backend", done: false },
+
+      { text: "PHASE 5: Deploy Static React to Vercel", done: false },
+      { text: "Build React app (npm run build)", done: false },
+      { text: "Deploy to Vercel as static site", done: false },
+      { text: "Configure environment variables (Supabase URL/key)", done: false },
+      { text: "Test login flow on deployed site", done: false },
+
+      { text: "PHASE 6: Deploy VK Backend to Fly.io", done: false },
+      { text: "Create fly.toml for VK Rust backend", done: false },
+      { text: "Create Fly.io app: my-jarvis-vk-erez", done: false },
+      { text: "Configure persistent volume for repos/db", done: false },
+      { text: "Deploy VK Rust to Fly.io", done: false },
+      { text: "Add fly_app_url to Supabase user_apps", done: false },
+      { text: "Configure CORS for Vercel domain", done: false },
+
+      { text: "PHASE 7: End-to-End Testing", done: false },
+      { text: "Test login → get backend URL → WebSocket connect", done: false },
+      { text: "Test agent execution (Claude) through full stack", done: false },
+      { text: "Test file tree and preview sync", done: false },
+      { text: "Test auto-stop after 5 min inactivity", done: false },
+      { text: "Test auto-wake on reconnect", done: false },
+    ],
+    requirements: (
+      <>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Goal</h3>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Replace My Jarvis architecture with Vibe Kanban&apos;s multi-agent system. Enable Claude, Codex, Gemini, and Cursor support while keeping our chat-first UI.
+        </p>
+
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Why VK?</h3>
+        <ul className="list-disc list-inside text-sm text-[#8b949e] space-y-1 mb-4">
+          <li><span className="text-[#3fb950]">Multi-agent executor pattern</span> - Switch between Claude, Codex, Gemini, Cursor</li>
+          <li><span className="text-[#3fb950]">Battle-tested streaming</span> - WebSocket + JSON Patch</li>
+          <li><span className="text-[#3fb950]">Rust backend</span> - Fast, reliable, modern</li>
+          <li><span className="text-[#3fb950]">Apache 2.0 license</span> - Commercial use allowed</li>
+        </ul>
+
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Key Decisions</h3>
+        <div className="bg-[#1a3b5c] border-l-4 border-[#58a6ff] p-3 rounded-r-lg mb-4">
+          <p className="text-sm text-[#58a6ff] font-medium mb-2">Orchestrator Model (Not Team Model)</p>
+          <p className="text-sm text-[#8b949e]">
+            Jarvis is the brain, helpers are hands. No git worktrees needed - Jarvis coordinates to avoid conflicts. All agents work on main branch.
+          </p>
+        </div>
+
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">What We Keep vs Change</h3>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#3fb950] font-medium mb-2">KEEP FROM VK</p>
+            <ul className="text-xs text-[#8b949e] space-y-1">
+              <li>• Executor pattern (multi-agent)</li>
+              <li>• WebSocket streaming</li>
+              <li>• Rust backend</li>
+              <li>• React components</li>
+              <li>• Task/Kanban data model</li>
+            </ul>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-3">
+            <p className="text-xs text-[#f85149] font-medium mb-2">CHANGE FROM VK</p>
+            <ul className="text-xs text-[#8b949e] space-y-1">
+              <li>• Kanban → Active Agents strip</li>
+              <li>• Git worktrees → main branch</li>
+              <li>• Task-first → Chat-first</li>
+              <li>• Branch isolation → shared repo</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3 mt-4">UI Concept: Active Agents Strip</h3>
+        <div className="bg-[#1a3b5c] border-l-4 border-[#58a6ff] p-3 rounded-r-lg">
+          <p className="text-sm text-[#8b949e]">
+            When Jarvis dispatches helper agents, they appear in a collapsible strip next to the chat.
+            The strip only shows when agents are active. Click an agent card to see its live output.
+            VK&apos;s &quot;tasks&quot; become &quot;agents&quot; - same data model, different UI metaphor.
+          </p>
+        </div>
+      </>
+    ),
+    architecture: (
+      <>
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Target Architecture</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         MY JARVIS + VK ARCHITECTURE                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  BROWSER            VERCEL (static)           FLY.IO (per-user)             │
+│  ═══════            ══════════════            ═════════════════             │
+│                                                                             │
+│  ┌─────────────┐   ┌─────────────────┐       ┌─────────────────┐           │
+│  │ VK React    │   │ Static build    │       │ VK Rust Backend │           │
+│  │ (forked)    │   │ from forked     │       │                 │           │
+│  │             │   │ VK React        │       │ • Executors     │           │
+│  │ ┌─────────┐ │   │                 │       │   - Claude      │           │
+│  │ │FileTree │ │   │ Served by       │       │   - Codex       │           │
+│  │ ├─────────┤ │   │ Vercel CDN      │       │   - Gemini      │           │
+│  │ │Preview  │ │   │                 │       │   - Cursor      │           │
+│  │ ├─────────┤ │   │ (FREE)          │       │                 │           │
+│  │ │Chat     │ │   │                 │       │ • WebSocket API │           │
+│  │ │(always) │ │   └─────────────────┘       │ • JSON Patch    │           │
+│  │ └─────────┘ │                             │                 │           │
+│  │             │          │                  │ • NO worktrees  │           │
+│  │ (runs in    │          │                  │ • Main branch   │           │
+│  │  browser)   │          │                  │   only          │           │
+│  └─────────────┘          │                  │                 │           │
+│        │                  │                  │ • Auto-stop 5m  │           │
+│        │ 1. Login         │                  └─────────────────┘           │
+│        ▼                  ▼                          ▲                     │
+│  ┌─────────────────────────────────┐                 │                     │
+│  │           SUPABASE              │                 │                     │
+│  │                                 │                 │                     │
+│  │  Auth    │  user_apps table     │                 │                     │
+│  │  ────    │  ────────────────    │   3. WebSocket  │                     │
+│  │  JWT     │  user_id → fly_url   │      + JWT      │                     │
+│  │          │                      │─────────────────┘                     │
+│  │  2. Get fly_url for user        │                                       │
+│  └─────────────────────────────────┘                                       │
+│                                                                             │
+│  FLOW: Login → Get URL → Direct WebSocket to Fly.io (no proxy needed)     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+`}</pre>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">UI Layout: Active Agents Strip</h4>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs text-[#8b949e] mb-4 overflow-x-auto">
+          <pre className="whitespace-pre">{`
+NORMAL STATE (no agents running)        WHEN JARVIS DISPATCHES AGENTS
+════════════════════════════════        ════════════════════════════════
+
+┌─────────────────────────────┐        ┌───────────────────────────────────────┐
+│                             │        │ ACTIVE AGENTS ────────────────────────│
+│ Tree │ Preview  │   Chat    │        │ ┌─────────┐ ┌─────────┐ ┌─────────┐  │
+│      │          │  (Jarvis) │        │ │🔄 Agent1│ │🔄 Agent2│ │✓ Agent3 │  │
+│      │          │           │        │ │Research │ │Fix bug  │ │Done     │  │
+│      │          │           │        │ └─────────┘ └─────────┘ └─────────┘  │
+│      │          │           │        ├───────────────────────────────────────┤
+└─────────────────────────────┘        │ Tree │ Preview  │   Chat    │        │
+                                       │      │          │  (Jarvis) │        │
+Chat always visible                    │      │          │           │        │
+                                       └───────────────────────────────────────┘
+
+                                       Strip appears only when agents active
+                                       Click agent card → see its output
+`}</pre>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Worktree Removal</h4>
+        <div className="bg-[#1e1e1e] rounded-lg p-3 mb-4">
+          <p className="text-xs text-[#8b949e] mb-2">Files to modify in VK Rust backend:</p>
+          <ul className="text-xs text-[#6e7681] space-y-1 font-mono">
+            <li>• workspace_manager.rs → skip create_worktree()</li>
+            <li>• container.rs → skip ensure_container_exists()</li>
+            <li>• sessions/mod.rs → skip restore_worktrees_to_process()</li>
+            <li>• workspace.rs → add use_main_branch: bool</li>
+          </ul>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Cost Model</h4>
+        <div className="grid grid-cols-3 gap-2">
+          <div className="bg-[#1e1e1e] rounded-lg p-2 text-center">
+            <p className="text-xs text-[#3fb950] font-medium">Vercel</p>
+            <p className="text-lg text-[#e6edf3]">$0</p>
+            <p className="text-xs text-[#6e7681]">Static hosting</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-2 text-center">
+            <p className="text-xs text-[#3fb950] font-medium">Supabase</p>
+            <p className="text-lg text-[#e6edf3]">$0</p>
+            <p className="text-xs text-[#6e7681]">Free tier</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-2 text-center">
+            <p className="text-xs text-[#3fb950] font-medium">Fly.io</p>
+            <p className="text-lg text-[#e6edf3]">~$2</p>
+            <p className="text-xs text-[#6e7681]">/user/month</p>
+          </div>
+        </div>
+      </>
+    ),
+    testing: (
+      <>
+        <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Phase Testing Checklist</h4>
+
+        <div className="mb-4">
+          <p className="text-xs text-[#60a5fa] font-medium mb-2">Phase 1-2: Local VK</p>
+          <div className="space-y-1 text-sm">
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">VK runs locally</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Agent executes on main branch (no worktree)</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">File changes persist correctly</span></div>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <p className="text-xs text-[#60a5fa] font-medium mb-2">Phase 3-4: React + Auth</p>
+          <div className="space-y-1 text-sm">
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">New layout renders correctly</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Chat panel always visible</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Supabase login works</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">JWT passed to backend</span></div>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <p className="text-xs text-[#60a5fa] font-medium mb-2">Phase 5-6: Deployment</p>
+          <div className="space-y-1 text-sm">
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">React loads from Vercel</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">WebSocket connects to Fly.io</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">CORS configured correctly</span></div>
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs text-[#60a5fa] font-medium mb-2">Phase 7: E2E</p>
+          <div className="space-y-1 text-sm">
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Full flow: Login → Chat → Agent runs → Files update</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Auto-stop after 5 min works</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Auto-wake on reconnect works</span></div>
+            <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Multiple executors work (Claude, Codex)</span></div>
+          </div>
+        </div>
+      </>
+    ),
+    log: (
+      <div className="border-l-2 border-[#333] pl-4 space-y-4">
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 14, 2026 - 00:45</div>
+          <div className="text-sm text-[#3fb950] font-medium">UI Evolution: Active Agents Strip</div>
+          <p className="text-sm text-[#8b949e]">
+            Refined UI concept: Keep Kanban but reframe as &quot;Active Agents&quot; strip. Strip only appears when Jarvis dispatches helpers. Click agent card to see output. VK&apos;s tasks = agents, same backend.
+          </p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 14, 2026 - 00:35</div>
+          <div className="text-sm text-[#58a6ff] font-medium">Ticket Created</div>
+          <p className="text-sm text-[#8b949e]">
+            Comprehensive MVP roadmap after deep architecture discussion. Decision: Fork VK, remove worktrees, chat-first UI, static React on Vercel, VK Rust on Fly.io.
+          </p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 14, 2026 - 00:00</div>
+          <div className="text-sm text-[#f59e0b] font-medium">Architecture Analysis</div>
+          <p className="text-sm text-[#8b949e]">
+            Analyzed VK&apos;s worktree system. Moderate difficulty (15-25 hrs) to remove. Key insight: Orchestrator model doesn&apos;t need git isolation - Jarvis coordinates to avoid conflicts.
+          </p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 13, 2026 - 23:30</div>
+          <div className="text-sm text-[#3fb950] font-medium">VK Deep Dive Complete</div>
+          <p className="text-sm text-[#8b949e]">
+            Confirmed: VK uses WebSockets + JSON Patch (not HTTP streaming). Executor pattern supports Claude, Codex, Gemini, Cursor. Apache 2.0 license - commercial OK.
+          </p>
+        </div>
+      </div>
+    ),
+  },
 ];
 
 const archivedTickets: Ticket[] = [
@@ -540,16 +1392,26 @@ export default function TicketsDashboard() {
               <section className="bg-[#1e1e1e] rounded-lg p-4">
                 <h2 className="text-xl font-semibold text-[#60a5fa] mb-3">Implementation Steps</h2>
                 <div className="space-y-3">
-                  {selectedTicket.steps.map((step, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <span className={`text-lg ${step.done ? "text-[#3fb950]" : "text-[#6e7681]"}`}>
-                        {step.done ? "✓" : "○"}
-                      </span>
-                      <span className={`text-sm ${step.done ? "text-[#8b949e]" : "text-[#e6edf3]"}`}>
-                        {step.text}
-                      </span>
-                    </div>
-                  ))}
+                  {selectedTicket.steps.map((step, i) => {
+                    const isPhaseHeader = step.text.startsWith("PHASE ");
+                    if (isPhaseHeader) {
+                      return (
+                        <h3 key={i} className="text-base font-semibold text-[#60a5fa] mt-4 mb-1 pt-2 border-t border-[#333] first:border-t-0 first:mt-0 first:pt-0">
+                          {step.text}
+                        </h3>
+                      );
+                    }
+                    return (
+                      <div key={i} className="flex items-center gap-3">
+                        <span className={`text-lg ${step.done ? "text-[#3fb950]" : "text-[#6e7681]"}`}>
+                          {step.done ? "✓" : "○"}
+                        </span>
+                        <span className={`text-sm ${step.done ? "text-[#8b949e]" : "text-[#e6edf3]"}`}>
+                          {step.text}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
 
