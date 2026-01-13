@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileText, BookOpen, Lightbulb, Map, Compass } from "lucide-react";
+import { FileText, BookOpen, Lightbulb, Map, Compass, GitBranch } from "lucide-react";
 
 interface ProductDocument {
   id: string;
@@ -40,6 +40,12 @@ const productDocuments: ProductDocument[] = [
     title: "Project Overview",
     icon: <FileText className="w-4 h-4" />,
     preview: "My Jarvis Desktop - a revolutionary knowledge amplification tool"
+  },
+  {
+    id: "use-case-diagrams",
+    title: "Use Case Diagrams",
+    icon: <GitBranch className="w-4 h-4" />,
+    preview: "Visual breakdown of real problems we solve based on user data"
   }
 ];
 
@@ -1400,6 +1406,182 @@ Result: Professional documentation that updates as work progresses`}</pre>
   );
 }
 
+// Use Case Diagrams - embedded from /use-cases/diagrams
+function UseCaseDiagramsContent() {
+  const useCases = [
+    {
+      id: "research",
+      title: "Deep Research & Synthesis",
+      color: "#a78bfa",
+      problem: "Information is scattered across dozens of sources. Manual synthesis takes hours.",
+      solution: "Jarvis researches, synthesizes, and produces structured output documents.",
+      users: ["iddo", "liron"],
+      metrics: "22+ tickets, 7 docs per research topic",
+      examples: ["Crypto market analysis", "Geopolitical research", "Book content → social media"],
+    },
+    {
+      id: "business-ops",
+      title: "Business Operations Hub",
+      color: "#f43f5e",
+      problem: "Running a business requires juggling dozens of documents, templates, and processes.",
+      solution: "Jarvis becomes the central brain for all business operations and documentation.",
+      users: ["daniel-stern"],
+      metrics: "79 docs, 15MB workspace",
+      examples: ["Brand bible", "Pricing strategy", "Customer service templates"],
+    },
+    {
+      id: "content",
+      title: "Content Creation Pipeline",
+      color: "#ec4899",
+      problem: "Creating consistent, on-brand content across platforms is time-consuming.",
+      solution: "Jarvis analyzes source material, maintains voice consistency, generates multi-format content.",
+      users: ["liron"],
+      metrics: "3 books chunked, 156 docs",
+      examples: ["Book → Instagram carousels", "Voice analysis guides", "AI image prompts"],
+    },
+    {
+      id: "technical",
+      title: "Technical Documentation",
+      color: "#10b981",
+      problem: "Industrial/technical knowledge is complex and poorly documented.",
+      solution: "Jarvis learns domain specifics and creates comprehensive technical docs.",
+      users: ["elad"],
+      metrics: "20 docs, 20MB workspace",
+      examples: ["PLC programming", "Dairy separator systems", "Simulation test plans"],
+    },
+    {
+      id: "learning",
+      title: "Knowledge Extraction & Learning",
+      color: "#f59e0b",
+      problem: "Learning from experts requires watching hours of content and taking notes.",
+      solution: "Jarvis extracts key insights from transcripts and creates personalized methodology.",
+      users: ["omer"],
+      metrics: "4 tickets, video → methodology",
+      examples: ["Sales transcripts", "Tonality from YouTube", "Custom methodology"],
+    },
+    {
+      id: "organizational",
+      title: "Organizational Planning",
+      color: "#06b6d4",
+      problem: "HR and org planning requires structured thinking and consistent documentation.",
+      solution: "Jarvis creates structured plans and actionable organizational documents.",
+      users: ["tamar"],
+      metrics: "5 tickets, high-value outputs",
+      examples: ["Annual work plans", "Job descriptions", "Meeting systems"],
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold text-[#60a5fa]">Use Case Diagrams</h1>
+      <p className="text-sm text-[#6e7681]">Visual breakdown of real problems we solve, based on actual user data</p>
+
+      {/* Core Problem */}
+      <section className="bg-[#0d0d0d] border border-[#333] rounded-lg p-4">
+        <h2 className="text-lg font-semibold text-[#f85149] mb-3">The Core Problem We Solve</h2>
+        <div className="grid grid-cols-3 gap-4">
+          <div className="text-center">
+            <div className="text-2xl mb-2">🧠</div>
+            <h3 className="text-xs font-medium text-[#e6edf3]">Knowledge Work is Hard</h3>
+            <p className="text-[10px] text-[#6e7681]">Research, synthesis, documentation require sustained mental effort</p>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl mb-2">⏰</div>
+            <h3 className="text-xs font-medium text-[#e6edf3]">Time is Scarce</h3>
+            <p className="text-[10px] text-[#6e7681]">Professionals lack time to create, document, and organize</p>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl mb-2">🔄</div>
+            <h3 className="text-xs font-medium text-[#e6edf3]">Repetition is Wasteful</h3>
+            <p className="text-[10px] text-[#6e7681]">Same patterns: research → synthesize → document → apply</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Solution Model */}
+      <section className="bg-[#0d0d0d] border border-[#3fb950] rounded-lg p-4">
+        <h2 className="text-lg font-semibold text-[#3fb950] mb-3">Our Solution Model</h2>
+        <div className="flex items-center justify-center gap-2 py-4">
+          {[
+            { icon: "👤", label: "User Intent" },
+            { icon: "🤖", label: "Jarvis Brain" },
+            { icon: "⚡", label: "Execution" },
+            { icon: "📄", label: "Output" },
+          ].map((item, i) => (
+            <div key={item.label} className="flex items-center gap-2">
+              <div className="text-center px-3">
+                <div className="w-10 h-10 rounded-full bg-[#1a1a1a] flex items-center justify-center text-lg mb-1 mx-auto">{item.icon}</div>
+                <span className="text-[10px] text-[#e6edf3]">{item.label}</span>
+              </div>
+              {i < 3 && <span className="text-[#333]">→</span>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Use Cases */}
+      <section>
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-3">Real Use Cases from Real Users</h2>
+        <div className="grid grid-cols-2 gap-4">
+          {useCases.map((uc) => (
+            <div key={uc.id} className="bg-[#1a1a1a] rounded-lg overflow-hidden">
+              <div className="p-3 border-l-4" style={{ borderColor: uc.color, backgroundColor: `${uc.color}10` }}>
+                <div className="flex items-start justify-between">
+                  <h3 className="text-sm font-semibold" style={{ color: uc.color }}>{uc.title}</h3>
+                  <div className="flex gap-1">
+                    {uc.users.map((u) => (
+                      <span key={u} className="px-1.5 py-0.5 rounded text-[10px] bg-[#252525] text-[#8b949e]">{u}</span>
+                    ))}
+                  </div>
+                </div>
+                <p className="text-[10px] text-[#6e7681] mt-1">{uc.metrics}</p>
+              </div>
+              <div className="p-3 border-b border-[#252525]">
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <div className="text-[9px] uppercase tracking-wider text-[#f85149] mb-1">Problem</div>
+                    <p className="text-[10px] text-[#8b949e]">{uc.problem}</p>
+                  </div>
+                  <div>
+                    <div className="text-[9px] uppercase tracking-wider text-[#3fb950] mb-1">Solution</div>
+                    <p className="text-[10px] text-[#8b949e]">{uc.solution}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="p-3">
+                <div className="flex flex-wrap gap-1">
+                  {uc.examples.map((ex) => (
+                    <span key={ex} className="px-1.5 py-0.5 rounded text-[9px] bg-[#252525] text-[#8b949e]">{ex}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pattern */}
+      <section className="bg-[#0d0d0d] border border-[#58a6ff] rounded-lg p-4">
+        <h2 className="text-lg font-semibold text-[#58a6ff] mb-3">The Pattern</h2>
+        <div className="grid grid-cols-4 gap-2">
+          {[
+            { icon: "📥", title: "Input", desc: "Topic, question, source material" },
+            { icon: "🔍", title: "Research", desc: "Web, docs, knowledge base" },
+            { icon: "🧩", title: "Synthesize", desc: "Combine, analyze, structure" },
+            { icon: "📤", title: "Output", desc: "Docs, plans, content, code" },
+          ].map((item) => (
+            <div key={item.title} className="bg-[#1a1a1a] rounded-lg p-2 text-center">
+              <div className="text-lg mb-1">{item.icon}</div>
+              <h3 className="text-xs font-medium text-[#e6edf3]">{item.title}</h3>
+              <p className="text-[9px] text-[#6e7681] mt-1">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
 function getDocumentContent(docId: string) {
   switch (docId) {
     case "essence":
@@ -1412,6 +1594,8 @@ function getDocumentContent(docId: string) {
       return <RoadmapContent />;
     case "overview":
       return <ProjectOverviewContent />;
+    case "use-case-diagrams":
+      return <UseCaseDiagramsContent />;
     default:
       return null;
   }

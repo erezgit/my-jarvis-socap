@@ -21,6 +21,94 @@ interface Ticket {
 
 const allTickets: Ticket[] = [
   {
+    id: 196,
+    title: "Session Memory Auto-Save with Hooks",
+    status: "todo",
+    steps: [
+      { text: "Backend writes token % to file (~/.jarvis/token-status.json)", done: false },
+      { text: "Create Claude Code hook (Stop or PreCompact) to read file", done: false },
+      { text: "Hook injects token % via additionalContext (invisible)", done: false },
+      { text: "Add CLAUDE.md rules: 'When token % > 80, save session'", done: false },
+      { text: "Test end-to-end flow", done: false },
+      { text: "Deploy to my-jarvis-dev", done: false },
+    ],
+    requirements: (
+      <>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Goal</h3>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Automatically save session memory when context is filling up, using Claude Code hooks + backend token tracking.
+        </p>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">The Problem</h3>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Hooks don&apos;t have direct access to token %. Claude can&apos;t reliably know its own context usage. Need a bridge.
+        </p>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Solution: Hybrid Approach</h3>
+        <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#58a6ff] mb-4">
+          Backend (tracks %) → File → Hook (reads, injects) → CLAUDE.md (rules) → Claude saves
+        </div>
+      </>
+    ),
+    architecture: (
+      <>
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Option 1: Pure Hook (Rejected)</h4>
+        <div className="bg-[#1e1e1e] rounded-lg p-3 mb-4">
+          <p className="text-xs text-[#f85149] mb-2">Problem: Hooks don&apos;t have token % access</p>
+          <p className="text-xs text-[#8b949e]">Can&apos;t know when to trigger save</p>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Option 2: Pure CLAUDE.md (Rejected)</h4>
+        <div className="bg-[#1e1e1e] rounded-lg p-3 mb-4">
+          <p className="text-xs text-[#f85149] mb-2">Problem: Claude can&apos;t know its own token %</p>
+          <p className="text-xs text-[#8b949e]">No reliable way to detect threshold</p>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Option 3: Hybrid (Selected)</h4>
+        <div className="bg-[#1e1e1e] rounded-lg p-3 mb-4">
+          <p className="text-xs text-[#3fb950] mb-2">Backend tracks % → File → Hook injects → Rules trigger</p>
+          <ul className="list-disc list-inside text-xs text-[#8b949e] space-y-1">
+            <li>My Jarvis Web already has TokenUsageContext</li>
+            <li>Write to ~/.jarvis/token-status.json</li>
+            <li>Hook reads file, injects via additionalContext</li>
+            <li>additionalContext is invisible to chat transcript</li>
+            <li>CLAUDE.md: &quot;When you see 80%, save session&quot;</li>
+          </ul>
+        </div>
+
+        <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Hook Types Considered</h4>
+        <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e]">
+          <div><span className="text-[#f59e0b]">SessionEnd</span> - Too late (cleanup only)</div>
+          <div><span className="text-[#3fb950]">Stop</span> - Right moment, can block & continue</div>
+          <div><span className="text-[#3fb950]">PreCompact</span> - Fires when context filling</div>
+        </div>
+      </>
+    ),
+    testing: (
+      <>
+        <div className="space-y-2 text-sm">
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Backend writes token % to file</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Hook reads and injects correctly</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">additionalContext stays invisible</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Claude triggers save at 80%</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#6e7681]">○</span><span className="text-[#8b949e]">Session file created correctly</span></div>
+        </div>
+      </>
+    ),
+    log: (
+      <div className="border-l-2 border-[#333] pl-4 space-y-4">
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 12, 2026 - 22:15</div>
+          <div className="text-sm text-[#58a6ff] font-medium">Ticket Created</div>
+          <p className="text-sm text-[#8b949e]">Architecture research complete, ready to implement</p>
+        </div>
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 12, 2026 - 20:00</div>
+          <div className="text-sm text-[#3fb950] font-medium">Hooks Research Complete</div>
+          <p className="text-sm text-[#8b949e]">10 hook types documented, hybrid approach recommended</p>
+        </div>
+      </div>
+    ),
+  },
+  {
     id: 195,
     title: "Memory System Architecture",
     status: "todo",
