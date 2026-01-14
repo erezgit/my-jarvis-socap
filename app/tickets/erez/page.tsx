@@ -21,6 +21,50 @@ interface Ticket {
 
 const allTickets: Ticket[] = [
   {
+    id: 203,
+    title: "Multi-Agent Orchestration Alternatives Research",
+    status: "done",
+    steps: [
+      { text: "Research 40+ tools and frameworks", done: true },
+      { text: "Compare direct mode support across tools", done: true },
+      { text: "Document findings in ticket", done: true },
+    ],
+    requirements: (<><h3 className="text-base font-semibold text-[#e6edf3] mb-3">Recommendation</h3><p className="text-sm text-[#8b949e]">Stay with Vibe Kanban + Direct Mode workaround. No tool natively supports direct main branch work.</p></>),
+    architecture: (<><p className="text-sm text-[#8b949e]">See /tickets/203 for full comparison table</p></>),
+    testing: (<><p className="text-sm text-[#8b949e]">Research complete</p></>),
+    log: (<div className="text-sm text-[#8b949e]">Jan 14, 2026 - Research completed by direct agent</div>),
+  },
+  {
+    id: 202,
+    title: "Vibe Kanban Deep Research",
+    status: "done",
+    steps: [
+      { text: "Fetch official VK documentation", done: true },
+      { text: "Search GitHub for skip-worktree options", done: true },
+      { text: "Review architecture and MCP integration", done: true },
+      { text: "Document findings", done: true },
+    ],
+    requirements: (<><h3 className="text-base font-semibold text-[#e6edf3] mb-3">Key Finding</h3><p className="text-sm text-[#8b949e]">VK always creates worktrees by design. No native direct mode. Our WORKING DIRECTORY workaround is valid.</p></>),
+    architecture: (<><p className="text-sm text-[#8b949e]">See /tickets/202 for full technical notes</p></>),
+    testing: (<><p className="text-sm text-[#8b949e]">Research complete</p></>),
+    log: (<div className="text-sm text-[#8b949e]">Jan 14, 2026 - Research completed by direct agent</div>),
+  },
+  {
+    id: 201,
+    title: "Direct Mode Research Summary",
+    status: "done",
+    steps: [
+      { text: "Research VK Rust codebase", done: true },
+      { text: "Discover agents can write to any path", done: true },
+      { text: "Test atomic instructions pattern", done: true },
+      { text: "Document in CLAUDE.md", done: true },
+    ],
+    requirements: (<><h3 className="text-base font-semibold text-[#e6edf3] mb-3">Discovery</h3><p className="text-sm text-[#8b949e]">Agents can write to any path. Direct Mode uses WORKING DIRECTORY instruction to bypass worktree.</p></>),
+    architecture: (<><p className="text-sm text-[#8b949e]">See /tickets/201 for architecture flow</p></>),
+    testing: (<><p className="text-sm text-[#8b949e]">Tested successfully with checkmark and ticket creation</p></>),
+    log: (<div className="text-sm text-[#8b949e]">Jan 14, 2026 - Pattern validated and documented</div>),
+  },
+  {
     id: 196,
     title: "Session Memory Auto-Save with Hooks",
     status: "todo",
@@ -2230,7 +2274,7 @@ export default function TicketsDashboard() {
   };
 
   return (
-    <div className="flex h-full">
+    <div className="flex h-screen">
       {/* Left Panel - Ticket List */}
       <div className="w-80 border-r border-[#333] flex flex-col">
         {/* Sidebar Header */}
