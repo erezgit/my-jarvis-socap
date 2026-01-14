@@ -3,25 +3,11 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
-export interface TicketInfo {
+interface TicketInfo {
   id: string;
   title: string;
   status: string;
-  statusColor: string;
-  summary: string;
-  decisions?: { label: string; value: string }[];
-  implementationSteps?: { text: string; done: boolean }[];
-  technicalNotes?: string[];
-  architectureFlow?: { from: string; action: string; to: string }[];
-  codeSnippets?: { title: string; language: string; code: string }[];
-  rootCause?: { title: string; description: string };
-  solution?: { title: string; description: string; steps?: string[] };
-  prompts?: { title: string; userPrompt: string; why: string; code?: string }[];
-  testingPlan?: { prompt: string; expected: string; result: string }[];
-  streamingFix?: { current: string; fix: string }[];
-  files: string[];
-  nextSteps: string[];
-  content: string; // Raw markdown content
+  content: string;
 }
 
 export async function GET(request: Request) {
@@ -49,21 +35,7 @@ export async function GET(request: Request) {
       const ticket: TicketInfo = {
         id: data.id || file.replace(".md", ""),
         title: data.title || "",
-        status: data.status || "Todo",
-        statusColor: data.statusColor || "bg-[#6e7681] text-white",
-        summary: data.summary || "",
-        decisions: data.decisions,
-        implementationSteps: data.implementationSteps,
-        technicalNotes: data.technicalNotes,
-        architectureFlow: data.architectureFlow,
-        codeSnippets: data.codeSnippets,
-        rootCause: data.rootCause,
-        solution: data.solution,
-        prompts: data.prompts,
-        testingPlan: data.testingPlan,
-        streamingFix: data.streamingFix,
-        files: data.files || [],
-        nextSteps: data.nextSteps || [],
+        status: data.status || "todo",
         content: content,
       };
 
