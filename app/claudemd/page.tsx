@@ -101,10 +101,10 @@ export default function ClaudeMdPage() {
               <button
                 key={doc.id}
                 onClick={() => setSelectedDoc(doc.id)}
-                className={`w-full text-left p-3 rounded-lg mb-1 transition-colors ${
+                className={`w-full text-left p-3 rounded-lg mb-1 transition-all ${
                   selectedDoc === doc.id
-                    ? "bg-[#252525] border border-[#58a6ff]"
-                    : "hover:bg-[#1e1e1e] border border-transparent"
+                    ? "bg-[#1e1e1e] border border-[#333]"
+                    : "hover:bg-[#1e1e1e]/50"
                 }`}
               >
                 <div className="flex items-center gap-3">

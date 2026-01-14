@@ -165,7 +165,7 @@ export default function SkillsPage() {
         </div>
 
         {/* Skills List */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto p-2">
           {loading ? (
             <div className="p-4 text-[#8b949e]">Loading skills...</div>
           ) : skills.length === 0 ? (
@@ -174,15 +174,15 @@ export default function SkillsPage() {
               <p className="text-[#8b949e] text-sm">No skills found</p>
             </div>
           ) : (
-            <div>
+            <div className="space-y-1">
               {skills.map((skill) => (
                 <button
                   key={skill.slug}
                   onClick={() => setSelectedSkill(skill)}
-                  className={`w-full text-left p-4 border-b border-[#333] transition-colors ${
+                  className={`w-full text-left p-3 rounded-lg mb-1 transition-all ${
                     selectedSkill?.slug === skill.slug
-                      ? "bg-[#252525]"
-                      : "hover:bg-[#1e1e1e]"
+                      ? "bg-[#1e1e1e] border border-[#333]"
+                      : "hover:bg-[#1e1e1e]/50"
                   }`}
                 >
                   <div className="flex items-center gap-3">
