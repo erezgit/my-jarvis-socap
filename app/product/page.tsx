@@ -1,358 +1,417 @@
 "use client";
 
-import { BookOpen, Map, Brain, FileText, Lightbulb, Atom } from "lucide-react";
+import { Package, Target, Users, Brain, Lightbulb, Rocket, ArrowRight, Zap, MessageSquare, FileText, CheckCircle, Sparkles, Bot, Code, Map, Atom } from "lucide-react";
+
+// Use cases data
+const useCases = [
+  {
+    title: "Deep Research",
+    icon: FileText,
+    color: "#58a6ff",
+    user: "iddo",
+    tickets: 22,
+    desc: "Research, synthesize, and produce structured output documents"
+  },
+  {
+    title: "Business Hub",
+    icon: Target,
+    color: "#3fb950",
+    user: "daniel-stern",
+    docs: 79,
+    desc: "Central brain for all business operations"
+  },
+  {
+    title: "Content Pipeline",
+    icon: MessageSquare,
+    color: "#f778ba",
+    user: "liron",
+    tickets: 9,
+    desc: "Analyze source material, maintain voice consistency"
+  },
+  {
+    title: "Technical Docs",
+    icon: Code,
+    color: "#f0883e",
+    user: "elad",
+    tickets: 7,
+    desc: "Learn domain specifics and create comprehensive docs"
+  }
+];
+
+// Methodology phases
+const methodologyPhases = [
+  { phase: "Discovery", desc: "Understand problem space", color: "#58a6ff", icon: Target },
+  { phase: "Planning", desc: "Structure the approach", color: "#3fb950", icon: FileText },
+  { phase: "Execution", desc: "Create & iterate", color: "#a78bfa", icon: Zap }
+];
+
+// Key features
+const keyFeatures = [
+  { title: "Conversational Creation", desc: "Describe what you need - plans, summaries, presentations", color: "#3fb950", icon: MessageSquare },
+  { title: "Living Documents", desc: "Dynamic progress bars, task lists, charts that update", color: "#58a6ff", icon: FileText },
+  { title: "Intelligent Organization", desc: "Auto folder structures, smart naming, linked documents", color: "#f0883e", icon: Target },
+  { title: "Voice-First Interaction", desc: "Speak naturally, receive voice responses, work hands-free", color: "#a78bfa", icon: Zap }
+];
+
+// Quantum machine concepts
+const quantumConcepts = [
+  { metric: "50%", label: "Less documentation time", color: "#3fb950" },
+  { metric: "30%", label: "Faster onboarding", color: "#58a6ff" },
+  { metric: "40%", label: "Less context switching", color: "#f0883e" }
+];
 
 export default function ProductPage() {
   return (
     <div className="h-full overflow-y-auto p-8">
-      <div className="max-w-5xl mx-auto space-y-12">
-        {/* Page Header */}
-        <div className="flex items-center gap-4">
-          <div className="p-3 rounded-lg bg-[#252525] text-[#58a6ff]">
-            <BookOpen className="w-6 h-6" />
+      <div className="max-w-6xl mx-auto space-y-10">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="p-3 rounded-lg bg-[#3fb950]/20 text-[#3fb950]">
+              <Package className="w-6 h-6" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-[#e6edf3]">Product Overview</h1>
+              <p className="text-sm text-[#6e7681]">Vision, strategy & methodology</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-2xl font-bold text-[#60a5fa]">Product Documentation</h1>
-            <p className="text-sm text-[#6e7681]">Vision, strategy & methodology</p>
+          <div className="text-xs text-[#6e7681] bg-[#1e1e1e] px-3 py-1.5 rounded-full">
+            My Jarvis Desktop
           </div>
         </div>
 
+        {/* Core Vision Banner */}
+        <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-4 text-center">
+          <p className="text-lg text-[#3fb950] italic font-medium">
+            &quot;A revolutionary knowledge amplification tool that brings AI collaboration to your desktop.&quot;
+          </p>
+        </div>
+
         {/* ==================== PROJECT OVERVIEW ==================== */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-[#333] pb-3">
-            <FileText className="w-5 h-5 text-[#58a6ff]" />
-            <h2 className="text-xl font-bold text-[#e6edf3]">Project Overview</h2>
+        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+          <div className="flex items-center gap-3 mb-6">
+            <Target className="w-5 h-5 text-[#58a6ff]" />
+            <h2 className="text-lg font-semibold text-[#e6edf3]">What Is My Jarvis Desktop?</h2>
           </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">What Is My Jarvis Desktop?</h3>
-            <p className="text-gray-300">
-              My Jarvis Desktop is a revolutionary knowledge amplification tool that brings the power of AI collaboration
-              directly to your desktop. It&apos;s not a code editor or developer tool - it&apos;s a new way for anyone to create,
-              organize, and work with knowledge through natural conversation with an AI assistant.
-            </p>
-          </div>
-
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">The Vision</h3>
-            <p className="text-gray-300">
-              Imagine having a brilliant assistant who not only understands your requests but can instantly create documents,
-              visualizations, and interactive content right before your eyes. That&apos;s Jarvis - your personal AI that lives
-              on your desktop and amplifies your capabilities.
-            </p>
-          </div>
-
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">Who Is This For?</h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#3fb950] font-medium mb-2">Primary Users</h4>
-                <ul className="text-gray-400 text-sm space-y-1">
-                  <li><strong>Knowledge Workers:</strong> Reports, documentation, presentations</li>
-                  <li><strong>Researchers:</strong> Findings, summaries, progress tracking</li>
-                  <li><strong>Project Managers:</strong> Plans, tasks, workflow visualization</li>
-                  <li><strong>Students:</strong> Notes, study guides, assignments</li>
-                  <li><strong>Entrepreneurs:</strong> Business plans, ideas, pitches</li>
-                </ul>
+          <div className="grid grid-cols-2 gap-6 mb-6">
+            {/* Vision */}
+            <div className="bg-[#58a6ff]/10 border-2 border-[#58a6ff] rounded-xl p-5">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-full bg-[#58a6ff]/20 flex items-center justify-center">
+                  <Brain className="w-5 h-5 text-[#58a6ff]" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#58a6ff]">The Vision</h3>
+                  <p className="text-xs text-[#6e7681]">What we&apos;re building</p>
+                </div>
               </div>
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#a78bfa] font-medium mb-2">Not Just for Developers</h4>
-                <p className="text-gray-400 text-sm">
-                  While built with powerful technology, My Jarvis Desktop is designed for everyone.
-                  No coding knowledge required - just speak or type naturally.
-                </p>
+              <p className="text-sm text-[#8b949e]">
+                Imagine having a brilliant assistant who not only understands your requests but can instantly create documents,
+                visualizations, and interactive content right before your eyes.
+              </p>
+            </div>
+
+            {/* Who it&apos;s for */}
+            <div className="bg-[#3fb950]/10 border-2 border-[#3fb950] rounded-xl p-5">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-full bg-[#3fb950]/20 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-[#3fb950]" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#3fb950]">Who It&apos;s For</h3>
+                  <p className="text-xs text-[#6e7681]">Our users</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {["Knowledge Workers", "Researchers", "Project Managers", "Students", "Entrepreneurs"].map((user, i) => (
+                  <span key={i} className="text-xs px-2 py-1 rounded bg-[#3fb950]/20 text-[#3fb950]">
+                    {user}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">Key Features</h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#3fb950] font-medium mb-2">1. Conversational Document Creation</h4>
-                <p className="text-gray-400 text-sm">Describe what you need - plans, summaries, presentations</p>
-              </div>
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#58a6ff] font-medium mb-2">2. Living Documents</h4>
-                <p className="text-gray-400 text-sm">Dynamic progress bars, task lists, charts that update</p>
-              </div>
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#f0883e] font-medium mb-2">3. Intelligent Organization</h4>
-                <p className="text-gray-400 text-sm">Auto folder structures, smart naming, linked documents</p>
-              </div>
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#a78bfa] font-medium mb-2">4. Voice-First Interaction</h4>
-                <p className="text-gray-400 text-sm">Speak naturally, receive voice responses, work hands-free</p>
-              </div>
-            </div>
+          {/* Key Features */}
+          <div className="grid grid-cols-4 gap-4">
+            {keyFeatures.map((feature, i) => {
+              const Icon = feature.icon;
+              return (
+                <div
+                  key={i}
+                  className="bg-[#1e1e1e] rounded-lg p-4 border-t-2 transition-all hover:scale-[1.02]"
+                  style={{ borderColor: feature.color }}
+                >
+                  <Icon className="w-5 h-5 mb-2" style={{ color: feature.color }} />
+                  <h4 className="text-sm font-medium text-[#e6edf3] mb-1">{feature.title}</h4>
+                  <p className="text-xs text-[#6e7681]">{feature.desc}</p>
+                </div>
+              );
+            })}
           </div>
+        </section>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">The Jarvis Advantage</h3>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
-              <div className="bg-[#1a1a1a] rounded p-3">
-                <div className="text-[#3fb950] font-bold mb-1">Zero</div>
-                <div className="text-gray-400 text-xs">Learning Curve</div>
+        {/* The Jarvis Advantage */}
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
+          <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 text-center">The Jarvis Advantage</h2>
+          <div className="grid grid-cols-5 gap-4">
+            {[
+              { label: "Zero", sub: "Learning Curve", color: "#3fb950" },
+              { label: "Instant", sub: "Gratification", color: "#58a6ff" },
+              { label: "Beautiful", sub: "by Default", color: "#f0883e" },
+              { label: "Always", sub: "Improving", color: "#a78bfa" },
+              { label: "Local", sub: "Your Data", color: "#f778ba" }
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="rounded-xl p-4 text-center"
+                style={{ backgroundColor: `${item.color}15`, border: `1px solid ${item.color}40` }}
+              >
+                <div className="text-lg font-bold" style={{ color: item.color }}>{item.label}</div>
+                <div className="text-xs text-[#6e7681]">{item.sub}</div>
               </div>
-              <div className="bg-[#1a1a1a] rounded p-3">
-                <div className="text-[#58a6ff] font-bold mb-1">Instant</div>
-                <div className="text-gray-400 text-xs">Gratification</div>
-              </div>
-              <div className="bg-[#1a1a1a] rounded p-3">
-                <div className="text-[#f0883e] font-bold mb-1">Beautiful</div>
-                <div className="text-gray-400 text-xs">by Default</div>
-              </div>
-              <div className="bg-[#1a1a1a] rounded p-3">
-                <div className="text-[#a78bfa] font-bold mb-1">Always</div>
-                <div className="text-gray-400 text-xs">Improving</div>
-              </div>
-              <div className="bg-[#1a1a1a] rounded p-3 col-span-2 md:col-span-1">
-                <div className="text-[#f778ba] font-bold mb-1">Local</div>
-                <div className="text-gray-400 text-xs">Your Data</div>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
         {/* ==================== USE CASES ==================== */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-[#333] pb-3">
-            <Lightbulb className="w-5 h-5 text-[#fbbf24]" />
-            <h2 className="text-xl font-bold text-[#e6edf3]">Use Cases</h2>
+        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-8 rounded-full bg-[#f0883e]/20 flex items-center justify-center">
+              <Lightbulb className="w-4 h-4 text-[#f0883e]" />
+            </div>
+            <h2 className="text-lg font-semibold text-[#f0883e]">Real Use Cases</h2>
           </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">The Core Problem We Solve</h3>
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#f87171] font-medium mb-2">Knowledge Work is Hard</h4>
-                <p className="text-gray-400 text-sm">Research, synthesis, documentation require sustained mental effort</p>
+          {/* Problem Statement */}
+          <div className="bg-[#f85149]/10 border border-[#f85149]/30 rounded-xl p-4 mb-6">
+            <div className="grid grid-cols-3 gap-4 text-center">
+              <div>
+                <span className="text-[#f85149] font-medium">Knowledge Work is Hard</span>
+                <p className="text-xs text-[#6e7681] mt-1">Research, synthesis, documentation require sustained effort</p>
               </div>
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#f0883e] font-medium mb-2">Time is Scarce</h4>
-                <p className="text-gray-400 text-sm">Professionals lack time to create, document, and organize</p>
+              <div>
+                <span className="text-[#f0883e] font-medium">Time is Scarce</span>
+                <p className="text-xs text-[#6e7681] mt-1">Professionals lack time to create and organize</p>
               </div>
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#a78bfa] font-medium mb-2">Repetition is Wasteful</h4>
-                <p className="text-gray-400 text-sm">Same patterns: research → synthesize → document → apply</p>
+              <div>
+                <span className="text-[#a78bfa] font-medium">Repetition is Wasteful</span>
+                <p className="text-xs text-[#6e7681] mt-1">Same patterns: research → synthesize → document</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">Use Case Breakdown</h3>
-            <div className="space-y-4">
-              <div className="border-l-4 border-[#58a6ff] pl-4">
-                <h4 className="text-[#58a6ff] font-medium">1. Deep Research & Synthesis</h4>
-                <p className="text-gray-400 text-sm">1 user, 22 tickets | User: iddo</p>
-                <p className="text-gray-300 mt-1">Jarvis researches, synthesizes, and produces structured output documents.</p>
-              </div>
-              <div className="border-l-4 border-[#3fb950] pl-4">
-                <h4 className="text-[#3fb950] font-medium">2. Business Operations Hub</h4>
-                <p className="text-gray-400 text-sm">1 user, 79 docs | User: daniel-stern</p>
-                <p className="text-gray-300 mt-1">Jarvis becomes the central brain for all business operations.</p>
-              </div>
-              <div className="border-l-4 border-[#f778ba] pl-4">
-                <h4 className="text-[#f778ba] font-medium">3. Content Creation Pipeline</h4>
-                <p className="text-gray-400 text-sm">1 user, 9 tickets | User: liron (Dan Ariely)</p>
-                <p className="text-gray-300 mt-1">Jarvis analyzes source material, maintains voice consistency.</p>
-              </div>
-              <div className="border-l-4 border-[#f0883e] pl-4">
-                <h4 className="text-[#f0883e] font-medium">4. Technical Documentation</h4>
-                <p className="text-gray-400 text-sm">1 user, 7 tickets | User: elad</p>
-                <p className="text-gray-300 mt-1">Jarvis learns domain specifics and creates comprehensive technical docs.</p>
-              </div>
-              <div className="border-l-4 border-[#a78bfa] pl-4">
-                <h4 className="text-[#a78bfa] font-medium">5. Knowledge Extraction & Learning</h4>
-                <p className="text-gray-400 text-sm">1 user, 4 tickets | User: omer</p>
-                <p className="text-gray-300 mt-1">Jarvis extracts key insights from transcripts and creates methodology.</p>
-              </div>
-            </div>
+          {/* Use Case Cards */}
+          <div className="grid grid-cols-4 gap-4">
+            {useCases.map((useCase, i) => {
+              const Icon = useCase.icon;
+              return (
+                <div
+                  key={i}
+                  className="bg-[#1e1e1e] rounded-xl p-5 border-l-4 transition-all hover:scale-[1.02]"
+                  style={{ borderColor: useCase.color }}
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <div
+                      className="w-10 h-10 rounded-full flex items-center justify-center"
+                      style={{ backgroundColor: `${useCase.color}20` }}
+                    >
+                      <Icon className="w-5 h-5" style={{ color: useCase.color }} />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold" style={{ color: useCase.color }}>{useCase.title}</h3>
+                      <p className="text-xs text-[#6e7681]">@{useCase.user}</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-[#8b949e] mb-3">{useCase.desc}</p>
+                  <div className="text-xs px-2 py-1 rounded bg-[#252525] text-[#6e7681] inline-block">
+                    {useCase.tickets ? `${useCase.tickets} tickets` : `${useCase.docs} docs`}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 
         {/* ==================== CO-INTELLIGENCE ==================== */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-[#333] pb-3">
-            <Brain className="w-5 h-5 text-[#a78bfa]" />
-            <h2 className="text-xl font-bold text-[#e6edf3]">Co-Intelligence Framework</h2>
+        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-8 rounded-full bg-[#a78bfa]/20 flex items-center justify-center">
+              <Brain className="w-4 h-4 text-[#a78bfa]" />
+            </div>
+            <h2 className="text-lg font-semibold text-[#a78bfa]">Co-Intelligence Framework</h2>
           </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">1. Voice-First Philosophy</h3>
-            <p className="text-gray-300 mb-4"><strong>Core Tenet:</strong> &quot;Talk to Jarvis, don&apos;t type to Jarvis&quot;</p>
-            <ul className="list-disc list-inside text-gray-300 space-y-1">
-              <li><strong>Natural Conversation:</strong> Like talking to someone on Zoom</li>
-              <li><strong>Reduced Friction:</strong> Speaking is faster than typing</li>
-              <li><strong>Better Context:</strong> Voice conveys emotion and nuance</li>
-            </ul>
-          </div>
-
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">2. No-Buttons Design Philosophy</h3>
-            <p className="text-gray-300 mb-4"><strong>Current UI Elements</strong> (intentionally minimal):</p>
-            <ul className="list-disc list-inside text-gray-300 space-y-1">
-              <li>Chat interface</li>
-              <li>History/New chat buttons</li>
-              <li>File tree</li>
-              <li>Send button, Upload file button</li>
-              <li><strong className="text-[#f87171]">NO EDITING</strong> of documents (intentional)</li>
-            </ul>
-            <p className="text-gray-400 mt-4 text-sm">
-              <strong>Rationale:</strong> Forces conversation-driven workflow, prevents &quot;button clicking&quot; mentality
+          {/* Core Principle */}
+          <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-5 mb-6 text-center">
+            <p className="text-sm text-[#a78bfa] italic">
+              &quot;Talk to Jarvis, don&apos;t type to Jarvis&quot;
             </p>
           </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">3. Structured Methodology</h3>
-            <div className="flex items-center gap-4 text-gray-300 mb-4">
-              <span className="bg-[#1a1a1a] px-4 py-2 rounded">Discovery</span>
-              <span className="text-[#60a5fa]">→</span>
-              <span className="bg-[#1a1a1a] px-4 py-2 rounded">Planning</span>
-              <span className="text-[#60a5fa]">→</span>
-              <span className="bg-[#1a1a1a] px-4 py-2 rounded">Execution</span>
+          <div className="grid grid-cols-3 gap-6">
+            {/* Voice-First */}
+            <div className="bg-[#1e1e1e] rounded-xl p-5 border-2 border-[#3fb950]">
+              <h3 className="text-sm font-bold text-[#3fb950] mb-3">Voice-First Philosophy</h3>
+              <div className="space-y-2">
+                {[
+                  { label: "Natural", desc: "Like talking on Zoom" },
+                  { label: "Fast", desc: "Speaking beats typing" },
+                  { label: "Rich", desc: "Voice conveys nuance" }
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                    <span className="text-xs text-[#e6edf3]">{item.label}</span>
+                    <span className="text-xs text-[#6e7681]">- {item.desc}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <ul className="list-disc list-inside text-gray-300 space-y-1">
-              <li>Adapted to each user&apos;s domain</li>
-              <li>Jarvis leads the process</li>
-              <li>Clear phase transitions</li>
-              <li>Progress visibility</li>
-            </ul>
-          </div>
-        </section>
 
-        {/* ==================== METHODOLOGY ==================== */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-[#333] pb-3">
-            <BookOpen className="w-5 h-5 text-[#3fb950]" />
-            <h2 className="text-xl font-bold text-[#e6edf3]">Jarvis Methodology Framework</h2>
-          </div>
+            {/* No-Buttons Design */}
+            <div className="bg-[#1e1e1e] rounded-xl p-5 border-2 border-[#58a6ff]">
+              <h3 className="text-sm font-bold text-[#58a6ff] mb-3">No-Buttons Design</h3>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                  <span className="text-xs text-[#8b949e]">Chat interface</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                  <span className="text-xs text-[#8b949e]">File tree</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                  <span className="text-xs text-[#8b949e]">Send + Upload</span>
+                </div>
+                <div className="flex items-center gap-2 mt-3 pt-3 border-t border-[#333]">
+                  <span className="text-xs text-[#f85149]">✗</span>
+                  <span className="text-xs text-[#f85149]">NO document editing</span>
+                </div>
+              </div>
+              <p className="text-xs text-[#6e7681] mt-3 italic">Forces conversation-driven workflow</p>
+            </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">The Three Phases</h3>
-            <div className="space-y-4">
-              <div className="border-l-4 border-[#3fb950] pl-4">
-                <h4 className="text-[#3fb950] font-medium">Phase 1: Discovery</h4>
-                <p className="text-gray-300">Understanding the problem space, gathering requirements, exploring context</p>
-              </div>
-              <div className="border-l-4 border-[#58a6ff] pl-4">
-                <h4 className="text-[#58a6ff] font-medium">Phase 2: Planning</h4>
-                <p className="text-gray-300">Structuring the approach, defining deliverables, setting milestones</p>
-              </div>
-              <div className="border-l-4 border-[#a78bfa] pl-4">
-                <h4 className="text-[#a78bfa] font-medium">Phase 3: Execution</h4>
-                <p className="text-gray-300">Creating artifacts, iterating on feedback, delivering results</p>
+            {/* Methodology Preview */}
+            <div className="bg-[#1e1e1e] rounded-xl p-5 border-2 border-[#a78bfa]">
+              <h3 className="text-sm font-bold text-[#a78bfa] mb-3">Structured Methodology</h3>
+              <div className="space-y-3">
+                {methodologyPhases.map((phase, i) => {
+                  const Icon = phase.icon;
+                  return (
+                    <div key={i} className="flex items-center gap-3">
+                      <div
+                        className="w-8 h-8 rounded-full flex items-center justify-center"
+                        style={{ backgroundColor: `${phase.color}20` }}
+                      >
+                        <Icon className="w-4 h-4" style={{ color: phase.color }} />
+                      </div>
+                      <div>
+                        <span className="text-xs font-medium" style={{ color: phase.color }}>{phase.phase}</span>
+                        <p className="text-xs text-[#6e7681]">{phase.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
         </section>
 
         {/* ==================== ROADMAP ==================== */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-[#333] pb-3">
-            <Map className="w-5 h-5 text-[#f0883e]" />
-            <h2 className="text-xl font-bold text-[#e6edf3]">Product Roadmap</h2>
+        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+          <div className="flex items-center gap-3 mb-6">
+            <Map className="w-5 h-5 text-[#58a6ff]" />
+            <h2 className="text-lg font-semibold text-[#e6edf3]">Product Roadmap</h2>
           </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">Development Priorities</h3>
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#3fb950] font-medium mb-2">Now</h4>
-                <ul className="text-gray-400 text-sm space-y-1">
-                  <li>Core chat + streaming</li>
-                  <li>File management</li>
-                  <li>Voice integration</li>
-                  <li>Authentication</li>
-                </ul>
+          <div className="grid grid-cols-3 gap-6">
+            {[
+              {
+                title: "Now",
+                color: "#3fb950",
+                items: ["Core chat + streaming", "File management", "Voice integration", "Authentication"]
+              },
+              {
+                title: "Next",
+                color: "#58a6ff",
+                items: ["Methodology framework", "Ticket system", "Enhanced documents", "Onboarding flow"]
+              },
+              {
+                title: "Future",
+                color: "#a78bfa",
+                items: ["Multi-agent orchestration", "Custom tool creation", "Team collaboration", "Plugin ecosystem"]
+              }
+            ].map((phase, i) => (
+              <div
+                key={i}
+                className="rounded-xl p-5 border-2"
+                style={{ backgroundColor: `${phase.color}10`, borderColor: phase.color }}
+              >
+                <h3 className="text-lg font-bold mb-4" style={{ color: phase.color }}>{phase.title}</h3>
+                <div className="space-y-2">
+                  {phase.items.map((item, j) => (
+                    <div key={j} className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full" style={{ backgroundColor: phase.color }} />
+                      <span className="text-sm text-[#8b949e]">{item}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#58a6ff] font-medium mb-2">Next</h4>
-                <ul className="text-gray-400 text-sm space-y-1">
-                  <li>Methodology framework</li>
-                  <li>Ticket system</li>
-                  <li>Enhanced documents</li>
-                  <li>Onboarding flow</li>
-                </ul>
-              </div>
-              <div className="bg-[#1a1a1a] rounded p-4">
-                <h4 className="text-[#a78bfa] font-medium mb-2">Future</h4>
-                <ul className="text-gray-400 text-sm space-y-1">
-                  <li>Multi-agent orchestration</li>
-                  <li>Custom tool creation</li>
-                  <li>Team collaboration</li>
-                  <li>Plugin ecosystem</li>
-                </ul>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
         {/* ==================== QUANTUM MACHINE ==================== */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-3 border-b border-[#333] pb-3">
-            <Atom className="w-5 h-5 text-[#f778ba]" />
-            <h2 className="text-xl font-bold text-[#e6edf3]">Quantum Machine Opportunity</h2>
+        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f778ba]">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-8 rounded-full bg-[#f778ba]/20 flex items-center justify-center">
+              <Atom className="w-4 h-4 text-[#f778ba]" />
+            </div>
+            <h2 className="text-lg font-semibold text-[#f778ba]">Quantum Machine Opportunity</h2>
+            <span className="text-xs bg-[#f778ba]/20 text-[#f778ba] px-2 py-1 rounded-full ml-auto">
+              Strategic Vision
+            </span>
           </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">Strategic Advantages</h3>
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="bg-[#1a1a1a] rounded p-4 text-center">
-                <div className="text-2xl font-bold text-[#3fb950] mb-2">×</div>
-                <h4 className="text-gray-300 font-medium">Resource Multiplication</h4>
-                <p className="text-gray-400 text-sm mt-1">Achieve more with existing team size</p>
+          {/* Metrics */}
+          <div className="grid grid-cols-3 gap-6 mb-6">
+            {quantumConcepts.map((concept, i) => (
+              <div
+                key={i}
+                className="rounded-xl p-6 text-center"
+                style={{ backgroundColor: `${concept.color}15`, border: `2px solid ${concept.color}` }}
+              >
+                <div className="text-3xl font-bold mb-2" style={{ color: concept.color }}>{concept.metric}</div>
+                <div className="text-sm text-[#8b949e]">{concept.label}</div>
               </div>
-              <div className="bg-[#1a1a1a] rounded p-4 text-center">
-                <div className="text-2xl font-bold text-[#58a6ff] mb-2">⚡</div>
-                <h4 className="text-gray-300 font-medium">Faster Development</h4>
-                <p className="text-gray-400 text-sm mt-1">Reduced setup and context-switching time</p>
-              </div>
-              <div className="bg-[#1a1a1a] rounded p-4 text-center">
-                <div className="text-2xl font-bold text-[#a78bfa] mb-2">📄</div>
-                <h4 className="text-gray-300 font-medium">Better Documentation</h4>
-                <p className="text-gray-400 text-sm mt-1">Persistent, accessible project knowledge</p>
-              </div>
-            </div>
+            ))}
           </div>
 
-          <div className="bg-[#252525] rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-[#60a5fa] mb-4">Success Metrics</h3>
-            <div className="grid md:grid-cols-3 gap-4">
-              <div>
-                <h4 className="text-[#3fb950] font-medium mb-2">Productivity</h4>
-                <ul className="text-gray-400 text-sm space-y-1">
-                  <li><span className="text-[#3fb950] font-bold">50%</span> less documentation time</li>
-                  <li><span className="text-[#3fb950] font-bold">30%</span> faster onboarding</li>
-                  <li><span className="text-[#3fb950] font-bold">40%</span> less context switching</li>
-                </ul>
+          {/* Benefits Grid */}
+          <div className="grid grid-cols-3 gap-4">
+            {[
+              { title: "Resource Multiplication", desc: "Achieve more with existing team size", icon: "×", color: "#3fb950" },
+              { title: "Faster Development", desc: "Reduced setup and context-switching time", icon: "⚡", color: "#58a6ff" },
+              { title: "Better Documentation", desc: "Persistent, accessible project knowledge", icon: "📄", color: "#a78bfa" }
+            ].map((benefit, i) => (
+              <div
+                key={i}
+                className="bg-[#1e1e1e] rounded-lg p-4 border-t-2"
+                style={{ borderColor: benefit.color }}
+              >
+                <div className="text-2xl mb-2">{benefit.icon}</div>
+                <h4 className="text-sm font-medium text-[#e6edf3] mb-1">{benefit.title}</h4>
+                <p className="text-xs text-[#6e7681]">{benefit.desc}</p>
               </div>
-              <div>
-                <h4 className="text-[#58a6ff] font-medium mb-2">Quality</h4>
-                <ul className="text-gray-400 text-sm space-y-1">
-                  <li>Improved consistency</li>
-                  <li>Better knowledge retention</li>
-                  <li>Reduced knowledge loss</li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="text-[#a78bfa] font-medium mb-2">Innovation</h4>
-                <ul className="text-gray-400 text-sm space-y-1">
-                  <li>More creative time</li>
-                  <li>Better idea capture</li>
-                  <li>Faster prototyping</li>
-                </ul>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
-        {/* Summary */}
-        <section className="bg-[#252525] rounded-lg p-6">
-          <p className="text-gray-300 text-center">
-            My Jarvis Desktop is more than software - it&apos;s a new paradigm for human-AI collaboration.
-          </p>
-          <p className="text-gray-400 italic text-center mt-4">
+        {/* Bottom Quote */}
+        <section className="bg-[#1e1e1e] rounded-xl p-6 text-center">
+          <p className="text-[#8b949e] italic">
             &quot;Amplify your capability, not your complexity.&quot;
           </p>
         </section>
