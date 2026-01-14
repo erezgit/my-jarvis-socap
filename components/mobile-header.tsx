@@ -47,6 +47,8 @@ const pagesWithFileList = [
   "/skills",
   "/architecture",
   "/claudemd",
+  "/product",
+  "/users",
 ];
 
 export function MobileHeader() {

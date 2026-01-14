@@ -5,6 +5,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { BookOpen } from "lucide-react";
 import type { Components } from "react-markdown";
+import { useMobileNav } from "@/contexts/mobile-nav";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
 
 interface SkillInfo {
   slug: string;
@@ -131,10 +133,71 @@ const markdownComponents: Components = {
   ),
 };
 
+// Skills list component - reused in sidebar and sheet
+function SkillsList({
+  skills,
+  selectedSkill,
+  onSelect,
+  loading
+}: {
+  skills: SkillInfo[];
+  selectedSkill: SkillInfo | null;
+  onSelect: (skill: SkillInfo) => void;
+  loading: boolean;
+}) {
+  if (loading) {
+    return <div className="p-4 text-[#8b949e]">Loading skills...</div>;
+  }
+
+  if (skills.length === 0) {
+    return (
+      <div className="p-4 text-center">
+        <BookOpen className="w-8 h-8 text-[#6e7681] mx-auto mb-2" />
+        <p className="text-[#8b949e] text-sm">No skills found</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-1 p-2">
+      {skills.map((skill) => (
+        <button
+          key={skill.slug}
+          onClick={() => onSelect(skill)}
+          className={`w-full text-left p-3 rounded-lg mb-1 transition-all ${
+            selectedSkill?.slug === skill.slug
+              ? "bg-[#1e1e1e] border border-[#333]"
+              : "hover:bg-[#1e1e1e]/50"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center">
+              <BookOpen className={`w-5 h-5 ${
+                selectedSkill?.slug === skill.slug
+                  ? "text-[#58a6ff]"
+                  : "text-[#6e7681]"
+              }`} />
+            </div>
+            <div className="flex-1">
+              <div className="text-sm font-medium capitalize text-[#e6edf3]">
+                {skill.name}
+              </div>
+              <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded bg-[#1a3b5c] text-[#58a6ff]">
+                Skill
+              </span>
+            </div>
+          </div>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function SkillsPage() {
   const [skills, setSkills] = useState<SkillInfo[]>([]);
   const [selectedSkill, setSelectedSkill] = useState<SkillInfo | null>(null);
   const [loading, setLoading] = useState(true);
+  const { fileListOpen, closeFileList } = useMobileNav();
 
   useEffect(() => {
     async function fetchSkills() {
@@ -154,10 +217,15 @@ export default function SkillsPage() {
     fetchSkills();
   }, []);
 
+  const handleSelectSkill = (skill: SkillInfo) => {
+    setSelectedSkill(skill);
+    closeFileList();
+  };
+
   return (
     <div className="flex h-full">
-      {/* Left Panel - Skills List */}
-      <div className="w-80 border-r border-[#333] flex flex-col">
+      {/* Left Panel - Skills List - hidden on mobile */}
+      <div className="hidden md:flex w-80 border-r border-[#333] flex-col">
         {/* Sidebar Header */}
         <div className="p-4 border-b border-[#333]">
           <h1 className="text-xl font-semibold text-[#e0e0e0]">Skills</h1>
@@ -165,54 +233,20 @@ export default function SkillsPage() {
         </div>
 
         {/* Skills List */}
-        <div className="flex-1 overflow-y-auto p-2">
-          {loading ? (
-            <div className="p-4 text-[#8b949e]">Loading skills...</div>
-          ) : skills.length === 0 ? (
-            <div className="p-4 text-center">
-              <BookOpen className="w-8 h-8 text-[#6e7681] mx-auto mb-2" />
-              <p className="text-[#8b949e] text-sm">No skills found</p>
-            </div>
-          ) : (
-            <div className="space-y-1">
-              {skills.map((skill) => (
-                <button
-                  key={skill.slug}
-                  onClick={() => setSelectedSkill(skill)}
-                  className={`w-full text-left p-3 rounded-lg mb-1 transition-all ${
-                    selectedSkill?.slug === skill.slug
-                      ? "bg-[#1e1e1e] border border-[#333]"
-                      : "hover:bg-[#1e1e1e]/50"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center justify-center">
-                      <BookOpen className={`w-5 h-5 ${
-                        selectedSkill?.slug === skill.slug
-                          ? "text-[#58a6ff]"
-                          : "text-[#6e7681]"
-                      }`} />
-                    </div>
-                    <div className="flex-1">
-                      <div className="text-sm font-medium capitalize text-[#e6edf3]">
-                        {skill.name}
-                      </div>
-                      <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded bg-[#1a3b5c] text-[#58a6ff]">
-                        Skill
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
+        <div className="flex-1 overflow-y-auto">
+          <SkillsList
+            skills={skills}
+            selectedSkill={selectedSkill}
+            onSelect={setSelectedSkill}
+            loading={loading}
+          />
         </div>
       </div>
 
       {/* Right Panel - Skill Content */}
       <div className="flex-1 overflow-hidden">
         {selectedSkill ? (
-          <div className="h-full overflow-y-auto p-8">
+          <div className="h-full overflow-y-auto p-4 md:p-8">
             <div className="max-w-4xl mx-auto">
               {/* Skill Header */}
               <h1 className="text-2xl font-bold text-[#60a5fa] capitalize mb-2">
@@ -243,6 +277,16 @@ export default function SkillsPage() {
           </div>
         )}
       </div>
+
+      {/* Mobile Sheet for Skill Selection */}
+      <MobileSheet open={fileListOpen} onClose={closeFileList} title="Select Skill">
+        <SkillsList
+          skills={skills}
+          selectedSkill={selectedSkill}
+          onSelect={handleSelectSkill}
+          loading={loading}
+        />
+      </MobileSheet>
     </div>
   );
 }

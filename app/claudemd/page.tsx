@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { FileCode, Target, MessageSquare, GitBranch, FileText } from "lucide-react";
+import { useMobileNav } from "@/contexts/mobile-nav";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
 import UseCasesComponent from "@/components/claudemd/use-cases";
 import ConversationFlowComponent from "@/components/claudemd/conversation-flow";
 import AnalysisComponent from "@/components/claudemd/analysis";
@@ -56,8 +58,54 @@ const docs: DocItem[] = [
   },
 ];
 
+// Document list component - reused in sidebar and sheet
+function DocList({
+  selectedDoc,
+  onSelect
+}: {
+  selectedDoc: DocId;
+  onSelect: (id: DocId) => void;
+}) {
+  return (
+    <div className="flex-1 overflow-y-auto p-2">
+      {docs.map((doc) => {
+        const Icon = doc.icon;
+        return (
+          <button
+            key={doc.id}
+            onClick={() => onSelect(doc.id)}
+            className={`w-full text-left p-3 rounded-lg mb-1 transition-all ${
+              selectedDoc === doc.id
+                ? "bg-[#1e1e1e] border border-[#333]"
+                : "hover:bg-[#1e1e1e]/50"
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <Icon className={`w-4 h-4 ${doc.iconColor}`} />
+              <div className="flex-1 min-w-0">
+                <div className="text-sm font-medium text-[#e6edf3]">
+                  {doc.title}
+                </div>
+                <div className="text-xs text-[#6e7681] truncate">
+                  {doc.subtitle}
+                </div>
+              </div>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function ClaudeMdPage() {
   const [selectedDoc, setSelectedDoc] = useState<DocId>("use-cases");
+  const { fileListOpen, closeFileList } = useMobileNav();
+
+  const handleSelectDoc = (id: DocId) => {
+    setSelectedDoc(id);
+    closeFileList();
+  };
 
   const renderComponent = () => {
     switch (selectedDoc) {
@@ -78,8 +126,8 @@ export default function ClaudeMdPage() {
 
   return (
     <div className="h-full flex">
-      {/* Left Panel - Doc List */}
-      <div className="w-72 border-r border-[#333] flex flex-col">
+      {/* Left Panel - Doc List - hidden on mobile */}
+      <div className="hidden md:flex w-72 border-r border-[#333] flex-col">
         {/* Header */}
         <div className="p-4 border-b border-[#333]">
           <div className="flex items-center gap-3">
@@ -94,40 +142,18 @@ export default function ClaudeMdPage() {
         </div>
 
         {/* Doc List */}
-        <div className="flex-1 overflow-y-auto p-2">
-          {docs.map((doc) => {
-            const Icon = doc.icon;
-            return (
-              <button
-                key={doc.id}
-                onClick={() => setSelectedDoc(doc.id)}
-                className={`w-full text-left p-3 rounded-lg mb-1 transition-all ${
-                  selectedDoc === doc.id
-                    ? "bg-[#1e1e1e] border border-[#333]"
-                    : "hover:bg-[#1e1e1e]/50"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Icon className={`w-4 h-4 ${doc.iconColor}`} />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-medium text-[#e6edf3]">
-                      {doc.title}
-                    </div>
-                    <div className="text-xs text-[#6e7681] truncate">
-                      {doc.subtitle}
-                    </div>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+        <DocList selectedDoc={selectedDoc} onSelect={setSelectedDoc} />
       </div>
 
       {/* Right Panel - Component Content */}
       <div className="flex-1 overflow-hidden">
         {renderComponent()}
       </div>
+
+      {/* Mobile Sheet for Document Selection */}
+      <MobileSheet open={fileListOpen} onClose={closeFileList} title="Select Document">
+        <DocList selectedDoc={selectedDoc} onSelect={handleSelectDoc} />
+      </MobileSheet>
     </div>
   );
 }
