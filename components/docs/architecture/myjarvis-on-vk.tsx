@@ -29,10 +29,12 @@ import {
   CheckCircle,
   Settings,
   ArrowDown,
+  AlertTriangle,
 } from "lucide-react";
 
 type ViewId =
   | "overview"
+  | "decisions"
   | "vk-foundation"
   | "chat-interface"
   | "agents"
@@ -224,6 +226,65 @@ const roadmapPhases = [
   },
 ];
 
+// Critical Architecture Decisions (from design discussions)
+const criticalDecisions = [
+  {
+    title: "Deployment Split for Cost",
+    description: "DO NOT bundle React and Rust together. Keep separate so agent machines can auto-sleep.",
+    details: [
+      "React frontend → Vercel (static files, CDN, always on, cheap)",
+      "Rust backend → Fly.io (can auto-sleep after 5 min inactivity)",
+      "Machine wakes on WebSocket connection attempt",
+    ],
+    color: "#3fb950",
+    icon: Cloud,
+  },
+  {
+    title: "WebSocket Bypass",
+    description: "WebSockets bypass Vercel entirely - connect directly to Fly.io.",
+    details: [
+      "Vercel serves static React files (HTML, CSS, JS)",
+      "React app connects WebSocket directly to Fly.io backend",
+      "Vercel has timeout limits that don't work for long agent sessions",
+    ],
+    color: "#58a6ff",
+    icon: Zap,
+  },
+  {
+    title: "Three Data Concerns",
+    description: "Different data types have different storage and backup strategies.",
+    details: [
+      "VK operational data (projects, tasks, sessions) → Shared Supabase Postgres",
+      "Claude's conversation memory → Persistent volume (per user machine)",
+      "User's My Jarvis App content → Persistent volume + periodic Git backup",
+    ],
+    color: "#a78bfa",
+    icon: Database,
+  },
+  {
+    title: "Git for User Content Backup",
+    description: "My Jarvis App files live on persistent volume, Git is just for backup.",
+    details: [
+      "Jarvis commits and pushes periodically to private Git repo",
+      "If machine dies, restore from Git",
+      "Day-to-day operation runs from persistent volume",
+    ],
+    color: "#f0883e",
+    icon: GitBranch,
+  },
+  {
+    title: "Multi-Tenancy via Top-Level Tables",
+    description: "Add user_id only to top-level tables, everything else inherits via foreign keys.",
+    details: [
+      "projects (user_id) → tasks (project_id) → workspaces (task_id) → sessions",
+      "One shared Postgres in Supabase",
+      "All queries filter by user_id at project level",
+    ],
+    color: "#f85149",
+    icon: Users,
+  },
+];
+
 // VK file references
 const vkFileRefs = [
   { feature: "Session Management", path: "crates/db/src/models/session.rs", funcs: "find_by_workspace_id, create" },
@@ -241,6 +302,7 @@ export default function MyJarvisOnVK() {
 
   const views = [
     { id: "overview" as ViewId, label: "Overview", icon: Layers },
+    { id: "decisions" as ViewId, label: "Key Decisions", icon: AlertTriangle },
     { id: "vk-foundation" as ViewId, label: "VK Foundation", icon: Box },
     { id: "chat-interface" as ViewId, label: "Chat Interface", icon: MessageSquare },
     { id: "agents" as ViewId, label: "Agents", icon: Bot },
@@ -375,6 +437,112 @@ export default function MyJarvisOnVK() {
                 <span className="bg-[#3fb950]/10 text-[#3fb950] px-4 py-2 rounded-lg font-mono">Multi-Tenant</span>
                 <span className="text-[#6e7681]">=</span>
                 <span className="bg-[#f85149]/10 text-[#f85149] px-4 py-2 rounded-lg font-mono font-bold">My Jarvis</span>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* Key Decisions View */}
+        {activeView === "decisions" && (
+          <div className="space-y-6">
+            {/* Warning Banner */}
+            <div className="bg-[#f0883e]/10 rounded-xl p-4">
+              <div className="flex items-center gap-3">
+                <AlertTriangle className="w-5 h-5 text-[#f0883e]" />
+                <p className="text-sm text-[#f0883e]">
+                  These decisions override any conflicting information in other sections. Made during design discussions.
+                </p>
+              </div>
+            </div>
+
+            {/* Decisions Grid */}
+            <div className="space-y-4">
+              {criticalDecisions.map((decision) => {
+                const Icon = decision.icon;
+                return (
+                  <section
+                    key={decision.title}
+                    className="bg-[#1e1e1e] rounded-xl p-6"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div
+                        className="p-3 rounded-lg flex-shrink-0"
+                        style={{ backgroundColor: `${decision.color}20` }}
+                      >
+                        <Icon className="w-5 h-5" style={{ color: decision.color }} />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-lg font-semibold mb-2" style={{ color: decision.color }}>
+                          {decision.title}
+                        </h3>
+                        <p className="text-sm text-[#e6edf3] mb-4">{decision.description}</p>
+                        <div className="space-y-2">
+                          {decision.details.map((detail, i) => (
+                            <div key={i} className="flex items-start gap-2">
+                              <CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-[#8b949e]">{detail}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+
+            {/* Architecture Diagram */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">Deployment Architecture</h2>
+              <div className="flex items-center justify-center gap-4 text-center">
+                <div className="bg-[#3fb950]/10 rounded-lg p-4 w-32">
+                  <Globe className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
+                  <div className="text-xs text-[#3fb950] font-medium">Vercel</div>
+                  <div className="text-xs text-[#6e7681]">React (static)</div>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+                  <span className="text-xs text-[#6e7681]">HTTPS</span>
+                </div>
+                <div className="bg-[#252525] rounded-lg p-4 w-32">
+                  <Users className="w-6 h-6 text-[#6e7681] mx-auto mb-2" />
+                  <div className="text-xs text-[#e6edf3]">Browser</div>
+                  <div className="text-xs text-[#6e7681]">User</div>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+                  <span className="text-xs text-[#58a6ff]">WebSocket</span>
+                </div>
+                <div className="bg-[#58a6ff]/10 rounded-lg p-4 w-32">
+                  <Server className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
+                  <div className="text-xs text-[#58a6ff] font-medium">Fly.io</div>
+                  <div className="text-xs text-[#6e7681]">Rust (sleeps)</div>
+                </div>
+              </div>
+              <p className="text-xs text-[#6e7681] text-center mt-4">
+                WebSockets bypass Vercel → connect directly to Fly.io
+              </p>
+            </section>
+
+            {/* Data Flow */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Data Storage Summary</h2>
+              <div className="grid grid-cols-3 gap-4">
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
+                  <h3 className="text-sm font-medium text-[#58a6ff] mb-2">VK Metadata</h3>
+                  <p className="text-xs text-[#8b949e] mb-2">Projects, tasks, sessions</p>
+                  <div className="text-xs text-[#6e7681]">→ Supabase Postgres</div>
+                </div>
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
+                  <h3 className="text-sm font-medium text-[#a78bfa] mb-2">Claude Memory</h3>
+                  <p className="text-xs text-[#8b949e] mb-2">Conversation history</p>
+                  <div className="text-xs text-[#6e7681]">→ Persistent Volume</div>
+                </div>
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#f0883e]">
+                  <h3 className="text-sm font-medium text-[#f0883e] mb-2">User Content</h3>
+                  <p className="text-xs text-[#8b949e] mb-2">My Jarvis App files</p>
+                  <div className="text-xs text-[#6e7681]">→ Volume + Git backup</div>
+                </div>
               </div>
             </section>
           </div>
