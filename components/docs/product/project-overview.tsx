@@ -445,7 +445,7 @@ export default function ProjectOverview() {
         </div>
 
         {/* View Selector */}
-        <div className="flex flex-wrap gap-2 bg-[#0d1117] p-1 rounded-lg">
+        <div className="flex flex-wrap gap-2 bg-[#1a1a1a] p-1 rounded-lg">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -469,7 +469,7 @@ export default function ProjectOverview() {
         {activeView === "overview" && (
           <div className="space-y-6">
             {/* What Is My Jarvis Desktop */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-lg bg-[#58a6ff]/20 flex items-center justify-center">
                   <Monitor className="w-5 h-5 text-[#58a6ff]" />
@@ -499,7 +499,7 @@ export default function ProjectOverview() {
             </section>
 
             {/* The Vision */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-lg bg-[#a78bfa]/20 flex items-center justify-center">
                   <Lightbulb className="w-5 h-5 text-[#a78bfa]" />
@@ -517,7 +517,7 @@ export default function ProjectOverview() {
             </section>
 
             {/* Core Experience: The Magic Moment */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-lg bg-[#3fb950]/20 flex items-center justify-center">
                   <Sparkles className="w-5 h-5 text-[#3fb950]" />
@@ -556,7 +556,7 @@ export default function ProjectOverview() {
         {/* Users View */}
         {activeView === "users" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Users className="w-5 h-5 text-[#58a6ff]" />
                 <h2 className="text-lg font-semibold text-[#e6edf3]">Who Is This For?</h2>
@@ -632,7 +632,7 @@ export default function ProjectOverview() {
         {/* Features View */}
         {activeView === "features" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Sparkles className="w-5 h-5 text-[#3fb950]" />
                 <h2 className="text-lg font-semibold text-[#e6edf3]">Key Features</h2>
@@ -698,7 +698,7 @@ export default function ProjectOverview() {
         {activeView === "usecases" && (
           <div className="space-y-6">
             {/* Daily Workflows */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Calendar className="w-5 h-5 text-[#58a6ff]" />
                 <h2 className="text-lg font-semibold text-[#e6edf3]">Daily Workflows</h2>
@@ -747,7 +747,7 @@ export default function ProjectOverview() {
             </section>
 
             {/* Advanced Scenarios */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Target className="w-5 h-5 text-[#a78bfa]" />
                 <h2 className="text-lg font-semibold text-[#e6edf3]">Advanced Scenarios</h2>
@@ -797,7 +797,7 @@ export default function ProjectOverview() {
         {activeView === "differentiation" && (
           <div className="space-y-6">
             {/* What Makes This Different */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Star className="w-5 h-5 text-[#f0883e]" />
                 <h2 className="text-lg font-semibold text-[#e6edf3]">What Makes This Different?</h2>
@@ -849,7 +849,7 @@ export default function ProjectOverview() {
             </section>
 
             {/* The Jarvis Advantage */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Award className="w-5 h-5 text-[#3fb950]" />
                 <h2 className="text-lg font-semibold text-[#3fb950]">The Jarvis Advantage</h2>
@@ -878,7 +878,7 @@ export default function ProjectOverview() {
         {activeView === "onboarding" && (
           <div className="space-y-6">
             {/* First Launch */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Play className="w-5 h-5 text-[#58a6ff]" />
                 <h2 className="text-lg font-semibold text-[#58a6ff]">The Onboarding Experience</h2>
@@ -914,7 +914,7 @@ export default function ProjectOverview() {
             </section>
 
             {/* Growing Together */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <TrendingUp className="w-5 h-5 text-[#a78bfa]" />
                 <h2 className="text-lg font-semibold text-[#a78bfa]">Growing Together</h2>
@@ -948,7 +948,7 @@ export default function ProjectOverview() {
         {/* Technical View */}
         {activeView === "technical" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Cpu className="w-5 h-5 text-[#58a6ff]" />
                 <h2 className="text-lg font-semibold text-[#e6edf3]">Technical Innovation</h2>
@@ -997,7 +997,7 @@ export default function ProjectOverview() {
         {/* Future View */}
         {activeView === "future" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Compass className="w-5 h-5 text-[#a78bfa]" />
                 <h2 className="text-lg font-semibold text-[#e6edf3]">Future Vision</h2>
@@ -1040,7 +1040,7 @@ export default function ProjectOverview() {
         {/* Getting Started View */}
         {activeView === "getting-started" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Rocket className="w-5 h-5 text-[#3fb950]" />
                 <h2 className="text-lg font-semibold text-[#3fb950]">Getting Started</h2>
@@ -1101,7 +1101,7 @@ export default function ProjectOverview() {
         {/* Metrics View */}
         {activeView === "metrics" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <BarChart3 className="w-5 h-5 text-[#58a6ff]" />
                 <h2 className="text-lg font-semibold text-[#e6edf3]">Success Metrics</h2>

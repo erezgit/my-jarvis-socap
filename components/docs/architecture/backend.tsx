@@ -357,7 +357,7 @@ export default function Backend() {
         </div>
 
         {/* View Selector */}
-        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit flex-wrap">
+        <div className="flex gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -381,7 +381,7 @@ export default function Backend() {
         {activeView === "overview" && (
           <div className="space-y-6">
             {/* Backend Domain Overview */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Core Responsibilities</h2>
 
               <div className="grid grid-cols-5 gap-4">
@@ -408,7 +408,7 @@ export default function Backend() {
             </section>
 
             {/* Architecture Diagram */}
-            <section className="bg-[#0d1117] rounded-xl p-8 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-8">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">
                 Static Apps Proxy Architecture
               </h2>
@@ -468,7 +468,7 @@ export default function Backend() {
             </section>
 
             {/* Key File Locations */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key File Locations</h2>
               <div className="grid grid-cols-2 gap-3">
                 {fileLocations.map((file) => (
@@ -494,7 +494,7 @@ export default function Backend() {
         {activeView === "static" && (
           <div className="space-y-6">
             {/* Static Apps Service */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-[#58a6ff]/20 flex items-center justify-center">
                   <Server className="w-5 h-5 text-[#58a6ff]" />
@@ -533,13 +533,13 @@ export default function Backend() {
             {/* getUserApp Code */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">getUserApp() Implementation</h2>
-              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+              <pre className="bg-[#252525] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
                 {staticAppsCode}
               </pre>
             </section>
 
             {/* JWT Token Generation */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-[#3fb950]/20 flex items-center justify-center">
                   <Key className="w-5 h-5 text-[#3fb950]" />
@@ -579,7 +579,7 @@ export default function Backend() {
         {activeView === "database" && (
           <div className="space-y-6">
             {/* Three-Client Architecture */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Three-Client Database Architecture</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Optimal authentication and connection handling with three specialized Supabase clients
@@ -611,13 +611,13 @@ export default function Backend() {
             {/* Database Code */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Client Implementation</h2>
-              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+              <pre className="bg-[#252525] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
                 {databaseCode}
               </pre>
             </section>
 
             {/* Core Tables */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Core Database Tables</h2>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-[#1e1e1e] rounded-lg p-4">
@@ -685,7 +685,7 @@ export default function Backend() {
         {activeView === "proxy" && (
           <div className="space-y-6">
             {/* Static Proxy */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-[#a78bfa]/20 flex items-center justify-center">
                   <RefreshCw className="w-5 h-5 text-[#a78bfa]" />
@@ -761,13 +761,13 @@ export default function Backend() {
             {/* Proxy Code */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">proxyToStaticAgent() Implementation</h2>
-              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+              <pre className="bg-[#252525] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
                 {proxyCode}
               </pre>
             </section>
 
             {/* API Routes */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">API Route Structure</h2>
               <div className="space-y-2">
                 {apiRoutes.map((route) => (
@@ -799,7 +799,7 @@ export default function Backend() {
         {activeView === "fly" && (
           <div className="space-y-6">
             {/* Fly.io Client */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-[#f0883e]/20 flex items-center justify-center">
                   <Cloud className="w-5 h-5 text-[#f0883e]" />
@@ -846,7 +846,7 @@ export default function Backend() {
             </section>
 
             {/* Machine Configuration */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Machine Configuration</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Cost-optimized settings with auto-stop and auto-start for pay-per-use billing
@@ -886,7 +886,7 @@ export default function Backend() {
         {activeView === "provision" && (
           <div className="space-y-6">
             {/* 11-Step Provisioning */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-[#f85149]/20 flex items-center justify-center">
                   <Users className="w-5 h-5 text-[#f85149]" />
@@ -920,7 +920,7 @@ export default function Backend() {
             </section>
 
             {/* Idempotent Design */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Idempotent Design Pattern</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Each step checks for existing resources before creation. Safe to re-run on failures.
@@ -977,7 +977,7 @@ if (existingMachine) {
         {activeView === "tokens" && (
           <div className="space-y-6">
             {/* Token Usage Tracking */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-[#f85149]/20 flex items-center justify-center">
                   <Activity className="w-5 h-5 text-[#f85149]" />
@@ -1047,7 +1047,7 @@ if (existingMachine) {
             {/* Token Code */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Token Processing Code</h2>
-              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+              <pre className="bg-[#252525] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
 {`// Token extraction and persistence
 async function saveTokenUsage(userId: string, tokenData: TokenUsageData) {
   const tokenService = new TokenUsageService(userId)
@@ -1068,7 +1068,7 @@ async function saveTokenUsage(userId: string, tokenData: TokenUsageData) {
         {activeView === "security" && (
           <div className="space-y-6">
             {/* Security Model */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Backend Security Model</h2>
 
               <div className="grid grid-cols-2 gap-4 mb-6">
@@ -1116,7 +1116,7 @@ async function saveTokenUsage(userId: string, tokenData: TokenUsageData) {
             </section>
 
             {/* Defense in Depth */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Defense in Depth</h2>
 
               <div className="space-y-3">

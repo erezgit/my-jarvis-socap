@@ -280,7 +280,7 @@ export default function SystemOverview() {
         </div>
 
         {/* View Selector */}
-        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit flex-wrap">
+        <div className="flex gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -303,7 +303,7 @@ export default function SystemOverview() {
         {/* Philosophy View */}
         {activeView === "philosophy" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Design Principles</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Five core principles guide every architectural decision in My Jarvis.
@@ -418,7 +418,7 @@ export default function SystemOverview() {
         {activeView === "architecture" && (
           <div className="space-y-6">
             {/* ASCII-style Architecture Diagram */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 text-center">
                 My Jarvis Static Apps Architecture
               </h2>
@@ -480,7 +480,7 @@ export default function SystemOverview() {
             </section>
 
             {/* Request Processing Flow */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Request Processing Architecture</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Static Apps proxy pattern where Next.js backend routes to pre-deployed agents.
@@ -545,7 +545,7 @@ export default function SystemOverview() {
         {/* Technology View */}
         {activeView === "technology" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Technology Foundation</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Core technologies powering the My Jarvis platform.
@@ -601,7 +601,7 @@ export default function SystemOverview() {
             </section>
 
             {/* Code Example */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Static App Instance Pattern</h2>
               <div className="bg-[#161b22] rounded-lg p-4 font-mono text-xs overflow-x-auto">
                 <div className="text-[#6e7681] mb-2">// Location: /lib/machines/static-apps-service.ts</div>
@@ -625,7 +625,7 @@ export default function SystemOverview() {
         {activeView === "concepts" && (
           <div className="space-y-6">
             {/* Static Apps Resource Model */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <FileCode className="w-6 h-6 text-[#58a6ff]" />
                 <h2 className="text-lg font-semibold text-[#58a6ff]">Static Apps Resource Model</h2>
@@ -662,7 +662,7 @@ export default function SystemOverview() {
             </section>
 
             {/* Data Flow Strategy */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <RefreshCw className="w-6 h-6 text-[#3fb950]" />
                 <h2 className="text-lg font-semibold text-[#3fb950]">Data Flow Strategy</h2>
@@ -689,7 +689,7 @@ export default function SystemOverview() {
             </section>
 
             {/* Composio Integration */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Wrench className="w-6 h-6 text-[#a78bfa]" />
                 <h2 className="text-lg font-semibold text-[#a78bfa]">Composio Tool Router</h2>
@@ -716,7 +716,7 @@ export default function SystemOverview() {
         {/* Decisions View */}
         {activeView === "decisions" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Architectural Decisions</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Key decisions that shape the My Jarvis architecture and their trade-offs.
@@ -751,7 +751,7 @@ export default function SystemOverview() {
         {activeView === "admin" && (
           <div className="space-y-6">
             {/* Admin Architecture Diagram */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 text-center">
                 Admin Provisioning Architecture
               </h2>
@@ -802,7 +802,7 @@ export default function SystemOverview() {
             </section>
 
             {/* 11-Step Process */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">11-Step Provisioning Process</h2>
 
               <div className="grid grid-cols-2 gap-3">
@@ -847,7 +847,7 @@ export default function SystemOverview() {
         {activeView === "metrics" && (
           <div className="space-y-6">
             {/* Performance Metrics */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Performance Characteristics</h2>
 
               <div className="grid grid-cols-2 gap-4 mb-6">
@@ -888,7 +888,7 @@ export default function SystemOverview() {
             </section>
 
             {/* System Health Indicators */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">System Health Indicators</h2>
 
               <div className="grid grid-cols-4 gap-4">

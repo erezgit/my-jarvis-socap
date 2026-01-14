@@ -336,7 +336,7 @@ export default function QuantumMachine() {
         </div>
 
         {/* View Selector */}
-        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit flex-wrap">
+        <div className="flex gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -359,7 +359,7 @@ export default function QuantumMachine() {
         {/* Immediate Benefits View */}
         {activeView === "benefits" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Immediate Benefits</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Tangible improvements you can expect from day one of AI integration.
@@ -430,7 +430,7 @@ export default function QuantumMachine() {
         {/* Strategic Advantages View */}
         {activeView === "strategic" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Strategic Advantages</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Long-term competitive benefits of AI-powered development transformation.
@@ -503,7 +503,7 @@ export default function QuantumMachine() {
         {/* Project Applications View */}
         {activeView === "applications" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Project-Specific Applications</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 How Quantum Machine transforms each of our key projects.
@@ -574,7 +574,7 @@ export default function QuantumMachine() {
         {/* Implementation Roadmap View */}
         {activeView === "roadmap" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Implementation Roadmap</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 A phased approach to organization-wide AI transformation.
@@ -701,7 +701,7 @@ export default function QuantumMachine() {
         {activeView === "metrics" && (
           <div className="space-y-6">
             {/* Productivity Metrics */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Productivity Metrics</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Measurable improvements in development efficiency.
@@ -737,7 +737,7 @@ export default function QuantumMachine() {
             </section>
 
             {/* Quality Metrics */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Quality Metrics</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Qualitative improvements in documentation and knowledge management.
@@ -775,7 +775,7 @@ export default function QuantumMachine() {
             </section>
 
             {/* Innovation Metrics */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Innovation Metrics</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Enabling creativity and accelerating innovation.

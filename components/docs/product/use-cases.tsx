@@ -309,7 +309,7 @@ export default function UseCases() {
         </div>
 
         {/* View Selector */}
-        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit flex-wrap">
+        <div className="flex gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -332,7 +332,7 @@ export default function UseCases() {
         {/* The Problem View */}
         {activeView === "problem" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 rounded-lg bg-[#f85149]/20">
                   <AlertTriangle className="w-5 h-5 text-[#f85149]" />
@@ -403,7 +403,7 @@ export default function UseCases() {
         {/* Use Cases View */}
         {activeView === "use-cases" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Use Case Breakdown</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Six distinct use cases demonstrating the methodology in action.
@@ -538,7 +538,7 @@ export default function UseCases() {
         {/* Journey Patterns View */}
         {activeView === "patterns" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">User Journey Patterns</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Four distinct patterns that emerge across all use cases.
@@ -622,7 +622,7 @@ export default function UseCases() {
         {/* Success Factors View */}
         {activeView === "success-factors" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 rounded-lg bg-[#3fb950]/20">
                   <Sparkles className="w-5 h-5 text-[#3fb950]" />
@@ -700,7 +700,7 @@ export default function UseCases() {
         {/* Key Insight View */}
         {activeView === "insight" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 rounded-lg bg-[#a78bfa]/20">
                   <Lightbulb className="w-5 h-5 text-[#a78bfa]" />

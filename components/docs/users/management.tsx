@@ -185,7 +185,7 @@ export default function Management() {
         </div>
 
         {/* Key Metrics */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
           <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key Metrics</h2>
           <div className="grid grid-cols-3 gap-4">
             {keyMetrics.map((metric) => {
@@ -217,7 +217,7 @@ export default function Management() {
         </section>
 
         {/* User Statuses Table */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
           <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">User Statuses</h2>
           <div className="overflow-hidden rounded-lg border border-[#333]">
             <table className="w-full">
@@ -238,7 +238,7 @@ export default function Management() {
                 {userStatuses.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <tr key={item.status} className="bg-[#0d1117] hover:bg-[#161b22]">
+                    <tr key={item.status} className="bg-[#1a1a1a] hover:bg-[#161b22]">
                       <td className="px-4 py-4">
                         <span
                           className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium"
@@ -270,7 +270,7 @@ export default function Management() {
         </section>
 
         {/* Sample User Data Table */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
           <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Sample User Data</h2>
           <div className="overflow-hidden rounded-lg border border-[#333]">
             <table className="w-full">
@@ -319,7 +319,7 @@ export default function Management() {
               </thead>
               <tbody className="divide-y divide-[#333]">
                 {sampleUsers.map((user) => (
-                  <tr key={user.id} className="bg-[#0d1117] hover:bg-[#161b22]">
+                  <tr key={user.id} className="bg-[#1a1a1a] hover:bg-[#161b22]">
                     <td className="px-4 py-4">
                       <code className="text-xs text-[#58a6ff] bg-[#58a6ff]/10 px-2 py-1 rounded">
                         {user.id}
@@ -367,7 +367,7 @@ export default function Management() {
         </section>
 
         {/* User Roles */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
           <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">User Roles</h2>
           <div className="grid grid-cols-2 gap-6">
             {userRoles.map((role) => {
@@ -404,7 +404,7 @@ export default function Management() {
         </section>
 
         {/* Actions Available */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
           <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Actions Available</h2>
           <div className="grid grid-cols-4 gap-4">
             {actionsAvailable.map((item) => {

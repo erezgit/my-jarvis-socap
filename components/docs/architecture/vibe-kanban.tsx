@@ -277,7 +277,7 @@ export default function VibeKanban() {
         </div>
 
         {/* View Selector */}
-        <div className="flex flex-wrap gap-2 bg-[#0d1117] p-1 rounded-lg w-fit">
+        <div className="flex flex-wrap gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -301,7 +301,7 @@ export default function VibeKanban() {
         {activeView === "overview" && (
           <div className="space-y-6">
             {/* System Overview */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">System Overview</h2>
 
               <div className="grid grid-cols-5 gap-4">
@@ -328,7 +328,7 @@ export default function VibeKanban() {
             </section>
 
             {/* Repository Location */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Repository Location</h2>
               <div className="grid grid-cols-3 gap-4">
                 {repoLocations.map((repo) => {
@@ -403,7 +403,7 @@ export default function VibeKanban() {
         {/* Structure View */}
         {activeView === "structure" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Project Structure</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Monorepo structure with Rust backend crates and React frontend.
@@ -474,7 +474,7 @@ export default function VibeKanban() {
         {/* Technology View */}
         {activeView === "technology" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key Technologies</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Technology stack powering the Vibe Kanban system.
@@ -535,7 +535,7 @@ export default function VibeKanban() {
         {activeView === "api" && (
           <div className="space-y-6">
             {/* Documented MCP Endpoints */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Documented via MCP</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 These endpoints are exposed through the Model Context Protocol for AI agent access.
@@ -568,7 +568,7 @@ export default function VibeKanban() {
             </section>
 
             {/* Undocumented Internal Endpoints */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Undocumented Internal</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Internal endpoints used by the frontend but not exposed via MCP.
@@ -608,7 +608,7 @@ export default function VibeKanban() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
                   <h3 className="text-sm font-medium text-[#58a6ff] mb-3">Request Format</h3>
-                  <pre className="text-xs text-[#8b949e] font-mono bg-[#0d1117] p-3 rounded overflow-x-auto">
+                  <pre className="text-xs text-[#8b949e] font-mono bg-[#1a1a1a] p-3 rounded overflow-x-auto">
 {`POST /api/follow-up
 {
   "session_id": "uuid",
@@ -619,7 +619,7 @@ export default function VibeKanban() {
                 </div>
                 <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
                   <h3 className="text-sm font-medium text-[#3fb950] mb-3">Response Format</h3>
-                  <pre className="text-xs text-[#8b949e] font-mono bg-[#0d1117] p-3 rounded overflow-x-auto">
+                  <pre className="text-xs text-[#8b949e] font-mono bg-[#1a1a1a] p-3 rounded overflow-x-auto">
 {`{
   "success": true,
   "message_id": "uuid",
@@ -636,7 +636,7 @@ export default function VibeKanban() {
         {activeView === "database" && (
           <div className="space-y-6">
             {/* Database Location */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Database Schema</h2>
               <div className="flex items-center gap-4 mb-6">
                 <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 flex-1">
@@ -658,7 +658,7 @@ export default function VibeKanban() {
             </section>
 
             {/* Key Tables */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key Tables</h2>
 
               <div className="grid grid-cols-2 gap-4">
@@ -722,7 +722,7 @@ export default function VibeKanban() {
         {activeView === "notifications" && (
           <div className="space-y-6">
             {/* What Exists */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">What Exists</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Current notification capabilities in the system.
@@ -742,7 +742,7 @@ export default function VibeKanban() {
             </section>
 
             {/* What Doesn't Exist Yet */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#f85149] mb-4">What Doesn&apos;t Exist Yet</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Missing notification features that would enable better agent coordination.
@@ -787,7 +787,7 @@ export default function VibeKanban() {
         {/* Executors View */}
         {activeView === "executors" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Agent Executors</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Supported AI coding agents that can be orchestrated through Vibe Kanban.
@@ -858,7 +858,7 @@ POST /api/workspaces
         {activeView === "building" && (
           <div className="space-y-6">
             {/* Development Commands */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Development</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Commands for local development and testing.
@@ -879,7 +879,7 @@ POST /api/workspaces
             </section>
 
             {/* Production Commands */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Production Build</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Commands for building and deploying production releases.
@@ -927,7 +927,7 @@ POST /api/workspaces
         {/* Modifications View */}
         {activeView === "modifications" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Potential Modification Points</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Key areas for adding notification hooks and cross-session messaging capabilities.

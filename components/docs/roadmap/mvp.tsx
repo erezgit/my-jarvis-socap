@@ -84,7 +84,7 @@ export default function MVP() {
         </section>
 
         {/* Features Checklist */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
           <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Features Checklist</h2>
           <div className="grid grid-cols-2 gap-3">
             {mvpFeatures.map((feature) => {
@@ -110,7 +110,7 @@ export default function MVP() {
         </section>
 
         {/* Key Capabilities */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
           <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Key Capabilities</h2>
           <div className="grid grid-cols-3 gap-4">
             {keyCapabilities.map((capability) => {

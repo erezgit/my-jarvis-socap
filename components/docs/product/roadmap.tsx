@@ -452,7 +452,7 @@ export default function Roadmap() {
         </div>
 
         {/* View Selector */}
-        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit flex-wrap">
+        <div className="flex gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -487,7 +487,7 @@ export default function Roadmap() {
             </section>
 
             {/* Core Objectives */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Core Objectives</h2>
               <div className="grid grid-cols-3 gap-4">
                 <div className="bg-[#1e1e1e] rounded-lg p-5 border-t-4 border-[#3fb950]">
@@ -548,7 +548,7 @@ export default function Roadmap() {
               </div>
             </section>
 
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Critical Issues</h2>
 
               <div className="space-y-4">
@@ -640,7 +640,7 @@ export default function Roadmap() {
             </section>
 
             {/* Current vs Desired State */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">State Analysis</h2>
               <div className="grid grid-cols-2 gap-6">
                 <div className="bg-[#f85149]/5 border-2 border-[#f85149]/30 rounded-xl p-5">
@@ -669,7 +669,7 @@ export default function Roadmap() {
             </section>
 
             {/* Three Phases */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Three-Phase Approach</h2>
               <div className="space-y-4">
                 {methodologyPhases.phases.map((phase) => {
@@ -764,7 +764,7 @@ export default function Roadmap() {
             </section>
 
             {/* Key Principles */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Key Principles</h2>
               <div className="grid grid-cols-4 gap-4">
                 {crmData.principles.map((principle, i) => (
@@ -780,7 +780,7 @@ export default function Roadmap() {
             </section>
 
             {/* Use Cases */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Use Cases</h2>
               <div className="grid grid-cols-2 gap-4">
                 {crmData.useCases.map((useCase, i) => {
@@ -806,7 +806,7 @@ export default function Roadmap() {
             </section>
 
             {/* Architecture Options */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Architecture Options</h2>
               <div className="space-y-4">
                 {crmData.architectureOptions.map((option) => {
@@ -896,7 +896,7 @@ export default function Roadmap() {
         {/* Development View */}
         {activeView === "development" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Development Requirements</h2>
 
               <div className="space-y-4">
@@ -960,7 +960,7 @@ export default function Roadmap() {
         {/* Metrics View */}
         {activeView === "metrics" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Success Metrics</h2>
 
               <div className="space-y-6">
@@ -1025,7 +1025,7 @@ export default function Roadmap() {
         {/* Testing View */}
         {activeView === "testing" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Testing Strategy</h2>
 
               <div className="grid grid-cols-2 gap-6">

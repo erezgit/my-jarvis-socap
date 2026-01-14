@@ -418,7 +418,7 @@ export default function CoIntelligence() {
         </div>
 
         {/* View Selector */}
-        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit flex-wrap">
+        <div className="flex gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -441,7 +441,7 @@ export default function CoIntelligence() {
         {/* Voice-First View */}
         {activeView === "voice-first" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Voice-First Philosophy</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 The fundamental belief that voice is the most natural and powerful interface for human-AI collaboration.
@@ -503,7 +503,7 @@ export default function CoIntelligence() {
         {activeView === "no-buttons" && (
           <div className="space-y-6">
             {/* Current UI Elements */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">No-Buttons Design Philosophy</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Minimal visual interface that lets the conversation take center stage.
@@ -573,7 +573,7 @@ export default function CoIntelligence() {
         {/* Methodology View */}
         {activeView === "methodology" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Structured Methodology</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 A three-phase approach to every interaction: understand, plan, execute.
@@ -641,7 +641,7 @@ export default function CoIntelligence() {
         {/* Personas View */}
         {activeView === "personas" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">User Personas & Methodology Adaptation</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Different users require different approaches. The methodology adapts to each persona.
@@ -727,7 +727,7 @@ export default function CoIntelligence() {
         {/* Phases View */}
         {activeView === "phases" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Implementation Phases</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 A phased approach to building the co-intelligence platform.
@@ -820,7 +820,7 @@ export default function CoIntelligence() {
         {/* Next Actions View */}
         {activeView === "next-actions" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Next Actions</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Prioritized list of immediate next steps to advance the product.

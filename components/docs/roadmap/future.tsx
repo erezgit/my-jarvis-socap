@@ -129,7 +129,7 @@ export default function Future() {
         </section>
 
         {/* Features Checklist */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2 rounded-lg bg-[#58a6ff]/20">
               <Layers className="w-5 h-5 text-[#58a6ff]" />
@@ -191,7 +191,7 @@ export default function Future() {
         </section>
 
         {/* Ideas to Explore */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2 rounded-lg bg-[#a78bfa]/20">
               <Sparkles className="w-5 h-5 text-[#a78bfa]" />

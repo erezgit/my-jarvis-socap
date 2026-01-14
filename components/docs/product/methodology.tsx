@@ -288,7 +288,7 @@ export default function Methodology() {
         </div>
 
         {/* View Selector */}
-        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit flex-wrap">
+        <div className="flex gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -311,7 +311,7 @@ export default function Methodology() {
         {/* The Problem View */}
         {activeView === "problem" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 rounded-lg bg-[#f85149]/20">
                   <Brain className="w-5 h-5 text-[#f85149]" />
@@ -422,7 +422,7 @@ export default function Methodology() {
         {/* Framework View */}
         {activeView === "framework" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">The Jarvis Methodology Framework</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Four interconnected pillars that enable persistent AI context across sessions.
@@ -585,7 +585,7 @@ export default function Methodology() {
         {/* Persistence View */}
         {activeView === "persistence" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">The Persistence Solution</h2>
 
               <div className="grid grid-cols-2 gap-6">
@@ -666,7 +666,7 @@ export default function Methodology() {
         {/* Benefits View */}
         {activeView === "benefits" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Key Benefits for Development Teams</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Transform how your team works with AI through structured context management.
@@ -729,7 +729,7 @@ export default function Methodology() {
         {/* Implementation View */}
         {activeView === "implementation" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Implementation Levels</h2>
               <p className="text-sm text-[#6e7681] mb-6">
                 Choose the implementation depth that matches your needs.
@@ -796,7 +796,7 @@ export default function Methodology() {
         {/* Getting Started View */}
         {activeView === "getting-started" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <Rocket className="w-6 h-6 text-[#3fb950]" />
                 <h2 className="text-lg font-semibold text-[#3fb950]">Getting Started</h2>

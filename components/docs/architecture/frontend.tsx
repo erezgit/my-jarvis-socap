@@ -529,7 +529,7 @@ export default function Frontend() {
         </div>
 
         {/* View Selector */}
-        <div className="flex flex-wrap gap-2 bg-[#0d1117] p-1 rounded-lg w-fit">
+        <div className="flex flex-wrap gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -553,7 +553,7 @@ export default function Frontend() {
         {activeView === "overview" && (
           <div className="space-y-6">
             {/* Core Responsibilities */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">
                 Core Responsibilities
               </h2>
@@ -647,7 +647,7 @@ export default function Frontend() {
             </section>
 
             {/* Key File Locations */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
                 Key File Locations
               </h2>
@@ -679,7 +679,7 @@ export default function Frontend() {
         {activeView === "components" && (
           <div className="space-y-6">
             {/* Layout System Design */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">
                 Layout System Design
               </h2>
@@ -772,7 +772,7 @@ export default function Frontend() {
             </section>
 
             {/* Component Responsibility Model */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">
                 Component Responsibility Model
               </h2>
@@ -845,7 +845,7 @@ export default function Frontend() {
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
                 Responsive Detection Pattern
               </h2>
-              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+              <pre className="bg-[#1a1a1a] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
                 {responsiveCode}
               </pre>
             </section>
@@ -855,7 +855,7 @@ export default function Frontend() {
         {/* State View */}
         {activeView === "state" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">
                 State Management Architecture
               </h2>
@@ -946,7 +946,7 @@ export default function Frontend() {
             </section>
 
             {/* Context Providers */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">
                 Context Providers
               </h2>
@@ -1047,7 +1047,7 @@ export default function Frontend() {
         {activeView === "streaming" && (
           <div className="space-y-6">
             {/* NDJSON Streaming Architecture */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#f0883e] mb-6">
                 NDJSON Streaming Architecture
               </h2>
@@ -1135,7 +1135,7 @@ export default function Frontend() {
             </section>
 
             {/* Unified Text + Voice */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
                 Unified Text + Voice Components
               </h2>
@@ -1184,7 +1184,7 @@ export default function Frontend() {
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
                 BackendMessageProcessor Implementation
               </h2>
-              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+              <pre className="bg-[#1a1a1a] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
                 {streamingCode}
               </pre>
             </section>
@@ -1195,7 +1195,7 @@ export default function Frontend() {
         {activeView === "admin" && (
           <div className="space-y-6">
             {/* Admin Interface Overview */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-[#f85149]/20 flex items-center justify-center">
                   <Users className="w-5 h-5 text-[#f85149]" />
@@ -1255,7 +1255,7 @@ export default function Frontend() {
             </section>
 
             {/* SSE Provisioning Steps */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
                 SSE Provisioning Steps
               </h2>
@@ -1310,7 +1310,7 @@ export default function Frontend() {
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
                 SSE Consumption Pattern
               </h2>
-              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+              <pre className="bg-[#1a1a1a] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
                 {sseCode}
               </pre>
             </section>
@@ -1321,7 +1321,7 @@ export default function Frontend() {
         {activeView === "responsive" && (
           <div className="space-y-6">
             {/* Breakpoint Management */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">
                 Breakpoint Management
               </h2>
@@ -1368,7 +1368,7 @@ export default function Frontend() {
             </section>
 
             {/* Layout Adaptation */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">
                 Layout Adaptation Strategy
               </h2>
@@ -1469,7 +1469,7 @@ export default function Frontend() {
         {/* Performance View */}
         {activeView === "performance" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">
                 Performance Optimization Strategies
               </h2>
@@ -1570,7 +1570,7 @@ export default function Frontend() {
         {/* Security View */}
         {activeView === "security" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#f85149] mb-6">
                 Security Considerations
               </h2>

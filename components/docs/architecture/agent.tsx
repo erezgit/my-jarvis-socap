@@ -209,7 +209,7 @@ export default function Agent() {
         </div>
 
         {/* View Selector */}
-        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit flex-wrap">
+        <div className="flex gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -233,7 +233,7 @@ export default function Agent() {
         {activeView === "overview" && (
           <div className="space-y-6">
             {/* Agent Domain Overview */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">My Jarvis Agent Domain</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Pre-deployed Express/Hono servers on Fly.io as static apps. Each user is assigned to a specific agent
@@ -266,7 +266,7 @@ export default function Agent() {
             </section>
 
             {/* High-Level Architecture Flow - Static Apps */}
-            <section className="bg-[#0d1117] rounded-xl p-8 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-8">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">Static Apps Architecture Flow</h2>
 
               <div className="flex items-center justify-center gap-3">
@@ -346,7 +346,7 @@ export default function Agent() {
         {activeView === "server" && (
           <div className="space-y-6">
             {/* Express/Hono Runtime */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Express/Hono Runtime Environment</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Agent provides Claude SDK integration with comprehensive authentication middleware.
@@ -383,7 +383,7 @@ export default function Agent() {
             </section>
 
             {/* Dual-Service Architecture */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Dual-Service Container Architecture</h2>
 
               <div className="grid grid-cols-2 gap-4 mb-6">
@@ -426,7 +426,7 @@ EXPOSE 10000 3001`}
             </section>
 
             {/* Hono Middleware Stack */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Hono Middleware Stack</h2>
               <p className="text-sm text-[#8b949e] mb-4">
                 Location: <code className="text-[#3fb950] bg-[#252525] px-1 rounded">/lib/claude-webui-server/app.ts</code>
@@ -466,7 +466,7 @@ EXPOSE 10000 3001`}
         {activeView === "claude-sdk" && (
           <div className="space-y-6">
             {/* Agent SDK Implementation */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Agent SDK Implementation</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Core Dependency: <code className="text-[#a78bfa] bg-[#252525] px-1 rounded">@anthropic-ai/claude-agent-sdk@^0.1.42</code>
@@ -515,7 +515,7 @@ EXPOSE 10000 3001`}
             </section>
 
             {/* CLI Validation & Path Detection */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">CLI Validation &amp; Path Detection</h2>
               <p className="text-sm text-[#8b949e] mb-4">
                 Location: <code className="text-[#3fb950] bg-[#252525] px-1 rounded">/lib/claude-webui-server/cli/validation.ts</code>
@@ -579,7 +579,7 @@ EXPOSE 10000 3001`}
             </section>
 
             {/* Token Usage Tracking */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Token Usage Tracking Integration</h2>
               <p className="text-sm text-[#8b949e] mb-4">
                 Real-time token extraction from Claude SDK responses streamed back to Next.js for database persistence.
@@ -608,7 +608,7 @@ if (streamData.type === 'claude_json' && streamData.data?.usage) {
         {activeView === "voice" && (
           <div className="space-y-6">
             {/* Backend-First Voice Architecture */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Backend-First Voice Architecture</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 <span className="text-[#3fb950] font-medium">Core Principle:</span> The agent ALWAYS generates voice for ALL assistant messages BEFORE streaming to frontend.
@@ -640,7 +640,7 @@ if (streamData.type === 'claude_json' && streamData.data?.usage) {
             </section>
 
             {/* Code Implementation */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Voice Generation Implementation</h2>
 
               <div className="bg-[#252525] rounded-lg p-4 mb-6">
@@ -717,7 +717,7 @@ response = openai_client.audio.speech.create(
         {activeView === "composio" && (
           <div className="space-y-6">
             {/* Dynamic MCP Session Architecture */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#d2a8ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#d2a8ff] mb-4">Composio Tool Router Integration</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Dynamic MCP sessions for 500+ app integrations. Each user gets isolated Composio entity via Supabase UUID.
@@ -762,7 +762,7 @@ const response = await claude.query(message, { mcpServers });`}
             </section>
 
             {/* Tool Router Benefits */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Tool Router Benefits</h2>
 
               <div className="grid grid-cols-3 gap-4 mb-6">
@@ -810,7 +810,7 @@ const response = await claude.query(message, { mcpServers });`}
         {activeView === "mcp" && (
           <div className="space-y-6">
             {/* Model Context Protocol */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#f85149] mb-4">Model Context Protocol (MCP)</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Standardized protocol for Claude to interact with external tools and services through
@@ -846,7 +846,7 @@ const response = await claude.query(message, { mcpServers });`}
             </section>
 
             {/* Tool Categories */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">MCP Tool Categories</h2>
 
               <div className="grid grid-cols-3 gap-6">
@@ -876,7 +876,7 @@ const response = await claude.query(message, { mcpServers });`}
             </section>
 
             {/* Terminal Integration */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Terminal WebSocket Integration</h2>
               <p className="text-sm text-[#8b949e] mb-4">
                 Location: <code className="text-[#58a6ff] bg-[#252525] px-1 rounded">/lib/terminal/</code>
@@ -907,7 +907,7 @@ app.get('/terminal', upgradeWebSocket((c) => {
         {activeView === "storage" && (
           <div className="space-y-6">
             {/* Volume Mounting Strategy */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#79c0ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#79c0ff] mb-4">Volume Mounting Strategy</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Direct volume mounting during machine creation for seamless persistence.
@@ -933,7 +933,7 @@ app.get('/terminal', upgradeWebSocket((c) => {
             </section>
 
             {/* Workspace Organization */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Workspace Organization</h2>
 
               <div className="bg-[#1e1e1e] rounded-lg p-4">
@@ -948,7 +948,7 @@ app.get('/terminal', upgradeWebSocket((c) => {
             </section>
 
             {/* Permission Management */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Permission Management</h2>
               <p className="text-sm text-[#8b949e] mb-4">
                 Security Model: Container runs as non-root user (<code className="text-[#3fb950]">node:1000</code>)
@@ -975,7 +975,7 @@ exec gosu node "$@"`}
         {activeView === "lifecycle" && (
           <div className="space-y-6">
             {/* Container State Management */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#d2a8ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#d2a8ff] mb-4">Container State Management</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 Intelligent lifecycle management with automatic stop/resume based on activity monitoring.
@@ -1000,7 +1000,7 @@ exec gosu node "$@"`}
             </section>
 
             {/* Keepalive Monitoring */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Keepalive Monitoring</h2>
               <p className="text-sm text-[#8b949e] mb-4">
                 Location: <code className="text-[#f0883e] bg-[#252525] px-1 rounded">/middleware/keepalive.ts</code>
@@ -1064,7 +1064,7 @@ export const keepaliveMiddleware: MiddlewareHandler = async (c, next) => {
         {activeView === "deployment" && (
           <div className="space-y-6">
             {/* Production Image Architecture */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Static Apps Deployment Architecture</h2>
               <p className="text-sm text-[#8b949e] mb-6">
                 User-specific pre-deployed agents serve authenticated users via database-driven proxy routing.
@@ -1112,7 +1112,7 @@ export const keepaliveMiddleware: MiddlewareHandler = async (c, next) => {
             </section>
 
             {/* Machine Configuration */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Machine Configuration via Machines API</h2>
               <p className="text-sm text-[#8b949e] mb-4">
                 Location: <code className="text-[#3fb950] bg-[#252525] px-1 rounded">/lib/admin/provisioning.ts</code>
@@ -1170,7 +1170,7 @@ export const keepaliveMiddleware: MiddlewareHandler = async (c, next) => {
             </section>
 
             {/* Provisioning Steps */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Provisioning Workflow</h2>
 
               <div className="flex items-center justify-between gap-2 mb-6">

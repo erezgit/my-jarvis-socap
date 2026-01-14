@@ -155,7 +155,7 @@ export default function Current() {
         </div>
 
         {/* Completed Features Section */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]/30">
+        <section className="bg-[#1e1e1e] rounded-xl p-6/30">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2 rounded-lg bg-[#3fb950]/20">
               <CheckCircle2 className="w-5 h-5 text-[#3fb950]" />
@@ -210,7 +210,7 @@ export default function Current() {
         </section>
 
         {/* Problems to Solve Section */}
-        <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]/30">
+        <section className="bg-[#1e1e1e] rounded-xl p-6/30">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2 rounded-lg bg-[#f0883e]/20">
               <AlertTriangle className="w-5 h-5 text-[#f0883e]" />
