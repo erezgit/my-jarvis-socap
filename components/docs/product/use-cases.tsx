@@ -302,7 +302,7 @@ export default function UseCases() {
         </div>
 
         {/* Core Principle Banner */}
-        <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4 text-center">
+        <div className="bg-[#58a6ff]/10 rounded-xl p-4 text-center">
           <p className="text-lg text-[#58a6ff] italic font-medium">
             &quot;Every use case follows the same pattern: structured input, persistent context, valuable output.&quot;
           </p>
@@ -369,22 +369,22 @@ export default function UseCases() {
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 text-center">Where These Problems Intersect</h2>
               <div className="flex items-center justify-center gap-4 mb-6">
-                <div className="bg-[#f85149]/10 border border-[#f85149]/30 rounded-lg p-3 text-center w-32">
+                <div className="bg-[#f85149]/10 rounded-lg p-3 text-center w-32">
                   <Brain className="w-5 h-5 text-[#f85149] mx-auto mb-1" />
                   <div className="text-xs text-[#f85149]">Hard Work</div>
                 </div>
                 <span className="text-2xl text-[#6e7681]">+</span>
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center w-32">
+                <div className="bg-[#f0883e]/10 rounded-lg p-3 text-center w-32">
                   <Clock className="w-5 h-5 text-[#f0883e] mx-auto mb-1" />
                   <div className="text-xs text-[#f0883e]">No Time</div>
                 </div>
                 <span className="text-2xl text-[#6e7681]">+</span>
-                <div className="bg-[#d29922]/10 border border-[#d29922]/30 rounded-lg p-3 text-center w-32">
+                <div className="bg-[#d29922]/10 rounded-lg p-3 text-center w-32">
                   <Repeat className="w-5 h-5 text-[#d29922] mx-auto mb-1" />
                   <div className="text-xs text-[#d29922]">Wasted Effort</div>
                 </div>
                 <span className="text-2xl text-[#6e7681]">=</span>
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center w-40">
+                <div className="bg-[#3fb950]/10 rounded-lg p-3 text-center w-40">
                   <Zap className="w-5 h-5 text-[#3fb950] mx-auto mb-1" />
                   <div className="text-xs text-[#3fb950]">Need for AI Augmentation</div>
                 </div>
@@ -668,22 +668,22 @@ export default function UseCases() {
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 text-center">The Success Formula</h2>
               <div className="flex items-center justify-center gap-3">
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 text-center">
+                <div className="bg-[#58a6ff]/10 rounded-lg p-4 text-center">
                   <Database className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
                   <div className="text-xs text-[#58a6ff]">Persistence</div>
                 </div>
                 <span className="text-xl text-[#6e7681]">+</span>
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 text-center">
+                <div className="bg-[#a78bfa]/10 rounded-lg p-4 text-center">
                   <Layers className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
                   <div className="text-xs text-[#a78bfa]">Structure</div>
                 </div>
                 <span className="text-xl text-[#6e7681]">+</span>
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 text-center">
+                <div className="bg-[#3fb950]/10 rounded-lg p-4 text-center">
                   <RefreshCw className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
                   <div className="text-xs text-[#3fb950]">Iteration</div>
                 </div>
                 <span className="text-xl text-[#6e7681]">+</span>
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4 text-center">
+                <div className="bg-[#f0883e]/10 rounded-lg p-4 text-center">
                   <Target className="w-6 h-6 text-[#f0883e] mx-auto mb-2" />
                   <div className="text-xs text-[#f0883e]">Clear Goals</div>
                 </div>

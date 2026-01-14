@@ -435,7 +435,7 @@ export default function ProjectOverview() {
         </div>
 
         {/* Tagline Banner */}
-        <div className="bg-gradient-to-r from-[#58a6ff]/10 via-[#a78bfa]/10 to-[#3fb950]/10 border border-[#58a6ff]/30 rounded-xl p-6 text-center">
+        <div className="bg-gradient-to-r from-[#58a6ff]/10 via-[#a78bfa]/10 to-[#3fb950]/10 rounded-xl p-6 text-center">
           <p className="text-xl text-[#e6edf3] font-medium mb-2">
             Your Personal AI Document Assistant
           </p>

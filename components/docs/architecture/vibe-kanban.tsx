@@ -270,7 +270,7 @@ export default function VibeKanban() {
         </div>
 
         {/* Core Philosophy Banner */}
-        <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-xl p-4 text-center">
+        <div className="bg-[#f0883e]/10 rounded-xl p-4 text-center">
           <p className="text-lg text-[#f0883e] italic font-medium">
             &quot;Orchestrating AI coding agents through a visual kanban interface&quot;
           </p>
@@ -366,7 +366,7 @@ export default function VibeKanban() {
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 text-center w-28">
+                <div className="bg-[#3fb950]/10 rounded-lg p-4 text-center w-28">
                   <Layout className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
                   <div className="text-xs text-[#3fb950]">Frontend</div>
                   <div className="text-xs text-[#6e7681]">React + Vite</div>
@@ -374,7 +374,7 @@ export default function VibeKanban() {
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4 text-center w-28">
+                <div className="bg-[#f0883e]/10 rounded-lg p-4 text-center w-28">
                   <Server className="w-6 h-6 text-[#f0883e] mx-auto mb-2" />
                   <div className="text-xs text-[#f0883e]">API Server</div>
                   <div className="text-xs text-[#6e7681]">Rust + Axum</div>
@@ -382,7 +382,7 @@ export default function VibeKanban() {
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 text-center w-28">
+                <div className="bg-[#58a6ff]/10 rounded-lg p-4 text-center w-28">
                   <Database className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
                   <div className="text-xs text-[#58a6ff]">SQLite</div>
                   <div className="text-xs text-[#6e7681]">Database</div>
@@ -390,7 +390,7 @@ export default function VibeKanban() {
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 text-center w-28">
+                <div className="bg-[#a78bfa]/10 rounded-lg p-4 text-center w-28">
                   <Bot className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
                   <div className="text-xs text-[#a78bfa]">AI Agents</div>
                   <div className="text-xs text-[#6e7681]">MCP Protocol</div>
@@ -639,7 +639,7 @@ export default function VibeKanban() {
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Database Schema</h2>
               <div className="flex items-center gap-4 mb-6">
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 flex-1">
+                <div className="bg-[#58a6ff]/10 rounded-lg p-4 flex-1">
                   <div className="flex items-center gap-3">
                     <HardDrive className="w-5 h-5 text-[#58a6ff]" />
                     <div>
@@ -648,7 +648,7 @@ export default function VibeKanban() {
                     </div>
                   </div>
                 </div>
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
+                <div className="bg-[#3fb950]/10 rounded-lg p-4">
                   <div className="flex items-center gap-3">
                     <RefreshCw className="w-5 h-5 text-[#3fb950]" />
                     <span className="text-sm text-[#3fb950]">SQLx Compile-Time Verification</span>
@@ -694,23 +694,23 @@ export default function VibeKanban() {
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Entity Relationships</h2>
               <div className="flex items-center justify-center gap-4">
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-3 text-center">
+                <div className="bg-[#58a6ff]/10 rounded-lg p-3 text-center">
                   <span className="text-xs text-[#58a6ff]">projects</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center">
+                <div className="bg-[#3fb950]/10 rounded-lg p-3 text-center">
                   <span className="text-xs text-[#3fb950]">tasks</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-3 text-center">
+                <div className="bg-[#a78bfa]/10 rounded-lg p-3 text-center">
                   <span className="text-xs text-[#a78bfa]">workspaces</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center">
+                <div className="bg-[#f0883e]/10 rounded-lg p-3 text-center">
                   <span className="text-xs text-[#f0883e]">sessions</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                <div className="bg-[#6e7681]/10 border border-[#6e7681]/30 rounded-lg p-3 text-center">
+                <div className="bg-[#6e7681]/10 rounded-lg p-3 text-center">
                   <span className="text-xs text-[#6e7681]">messages</span>
                 </div>
               </div>
@@ -770,7 +770,7 @@ export default function VibeKanban() {
                   <span className="text-xs text-[#6e7681]">Agent A</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center">
+                <div className="bg-[#f0883e]/10 rounded-lg p-3 text-center">
                   <MessageSquare className="w-5 h-5 text-[#f0883e] mx-auto mb-1" />
                   <span className="text-xs text-[#f0883e]">Event Bus</span>
                 </div>

@@ -172,7 +172,7 @@ export default function Management() {
         </div>
 
         {/* Overview Banner */}
-        <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4">
+        <div className="bg-[#58a6ff]/10 rounded-xl p-4">
           <div className="flex items-center gap-3">
             <Database className="w-5 h-5 text-[#58a6ff]" />
             <div>

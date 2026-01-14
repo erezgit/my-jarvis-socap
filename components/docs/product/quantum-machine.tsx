@@ -329,7 +329,7 @@ export default function QuantumMachine() {
         </div>
 
         {/* Core Philosophy Banner */}
-        <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-xl p-4 text-center">
+        <div className="bg-[#f0883e]/10 rounded-xl p-4 text-center">
           <p className="text-lg text-[#f0883e] italic font-medium">
             &quot;Multiply your team&apos;s impact with AI-powered development workflows.&quot;
           </p>
@@ -411,7 +411,7 @@ export default function QuantumMachine() {
             </section>
 
             {/* Key Insight */}
-            <section className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-6">
+            <section className="bg-[#3fb950]/10 rounded-xl p-6">
               <div className="flex items-start gap-4">
                 <Zap className="w-6 h-6 text-[#3fb950] flex-shrink-0 mt-1" />
                 <div>
@@ -555,7 +555,7 @@ export default function QuantumMachine() {
             </section>
 
             {/* Integration Note */}
-            <section className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-6">
+            <section className="bg-[#58a6ff]/10 rounded-xl p-6">
               <div className="flex items-start gap-4">
                 <Layers className="w-6 h-6 text-[#58a6ff] flex-shrink-0 mt-1" />
                 <div>
@@ -813,7 +813,7 @@ export default function QuantumMachine() {
             </section>
 
             {/* ROI Summary */}
-            <section className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-xl p-6">
+            <section className="bg-[#f0883e]/10 rounded-xl p-6">
               <div className="flex items-start gap-4">
                 <Gauge className="w-6 h-6 text-[#f0883e] flex-shrink-0 mt-1" />
                 <div>

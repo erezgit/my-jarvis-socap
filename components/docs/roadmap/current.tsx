@@ -143,7 +143,7 @@ export default function Current() {
         </div>
 
         {/* Status Banner */}
-        <div className="bg-gradient-to-r from-[#3fb950]/10 to-[#58a6ff]/10 border border-[#3fb950]/30 rounded-xl p-6 text-center">
+        <div className="bg-gradient-to-r from-[#3fb950]/10 to-[#58a6ff]/10 rounded-xl p-6 text-center">
           <div className="flex items-center justify-center gap-3 mb-3">
             <Eye className="w-8 h-8 text-[#3fb950]" />
           </div>
@@ -285,7 +285,7 @@ export default function Current() {
         </section>
 
         {/* Key Insight */}
-        <section className="bg-gradient-to-r from-[#a78bfa]/10 to-[#58a6ff]/10 border border-[#a78bfa]/30 rounded-xl p-6">
+        <section className="bg-gradient-to-r from-[#a78bfa]/10 to-[#58a6ff]/10 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
             <Lightbulb className="w-6 h-6 text-[#a78bfa]" />
             <h2 className="text-lg font-semibold text-[#a78bfa]">Key Insight</h2>

@@ -114,7 +114,7 @@ export default function Future() {
         </div>
 
         {/* Vision Statement */}
-        <section className="bg-gradient-to-r from-[#a78bfa]/10 to-[#58a6ff]/10 border border-[#a78bfa]/30 rounded-xl p-8">
+        <section className="bg-gradient-to-r from-[#a78bfa]/10 to-[#58a6ff]/10 rounded-xl p-8">
           <div className="flex items-center justify-center mb-6">
             <div className="p-4 rounded-full bg-[#a78bfa]/20">
               <Eye className="w-8 h-8 text-[#a78bfa]" />

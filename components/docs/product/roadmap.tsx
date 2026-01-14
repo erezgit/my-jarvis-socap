@@ -476,7 +476,7 @@ export default function Roadmap() {
         {activeView === "vision" && (
           <div className="space-y-6">
             {/* Vision Statement */}
-            <section className="bg-gradient-to-r from-[#58a6ff]/10 to-[#a78bfa]/10 border border-[#58a6ff]/30 rounded-xl p-8 text-center">
+            <section className="bg-gradient-to-r from-[#58a6ff]/10 to-[#a78bfa]/10 rounded-xl p-8 text-center">
               <Sparkles className="w-10 h-10 text-[#58a6ff] mx-auto mb-4" />
               <h2 className="text-xl font-bold text-[#e6edf3] mb-4">Our Vision</h2>
               <p className="text-lg text-[#8b949e] max-w-3xl mx-auto leading-relaxed">
@@ -541,7 +541,7 @@ export default function Roadmap() {
         {/* Critical Issues View */}
         {activeView === "critical" && (
           <div className="space-y-6">
-            <section className="bg-[#f85149]/10 border border-[#f85149]/30 rounded-xl p-4">
+            <section className="bg-[#f85149]/10 rounded-xl p-4">
               <div className="flex items-center gap-2 text-[#f85149]">
                 <AlertTriangle className="w-5 h-5" />
                 <span className="font-medium">Priority 1: These issues must be resolved before new feature development</span>
@@ -632,7 +632,7 @@ export default function Roadmap() {
         {/* Methodology View */}
         {activeView === "methodology" && (
           <div className="space-y-6">
-            <section className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-4">
+            <section className="bg-[#a78bfa]/10 rounded-xl p-4">
               <div className="flex items-center gap-2 text-[#a78bfa]">
                 <Lightbulb className="w-5 h-5" />
                 <span className="font-medium">Priority 1: CLAUDE.md Methodology Enhancement</span>
@@ -749,7 +749,7 @@ export default function Roadmap() {
         {/* CRM Opportunity View */}
         {activeView === "crm" && (
           <div className="space-y-6">
-            <section className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-4">
+            <section className="bg-[#3fb950]/10 rounded-xl p-4">
               <div className="flex items-center gap-2 text-[#3fb950]">
                 <Target className="w-5 h-5" />
                 <span className="font-medium">Priority 2: Strategic Growth Opportunity</span>
@@ -757,7 +757,7 @@ export default function Roadmap() {
             </section>
 
             {/* Vision */}
-            <section className="bg-gradient-to-r from-[#3fb950]/10 to-[#58a6ff]/10 border border-[#3fb950]/30 rounded-xl p-6 text-center">
+            <section className="bg-gradient-to-r from-[#3fb950]/10 to-[#58a6ff]/10 rounded-xl p-6 text-center">
               <Users className="w-10 h-10 text-[#3fb950] mx-auto mb-4" />
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-3">CRM Vision</h2>
               <p className="text-sm text-[#8b949e] max-w-2xl mx-auto">{crmData.vision}</p>

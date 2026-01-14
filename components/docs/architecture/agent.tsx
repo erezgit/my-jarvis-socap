@@ -202,7 +202,7 @@ export default function Agent() {
         </div>
 
         {/* Core Principle Banner */}
-        <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-4 text-center">
+        <div className="bg-[#a78bfa]/10 rounded-xl p-4 text-center">
           <p className="text-lg text-[#a78bfa] italic font-medium">
             &quot;Pre-deployed agents with JWT auth, streaming NDJSON, backend-first voice, and database-driven routing&quot;
           </p>
@@ -280,7 +280,7 @@ export default function Agent() {
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
                 {/* Next.js Proxy */}
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-3 text-center w-24">
+                <div className="bg-[#58a6ff]/10 rounded-lg p-3 text-center w-24">
                   <Server className="w-5 h-5 text-[#58a6ff] mx-auto mb-1" />
                   <div className="text-xs text-[#58a6ff]">Proxy</div>
                   <div className="text-xs text-[#6e7681]">JWT Auth</div>
@@ -289,7 +289,7 @@ export default function Agent() {
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
                 {/* Database Lookup */}
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center w-24">
+                <div className="bg-[#f0883e]/10 rounded-lg p-3 text-center w-24">
                   <Database className="w-5 h-5 text-[#f0883e] mx-auto mb-1" />
                   <div className="text-xs text-[#f0883e]">DB Lookup</div>
                   <div className="text-xs text-[#6e7681]">user_instances</div>
@@ -298,7 +298,7 @@ export default function Agent() {
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
                 {/* User Agent */}
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-3 text-center w-24">
+                <div className="bg-[#a78bfa]/10 rounded-lg p-3 text-center w-24">
                   <Bot className="w-5 h-5 text-[#a78bfa] mx-auto mb-1" />
                   <div className="text-xs text-[#a78bfa]">User Agent</div>
                   <div className="text-xs text-[#6e7681]">Fly.io App</div>
@@ -307,7 +307,7 @@ export default function Agent() {
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
                 {/* Claude SDK */}
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center w-24">
+                <div className="bg-[#3fb950]/10 rounded-lg p-3 text-center w-24">
                   <Cpu className="w-5 h-5 text-[#3fb950] mx-auto mb-1" />
                   <div className="text-xs text-[#3fb950]">Claude SDK</div>
                   <div className="text-xs text-[#6e7681]">AI Processing</div>
@@ -1085,7 +1085,7 @@ export const keepaliveMiddleware: MiddlewareHandler = async (c, next) => {
                       <div className="text-xs text-[#6e7681]">For testing</div>
                     </div>
                     <ArrowRight className="w-5 h-5 text-[#6e7681] self-center" />
-                    <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 w-40">
+                    <div className="bg-[#3fb950]/10 rounded-lg p-4 w-40">
                       <Package className="w-5 h-5 text-[#3fb950] mx-auto mb-2" />
                       <div className="text-xs text-[#3fb950] font-medium">my-jarvis-prod</div>
                       <div className="text-xs text-[#6e7681]">Stable image</div>
@@ -1100,7 +1100,7 @@ export const keepaliveMiddleware: MiddlewareHandler = async (c, next) => {
                   {/* Bottom Row - User Agents */}
                   <div className="flex justify-center gap-4">
                     {["erez", "yaron", "alon"].map((user) => (
-                      <div key={user} className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-3 w-36">
+                      <div key={user} className="bg-[#a78bfa]/10 rounded-lg p-3 w-36">
                         <Bot className="w-4 h-4 text-[#a78bfa] mx-auto mb-1" />
                         <div className="text-xs text-[#a78bfa] font-medium">my-jarvis-{user}</div>
                         <div className="text-xs text-[#6e7681]">from prod v1.0</div>

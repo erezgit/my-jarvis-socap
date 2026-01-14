@@ -349,7 +349,7 @@ export default function Backend() {
         </div>
 
         {/* Core Principle Banner */}
-        <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4 text-center">
+        <div className="bg-[#58a6ff]/10 rounded-xl p-4 text-center">
           <p className="text-lg text-[#58a6ff] italic font-medium">
             &quot;Intelligent gateway between frontend and pre-deployed agents with
             authentication, routing, and streaming proxy capabilities&quot;
@@ -422,7 +422,7 @@ export default function Backend() {
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 text-center w-32">
+                <div className="bg-[#58a6ff]/10 rounded-lg p-4 text-center w-32">
                   <Globe className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
                   <div className="text-xs text-[#58a6ff]">API Routes</div>
                   <div className="text-xs text-[#6e7681]">Next.js</div>
@@ -430,7 +430,7 @@ export default function Backend() {
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 text-center w-32">
+                <div className="bg-[#3fb950]/10 rounded-lg p-4 text-center w-32">
                   <Shield className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
                   <div className="text-xs text-[#3fb950]">Supabase Auth</div>
                   <div className="text-xs text-[#6e7681]">JWT</div>
@@ -438,7 +438,7 @@ export default function Backend() {
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 text-center w-36">
+                <div className="bg-[#a78bfa]/10 rounded-lg p-4 text-center w-36">
                   <Database className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
                   <div className="text-xs text-[#a78bfa]">Static Apps Service</div>
                   <div className="text-xs text-[#6e7681]">DB Lookup</div>
@@ -446,7 +446,7 @@ export default function Backend() {
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4 text-center w-32">
+                <div className="bg-[#f0883e]/10 rounded-lg p-4 text-center w-32">
                   <Cloud className="w-6 h-6 text-[#f0883e] mx-auto mb-2" />
                   <div className="text-xs text-[#f0883e]">Pre-Deployed</div>
                   <div className="text-xs text-[#6e7681]">Agent</div>
@@ -520,7 +520,7 @@ export default function Backend() {
                   { step: "4", label: "Proxy Routing", desc: "Forward to agent" },
                 ].map((item, i, arr) => (
                   <div key={item.step} className="text-center">
-                    <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 mb-2">
+                    <div className="bg-[#58a6ff]/10 rounded-lg p-4 mb-2">
                       <div className="text-lg font-bold text-[#58a6ff] mb-1">{item.step}</div>
                       <div className="text-xs font-medium text-[#e6edf3]">{item.label}</div>
                     </div>
@@ -710,21 +710,21 @@ export default function Backend() {
 
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-3 text-center w-28">
+                <div className="bg-[#58a6ff]/10 rounded-lg p-3 text-center w-28">
                   <Database className="w-5 h-5 text-[#58a6ff] mx-auto mb-1" />
                   <div className="text-xs text-[#58a6ff]">DB Lookup</div>
                 </div>
 
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center w-28">
+                <div className="bg-[#3fb950]/10 rounded-lg p-3 text-center w-28">
                   <Key className="w-5 h-5 text-[#3fb950] mx-auto mb-1" />
                   <div className="text-xs text-[#3fb950]">JWT Gen</div>
                 </div>
 
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-3 text-center w-32">
+                <div className="bg-[#a78bfa]/10 rounded-lg p-3 text-center w-32">
                   <Send className="w-5 h-5 text-[#a78bfa] mx-auto mb-1" />
                   <div className="text-xs text-[#a78bfa]">Forward</div>
                   <div className="text-xs text-[#6e7681]">duplex: half</div>
@@ -732,7 +732,7 @@ export default function Backend() {
 
                 <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center w-28">
+                <div className="bg-[#f0883e]/10 rounded-lg p-3 text-center w-28">
                   <Cloud className="w-5 h-5 text-[#f0883e] mx-auto mb-1" />
                   <div className="text-xs text-[#f0883e]">Agent</div>
                 </div>
@@ -1030,7 +1030,7 @@ if (existingMachine) {
                   ].map((item, i, arr) => (
                     <div key={item.step} className="flex items-center gap-2 flex-1">
                       <div className="flex-1 text-center">
-                        <div className="bg-[#f85149]/10 border border-[#f85149]/30 rounded-lg px-3 py-2 mb-1">
+                        <div className="bg-[#f85149]/10 rounded-lg px-3 py-2 mb-1">
                           <span className="text-xs font-medium text-[#f85149]">{item.step}</span>
                         </div>
                         <span className="text-xs text-[#6e7681]">{item.desc}</span>

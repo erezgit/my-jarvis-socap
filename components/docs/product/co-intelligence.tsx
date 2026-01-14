@@ -411,7 +411,7 @@ export default function CoIntelligence() {
         </div>
 
         {/* Core Philosophy Banner */}
-        <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-4 text-center">
+        <div className="bg-[#a78bfa]/10 rounded-xl p-4 text-center">
           <p className="text-lg text-[#a78bfa] italic font-medium">
             &quot;Intelligence that works with you, not for you. Voice-first, friction-free, human-centric.&quot;
           </p>
@@ -483,7 +483,7 @@ export default function CoIntelligence() {
             </section>
 
             {/* Key Insight */}
-            <section className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-6">
+            <section className="bg-[#3fb950]/10 rounded-xl p-6">
               <div className="flex items-start gap-4">
                 <Lightbulb className="w-6 h-6 text-[#3fb950] flex-shrink-0 mt-1" />
                 <div>
@@ -555,7 +555,7 @@ export default function CoIntelligence() {
             </section>
 
             {/* Design Principle */}
-            <section className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-xl p-6">
+            <section className="bg-[#f0883e]/10 rounded-xl p-6">
               <div className="flex items-start gap-4">
                 <MousePointer className="w-6 h-6 text-[#f0883e] flex-shrink-0 mt-1" />
                 <div>
@@ -874,7 +874,7 @@ export default function CoIntelligence() {
             </section>
 
             {/* Call to Action */}
-            <section className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-6">
+            <section className="bg-[#58a6ff]/10 rounded-xl p-6">
               <div className="flex items-start gap-4">
                 <Calendar className="w-6 h-6 text-[#58a6ff] flex-shrink-0 mt-1" />
                 <div>

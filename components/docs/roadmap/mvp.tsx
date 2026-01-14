@@ -74,7 +74,7 @@ export default function MVP() {
         </div>
 
         {/* Vision Statement */}
-        <section className="bg-gradient-to-r from-[#58a6ff]/10 to-[#a78bfa]/10 border border-[#58a6ff]/30 rounded-xl p-8 text-center">
+        <section className="bg-gradient-to-r from-[#58a6ff]/10 to-[#a78bfa]/10 rounded-xl p-8 text-center">
           <Sparkles className="w-10 h-10 text-[#58a6ff] mx-auto mb-4" />
           <h2 className="text-xl font-bold text-[#e6edf3] mb-4">MVP Vision</h2>
           <p className="text-lg text-[#8b949e] max-w-3xl mx-auto leading-relaxed">

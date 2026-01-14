@@ -273,7 +273,7 @@ export default function SystemOverview() {
         </div>
 
         {/* Core Philosophy Banner */}
-        <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4 text-center">
+        <div className="bg-[#58a6ff]/10 rounded-xl p-4 text-center">
           <p className="text-lg text-[#58a6ff] italic font-medium">
             &quot;Distributed AI-powered development environment with simplicity through separation of concerns&quot;
           </p>

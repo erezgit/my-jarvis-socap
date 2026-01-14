@@ -521,7 +521,7 @@ export default function Frontend() {
         </div>
 
         {/* Core Principle Banner */}
-        <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4 text-center">
+        <div className="bg-[#58a6ff]/10 rounded-xl p-4 text-center">
           <p className="text-lg text-[#58a6ff] italic font-medium">
             &quot;Professional development environment interface with real-time AI streaming
             and unified text + voice message components&quot;
@@ -762,7 +762,7 @@ export default function Frontend() {
                 </div>
 
                 {/* Shared ChatPage */}
-                <div className="mt-6 bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3">
+                <div className="mt-6 bg-[#f0883e]/10 rounded-lg p-3">
                   <p className="text-xs text-[#f0883e] text-center">
                     <span className="font-bold">Shared ChatPage Instance</span> -
                     preserves conversation state during layout transitions
@@ -1064,7 +1064,7 @@ export default function Frontend() {
                   <div className="text-xs text-[#f0883e]">NDJSON</div>
                 </div>
 
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center w-36">
+                <div className="bg-[#f0883e]/10 rounded-lg p-3 text-center w-36">
                   <Radio className="w-5 h-5 text-[#f0883e] mx-auto mb-1" />
                   <div className="text-xs text-[#f0883e]">Static Proxy</div>
                   <div className="text-xs text-[#6e7681]">JWT + duplex</div>
@@ -1075,7 +1075,7 @@ export default function Frontend() {
                   <div className="text-xs text-[#58a6ff]">Stream</div>
                 </div>
 
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-3 text-center w-40">
+                <div className="bg-[#58a6ff]/10 rounded-lg p-3 text-center w-40">
                   <Terminal className="w-5 h-5 text-[#58a6ff] mx-auto mb-1" />
                   <div className="text-xs text-[#58a6ff]">BackendMessageProcessor</div>
                   <div className="text-xs text-[#6e7681]">Parse + dispatch</div>
@@ -1086,7 +1086,7 @@ export default function Frontend() {
                   <div className="text-xs text-[#3fb950]">Update</div>
                 </div>
 
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center w-32">
+                <div className="bg-[#3fb950]/10 rounded-lg p-3 text-center w-32">
                   <MessageSquare className="w-5 h-5 text-[#3fb950] mx-auto mb-1" />
                   <div className="text-xs text-[#3fb950]">Chat UI</div>
                   <div className="text-xs text-[#6e7681]">Text + Voice</div>
@@ -1375,7 +1375,7 @@ export default function Frontend() {
 
               <div className="grid grid-cols-2 gap-6">
                 {/* Desktop */}
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-4">
+                <div className="bg-[#a78bfa]/10 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-4">
                     <Monitor className="w-5 h-5 text-[#a78bfa]" />
                     <h3 className="text-sm font-bold text-[#a78bfa]">
@@ -1404,7 +1404,7 @@ export default function Frontend() {
                 </div>
 
                 {/* Mobile */}
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-4">
+                <div className="bg-[#3fb950]/10 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-4">
                     <Smartphone className="w-5 h-5 text-[#3fb950]" />
                     <h3 className="text-sm font-bold text-[#3fb950]">

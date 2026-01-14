@@ -281,7 +281,7 @@ export default function Methodology() {
         </div>
 
         {/* Core Principle Banner */}
-        <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-4 text-center">
+        <div className="bg-[#a78bfa]/10 rounded-xl p-4 text-center">
           <p className="text-lg text-[#a78bfa] italic font-medium">
             &quot;Context is the key to AI productivity. Persistence is how we unlock it.&quot;
           </p>
@@ -401,7 +401,7 @@ export default function Methodology() {
             </section>
 
             {/* The Solution Teaser */}
-            <section className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-6">
+            <section className="bg-[#3fb950]/10 rounded-xl p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Target className="w-5 h-5 text-[#3fb950]" />
                 <h2 className="text-lg font-semibold text-[#3fb950]">The Solution: External Persistence</h2>
@@ -558,22 +558,22 @@ export default function Methodology() {
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">How It All Connects</h2>
               <div className="flex items-center justify-center gap-4">
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4 text-center w-32">
+                <div className="bg-[#f0883e]/10 rounded-lg p-4 text-center w-32">
                   <Zap className="w-6 h-6 text-[#f0883e] mx-auto mb-2" />
                   <div className="text-xs text-[#f0883e]">Initialize</div>
                 </div>
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 text-center w-32">
+                <div className="bg-[#a78bfa]/10 rounded-lg p-4 text-center w-32">
                   <Folder className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
                   <div className="text-xs text-[#a78bfa]">Load Workspace</div>
                 </div>
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 text-center w-32">
+                <div className="bg-[#3fb950]/10 rounded-lg p-4 text-center w-32">
                   <Ticket className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
                   <div className="text-xs text-[#3fb950]">Read Ticket</div>
                 </div>
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 text-center w-32">
+                <div className="bg-[#58a6ff]/10 rounded-lg p-4 text-center w-32">
                   <RefreshCw className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
                   <div className="text-xs text-[#58a6ff]">Resume Work</div>
                 </div>
@@ -652,7 +652,7 @@ export default function Methodology() {
             </section>
 
             {/* The Key Insight */}
-            <section className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-6 text-center">
+            <section className="bg-[#58a6ff]/10 rounded-xl p-6 text-center">
               <Shield className="w-8 h-8 text-[#58a6ff] mx-auto mb-3" />
               <h3 className="text-lg font-semibold text-[#58a6ff] mb-2">The Key Insight</h3>
               <p className="text-sm text-[#8b949e] max-w-2xl mx-auto">
@@ -704,7 +704,7 @@ export default function Methodology() {
             </section>
 
             {/* ROI Highlight */}
-            <section className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-6">
+            <section className="bg-[#3fb950]/10 rounded-xl p-6">
               <div className="text-center">
                 <h3 className="text-lg font-semibold text-[#3fb950] mb-4">Return on Investment</h3>
                 <div className="grid grid-cols-3 gap-6">
@@ -777,7 +777,7 @@ export default function Methodology() {
             </section>
 
             {/* Recommendation */}
-            <section className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-6">
+            <section className="bg-[#a78bfa]/10 rounded-xl p-6">
               <div className="flex items-start gap-4">
                 <MessageSquare className="w-6 h-6 text-[#a78bfa] flex-shrink-0" />
                 <div>
