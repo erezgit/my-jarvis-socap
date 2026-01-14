@@ -38,6 +38,61 @@ My Jarvis = Vibe Kanban + Chat-Centric UI + Dynamic React Rendering + Multi-Tena
 
 ---
 
+## Critical Architecture Decisions (from design discussions)
+
+These decisions were made during architecture planning sessions and override any conflicting information:
+
+### Deployment Split for Cost Optimization
+
+**DO NOT bundle React and Rust together.** Keep them separate for cost reasons:
+
+- **React frontend** → Vercel (static files, CDN, always on, cheap)
+- **Rust backend (agent machines)** → Fly.io (can auto-sleep after 5 min inactivity)
+
+The agent machines are expensive (one per user). If we bundled React into the Rust container, the machine could never sleep because it needs to serve the frontend. By keeping them separate:
+- Vercel serves static files (pennies)
+- Fly.io machines sleep when user is inactive (saves $$$)
+- Machine wakes on WebSocket connection attempt
+
+### WebSocket Architecture
+
+WebSockets **bypass Vercel entirely**. Vercel has timeout limits that don't work for long-running agent sessions.
+
+```
+User Browser
+    │
+    ├── HTTPS (static files) ──────────► Vercel (React app)
+    │
+    └── WebSocket (real-time) ──────────► Fly.io (Rust backend)
+```
+
+The React app knows the Fly.io URL and connects directly for all WebSocket and API calls.
+
+### Three Data Concerns
+
+| Data Type | Storage | Backup Strategy |
+|-----------|---------|-----------------|
+| **VK operational data** (projects, tasks, sessions) | Shared Supabase Postgres | Supabase handles it |
+| **Claude's conversation memory** | Persistent volume (per user machine) | Claude Code manages it |
+| **User's My Jarvis App content** | Persistent volume (per user machine) | Periodic Git commit + push |
+
+**Key insight:** The My Jarvis App files live on the persistent volume. Git is just for backup. Jarvis commits and pushes periodically. If machine dies, restore from Git. But day-to-day, everything runs from the persistent volume.
+
+### Database Multi-Tenancy
+
+Add `user_id` only to **top-level tables** (projects, repos). Everything else inherits isolation through foreign keys:
+
+```
+projects (user_id)
+  → tasks (project_id)
+    → workspaces (task_id)
+      → sessions (workspace_id)
+```
+
+One shared Postgres in Supabase. All queries filter by user_id at the project level.
+
+---
+
 ## 1. System Overview
 
 ### High-Level Architecture
