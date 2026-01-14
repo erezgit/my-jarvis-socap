@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Layers, Layout, Server, Cpu, ListTodo } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap } from "lucide-react";
 
 // Import document components
 import SystemOverview from "@/components/docs/architecture/system-overview";
@@ -9,6 +9,7 @@ import Frontend from "@/components/docs/architecture/frontend";
 import Backend from "@/components/docs/architecture/backend";
 import Agent from "@/components/docs/architecture/agent";
 import VibeKanban from "@/components/docs/architecture/vibe-kanban";
+import MyJarvisOnVK from "@/components/docs/architecture/myjarvis-on-vk";
 
 // Document definitions
 const documents = [
@@ -17,6 +18,7 @@ const documents = [
   { id: "backend", title: "Backend", icon: Server, color: "#58a6ff" },
   { id: "agent", title: "Agent", icon: Cpu, color: "#f0883e" },
   { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
+  { id: "myjarvis-on-vk", title: "My Jarvis on VK", icon: Zap, color: "#f59e0b" },
 ];
 
 // Component map
@@ -26,6 +28,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "backend": Backend,
   "agent": Agent,
   "vibe-kanban": VibeKanban,
+  "myjarvis-on-vk": MyJarvisOnVK,
 };
 
 export default function ArchitecturePage() {
