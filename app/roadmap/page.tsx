@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Map, CheckCircle2, Rocket, Sparkles, FileText } from "lucide-react";
+import { Map, CheckCircle2, Rocket, Sparkles } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
@@ -72,15 +72,13 @@ function DocumentList({
 
 export default function RoadmapPage() {
   const [selectedDoc, setSelectedDoc] = useState("current");
-  const { fileListOpen, openFileList, closeFileList } = useMobileNav();
+  const { fileListOpen, closeFileList } = useMobileNav();
   const SelectedComponent = componentMap[selectedDoc];
 
   const handleSelectDoc = (id: string) => {
     setSelectedDoc(id);
     closeFileList();
   };
-
-  const selectedDocTitle = documents.find(d => d.id === selectedDoc)?.title || "Document";
 
   return (
     <div className="h-full flex">
@@ -103,21 +101,6 @@ export default function RoadmapPage() {
 
       {/* Right Content Area */}
       <div className="flex-1 overflow-y-auto bg-[#1a1a1a]">
-        {/* Mobile sub-header with document selector */}
-        <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-[#333] bg-[#1a1a1a] sticky top-0 z-10">
-          <div className="flex items-center gap-2">
-            <Map className="w-4 h-4 text-[#58a6ff]" />
-            <span className="text-sm font-medium text-[#e6edf3]">Roadmap</span>
-          </div>
-          <button
-            onClick={openFileList}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#252525] text-[#8b949e] hover:text-white transition-colors"
-          >
-            <FileText className="w-4 h-4" />
-            <span className="text-sm">{selectedDocTitle}</span>
-          </button>
-        </div>
-
         <SelectedComponent />
       </div>
 

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Ticket, List } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
@@ -131,7 +130,7 @@ function TicketListComponent({
 export default function YaronTicketsDashboard() {
   const [currentView, setCurrentView] = useState<View>("tickets");
   const [selectedTicketId, setSelectedTicketId] = useState<number | null>(allTickets[0]?.id || null);
-  const { fileListOpen, openFileList, closeFileList } = useMobileNav();
+  const { fileListOpen, closeFileList } = useMobileNav();
 
   const ticketList = currentView === "tickets" ? allTickets : archivedTickets;
   const selectedTicket = ticketList.find(t => t.id === selectedTicketId) || ticketList[0];
@@ -184,21 +183,6 @@ export default function YaronTicketsDashboard() {
 
       {/* Right Panel - Roadmap */}
       <div className="flex-1 overflow-hidden flex flex-col">
-        {/* Mobile sub-header with ticket selector */}
-        <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-[#333] bg-[#1a1a1a] sticky top-0 z-10">
-          <div className="flex items-center gap-2">
-            <Ticket className="w-4 h-4 text-[#a78bfa]" />
-            <span className="text-sm font-medium text-[#e6edf3]">Yaron&apos;s Tickets</span>
-          </div>
-          <button
-            onClick={openFileList}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#252525] text-[#8b949e] hover:text-white transition-colors"
-          >
-            <List className="w-4 h-4" />
-            <span className="text-sm">#{selectedTicketId}</span>
-          </button>
-        </div>
-
         {selectedTicket ? (
           <div className="flex-1 overflow-y-auto p-4 md:p-8">
             <div className="max-w-4xl mx-auto space-y-8">

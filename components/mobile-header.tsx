@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Menu, FileText } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileDrawer } from "@/components/ui/mobile-drawer";
 import Link from "next/link";
@@ -39,9 +39,28 @@ const navItems = [
   { href: "/users", icon: Users, label: "Users" },
 ];
 
+// Pages that have a file list panel
+const pagesWithFileList = [
+  "/roadmap",
+  "/tickets/erez",
+  "/tickets/yaron",
+  "/skills",
+  "/architecture",
+  "/claudemd",
+];
+
 export function MobileHeader() {
-  const { sidebarOpen, openSidebar, closeSidebar } = useMobileNav();
+  const { sidebarOpen, openSidebar, closeSidebar, openFileList } = useMobileNav();
   const pathname = usePathname();
+
+  // Check if current page has a file list
+  const hasFileList = pagesWithFileList.some(path => pathname.startsWith(path));
+
+  // Get current page title
+  const currentPage = navItems.find(item =>
+    pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+  );
+  const pageTitle = currentPage?.label || "Jarvis";
 
   return (
     <>
@@ -56,13 +75,21 @@ export function MobileHeader() {
           <Menu className="w-6 h-6" />
         </button>
 
-        {/* Logo */}
-        <div className="w-9 h-9 rounded-lg bg-[#58a6ff] flex items-center justify-center text-white font-bold text-sm">
-          J
-        </div>
+        {/* Page Title */}
+        <span className="text-sm font-medium text-[#e6edf3]">{pageTitle}</span>
 
-        {/* Placeholder for right side (can add file list trigger here per-page) */}
-        <div className="w-10" />
+        {/* File list button (only on pages with file lists) */}
+        {hasFileList ? (
+          <button
+            onClick={openFileList}
+            className="p-2 rounded-lg text-[#6e7681] hover:bg-[#252525] hover:text-white transition-colors"
+            aria-label="Open file list"
+          >
+            <FileText className="w-6 h-6" />
+          </button>
+        ) : (
+          <div className="w-10" />
+        )}
       </header>
 
       {/* Sidebar Drawer for Mobile */}

@@ -41,6 +41,7 @@ type ViewId =
   | "react-preview"
   | "multi-tenant"
   | "auth"
+  | "supabase"
   | "roadmap";
 
 // Core concept points
@@ -262,6 +263,18 @@ const criticalDecisions = [
     icon: Database,
   },
   {
+    title: "Supabase Postgres Connection",
+    description: "Supabase IS just Postgres. Use SQLx with standard connection string - no special SDK.",
+    details: [
+      "VK's crates/remote/ already has the pattern: PgPoolOptions with SQLx",
+      "Use Supavisor pooler (port 6543) for production - handles connection limits",
+      "Connection string: postgres://postgres.[project]:[pwd]@aws-0-[region].pooler.supabase.com:6543/postgres",
+      "Same SQLx queries work - just swap DATABASE_URL env var",
+    ],
+    color: "#22c55e",
+    icon: Server,
+  },
+  {
     title: "Git for User Content Backup",
     description: "My Jarvis App files live on persistent volume, Git is just for backup.",
     details: [
@@ -309,6 +322,7 @@ export default function MyJarvisOnVK() {
     { id: "react-preview" as ViewId, label: "React Preview", icon: Monitor },
     { id: "multi-tenant" as ViewId, label: "Multi-Tenant", icon: Users },
     { id: "auth" as ViewId, label: "Auth", icon: Shield },
+    { id: "supabase" as ViewId, label: "Supabase", icon: Database },
     { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
   ];
 
