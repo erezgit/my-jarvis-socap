@@ -972,11 +972,12 @@ my-jarvis-web/                          vk-backend/ (new repo)
       { text: "Understand VK file structure and components", done: false },
       { text: "Test creating a project and running an agent", done: false },
 
-      { text: "PHASE 2: Remove Worktree Logic", done: false },
-      { text: "Add use_main_branch: bool to Workspace model", done: false },
-      { text: "Skip worktree creation in workspace_manager.rs", done: false },
-      { text: "Skip worktree restore in sessions/mod.rs", done: false },
-      { text: "Test agent execution on main branch directly", done: false },
+      { text: "PHASE 2: Direct Mode Workaround", done: true },
+      { text: "Use VK unmodified - no Rust code changes", done: true },
+      { text: "Give agents WORKING DIRECTORY instruction pointing to main repo", done: true },
+      { text: "Agents write to /Users/erezfern/Workspace/jarvis directly", done: true },
+      { text: "Worktrees still created but unused (acceptable overhead)", done: true },
+      { text: "If bugs arise, reconsider modifying VK Rust code", done: false },
 
       { text: "PHASE 3: Fork React & Change Layout", done: false },
       { text: "Create my-jarvis-vk-frontend repo (fork VK React)", done: false },
