@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { FileCode, Target, MessageSquare, GitBranch, FileText } from "lucide-react";
-import UseCasesComponent from "./components/use-cases";
-import ConversationFlowComponent from "./components/conversation-flow";
-import AnalysisComponent from "./components/analysis";
-import V96AnalysisComponent from "./components/v96-analysis";
-import V10AnalysisComponent from "./components/v10-analysis";
+import UseCasesComponent from "@/components/claudemd/use-cases";
+import ConversationFlowComponent from "@/components/claudemd/conversation-flow";
+import AnalysisComponent from "@/components/claudemd/analysis";
+import V96AnalysisComponent from "@/components/claudemd/v96-analysis";
+import V10AnalysisComponent from "@/components/claudemd/v10-analysis";
 
 type DocId = "use-cases" | "conversation-flow" | "analysis" | "v96" | "v10";
 
