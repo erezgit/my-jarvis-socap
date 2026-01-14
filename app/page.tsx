@@ -518,28 +518,31 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* 3x2 Grid */}
-      <div className="p-5 h-[calc(100vh-65px)]">
-        <div className="grid grid-cols-3 grid-rows-2 gap-[1px] h-full bg-[#333] rounded-lg overflow-hidden">
-          {/* Row 1 */}
-          <div className="bg-[#0d0d0d] p-4">
+      {/* Responsive Grid - 1 col mobile, 2 cols tablet, 3 cols desktop */}
+      <div className="p-3 md:p-5 min-h-0 md:h-[calc(100vh-65px)]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] md:h-full bg-[#333] rounded-lg overflow-hidden md:auto-rows-fr">
+          {/* Block 1: Now */}
+          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <NowBlock />
           </div>
-          <div className="bg-[#0d0d0d] p-4">
+          {/* Block 2: Agents */}
+          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <AgentsBlock />
           </div>
-          <div className="bg-[#0d0d0d] p-4">
+          {/* Block 3: Session */}
+          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <SessionBlock />
           </div>
-
-          {/* Row 2 */}
-          <div className="bg-[#0d0d0d] p-4">
+          {/* Block 4: Tickets */}
+          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <TicketsBlock />
           </div>
-          <div className="bg-[#0d0d0d] p-4">
+          {/* Block 5: Memory */}
+          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <MemoryBlock />
           </div>
-          <div className="bg-[#0d0d0d] p-4">
+          {/* Block 6: System */}
+          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <SystemBlock />
           </div>
         </div>
