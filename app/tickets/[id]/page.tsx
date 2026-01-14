@@ -1,4 +1,7 @@
 import Link from "next/link";
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
 
 interface TicketData {
   id: string;
@@ -21,17 +24,39 @@ interface TicketData {
   content?: string;
 }
 
-async function getTicket(id: string): Promise<TicketData | null> {
+function getTicket(id: string): TicketData | null {
   try {
-    // Use absolute URL for server-side fetch
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3200';
-    const response = await fetch(`${baseUrl}/api/tickets?id=${id}`, {
-      cache: 'no-store'
-    });
-    if (!response.ok) return null;
-    return response.json();
+    const ticketPath = path.join(process.cwd(), "content", "tickets", `${id}.md`);
+
+    if (!fs.existsSync(ticketPath)) {
+      return null;
+    }
+
+    const fileContent = fs.readFileSync(ticketPath, "utf-8");
+    const { data, content } = matter(fileContent);
+
+    return {
+      id: data.id || id,
+      title: data.title || "",
+      status: data.status || "Todo",
+      statusColor: data.statusColor || "bg-[#6e7681] text-white",
+      summary: data.summary || "",
+      decisions: data.decisions,
+      implementationSteps: data.implementationSteps,
+      technicalNotes: data.technicalNotes,
+      architectureFlow: data.architectureFlow,
+      codeSnippets: data.codeSnippets,
+      rootCause: data.rootCause,
+      solution: data.solution,
+      prompts: data.prompts,
+      testingPlan: data.testingPlan,
+      streamingFix: data.streamingFix,
+      files: data.files || [],
+      nextSteps: data.nextSteps || [],
+      content: content,
+    };
   } catch (error) {
-    console.error('Error fetching ticket:', error);
+    console.error('Error reading ticket:', error);
     return null;
   }
 }
@@ -42,7 +67,7 @@ interface PageProps {
 
 export default async function TicketPage({ params }: PageProps) {
   const { id } = await params;
-  const ticket = await getTicket(id);
+  const ticket = getTicket(id);
 
   if (!ticket) {
     return (
