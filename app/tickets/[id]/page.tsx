@@ -169,6 +169,64 @@ EXPOSE 5173`
       "Deploy to Fly.io and test cold start",
     ],
   },
+  "199": {
+    title: "199-🔧 Direct Mode Working Directory Fix",
+    status: "Phase 2 Complete",
+    statusColor: "bg-[#238636] text-white",
+    summary: "Enable agents to work directly on main branch by using WORKING DIRECTORY instructions in task descriptions. This is a workaround approach - we don't modify VK's Rust code, we work WITH VK as-is.\n\nKey insight: VK always creates worktrees, but agents CAN write to any path. We tell agents to ignore the worktree and write to main repo instead.",
+    decisions: [
+      { label: "Approach", value: "Workaround via WORKING DIRECTORY instruction (not VK code modification)" },
+      { label: "How it works", value: "Agent runs in worktree but writes files to main repo path" },
+      { label: "When to use", value: "Research, docs, configs, quick fixes - 90% of tasks" },
+      { label: "Branch Mode still exists", value: "For code changes that need review before merge" },
+    ],
+    implementationSteps: [
+      { text: "Phase 1: Research VK codebase for direct main branch support", done: true },
+      { text: "Phase 1: Found no existing flag/option for skipping worktree", done: true },
+      { text: "Phase 2: Discovered workaround - agents can write to any path", done: true },
+      { text: "Phase 2: Tested WORKING DIRECTORY instruction pattern", done: true },
+      { text: "Phase 2: Documented Direct Mode in CLAUDE.md", done: true },
+      { text: "Phase 3: Test Direct Mode with more agent dispatches", done: false },
+      { text: "Phase 3: Refine instructions based on agent behavior", done: false },
+    ],
+    technicalNotes: [
+      "VK ALWAYS creates a worktree - this is hardcoded in Rust",
+      "But agents can write to ANY path, not just their worktree",
+      "Direct Mode instruction: 'WORKING DIRECTORY: /Users/erezfern/Workspace/jarvis'",
+      "Agent ignores worktree path, writes directly to main repo",
+      "Changes appear immediately on main - no merge needed!",
+      "Worktree still exists but is unused (agent reads from it, writes elsewhere)",
+    ],
+    codeSnippets: [
+      {
+        title: "Direct Mode Task Description Template",
+        language: "markdown",
+        code: `DIRECT MODE - Work on main branch.
+WORKING DIRECTORY: /Users/erezfern/Workspace/jarvis
+
+TASK: [description of what to do]
+
+INSTRUCTIONS:
+- Do NOT use voice
+- Work directly in /Users/erezfern/Workspace/jarvis, NOT in the VK worktree
+- git add and commit before finishing`
+      },
+    ],
+    architectureFlow: [
+      { from: "Jarvis", action: "creates VK task with WORKING DIRECTORY", to: "Vibe Kanban" },
+      { from: "Vibe Kanban", action: "creates worktree (always)", to: "Agent Worktree" },
+      { from: "Agent", action: "reads worktree but writes to WORKING DIRECTORY", to: "Main Repo" },
+      { from: "Main Repo", action: "changes appear immediately", to: "Done!" },
+    ],
+    files: [
+      "CLAUDE.md - Direct Mode documented in Agent Dispatch section",
+    ],
+    nextSteps: [
+      "Test Direct Mode with various agent tasks",
+      "Monitor for any edge cases or failures",
+      "Document best practices for when to use Direct vs Branch mode",
+    ],
+  },
   "173": {
     title: "173-⏸️ Streaming & Delay Capabilities",
     status: "Experimenting",
