@@ -445,16 +445,6 @@ export default function MyJarvisOnVK() {
         {/* Key Decisions View */}
         {activeView === "decisions" && (
           <div className="space-y-6">
-            {/* Warning Banner */}
-            <div className="bg-[#f0883e]/10 rounded-xl p-4">
-              <div className="flex items-center gap-3">
-                <AlertTriangle className="w-5 h-5 text-[#f0883e]" />
-                <p className="text-sm text-[#f0883e]">
-                  These decisions override any conflicting information in other sections. Made during design discussions.
-                </p>
-              </div>
-            </div>
-
             {/* Decisions Grid */}
             <div className="space-y-4">
               {criticalDecisions.map((decision) => {
@@ -979,7 +969,7 @@ async function dispatchAgents(conversationId, tasks) {
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">User Isolation Model</h2>
               <p className="text-sm text-[#8b949e] mb-6">
-                Every table gets a user_id foreign key. All queries filter by user.
+                Add user_id only to top-level tables (projects, repos). Everything else inherits isolation via foreign keys. One shared Supabase Postgres for all users.
               </p>
               <div className="bg-[#252525] rounded-lg p-4">
                 <pre className="text-xs text-[#8b949e] font-mono">
