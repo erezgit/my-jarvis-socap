@@ -2088,6 +2088,94 @@ websocat wss://my-jarvis-vk-erez.fly.dev/ws`}</pre>
       </div>
     ),
   },
+  {
+    id: 202,
+    title: "Vibe Kanban Deep Research",
+    status: "done",
+    steps: [
+      { text: "Fetch vibekanban.com official documentation", done: true },
+      { text: "Search GitHub BloopAI/vibe-kanban for skip-worktree options", done: true },
+      { text: "Review all environment variables", done: true },
+      { text: "Search feature requests for direct mode", done: true },
+      { text: "Review architecture - Rust backend is core design", done: true },
+      { text: "Confirm MCP server integration details", done: true },
+      { text: "Document best practices from Vibe Guide", done: true },
+    ],
+    requirements: (
+      <>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Research Goal</h3>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Deep research on Vibe Kanban to understand if native &quot;direct mode&quot; exists - a way for agents to work on main branch without worktree isolation.
+        </p>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Key Findings</h3>
+        <div className="bg-[#1a3b5c] border-l-4 border-[#58a6ff] p-3 rounded-r-lg mb-4">
+          <p className="text-sm text-[#f85149] font-medium mb-2">NO Native Direct Mode Exists</p>
+          <p className="text-sm text-[#8b949e]">
+            VK ALWAYS creates worktrees. This is by design - &quot;Isolation is a prerequisite for autonomy&quot;.
+            No flag, environment variable, or configuration option to skip worktree creation.
+          </p>
+        </div>
+        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Our Workaround is Valid</h3>
+        <div className="bg-[#1a3a1a] border-l-4 border-[#3fb950] p-3 rounded-r-lg">
+          <p className="text-sm text-[#3fb950] font-medium mb-2">WORKING DIRECTORY Pattern Works</p>
+          <p className="text-sm text-[#8b949e]">
+            Agents CAN write to any path on the filesystem. Our workaround tells agents to write to main repo instead of worktree.
+            This is unofficial but functional.
+          </p>
+        </div>
+      </>
+    ),
+    architecture: (
+      <>
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">VK Architecture Overview</h4>
+        <div className="bg-[#1e1e1e] rounded-lg p-3 mb-4">
+          <ul className="list-disc list-inside text-xs text-[#8b949e] space-y-1">
+            <li>Rust backend (50.8%) + TypeScript frontend (46.4%)</li>
+            <li>SQLite for workflow state, Git for code state</li>
+            <li>Worktrees at: ~/.vibe-kanban/workspaces/&#123;workspace_id&#125;/</li>
+            <li>Branch naming: vk/&#123;hash&#125;-&#123;task-name&#125;</li>
+          </ul>
+        </div>
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">MCP Server Configuration</h4>
+        <div className="bg-[#0d1117] rounded-lg p-3 font-mono text-xs text-[#8b949e] mb-4">
+          <pre>{`{
+  "mcpServers": {
+    "vibe_kanban": {
+      "command": "npx",
+      "args": ["-y", "vibe-kanban@latest", "--mcp"]
+    }
+  }
+}`}</pre>
+        </div>
+        <h4 className="text-sm font-medium text-[#60a5fa] mb-3">Supported Agents</h4>
+        <p className="text-xs text-[#8b949e]">
+          Claude Code, Gemini CLI, Codex, Amp, Cursor CLI, Qwen Code, Opencode, Copilot, Droid
+        </p>
+      </>
+    ),
+    testing: (
+      <>
+        <div className="space-y-2 text-sm">
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Confirmed no skip-worktree flag exists</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Reviewed all environment variables</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Searched GitHub issues for feature requests</span></div>
+          <div className="flex items-center gap-2"><span className="text-[#3fb950]">✓</span><span className="text-[#8b949e]">Validated WORKING DIRECTORY workaround</span></div>
+        </div>
+      </>
+    ),
+    log: (
+      <div className="border-l-2 border-[#333] pl-4 space-y-4">
+        <div>
+          <div className="text-xs text-[#6e7681] mb-1">Jan 14, 2026</div>
+          <div className="text-sm text-[#3fb950] font-medium">Research Complete</div>
+          <p className="text-sm text-[#8b949e]">
+            Comprehensive research on VK. Conclusion: No native direct mode. Our workaround is valid.
+            Alternative: Run Claude Code directly without VK for main branch work.
+          </p>
+        </div>
+      </div>
+    ),
+  },
 ];
 
 const archivedTickets: Ticket[] = [
