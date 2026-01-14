@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, BarChart3, Target, MessageSquare, FileCode } from "lucide-react";
+import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, BarChart3, FileCode } from "lucide-react";
 
 // Custom letter icons for ticket owners
 const LetterE = () => (
@@ -26,11 +26,7 @@ const LetterL = () => (
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/roadmap", icon: Map, label: "Roadmap" },
-  { href: "/use-cases", icon: Target, label: "Use Cases" },
-  { href: "/conversation-flow", icon: MessageSquare, label: "Conversation Flow" },
-  { href: "/claudemd-analysis", icon: FileCode, label: "CLAUDE.md Erez" },
-  { href: "/claudemd-yaron", icon: FileCode, label: "CLAUDE.md Yaron" },
-  { href: "/claudemd-v10", icon: FileCode, label: "CLAUDE.md v10" },
+  { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
   { href: "/tickets/erez", icon: LetterE, label: "Erez Tickets" },
   { href: "/tickets/yaron", icon: LetterY, label: "Yaron Tickets" },
   { href: "/dashboard/lilah", icon: LetterL, label: "Lilah Dashboard" },
