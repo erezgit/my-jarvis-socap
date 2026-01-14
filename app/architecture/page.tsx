@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
@@ -12,6 +12,7 @@ import Backend from "@/components/docs/architecture/backend";
 import Agent from "@/components/docs/architecture/agent";
 import VibeKanban from "@/components/docs/architecture/vibe-kanban";
 import MyJarvisOnVK from "@/components/docs/architecture/myjarvis-on-vk";
+import ClaudeCodeHooks from "@/components/docs/architecture/claude-code-hooks";
 
 // Document definitions
 const documents = [
@@ -21,6 +22,7 @@ const documents = [
   { id: "agent", title: "Agent", icon: Cpu, color: "#f0883e" },
   { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
   { id: "myjarvis-on-vk", title: "My Jarvis on VK", icon: Zap, color: "#f59e0b" },
+  { id: "claude-code-hooks", title: "Claude Code Hooks", icon: Anchor, color: "#f59e0b" },
 ];
 
 // Component map
@@ -31,6 +33,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "agent": Agent,
   "vibe-kanban": VibeKanban,
   "myjarvis-on-vk": MyJarvisOnVK,
+  "claude-code-hooks": ClaudeCodeHooks,
 };
 
 // Document list component - reused in sidebar and sheet
