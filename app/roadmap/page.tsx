@@ -1,138 +1,120 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Map, CheckCircle2, Rocket, Sparkles } from "lucide-react";
+import type { Components } from "react-markdown";
 
-interface Feature {
-  text: string;
-  done: boolean;
-}
-
-interface Phase {
+interface DocInfo {
   id: string;
   title: string;
-  subtitle: string;
-  icon: typeof CheckCircle2;
-  iconColor: string;
-  features: Feature[];
-  description: React.ReactNode;
+  subtitle?: string;
+  icon?: string;
+  iconColor?: string;
+  order?: number;
+  content: string;
 }
 
-const phases: Phase[] = [
-  {
-    id: "current",
-    title: "Current State",
-    subtitle: "What we have now",
-    icon: CheckCircle2,
-    iconColor: "text-[#3fb950]",
-    features: [
-      { text: "My Jarvis App deployed (Next.js)", done: true },
-      { text: "Claude Code chat interface", done: true },
-      { text: "Claude Agent SDK integration", done: true },
-      { text: "File preview panel", done: true },
-      { text: "File tree navigation", done: true },
-      { text: "Talk to the agent (text chat)", done: true },
-      { text: "File upload functionality", done: true },
-      { text: "Voice responses (TTS)", done: true },
-      { text: "Double-click to add file to chat", done: true },
-      { text: "Composio MCP for external apps", done: true },
-    ],
-    description: (
-      <>
-        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Problems</h3>
-        <div className="space-y-3">
-          <div className="bg-[#1e1e1e] rounded-lg p-3">
-            <p className="text-sm text-[#8b949e]"><span className="text-[#e6edf3] font-medium">1.</span> New users don&apos;t understand what My Jarvis can do - both in general and for them specifically.</p>
-          </div>
-          <div className="bg-[#1e1e1e] rounded-lg p-3">
-            <p className="text-sm text-[#8b949e]"><span className="text-[#e6edf3] font-medium">2.</span> Users don&apos;t understand how to speak to Jarvis. Solved by internal voice recording + better onboarding explaining conversation-first interaction.</p>
-          </div>
-        </div>
-      </>
-    ),
+const iconMap: Record<string, typeof CheckCircle2> = {
+  CheckCircle2,
+  Rocket,
+  Sparkles,
+  Map,
+};
+
+const markdownComponents: Components = {
+  h1: ({ children }) => (
+    <h1 className="text-2xl font-bold text-[#60a5fa] mb-4 mt-6 first:mt-0">
+      {children}
+    </h1>
+  ),
+  h2: ({ children }) => (
+    <h2 className="text-xl font-semibold text-[#60a5fa] mb-3 mt-6">
+      {children}
+    </h2>
+  ),
+  h3: ({ children }) => (
+    <h3 className="text-lg font-medium text-[#60a5fa] mb-2 mt-4">
+      {children}
+    </h3>
+  ),
+  p: ({ children }) => (
+    <p className="text-[#e0e0e0] mb-4 leading-relaxed">
+      {children}
+    </p>
+  ),
+  ul: ({ children }) => (
+    <ul className="list-disc list-inside mb-4 space-y-1 text-[#e0e0e0]">
+      {children}
+    </ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="list-decimal list-inside mb-4 space-y-1 text-[#e0e0e0]">
+      {children}
+    </ol>
+  ),
+  li: ({ children }) => (
+    <li className="text-[#e0e0e0]">
+      {children}
+    </li>
+  ),
+  code: ({ className, children }) => {
+    const isInline = !className;
+    if (isInline) {
+      return (
+        <code className="bg-[#1e1e1e] text-[#e0e0e0] px-1.5 py-0.5 rounded text-sm font-mono">
+          {children}
+        </code>
+      );
+    }
+    return (
+      <code className="text-[#c9d1d9]">
+        {children}
+      </code>
+    );
   },
-  {
-    id: "mvp",
-    title: "MVP",
-    subtitle: "Next development sprint",
-    icon: Rocket,
-    iconColor: "text-[#58a6ff]",
-    features: [
-      { text: "Automatic Opus/Sonnet switching", done: false },
-      { text: "Auto memory system via Vibe Kanban", done: false },
-      { text: "Internal voice recording (replace Wispr Flow)", done: false },
-      { text: "Fix large PDF reading", done: false },
-      { text: "Define general purpose CLAUDE.md and skills", done: false },
-      { text: "Define general skills for users", done: false },
-      { text: "Define new user onboarding", done: false },
-      { text: "Download any file from Jarvis", done: false },
-    ],
-    description: (
-      <>
-        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Goal</h3>
-        <p className="text-sm text-[#8b949e] mb-4">
-          Transform from a chat interface into an intelligent assistant that remembers context, optimizes costs, and can work autonomously.
-        </p>
-        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Key Capabilities</h3>
-        <div className="space-y-3">
-          <div className="bg-[#1e1e1e] rounded-lg p-3">
-            <h4 className="text-sm font-medium text-[#58a6ff] mb-1">Model Switching</h4>
-            <p className="text-xs text-[#8b949e]">Use Opus for complex tasks, Sonnet for simple ones. Automatic detection based on task complexity.</p>
-          </div>
-          <div className="bg-[#1e1e1e] rounded-lg p-3">
-            <h4 className="text-sm font-medium text-[#58a6ff] mb-1">Memory System</h4>
-            <p className="text-xs text-[#8b949e]">Persistent user profile, project tracking, session summaries. Branch: feature/memory-system ready for merge.</p>
-          </div>
-          <div className="bg-[#1e1e1e] rounded-lg p-3">
-            <h4 className="text-sm font-medium text-[#58a6ff] mb-1">Voice Input</h4>
-            <p className="text-xs text-[#8b949e]">Built-in voice recording to replace external tools like Wispr Flow. Native browser API integration.</p>
-          </div>
-        </div>
-      </>
-    ),
-  },
-  {
-    id: "future",
-    title: "Future Vision",
-    subtitle: "Long-term possibilities",
-    icon: Sparkles,
-    iconColor: "text-[#a78bfa]",
-    features: [
-      { text: "My Jarvis App inside My Jarvis", done: false },
-      { text: "Multi-agent orchestration", done: false },
-      { text: "Custom tool creation", done: false },
-      { text: "Team collaboration features", done: false },
-      { text: "Plugin ecosystem", done: false },
-    ],
-    description: (
-      <>
-        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Vision</h3>
-        <p className="text-sm text-[#8b949e] mb-4">
-          A self-improving AI assistant that can modify its own interface, create new tools, and collaborate across teams.
-        </p>
-        <h3 className="text-base font-semibold text-[#e6edf3] mb-3">Ideas to Explore</h3>
-        <div className="space-y-3">
-          <div className="bg-[#1e1e1e] rounded-lg p-3">
-            <h4 className="text-sm font-medium text-[#a78bfa] mb-1">Recursive Self-Improvement</h4>
-            <p className="text-xs text-[#8b949e]">My Jarvis App running inside My Jarvis - the agent can modify its own dashboard and create new pages.</p>
-          </div>
-          <div className="bg-[#1e1e1e] rounded-lg p-3">
-            <h4 className="text-sm font-medium text-[#a78bfa] mb-1">Multi-Agent System</h4>
-            <p className="text-xs text-[#8b949e]">Multiple specialized agents working together. Orchestrator dispatches to specialists.</p>
-          </div>
-          <div className="bg-[#1e1e1e] rounded-lg p-3">
-            <h4 className="text-sm font-medium text-[#a78bfa] mb-1">Tool Marketplace</h4>
-            <p className="text-xs text-[#8b949e]">Users can create, share, and install custom tools and workflows.</p>
-          </div>
-        </div>
-      </>
-    ),
-  },
-];
+  pre: ({ children }) => (
+    <pre className="bg-[#0d1117] border border-[#333] rounded-lg p-4 mb-4 overflow-x-auto text-sm font-mono">
+      {children}
+    </pre>
+  ),
+  strong: ({ children }) => (
+    <strong className="font-semibold text-white">
+      {children}
+    </strong>
+  ),
+};
 
 export default function RoadmapPage() {
-  const [selectedPhaseId, setSelectedPhaseId] = useState<string>(phases[0].id);
-  const selectedPhase = phases.find((p) => p.id === selectedPhaseId) || phases[0];
+  const [docs, setDocs] = useState<DocInfo[]>([]);
+  const [selectedDoc, setSelectedDoc] = useState<DocInfo | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchDocs() {
+      try {
+        const response = await fetch("/api/docs?folder=roadmap");
+        const data = await response.json();
+        setDocs(data);
+        if (data.length > 0) {
+          setSelectedDoc(data[0]);
+        }
+      } catch (error) {
+        console.error("Error fetching roadmap docs:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchDocs();
+  }, []);
+
+  // Count features from markdown content
+  const countFeatures = (content: string) => {
+    const checkboxes = content.match(/- \[[ x]\]/g) || [];
+    const done = content.match(/- \[x\]/g) || [];
+    return { total: checkboxes.length, done: done.length };
+  };
 
   return (
     <div className="flex h-full">
@@ -146,98 +128,108 @@ export default function RoadmapPage() {
 
         {/* Phase List */}
         <div className="flex-1 overflow-y-auto">
-          {phases.map((phase) => {
-            const Icon = phase.icon;
-            const completedCount = phase.features.filter((f) => f.done).length;
-            const totalCount = phase.features.length;
+          {loading ? (
+            <div className="p-4 text-[#8b949e]">Loading...</div>
+          ) : docs.length === 0 ? (
+            <div className="p-4 text-center">
+              <Map className="w-8 h-8 text-[#6e7681] mx-auto mb-2" />
+              <p className="text-[#8b949e] text-sm">No roadmap phases found</p>
+            </div>
+          ) : (
+            <div>
+              {docs.map((doc) => {
+                const Icon = iconMap[doc.icon || "Map"] || Map;
+                const { total, done } = countFeatures(doc.content);
 
-            return (
-              <button
-                key={phase.id}
-                onClick={() => setSelectedPhaseId(phase.id)}
-                className={`w-full text-left p-4 border-b border-[#333] transition-colors ${
-                  selectedPhaseId === phase.id
-                    ? "bg-[#252525]"
-                    : "hover:bg-[#1e1e1e]"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`flex items-center justify-center ${phase.iconColor}`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-sm font-medium text-[#e6edf3]">
-                      {phase.title}
-                    </div>
-                    <div className="text-xs text-[#6e7681] mt-0.5">
-                      {phase.subtitle}
-                    </div>
-                    <div className="flex items-center gap-2 mt-2">
-                      <div className="flex-1 h-1.5 bg-[#333] rounded-full overflow-hidden">
-                        <div
-                          className={`h-full rounded-full ${
-                            phase.id === "current"
-                              ? "bg-[#3fb950]"
-                              : phase.id === "mvp"
-                              ? "bg-[#58a6ff]"
-                              : "bg-[#a78bfa]"
-                          }`}
-                          style={{ width: `${(completedCount / totalCount) * 100}%` }}
-                        />
+                return (
+                  <button
+                    key={doc.id}
+                    onClick={() => setSelectedDoc(doc)}
+                    className={`w-full text-left p-4 border-b border-[#333] transition-colors ${
+                      selectedDoc?.id === doc.id
+                        ? "bg-[#252525]"
+                        : "hover:bg-[#1e1e1e]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`flex items-center justify-center ${doc.iconColor || "text-[#6e7681]"}`}>
+                        <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-xs text-[#6e7681]">
-                        {completedCount}/{totalCount}
-                      </span>
+                      <div className="flex-1">
+                        <div className="text-sm font-medium text-[#e6edf3]">
+                          {doc.title}
+                        </div>
+                        {doc.subtitle && (
+                          <div className="text-xs text-[#6e7681] mt-0.5">
+                            {doc.subtitle}
+                          </div>
+                        )}
+                        {total > 0 && (
+                          <div className="flex items-center gap-2 mt-2">
+                            <div className="flex-1 h-1.5 bg-[#333] rounded-full overflow-hidden">
+                              <div
+                                className={`h-full rounded-full ${doc.iconColor?.replace("text-", "bg-") || "bg-[#6e7681]"}`}
+                                style={{ width: `${(done / total) * 100}%` }}
+                              />
+                            </div>
+                            <span className="text-xs text-[#6e7681]">
+                              {done}/{total}
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
       {/* Right Panel - Phase Details */}
       <div className="flex-1 overflow-hidden">
-        <div className="h-full overflow-y-auto p-8">
-          <div className="max-w-4xl mx-auto space-y-8">
-            {/* Phase Header */}
-            <div className="flex items-center gap-4">
-              <div className={`p-3 rounded-lg bg-[#252525] ${selectedPhase.iconColor}`}>
-                <selectedPhase.icon className="w-6 h-6" />
+        {selectedDoc ? (
+          <div className="h-full overflow-y-auto p-8">
+            <div className="max-w-4xl mx-auto">
+              {/* Phase Header */}
+              <div className="flex items-center gap-4 mb-6">
+                {(() => {
+                  const Icon = iconMap[selectedDoc.icon || "Map"] || Map;
+                  return (
+                    <div className={`p-3 rounded-lg bg-[#252525] ${selectedDoc.iconColor || "text-[#6e7681]"}`}>
+                      <Icon className="w-6 h-6" />
+                    </div>
+                  );
+                })()}
+                <div>
+                  <h1 className="text-2xl font-bold text-[#60a5fa]">
+                    {selectedDoc.title}
+                  </h1>
+                  {selectedDoc.subtitle && (
+                    <span className="text-sm text-[#6e7681]">{selectedDoc.subtitle}</span>
+                  )}
+                </div>
               </div>
-              <div>
-                <h1 className="text-2xl font-bold text-[#60a5fa]">
-                  {selectedPhase.title}
-                </h1>
-                <span className="text-sm text-[#6e7681]">{selectedPhase.subtitle}</span>
+
+              {/* Markdown Content */}
+              <div className="bg-[#252525] border border-[#333] rounded-lg p-6">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={markdownComponents}
+                >
+                  {selectedDoc.content}
+                </ReactMarkdown>
               </div>
             </div>
-
-            {/* Features Checklist */}
-            <section className="bg-[#1e1e1e] rounded-lg p-4">
-              <h2 className="text-xl font-semibold text-[#60a5fa] mb-3">Features</h2>
-              <div className="space-y-3">
-                {selectedPhase.features.map((feature, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <span className={`text-lg ${feature.done ? "text-[#3fb950]" : "text-[#6e7681]"}`}>
-                      {feature.done ? "✓" : "○"}
-                    </span>
-                    <span className={`text-sm ${feature.done ? "text-[#8b949e]" : "text-[#e6edf3]"}`}>
-                      {feature.text}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Description */}
-            <section className="bg-[#1e1e1e] rounded-lg p-4">
-              <h2 className="text-xl font-semibold text-[#60a5fa] mb-3">Details</h2>
-              {selectedPhase.description}
-            </section>
           </div>
-        </div>
+        ) : (
+          <div className="h-full flex items-center justify-center">
+            <p className="text-[#8b949e]">
+              {loading ? "Loading..." : "Select a phase to view details"}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
