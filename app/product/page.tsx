@@ -38,7 +38,7 @@ export default function ProductPage() {
   return (
     <div className="h-full flex">
       {/* Left Sidebar */}
-      <div className="w-64 flex-shrink-0 bg-[#0d1117] border-r border-[#333] p-4 overflow-y-auto">
+      <div className="w-64 flex-shrink-0 bg-[#1a1a1a] border-r border-[#333] p-4 overflow-y-auto">
         {/* Header */}
         <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#333]">
           <div className="p-2 rounded-lg bg-[#3fb950]/20 text-[#3fb950]">
@@ -88,7 +88,7 @@ export default function ProductPage() {
       </div>
 
       {/* Right Content Area */}
-      <div className="flex-1 overflow-y-auto bg-[#0d1117]">
+      <div className="flex-1 overflow-y-auto bg-[#1a1a1a]">
         <SelectedComponent />
       </div>
     </div>

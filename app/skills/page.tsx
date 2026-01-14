@@ -75,7 +75,7 @@ const markdownComponents: Components = {
     );
   },
   pre: ({ children }) => (
-    <pre className="bg-[#0d1117] border border-[#333] rounded-lg p-4 mb-4 overflow-x-auto text-sm font-mono">
+    <pre className="bg-[#1a1a1a] border border-[#333] rounded-lg p-4 mb-4 overflow-x-auto text-sm font-mono">
       {children}
     </pre>
   ),
