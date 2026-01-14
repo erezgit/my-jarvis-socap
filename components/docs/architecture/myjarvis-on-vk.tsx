@@ -41,7 +41,6 @@ type ViewId =
   | "react-preview"
   | "multi-tenant"
   | "auth"
-  | "supabase"
   | "roadmap";
 
 // Core concept points
@@ -252,27 +251,16 @@ const criticalDecisions = [
     icon: Zap,
   },
   {
-    title: "Three Data Concerns",
-    description: "Different data types have different storage and backup strategies.",
+    title: "Keep SQLite Local (Simple)",
+    description: "VK's SQLite stays with the agent machine. No external database needed.",
     details: [
-      "VK operational data (projects, tasks, sessions) → Shared Supabase Postgres",
-      "Claude's conversation memory → Persistent volume (per user machine)",
+      "VK operational data (projects, tasks, sessions) → Local SQLite on persistent volume",
+      "Claude's conversation memory → Same persistent volume",
       "User's My Jarvis App content → Persistent volume + periodic Git backup",
+      "Add Supabase later ONLY if we need cross-user admin/billing visibility",
     ],
     color: "#a78bfa",
     icon: Database,
-  },
-  {
-    title: "Supabase Postgres Connection",
-    description: "Supabase IS just Postgres. Use SQLx with standard connection string - no special SDK.",
-    details: [
-      "VK's crates/remote/ already has the pattern: PgPoolOptions with SQLx",
-      "Use Supavisor pooler (port 6543) for production - handles connection limits",
-      "Connection string: postgres://postgres.[project]:[pwd]@aws-0-[region].pooler.supabase.com:6543/postgres",
-      "Same SQLx queries work - just swap DATABASE_URL env var",
-    ],
-    color: "#22c55e",
-    icon: Server,
   },
   {
     title: "Git for User Content Backup",
@@ -322,7 +310,6 @@ export default function MyJarvisOnVK() {
     { id: "react-preview" as ViewId, label: "React Preview", icon: Monitor },
     { id: "multi-tenant" as ViewId, label: "Multi-Tenant", icon: Users },
     { id: "auth" as ViewId, label: "Auth", icon: Shield },
-    { id: "supabase" as ViewId, label: "Supabase", icon: Database },
     { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
   ];
 
