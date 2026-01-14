@@ -24,18 +24,24 @@ import {
   Clock,
   Users,
   Workflow,
+  DollarSign,
+  HardDrive,
+  Lock,
+  Bot,
+  Wrench,
+  UserPlus,
 } from "lucide-react";
 
-type ViewId = "philosophy" | "architecture" | "technology" | "concepts" | "boundaries";
+type ViewId = "philosophy" | "architecture" | "technology" | "concepts" | "decisions" | "admin" | "metrics";
 
-// Design Principles
+// Design Principles from original doc
 const designPrinciples = [
   {
-    id: "simplicity",
-    title: "Simplicity First",
+    id: "single-responsibility",
+    title: "Single Responsibility",
     icon: Target,
     color: "#3fb950",
-    description: "Every component serves a clear purpose with minimal complexity",
+    description: "Each component has one clear purpose",
     details: [
       "Single responsibility for each module",
       "Clear, predictable behavior",
@@ -43,66 +49,67 @@ const designPrinciples = [
     ],
   },
   {
-    id: "modularity",
-    title: "Modular Design",
-    icon: Box,
+    id: "persistent-storage",
+    title: "Persistent Storage as Truth",
+    icon: HardDrive,
     color: "#58a6ff",
-    description: "Components are self-contained and independently deployable",
+    description: "Volumes are the single source of data integrity",
     details: [
-      "Loose coupling between services",
-      "Well-defined interfaces",
-      "Easy to replace or upgrade parts",
+      "No data duplication to database",
+      "Files live only on persistent volumes",
+      "Simplified consistency model",
     ],
   },
   {
-    id: "scalability",
-    title: "Built for Scale",
-    icon: Layers,
+    id: "cost-conscious",
+    title: "Cost-Conscious Design",
+    icon: DollarSign,
     color: "#a78bfa",
-    description: "Architecture supports growth without fundamental changes",
+    description: "Architecture optimized for economic sustainability",
+    details: [
+      "Auto-stop containers after inactivity",
+      "92% cost reduction achieved",
+      "Pay only for active compute time",
+    ],
+  },
+  {
+    id: "user-isolation",
+    title: "User Isolation",
+    icon: Lock,
+    color: "#f0883e",
+    description: "Each user operates in completely isolated environment",
+    details: [
+      "Dedicated container per user",
+      "Isolated volumes and workspaces",
+      "No cross-user data access",
+    ],
+  },
+  {
+    id: "stateless-services",
+    title: "Stateless Services",
+    icon: RefreshCw,
+    color: "#f85149",
+    description: "Components can be destroyed and recreated without data loss",
     details: [
       "Horizontal scaling capability",
-      "Stateless service design",
-      "Efficient resource utilization",
-    ],
-  },
-  {
-    id: "reliability",
-    title: "Reliability by Design",
-    icon: Shield,
-    color: "#f0883e",
-    description: "System continues operating even when parts fail",
-    details: [
-      "Graceful degradation",
-      "Automatic recovery mechanisms",
-      "Comprehensive error handling",
-    ],
-  },
-  {
-    id: "observability",
-    title: "Full Observability",
-    icon: Activity,
-    color: "#f85149",
-    description: "Complete visibility into system behavior and health",
-    details: [
-      "Structured logging throughout",
-      "Metrics collection at every layer",
-      "Distributed tracing support",
+      "Easy recovery and updates",
+      "State persisted to volumes",
     ],
   },
 ];
 
-// Technology Foundation
+// Technology Foundation - specific to My Jarvis
 const technologies = [
   {
     category: "Frontend",
     icon: Layout,
     color: "#58a6ff",
     items: [
-      { name: "Next.js 14", description: "React framework with App Router" },
-      { name: "TypeScript", description: "Type-safe development" },
-      { name: "Tailwind CSS", description: "Utility-first styling" },
-      { name: "Radix UI", description: "Accessible component primitives" },
+      { name: "React 19", description: "Latest React with concurrent features" },
+      { name: "Next.js 15", description: "App Router with server components" },
+      { name: "TailwindCSS", description: "Utility-first styling" },
+      { name: "shadcn/ui", description: "Accessible component primitives" },
+      { name: "TanStack Query", description: "Server state management" },
     ],
   },
   {
@@ -110,162 +117,140 @@ const technologies = [
     icon: Server,
     color: "#3fb950",
     items: [
-      { name: "Node.js", description: "Runtime environment" },
       { name: "Next.js API Routes", description: "Serverless endpoints" },
-      { name: "Prisma", description: "Database ORM" },
-      { name: "tRPC", description: "End-to-end type safety" },
+      { name: "Supabase", description: "Auth & database" },
+      { name: "JWT Auth", description: "Agent authentication tokens" },
+      { name: "Static Proxy", description: "Agent request forwarding" },
+      { name: "Unified DB Service", description: "Standardized data access" },
+    ],
+  },
+  {
+    category: "AI Processing",
+    icon: Bot,
+    color: "#a78bfa",
+    items: [
+      { name: "Claude Agent SDK", description: "Anthropic AI integration" },
+      { name: "Express/Hono", description: "Agent server runtime" },
+      { name: "Streaming NDJSON", description: "Real-time AI responses" },
+      { name: "Auto Voice Gen", description: "Backend-first TTS" },
+      { name: "Composio Router", description: "500+ app integrations" },
     ],
   },
   {
     category: "Infrastructure",
     icon: Cloud,
-    color: "#a78bfa",
-    items: [
-      { name: "Docker", description: "Container runtime" },
-      { name: "PostgreSQL", description: "Primary database" },
-      { name: "Redis", description: "Caching layer" },
-      { name: "Nginx", description: "Reverse proxy" },
-    ],
-  },
-  {
-    category: "AI/Agent",
-    icon: Cpu,
     color: "#f0883e",
     items: [
-      { name: "Claude API", description: "LLM integration" },
-      { name: "MCP Protocol", description: "Model Context Protocol" },
-      { name: "Tool System", description: "Agent capabilities" },
-      { name: "Memory Store", description: "Persistent context" },
+      { name: "Fly.io", description: "Container orchestration" },
+      { name: "Persistent Volumes", description: "User data storage" },
+      { name: "Vercel", description: "Frontend deployment" },
+      { name: "Pre-deployed Agents", description: "User-specific URLs" },
+      { name: "Machines API", description: "Automated provisioning" },
     ],
   },
 ];
 
-// Core System Concepts
-const coreConcepts = [
+// Architectural Decisions
+const architecturalDecisions = [
   {
-    id: "static-apps",
-    title: "Static Apps Resource Model",
-    icon: FileCode,
+    title: "Persistent Volumes as Primary Storage",
+    rationale: "Eliminates synchronization complexity while ensuring data persistence",
+    tradeoffs: "Slight startup latency vs. simplified architecture and cost reduction",
     color: "#58a6ff",
-    description: "Applications are defined as static resources with declarative configurations",
-    keyPoints: [
-      "Apps defined in configuration files",
-      "Resource-based routing system",
-      "Static assets served efficiently",
-      "Dynamic behavior via API endpoints",
-    ],
-    diagram: [
-      { label: "App Config", type: "config" },
-      { label: "Route Definitions", type: "routes" },
-      { label: "Static Assets", type: "assets" },
-      { label: "API Handlers", type: "api" },
-    ],
   },
   {
-    id: "request-processing",
-    title: "Request Processing Architecture",
-    icon: Workflow,
+    title: "Auto-Scaling Container Model",
+    rationale: "Optimizes infrastructure costs while maintaining responsive UX",
+    tradeoffs: "2-second resume delay vs. 90% cost reduction in compute resources",
     color: "#3fb950",
-    description: "Multi-stage pipeline for handling incoming requests with middleware support",
-    keyPoints: [
-      "Request validation layer",
-      "Authentication middleware",
-      "Rate limiting and throttling",
-      "Response transformation",
-    ],
-    stages: [
-      { name: "Ingress", icon: Globe, color: "#58a6ff" },
-      { name: "Auth", icon: Shield, color: "#f0883e" },
-      { name: "Process", icon: Cpu, color: "#3fb950" },
-      { name: "Response", icon: ArrowRight, color: "#a78bfa" },
-    ],
   },
   {
-    id: "data-flow",
-    title: "Data Flow Strategy",
-    icon: RefreshCw,
+    title: "Proxy-Based Communication",
+    rationale: "Leverages Vercel's global edge network while maintaining user isolation",
+    tradeoffs: "Additional network hop vs. simplified auth and global performance",
     color: "#a78bfa",
-    description: "Unidirectional data flow with clear state management patterns",
-    keyPoints: [
-      "Server-side data fetching",
-      "Client state hydration",
-      "Optimistic updates",
-      "Cache invalidation strategy",
-    ],
-    flowSteps: [
-      { label: "Server Fetch", position: "top" },
-      { label: "State Hydration", position: "right" },
-      { label: "Client Update", position: "bottom" },
-      { label: "Sync Back", position: "left" },
-    ],
+  },
+  {
+    title: "Volume-First Data Architecture",
+    rationale: "Eliminates sync complexity, reduces costs, improves reliability",
+    tradeoffs: "Cannot query file metadata vs. simplified consistency model",
+    color: "#f0883e",
   },
 ];
 
-// Service Boundaries
+// Admin provisioning steps
+const provisioningSteps = [
+  { step: 1, operation: "Generate secure password", api: "Local" },
+  { step: 2, operation: "Create Supabase auth user", api: "Supabase Admin API" },
+  { step: 3, operation: "Create Fly.io app", api: "Machines REST API" },
+  { step: 4, operation: "Allocate public IPs", api: "GraphQL API" },
+  { step: 5, operation: "Create storage volume", api: "Machines REST API" },
+  { step: 6, operation: "Deploy or update machine", api: "Machines REST API" },
+  { step: 7, operation: "Wait for machine start", api: "Machines REST API" },
+  { step: 8, operation: "Create database mapping", api: "Supabase" },
+  { step: 9, operation: "Initialize workspace", api: "Fly.io Exec API" },
+  { step: 10, operation: "Restart machine", api: "Machines REST API" },
+  { step: 11, operation: "Verify health check", api: "HTTP" },
+];
+
+// Service boundaries
 const serviceBoundaries = [
   {
-    name: "Frontend Layer",
+    name: "Next.js Frontend Domain",
+    responsibility: "User interface and client-side state management",
     color: "#58a6ff",
     services: [
-      { name: "Web Application", description: "Next.js React app" },
-      { name: "Static Assets", description: "CDN-served resources" },
-      { name: "Client State", description: "Local state management" },
+      "Responsive layout system (desktop three-panel, mobile tabbed)",
+      "Real-time chat interface with streaming AI responses",
+      "File tree navigation and preview functionality",
+      "Client-side caching and optimistic updates",
     ],
-    communicates: ["API Gateway"],
   },
   {
-    name: "API Gateway",
+    name: "Next.js Backend Domain",
+    responsibility: "Authentication, authorization, and static proxy routing",
     color: "#3fb950",
     services: [
-      { name: "Route Handler", description: "Request routing" },
-      { name: "Auth Middleware", description: "Token validation" },
-      { name: "Rate Limiter", description: "Traffic control" },
+      "User authentication via Supabase Auth with unified client pattern",
+      "JWT token generation for agent communication",
+      "Static Apps service for agent instance lookup",
+      "Request proxying with duplex streaming and retry logic",
     ],
-    communicates: ["Core Services", "Agent Services"],
   },
   {
-    name: "Core Services",
-    color: "#a78bfa",
-    services: [
-      { name: "User Service", description: "User management" },
-      { name: "Data Service", description: "CRUD operations" },
-      { name: "Notification Service", description: "Event dispatch" },
-    ],
-    communicates: ["Data Layer"],
-  },
-  {
-    name: "Agent Services",
+    name: "My Jarvis Agent Domain",
+    responsibility: "Claude AI processing and development environment",
     color: "#f0883e",
     services: [
-      { name: "LLM Gateway", description: "Claude API proxy" },
-      { name: "Tool Executor", description: "MCP tool runner" },
-      { name: "Memory Manager", description: "Context persistence" },
+      "Claude Agent SDK integration with streaming NDJSON",
+      "Express/Hono server with authentication middleware",
+      "File system operations and project management",
+      "Session context management for authenticated users",
     ],
-    communicates: ["Data Layer", "External APIs"],
   },
-  {
-    name: "Data Layer",
-    color: "#f85149",
-    services: [
-      { name: "PostgreSQL", description: "Primary storage" },
-      { name: "Redis Cache", description: "Hot data cache" },
-      { name: "File Storage", description: "Binary assets" },
-    ],
-    communicates: [],
-  },
+];
+
+// Integration points
+const integrationPoints = [
+  { name: "Supabase", purpose: "Authentication and infrastructure metadata", color: "#3fb950" },
+  { name: "Anthropic", purpose: "Claude AI processing via Agent SDK", color: "#a78bfa" },
+  { name: "Composio", purpose: "Universal app integration (Gmail, Calendar, Slack, 500+ apps)", color: "#f0883e" },
+  { name: "Fly.io", purpose: "Container orchestration, persistent storage, provisioning", color: "#58a6ff" },
+  { name: "Vercel", purpose: "Global frontend delivery and edge functions", color: "#f85149" },
 ];
 
 export default function SystemOverview() {
   const [activeView, setActiveView] = useState<ViewId>("philosophy");
   const [selectedPrinciple, setSelectedPrinciple] = useState<string | null>(null);
-  const [selectedConcept, setSelectedConcept] = useState<string | null>("static-apps");
 
   const views = [
     { id: "philosophy" as ViewId, label: "Philosophy", icon: Target },
     { id: "architecture" as ViewId, label: "Architecture", icon: GitBranch },
     { id: "technology" as ViewId, label: "Technology", icon: Cpu },
-    { id: "concepts" as ViewId, label: "Core Concepts", icon: Layers },
-    { id: "boundaries" as ViewId, label: "Boundaries", icon: Box },
+    { id: "concepts" as ViewId, label: "Concepts", icon: Layers },
+    { id: "decisions" as ViewId, label: "Decisions", icon: Settings },
+    { id: "admin" as ViewId, label: "Provisioning", icon: UserPlus },
+    { id: "metrics" as ViewId, label: "Metrics", icon: Activity },
   ];
 
   return (
@@ -279,23 +264,23 @@ export default function SystemOverview() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-[#e6edf3]">System Overview</h1>
-              <p className="text-sm text-[#6e7681]">Architecture and Design Documentation</p>
+              <p className="text-sm text-[#6e7681]">My Jarvis Architecture & Design Philosophy</p>
             </div>
           </div>
           <div className="text-xs text-[#6e7681] bg-[#1e1e1e] px-3 py-1.5 rounded-full">
-            My Jarvis Architecture
+            Static Apps Architecture
           </div>
         </div>
 
         {/* Core Philosophy Banner */}
         <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4 text-center">
           <p className="text-lg text-[#58a6ff] italic font-medium">
-            &quot;Simple, modular, and built for the future.&quot;
+            &quot;Distributed AI-powered development environment with simplicity through separation of concerns&quot;
           </p>
         </div>
 
         {/* View Selector */}
-        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit">
+        <div className="flex gap-2 bg-[#0d1117] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {
             const Icon = view.icon;
             return (
@@ -321,7 +306,7 @@ export default function SystemOverview() {
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Design Principles</h2>
               <p className="text-sm text-[#6e7681] mb-6">
-                Five core principles guide every architectural decision in the system.
+                Five core principles guide every architectural decision in My Jarvis.
               </p>
 
               <div className="grid grid-cols-5 gap-4 mb-6">
@@ -350,7 +335,7 @@ export default function SystemOverview() {
                         >
                           {index + 1}
                         </div>
-                        <h3 className="text-sm font-medium text-[#e6edf3]">{principle.title}</h3>
+                        <h3 className="text-xs font-medium text-[#e6edf3]">{principle.title}</h3>
                       </div>
                     </div>
                   );
@@ -432,147 +417,124 @@ export default function SystemOverview() {
         {/* Architecture View */}
         {activeView === "architecture" && (
           <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-8 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">
-                System Architecture Diagram
+            {/* ASCII-style Architecture Diagram */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 text-center">
+                My Jarvis Static Apps Architecture
               </h2>
 
-              {/* Three-tier architecture diagram */}
-              <div className="space-y-6">
-                {/* Next.js Frontend */}
-                <div className="bg-[#58a6ff]/10 border-2 border-[#58a6ff] rounded-xl p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Globe className="w-6 h-6 text-[#58a6ff]" />
-                    <h3 className="text-lg font-bold text-[#58a6ff]">Next.js Frontend</h3>
+              {/* Main Architecture Box */}
+              <div className="bg-[#161b22] rounded-lg p-6 font-mono text-xs border border-[#333]">
+                <div className="text-center text-[#58a6ff] mb-4 font-bold">
+                  MY JARVIS STATIC APPS ARCHITECTURE
+                </div>
+
+                {/* Three Main Components */}
+                <div className="grid grid-cols-3 gap-4 mb-6">
+                  {/* Next.js Frontend */}
+                  <div className="bg-[#58a6ff]/10 border border-[#58a6ff] rounded-lg p-4">
+                    <div className="text-[#58a6ff] font-bold mb-2 text-center">NEXT.JS FRONTEND</div>
+                    <div className="space-y-1 text-[#8b949e]">
+                      <div>• React UI</div>
+                      <div>• TanStack</div>
+                      <div>• Responsive</div>
+                      <div>• State Mgmt</div>
+                    </div>
+                    <div className="text-center mt-3 text-[#6e7681]">localhost:3000</div>
                   </div>
-                  <div className="grid grid-cols-4 gap-4">
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Layout className="w-5 h-5 text-[#58a6ff] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">React Components</div>
-                      <div className="text-xs text-[#6e7681]">UI Layer</div>
+
+                  {/* Next.js Backend */}
+                  <div className="bg-[#3fb950]/10 border border-[#3fb950] rounded-lg p-4">
+                    <div className="text-[#3fb950] font-bold mb-2 text-center">NEXT.JS BACKEND</div>
+                    <div className="space-y-1 text-[#8b949e]">
+                      <div>• API Routes</div>
+                      <div>• Supabase DB</div>
+                      <div>• JWT Auth</div>
+                      <div>• Static Proxy</div>
                     </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <RefreshCw className="w-5 h-5 text-[#58a6ff] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">State Management</div>
-                      <div className="text-xs text-[#6e7681]">Client State</div>
+                    <div className="text-center mt-3 text-[#6e7681]">API Gateway</div>
+                  </div>
+
+                  {/* My Jarvis Agent */}
+                  <div className="bg-[#f0883e]/10 border border-[#f0883e] rounded-lg p-4">
+                    <div className="text-[#f0883e] font-bold mb-2 text-center">MY JARVIS AGENT</div>
+                    <div className="space-y-1 text-[#8b949e]">
+                      <div>• Claude Agent SDK</div>
+                      <div>• Express/Hono</div>
+                      <div>• Pre-deployed</div>
+                      <div>• User-specific</div>
                     </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Workflow className="w-5 h-5 text-[#58a6ff] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">App Router</div>
-                      <div className="text-xs text-[#6e7681]">Navigation</div>
-                    </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Zap className="w-5 h-5 text-[#58a6ff] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">Server Components</div>
-                      <div className="text-xs text-[#6e7681]">SSR/RSC</div>
-                    </div>
+                    <div className="text-center mt-3 text-[#6e7681]">my-jarvis-dev.fly.dev</div>
                   </div>
                 </div>
 
-                {/* Arrow */}
-                <div className="flex justify-center">
-                  <div className="flex flex-col items-center">
-                    <ArrowDown className="w-6 h-6 text-[#6e7681]" />
-                    <span className="text-xs text-[#6e7681]">API Requests / Responses</span>
-                    <ArrowDown className="w-6 h-6 text-[#6e7681]" />
-                  </div>
-                </div>
-
-                {/* Backend */}
-                <div className="bg-[#3fb950]/10 border-2 border-[#3fb950] rounded-xl p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Server className="w-6 h-6 text-[#3fb950]" />
-                    <h3 className="text-lg font-bold text-[#3fb950]">Backend Services</h3>
-                  </div>
-                  <div className="grid grid-cols-4 gap-4">
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Shield className="w-5 h-5 text-[#3fb950] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">Auth Service</div>
-                      <div className="text-xs text-[#6e7681]">JWT/Sessions</div>
-                    </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Database className="w-5 h-5 text-[#3fb950] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">Data Service</div>
-                      <div className="text-xs text-[#6e7681]">Prisma ORM</div>
-                    </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Activity className="w-5 h-5 text-[#3fb950] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">API Routes</div>
-                      <div className="text-xs text-[#6e7681]">REST/tRPC</div>
-                    </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Settings className="w-5 h-5 text-[#3fb950] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">Background Jobs</div>
-                      <div className="text-xs text-[#6e7681]">Async Tasks</div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Arrow */}
-                <div className="flex justify-center">
-                  <div className="flex flex-col items-center">
-                    <ArrowDown className="w-6 h-6 text-[#6e7681]" />
-                    <span className="text-xs text-[#6e7681]">Tool Calls / LLM Requests</span>
-                    <ArrowDown className="w-6 h-6 text-[#6e7681]" />
-                  </div>
-                </div>
-
-                {/* My Jarvis Agent */}
-                <div className="bg-[#f0883e]/10 border-2 border-[#f0883e] rounded-xl p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Cpu className="w-6 h-6 text-[#f0883e]" />
-                    <h3 className="text-lg font-bold text-[#f0883e]">My Jarvis Agent</h3>
-                  </div>
-                  <div className="grid grid-cols-4 gap-4">
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Cpu className="w-5 h-5 text-[#f0883e] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">Claude LLM</div>
-                      <div className="text-xs text-[#6e7681]">AI Core</div>
-                    </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Box className="w-5 h-5 text-[#f0883e] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">MCP Tools</div>
-                      <div className="text-xs text-[#6e7681]">Capabilities</div>
-                    </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Database className="w-5 h-5 text-[#f0883e] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">Memory Store</div>
-                      <div className="text-xs text-[#6e7681]">Context</div>
-                    </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 text-center">
-                      <Workflow className="w-5 h-5 text-[#f0883e] mx-auto mb-2" />
-                      <div className="text-xs text-[#e6edf3]">Orchestrator</div>
-                      <div className="text-xs text-[#6e7681]">Task Flow</div>
-                    </div>
-                  </div>
+                {/* Data Flow Arrows */}
+                <div className="flex justify-center items-center gap-4 text-[#6e7681]">
+                  <span>Frontend</span>
+                  <ArrowRight className="w-4 h-4" />
+                  <span>API Gateway</span>
+                  <ArrowRight className="w-4 h-4" />
+                  <span>Agent</span>
                 </div>
               </div>
             </section>
 
-            {/* Data Flow */}
-            <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Request Flow</h2>
-              <div className="flex items-center justify-between">
+            {/* Request Processing Flow */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Request Processing Architecture</h2>
+              <p className="text-sm text-[#8b949e] mb-6">
+                Static Apps proxy pattern where Next.js backend routes to pre-deployed agents.
+              </p>
+
+              <div className="space-y-4">
                 {[
-                  { icon: Users, label: "User", color: "#58a6ff" },
-                  { icon: Globe, label: "Frontend", color: "#58a6ff" },
-                  { icon: Server, label: "Backend", color: "#3fb950" },
-                  { icon: Cpu, label: "Agent", color: "#f0883e" },
-                  { icon: Database, label: "Storage", color: "#a78bfa" },
-                ].map((step, index, arr) => (
-                  <div key={index} className="flex items-center">
-                    <div className="flex flex-col items-center">
-                      <div
-                        className="w-12 h-12 rounded-full flex items-center justify-center"
-                        style={{ backgroundColor: `${step.color}20` }}
-                      >
-                        <step.icon className="w-6 h-6" style={{ color: step.color }} />
-                      </div>
-                      <span className="text-xs text-[#6e7681] mt-2">{step.label}</span>
+                  { step: "Client Request", desc: "User interaction triggers frontend state change", color: "#58a6ff" },
+                  { step: "Static Proxy", desc: "Next.js backend validates user and generates JWT token", color: "#3fb950" },
+                  { step: "Database Lookup", desc: "System queries user_instances table for fly_app_url", color: "#a78bfa" },
+                  { step: "Dynamic Routing", desc: "Request proxied to user's agent with Bearer token", color: "#f0883e" },
+                  { step: "Streaming Response", desc: "Agent processes with Claude SDK, streams NDJSON back", color: "#f85149" },
+                ].map((item, i, arr) => (
+                  <div key={i} className="flex items-start gap-4">
+                    <div
+                      className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
+                      style={{ backgroundColor: `${item.color}20`, color: item.color }}
+                    >
+                      {i + 1}
                     </div>
-                    {index < arr.length - 1 && (
-                      <ArrowRight className="w-8 h-8 text-[#333] mx-4" />
+                    <div className="flex-1">
+                      <div className="text-sm font-medium text-[#e6edf3]">{item.step}</div>
+                      <div className="text-xs text-[#6e7681]">{item.desc}</div>
+                    </div>
+                    {i < arr.length - 1 && (
+                      <ArrowDown className="w-4 h-4 text-[#333] mt-6" />
                     )}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Service Boundaries */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Service Boundaries</h2>
+              <div className="space-y-4">
+                {serviceBoundaries.map((boundary) => (
+                  <div
+                    key={boundary.name}
+                    className="bg-[#252525] rounded-lg p-4 border-l-4"
+                    style={{ borderColor: boundary.color }}
+                  >
+                    <h3 className="text-sm font-medium mb-1" style={{ color: boundary.color }}>
+                      {boundary.name}
+                    </h3>
+                    <p className="text-xs text-[#8b949e] mb-3">{boundary.responsibility}</p>
+                    <div className="grid grid-cols-2 gap-2">
+                      {boundary.services.map((service, i) => (
+                        <div key={i} className="flex items-center gap-2 text-xs text-[#6e7681]">
+                          <CheckCircle className="w-3 h-3" style={{ color: boundary.color }} />
+                          {service}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -621,26 +583,129 @@ export default function SystemOverview() {
               </div>
             </section>
 
-            {/* Tech Stack Visual */}
+            {/* Integration Points */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Stack Overview</h2>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">External Integrations</h2>
+              <div className="grid grid-cols-5 gap-3">
+                {integrationPoints.map((point) => (
+                  <div
+                    key={point.name}
+                    className="bg-[#252525] rounded-lg p-3 text-center border-t-2"
+                    style={{ borderColor: point.color }}
+                  >
+                    <div className="text-sm font-medium text-[#e6edf3] mb-1">{point.name}</div>
+                    <div className="text-xs text-[#6e7681]">{point.purpose}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Code Example */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Static App Instance Pattern</h2>
+              <div className="bg-[#161b22] rounded-lg p-4 font-mono text-xs overflow-x-auto">
+                <div className="text-[#6e7681] mb-2">// Location: /lib/machines/static-apps-service.ts</div>
+                <div className="text-[#a78bfa]">export interface</div>
+                <span className="text-[#79c0ff]"> StaticAppInstance</span>
+                <span className="text-[#e6edf3]"> {`{`}</span>
+                <div className="pl-4 text-[#e6edf3]">
+                  <div>userId: <span className="text-[#79c0ff]">string</span></div>
+                  <div>appName: <span className="text-[#79c0ff]">string</span></div>
+                  <div>appUrl: <span className="text-[#79c0ff]">string</span> <span className="text-[#6e7681]">// Dynamically from user_instances.fly_app_url</span></div>
+                  <div>status: <span className="text-[#a5d6ff]">&apos;ready&apos;</span> | <span className="text-[#a5d6ff]">&apos;provisioning&apos;</span> | <span className="text-[#a5d6ff]">&apos;error&apos;</span></div>
+                  <div>instanceId: <span className="text-[#79c0ff]">string</span></div>
+                </div>
+                <div className="text-[#e6edf3]">{`}`}</div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* Concepts View */}
+        {activeView === "concepts" && (
+          <div className="space-y-6">
+            {/* Static Apps Resource Model */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+              <div className="flex items-center gap-3 mb-4">
+                <FileCode className="w-6 h-6 text-[#58a6ff]" />
+                <h2 className="text-lg font-semibold text-[#58a6ff]">Static Apps Resource Model</h2>
+              </div>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Each authenticated user is assigned a pre-deployed agent instance.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">User-Specific Agent</h4>
+                  <p className="text-xs text-[#6e7681]">
+                    Each user assigned to a specific Fly.io app via user_instances database lookup
+                  </p>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Direct HTTP Communication</h4>
+                  <p className="text-xs text-[#6e7681]">
+                    JWT-authenticated requests via static proxy to user&apos;s assigned agent
+                  </p>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Dynamic Routing</h4>
+                  <p className="text-xs text-[#6e7681]">
+                    Agent URL determined from fly_app_url field in user&apos;s database record
+                  </p>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Persistent Agent State</h4>
+                  <p className="text-xs text-[#6e7681]">
+                    Agent maintains session context across requests with volume-backed storage
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Data Flow Strategy */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+              <div className="flex items-center gap-3 mb-4">
+                <RefreshCw className="w-6 h-6 text-[#3fb950]" />
+                <h2 className="text-lg font-semibold text-[#3fb950]">Data Flow Strategy</h2>
+              </div>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Agent-first architecture maintains data consistency.
+              </p>
               <div className="space-y-3">
                 {[
-                  { layer: "Presentation", tech: "Next.js + React + Tailwind", color: "#58a6ff" },
-                  { layer: "Application", tech: "TypeScript + tRPC + API Routes", color: "#3fb950" },
-                  { layer: "Intelligence", tech: "Claude API + MCP Protocol", color: "#f0883e" },
-                  { layer: "Data", tech: "PostgreSQL + Prisma + Redis", color: "#a78bfa" },
-                  { layer: "Infrastructure", tech: "Docker + Nginx", color: "#f85149" },
-                ].map((layer, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-4 bg-[#252525] rounded-lg p-4"
-                    style={{ borderLeft: `4px solid ${layer.color}` }}
-                  >
-                    <div className="w-32 text-sm font-medium" style={{ color: layer.color }}>
-                      {layer.layer}
+                  { label: "Agent File System", desc: "Single source of truth for user project files", color: "#58a6ff" },
+                  { label: "Database Records", desc: "User authentication and agent assignments only", color: "#3fb950" },
+                  { label: "Client Caching", desc: "TanStack Query provides responsive UI with stale-while-revalidate", color: "#a78bfa" },
+                  { label: "Direct Agent Communication", desc: "No complex machine orchestration needed", color: "#f0883e" },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-center gap-4 bg-[#1e1e1e] rounded-lg p-3">
+                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
+                    <div className="flex-1">
+                      <span className="text-sm text-[#e6edf3]">{item.label}</span>
+                      <span className="text-xs text-[#6e7681] ml-2">{item.desc}</span>
                     </div>
-                    <div className="text-sm text-[#8b949e]">{layer.tech}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Composio Integration */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+              <div className="flex items-center gap-3 mb-4">
+                <Wrench className="w-6 h-6 text-[#a78bfa]" />
+                <h2 className="text-lg font-semibold text-[#a78bfa]">Composio Tool Router</h2>
+              </div>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Universal app integration layer with 500+ apps via OAuth.
+              </p>
+              <div className="grid grid-cols-4 gap-3">
+                {[
+                  "Tool Router architecture with ephemeral MCP sessions",
+                  "User isolation via Supabase UUID entities",
+                  "OAuth popup window authentication flows",
+                  "Dynamic session-based MCP URLs with auto lifecycle",
+                ].map((feature, i) => (
+                  <div key={i} className="bg-[#1e1e1e] rounded-lg p-3 text-xs text-[#8b949e]">
+                    {feature}
                   </div>
                 ))}
               </div>
@@ -648,239 +713,222 @@ export default function SystemOverview() {
           </div>
         )}
 
-        {/* Core Concepts View */}
-        {activeView === "concepts" && (
+        {/* Decisions View */}
+        {activeView === "decisions" && (
           <div className="space-y-6">
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Core System Concepts</h2>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Architectural Decisions</h2>
               <p className="text-sm text-[#6e7681] mb-6">
-                Fundamental patterns that define how the system operates.
-              </p>
-
-              {/* Concept selector */}
-              <div className="flex gap-2 mb-6">
-                {coreConcepts.map((concept) => {
-                  const Icon = concept.icon;
-                  return (
-                    <button
-                      key={concept.id}
-                      onClick={() => setSelectedConcept(concept.id)}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-all ${
-                        selectedConcept === concept.id
-                          ? "bg-[#252525] border border-[#333]"
-                          : "bg-[#1e1e1e] hover:bg-[#252525]"
-                      }`}
-                      style={{
-                        borderColor: selectedConcept === concept.id ? concept.color : undefined,
-                      }}
-                    >
-                      <Icon
-                        className="w-4 h-4"
-                        style={{
-                          color: selectedConcept === concept.id ? concept.color : "#6e7681",
-                        }}
-                      />
-                      <span
-                        style={{
-                          color: selectedConcept === concept.id ? "#e6edf3" : "#6e7681",
-                        }}
-                      >
-                        {concept.title}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Selected concept details */}
-              {selectedConcept && (
-                <div className="space-y-6">
-                  {(() => {
-                    const concept = coreConcepts.find((c) => c.id === selectedConcept);
-                    if (!concept) return null;
-                    const Icon = concept.icon;
-
-                    return (
-                      <>
-                        <div
-                          className="bg-[#1e1e1e] rounded-xl p-6 border-l-4"
-                          style={{ borderColor: concept.color }}
-                        >
-                          <div className="flex items-center gap-3 mb-4">
-                            <Icon className="w-6 h-6" style={{ color: concept.color }} />
-                            <h3 className="text-lg font-medium text-[#e6edf3]">{concept.title}</h3>
-                          </div>
-                          <p className="text-sm text-[#8b949e] mb-4">{concept.description}</p>
-                          <div className="grid grid-cols-2 gap-4">
-                            {concept.keyPoints.map((point, i) => (
-                              <div key={i} className="flex items-center gap-2 text-sm text-[#6e7681]">
-                                <CheckCircle className="w-4 h-4" style={{ color: concept.color }} />
-                                {point}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Concept-specific diagrams */}
-                        {concept.id === "static-apps" && concept.diagram && (
-                          <div className="bg-[#252525] rounded-xl p-6">
-                            <h4 className="text-sm font-medium text-[#e6edf3] mb-4">Resource Model</h4>
-                            <div className="flex items-center justify-center gap-4">
-                              {concept.diagram.map((item, i, arr) => (
-                                <div key={i} className="flex items-center">
-                                  <div className="bg-[#1e1e1e] rounded-lg p-4 text-center min-w-[120px]">
-                                    <FileCode className="w-5 h-5 text-[#58a6ff] mx-auto mb-2" />
-                                    <div className="text-xs text-[#e6edf3]">{item.label}</div>
-                                  </div>
-                                  {i < arr.length - 1 && (
-                                    <ArrowRight className="w-5 h-5 text-[#333] mx-2" />
-                                  )}
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        {concept.id === "request-processing" && concept.stages && (
-                          <div className="bg-[#252525] rounded-xl p-6">
-                            <h4 className="text-sm font-medium text-[#e6edf3] mb-4">
-                              Processing Pipeline
-                            </h4>
-                            <div className="flex items-center justify-center gap-4">
-                              {concept.stages.map((stage, i, arr) => {
-                                const StageIcon = stage.icon;
-                                return (
-                                  <div key={i} className="flex items-center">
-                                    <div
-                                      className="rounded-lg p-4 text-center min-w-[100px]"
-                                      style={{ backgroundColor: `${stage.color}10` }}
-                                    >
-                                      <StageIcon
-                                        className="w-6 h-6 mx-auto mb-2"
-                                        style={{ color: stage.color }}
-                                      />
-                                      <div className="text-xs" style={{ color: stage.color }}>
-                                        {stage.name}
-                                      </div>
-                                    </div>
-                                    {i < arr.length - 1 && (
-                                      <ArrowRight className="w-5 h-5 text-[#333] mx-2" />
-                                    )}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
-
-                        {concept.id === "data-flow" && concept.flowSteps && (
-                          <div className="bg-[#252525] rounded-xl p-6">
-                            <h4 className="text-sm font-medium text-[#e6edf3] mb-4">
-                              Unidirectional Flow
-                            </h4>
-                            <div className="flex items-center justify-center">
-                              <div className="relative w-64 h-64">
-                                {concept.flowSteps.map((step, i) => {
-                                  const positions = {
-                                    top: { top: 0, left: "50%", transform: "translateX(-50%)" },
-                                    right: { right: 0, top: "50%", transform: "translateY(-50%)" },
-                                    bottom: { bottom: 0, left: "50%", transform: "translateX(-50%)" },
-                                    left: { left: 0, top: "50%", transform: "translateY(-50%)" },
-                                  };
-                                  return (
-                                    <div
-                                      key={i}
-                                      className="absolute bg-[#1e1e1e] rounded-lg p-3 text-center"
-                                      style={positions[step.position as keyof typeof positions]}
-                                    >
-                                      <div className="text-xs text-[#a78bfa]">{step.label}</div>
-                                    </div>
-                                  );
-                                })}
-                                <div className="absolute inset-8 border-2 border-[#a78bfa]/30 rounded-full">
-                                  <RefreshCw className="w-8 h-8 text-[#a78bfa] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </>
-                    );
-                  })()}
-                </div>
-              )}
-            </section>
-          </div>
-        )}
-
-        {/* Boundaries View */}
-        {activeView === "boundaries" && (
-          <div className="space-y-6">
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">Service Boundaries</h2>
-              <p className="text-sm text-[#6e7681] mb-6">
-                Clear boundaries between system components enable independent development and scaling.
+                Key decisions that shape the My Jarvis architecture and their trade-offs.
               </p>
 
               <div className="space-y-4">
-                {serviceBoundaries.map((boundary, index) => (
+                {architecturalDecisions.map((decision) => (
                   <div
-                    key={boundary.name}
-                    className="bg-[#1e1e1e] rounded-xl p-5 border-l-4"
-                    style={{ borderColor: boundary.color }}
+                    key={decision.title}
+                    className="bg-[#1e1e1e] rounded-lg p-5 border-l-4"
+                    style={{ borderColor: decision.color }}
                   >
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-base font-medium" style={{ color: boundary.color }}>
-                        {boundary.name}
-                      </h3>
-                      {boundary.communicates.length > 0 && (
-                        <div className="flex items-center gap-2 text-xs text-[#6e7681]">
-                          <span>Communicates with:</span>
-                          {boundary.communicates.map((target, i) => (
-                            <span
-                              key={i}
-                              className="bg-[#252525] px-2 py-1 rounded text-[#8b949e]"
-                            >
-                              {target}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                    <h3 className="text-sm font-medium text-[#e6edf3] mb-3">{decision.title}</h3>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <div className="text-xs text-[#6e7681] mb-1">Rationale:</div>
+                        <div className="text-xs text-[#8b949e]">{decision.rationale}</div>
+                      </div>
+                      <div>
+                        <div className="text-xs text-[#6e7681] mb-1">Trade-offs:</div>
+                        <div className="text-xs text-[#8b949e]">{decision.tradeoffs}</div>
+                      </div>
                     </div>
-                    <div className="grid grid-cols-3 gap-3">
-                      {boundary.services.map((service, i) => (
-                        <div key={i} className="bg-[#252525] rounded-lg p-3">
-                          <div className="text-sm text-[#e6edf3] mb-1">{service.name}</div>
-                          <div className="text-xs text-[#6e7681]">{service.description}</div>
-                        </div>
-                      ))}
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* Admin Provisioning View */}
+        {activeView === "admin" && (
+          <div className="space-y-6">
+            {/* Admin Architecture Diagram */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 text-center">
+                Admin Provisioning Architecture
+              </h2>
+
+              <div className="bg-[#161b22] rounded-lg p-6 font-mono text-xs border border-[#333]">
+                <div className="grid grid-cols-3 gap-6">
+                  {/* Admin Page */}
+                  <div className="bg-[#58a6ff]/10 border border-[#58a6ff] rounded-lg p-4 text-center">
+                    <div className="text-[#58a6ff] font-bold mb-2">Admin Page</div>
+                    <div className="text-[#8b949e]">(/admin)</div>
+                    <div className="mt-3 space-y-1 text-[#6e7681] text-left">
+                      <div>• PIN Entry</div>
+                      <div>• Create User Form</div>
+                      <div>• SSE Progress</div>
+                    </div>
+                  </div>
+
+                  {/* Provisioning Service */}
+                  <div className="bg-[#3fb950]/10 border border-[#3fb950] rounded-lg p-4 text-center">
+                    <div className="text-[#3fb950] font-bold mb-2">Provisioning</div>
+                    <div className="text-[#8b949e]">Service</div>
+                    <div className="mt-3 space-y-1 text-[#6e7681] text-left">
+                      <div>• 11-Step Orchestrator</div>
+                      <div>• Real-time Progress</div>
+                      <div>• Idempotent Steps</div>
+                    </div>
+                  </div>
+
+                  {/* Fly.io */}
+                  <div className="bg-[#f0883e]/10 border border-[#f0883e] rounded-lg p-4 text-center">
+                    <div className="text-[#f0883e] font-bold mb-2">Fly.io</div>
+                    <div className="text-[#8b949e]">Infrastructure</div>
+                    <div className="mt-3 space-y-1 text-[#6e7681] text-left">
+                      <div>• my-jarvis-prod</div>
+                      <div>• my-jarvis-{`{user}`}</div>
+                      <div>• Stable Image</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Arrows */}
+                <div className="flex justify-center items-center gap-8 mt-4 text-[#6e7681]">
+                  <ArrowRight className="w-4 h-4" />
+                  <span>SSE Updates</span>
+                  <ArrowRight className="w-4 h-4" />
+                </div>
+              </div>
+            </section>
+
+            {/* 11-Step Process */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">11-Step Provisioning Process</h2>
+
+              <div className="grid grid-cols-2 gap-3">
+                {provisioningSteps.map((step) => (
+                  <div
+                    key={step.step}
+                    className="flex items-center gap-3 bg-[#1e1e1e] rounded-lg p-3"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-[#3fb950]/20 text-[#3fb950] flex items-center justify-center text-sm font-bold flex-shrink-0">
+                      {step.step}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-sm text-[#e6edf3] truncate">{step.operation}</div>
+                      <div className="text-xs text-[#6e7681]">{step.api}</div>
                     </div>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Boundary Principles */}
+            {/* Key Implementation Files */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Boundary Principles</h2>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key Implementation Files</h2>
+              <div className="space-y-2 font-mono text-sm">
+                {[
+                  { path: "/app/admin/page.tsx", desc: "Admin UI with PIN gate" },
+                  { path: "/lib/admin/provisioning.ts", desc: "11-step orchestrator" },
+                  { path: "/lib/fly/client.ts", desc: "Unified Fly.io API client" },
+                  { path: "/lib/admin/database.ts", desc: "User instance management" },
+                ].map((file) => (
+                  <div key={file.path} className="flex items-center justify-between bg-[#252525] rounded-lg p-3">
+                    <code className="text-[#58a6ff]">{file.path}</code>
+                    <span className="text-xs text-[#6e7681]">{file.desc}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* Metrics View */}
+        {activeView === "metrics" && (
+          <div className="space-y-6">
+            {/* Performance Metrics */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Performance Characteristics</h2>
+
+              <div className="grid grid-cols-2 gap-4 mb-6">
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Response Time Optimization</h4>
+                  <div className="space-y-2">
+                    {[
+                      { metric: "Frontend Caching", value: "5-minute stale-time" },
+                      { metric: "Streaming Responses", value: "Real-time via NDJSON" },
+                      { metric: "Container Warmup", value: "Recently used stay warm" },
+                      { metric: "Edge Delivery", value: "Vercel global CDN" },
+                    ].map((item) => (
+                      <div key={item.metric} className="flex justify-between text-xs">
+                        <span className="text-[#8b949e]">{item.metric}</span>
+                        <span className="text-[#3fb950]">{item.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Cost Optimization (92% Reduction)</h4>
+                  <div className="space-y-2">
+                    {[
+                      { metric: "Auto-Stop Containers", value: "Pay for active time only" },
+                      { metric: "Cache-Optimized AI", value: "Reduced API costs" },
+                      { metric: "Single Storage Layer", value: "No duplicate charges" },
+                      { metric: "Resource Allocation", value: "2GB right-sized containers" },
+                    ].map((item) => (
+                      <div key={item.metric} className="flex justify-between text-xs">
+                        <span className="text-[#8b949e]">{item.metric}</span>
+                        <span className="text-[#a78bfa]">{item.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* System Health Indicators */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+              <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">System Health Indicators</h2>
+
+              <div className="grid grid-cols-4 gap-4">
+                {[
+                  { metric: "User Response Time", target: "< 2 seconds", desc: "File operations, instant cached", color: "#3fb950" },
+                  { metric: "AI Response Latency", target: "< 500ms first token", desc: "Real-time streaming", color: "#58a6ff" },
+                  { metric: "Container Reliability", target: "99.9% uptime", desc: "Active user sessions", color: "#a78bfa" },
+                  { metric: "Data Durability", target: "Zero data loss", desc: "Persistent volumes", color: "#f0883e" },
+                ].map((item) => (
+                  <div
+                    key={item.metric}
+                    className="bg-[#1e1e1e] rounded-lg p-4 text-center border-t-2"
+                    style={{ borderColor: item.color }}
+                  >
+                    <div className="text-lg font-bold mb-1" style={{ color: item.color }}>{item.target}</div>
+                    <div className="text-sm text-[#e6edf3] mb-1">{item.metric}</div>
+                    <div className="text-xs text-[#6e7681]">{item.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Economic Efficiency */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Economic Efficiency</h2>
               <div className="grid grid-cols-3 gap-4">
                 <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
-                  <h3 className="text-sm font-medium text-[#3fb950] mb-2">Single Responsibility</h3>
-                  <p className="text-xs text-[#8b949e]">
-                    Each service owns one domain. No overlapping responsibilities between boundaries.
-                  </p>
+                  <div className="text-2xl font-bold text-[#3fb950] mb-1">$2-3</div>
+                  <div className="text-sm text-[#e6edf3]">Daily Cost Per User</div>
+                  <div className="text-xs text-[#6e7681]">Current usage patterns</div>
                 </div>
                 <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
-                  <h3 className="text-sm font-medium text-[#58a6ff] mb-2">Clear Interfaces</h3>
-                  <p className="text-xs text-[#8b949e]">
-                    Well-defined APIs between layers. Changes inside a boundary don&apos;t affect others.
-                  </p>
+                  <div className="text-2xl font-bold text-[#58a6ff] mb-1">90%</div>
+                  <div className="text-sm text-[#e6edf3]">Cost Reduction</div>
+                  <div className="text-xs text-[#6e7681]">Auto-scaling architecture</div>
                 </div>
                 <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
-                  <h3 className="text-sm font-medium text-[#a78bfa] mb-2">Independent Deployment</h3>
-                  <p className="text-xs text-[#8b949e]">
-                    Each layer can be updated, scaled, or replaced without affecting others.
-                  </p>
+                  <div className="text-2xl font-bold text-[#a78bfa] mb-1">Linear</div>
+                  <div className="text-sm text-[#e6edf3]">Scaling Economics</div>
+                  <div className="text-xs text-[#6e7681]">Cost scales with user growth</div>
                 </div>
               </div>
             </section>

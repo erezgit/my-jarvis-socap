@@ -37,69 +37,97 @@ import {
   Network,
   Box,
   RefreshCw,
+  Cloud,
+  ArrowDown,
+  AlertCircle,
+  Package,
+  Upload,
+  Radio,
 } from "lucide-react";
 
-type ViewId = "overview" | "server" | "claude-sdk" | "voice" | "pipeline" | "mcp" | "storage" | "lifecycle" | "devenv";
+type ViewId = "overview" | "server" | "claude-sdk" | "voice" | "composio" | "mcp" | "storage" | "lifecycle" | "deployment";
 
-// 7 Core responsibilities for the agent domain
+// 7 Core responsibilities for the agent domain - My Jarvis specific
 const coreResponsibilities = [
   {
-    id: "runtime",
-    title: "Runtime Environment",
-    description: "Express/Hono server with containerized execution",
-    icon: Server,
-    color: "#58a6ff",
-  },
-  {
-    id: "claude",
-    title: "Claude SDK Integration",
-    description: "Agent SDK with CLI validation and path detection",
+    id: "claude-sdk",
+    title: "Claude Agent SDK",
+    description: "Direct integration with Anthropic's Agent SDK for AI processing",
     icon: Bot,
     color: "#a78bfa",
   },
   {
-    id: "voice",
-    title: "Voice Generation",
-    description: "Backend-first automatic voice synthesis system",
-    icon: Volume2,
-    color: "#3fb950",
-  },
-  {
-    id: "auth",
-    title: "Request Processing",
-    description: "Authentication, authorization, and chat handling",
+    id: "auth-middleware",
+    title: "Auth Middleware",
+    description: "JWT token validation and session context management",
     icon: Shield,
     color: "#f0883e",
   },
   {
-    id: "mcp",
-    title: "MCP Tool System",
-    description: "Model Context Protocol with file, dev, and voice tools",
-    icon: Wrench,
-    color: "#f85149",
+    id: "streaming",
+    title: "Streaming NDJSON",
+    description: "Real-time AI output with streaming responses",
+    icon: Wifi,
+    color: "#58a6ff",
   },
   {
-    id: "storage",
-    title: "Persistent Storage",
-    description: "Volume mounting and workspace organization",
-    icon: HardDrive,
+    id: "voice",
+    title: "Auto Voice Gen",
+    description: "Backend-first voice for ALL assistant messages",
+    icon: Volume2,
+    color: "#3fb950",
+  },
+  {
+    id: "composio",
+    title: "Composio Router",
+    description: "Dynamic MCP sessions for 500+ app integrations",
+    icon: Network,
+    color: "#d2a8ff",
+  },
+  {
+    id: "file-ops",
+    title: "File Operations",
+    description: "Direct manipulation of workspace files",
+    icon: FolderOpen,
     color: "#79c0ff",
   },
   {
-    id: "lifecycle",
-    title: "Container Lifecycle",
-    description: "Auto-stop, resume, and keepalive monitoring",
-    icon: Container,
-    color: "#d2a8ff",
+    id: "hono-server",
+    title: "Express/Hono",
+    description: "HTTP server handling API routes and proxy",
+    icon: Server,
+    color: "#f85149",
   },
 ];
 
-// Server configuration items
-const serverConfig = [
-  { name: "AGENT_PORT", value: "3001", description: "Agent server listening port" },
-  { name: "WORKSPACE_ROOT", value: "/home/node/workspace", description: "Primary workspace directory" },
-  { name: "MEMORIES_PATH", value: "/home/node/memories", description: "Persistent memory storage" },
-  { name: "CLAUDE_CLI_PATH", value: "Auto-detected", description: "Claude CLI binary location" },
+// File locations for agent codebase
+const fileLocations = [
+  { path: "/my-jarvis-agent/lib/claude-webui-server/", desc: "Main server code", color: "#58a6ff" },
+  { path: "/lib/claude-webui-server/middleware/auth.ts", desc: "JWT validation middleware", color: "#3fb950" },
+  { path: "/lib/claude-webui-server/handlers/chat.ts", desc: "Chat request handling", color: "#a78bfa" },
+  { path: "/lib/claude-webui-server/cli/validation.ts", desc: "Claude CLI detection", color: "#f0883e" },
+  { path: "/lib/claude-webui-server/app.ts", desc: "Hono app configuration", color: "#d2a8ff" },
+  { path: "/middleware/keepalive.ts", desc: "Activity monitoring", color: "#79c0ff" },
+  { path: "/utils/voiceGenerator.ts", desc: "OpenAI TTS integration", color: "#3fb950" },
+];
+
+// Voice generation flow steps
+const voiceGenerationSteps = [
+  { step: "1", label: "Claude Response", desc: "Receive complete text", color: "#6e7681" },
+  { step: "2", label: "Extract Text", desc: "Get speakable content", color: "#58a6ff" },
+  { step: "3", label: "Await TTS", desc: "Backend WAITS for voice", color: "#a78bfa" },
+  { step: "4", label: "Attach URL", desc: "Add audioUrl to message", color: "#3fb950" },
+  { step: "5", label: "Stream", desc: "Unified text+voice msg", color: "#f0883e" },
+];
+
+// Composio tool categories
+const composioCapabilities = [
+  { name: "Gmail", desc: "Email operations", icon: MessageSquare, color: "#f85149" },
+  { name: "GitHub", desc: "Repository operations", icon: GitBranch, color: "#3fb950" },
+  { name: "Slack", desc: "Team messaging", icon: Radio, color: "#a78bfa" },
+  { name: "Calendar", desc: "Event management", icon: Clock, color: "#58a6ff" },
+  { name: "Notion", desc: "Document operations", icon: FileCode, color: "#f0883e" },
+  { name: "500+ Apps", desc: "Dynamic toolkits", icon: Network, color: "#d2a8ff" },
 ];
 
 // MCP tool categories
@@ -123,18 +151,20 @@ const mcpToolCategories = [
 
 // Container lifecycle states
 const lifecycleStates = [
-  { state: "Running", icon: Play, color: "#3fb950", description: "Container active, processing requests" },
-  { state: "Idle", icon: Pause, color: "#f0883e", description: "No activity, keepalive monitoring" },
-  { state: "Stopped", icon: Clock, color: "#6e7681", description: "Auto-stopped after timeout" },
-  { state: "Resuming", icon: RotateCw, color: "#58a6ff", description: "Restarting from stopped state" },
+  { state: "Active", icon: Play, color: "#3fb950", description: "Processing requests, full allocation" },
+  { state: "Idle", icon: Pause, color: "#f0883e", description: "5-minute inactivity threshold" },
+  { state: "Auto-Stop", icon: Clock, color: "#6e7681", description: "Graceful shutdown to volume" },
+  { state: "Resume", icon: RotateCw, color: "#58a6ff", description: "Instant restart on request" },
 ];
 
-// Development stack features
-const devStackFeatures = [
-  { name: "Node.js Runtime", version: "v20 LTS", icon: Code2 },
-  { name: "Git Version Control", version: "Latest", icon: GitBranch },
-  { name: "SSH Access", version: "OpenSSH", icon: Terminal },
-  { name: "Package Managers", version: "npm, yarn, pnpm", icon: Box },
+// Provisioning deployment flow
+const provisioningSteps = [
+  { num: "1", label: "Create App", desc: "fly apps create" },
+  { num: "2", label: "Set Secrets", desc: "JWT, API keys" },
+  { num: "3", label: "Create Volume", desc: "Persistent storage" },
+  { num: "4", label: "Allocate IPs", desc: "IPv4 + IPv6" },
+  { num: "5", label: "Create Machine", desc: "From prod image" },
+  { num: "6", label: "Health Check", desc: "Verify /health" },
 ];
 
 export default function Agent() {
@@ -145,11 +175,11 @@ export default function Agent() {
     { id: "server" as ViewId, label: "Server", icon: Server },
     { id: "claude-sdk" as ViewId, label: "Claude SDK", icon: Cpu },
     { id: "voice" as ViewId, label: "Voice", icon: Volume2 },
-    { id: "pipeline" as ViewId, label: "Pipeline", icon: MessageSquare },
+    { id: "composio" as ViewId, label: "Composio", icon: Network },
     { id: "mcp" as ViewId, label: "MCP Tools", icon: Wrench },
     { id: "storage" as ViewId, label: "Storage", icon: HardDrive },
     { id: "lifecycle" as ViewId, label: "Lifecycle", icon: Container },
-    { id: "devenv" as ViewId, label: "Dev Env", icon: Code2 },
+    { id: "deployment" as ViewId, label: "Deployment", icon: Cloud },
   ];
 
   return (
@@ -162,19 +192,19 @@ export default function Agent() {
               <Bot className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-[#e6edf3]">Agent Architecture</h1>
-              <p className="text-sm text-[#6e7681]">My Jarvis Agent Domain - Containerized AI Runtime</p>
+              <h1 className="text-2xl font-bold text-[#e6edf3]">AI Agent Architecture</h1>
+              <p className="text-sm text-[#6e7681]">My Jarvis Agent - Pre-deployed Fly.io Static Apps</p>
             </div>
           </div>
           <div className="text-xs text-[#6e7681] bg-[#1e1e1e] px-3 py-1.5 rounded-full">
-            Express/Hono + Claude SDK
+            Express/Hono + Claude Agent SDK
           </div>
         </div>
 
         {/* Core Principle Banner */}
         <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-4 text-center">
           <p className="text-lg text-[#a78bfa] italic font-medium">
-            &quot;Intelligent agent runtime with persistent workspaces, voice synthesis, and MCP tool orchestration&quot;
+            &quot;Pre-deployed agents with JWT auth, streaming NDJSON, backend-first voice, and database-driven routing&quot;
           </p>
         </div>
 
@@ -204,10 +234,12 @@ export default function Agent() {
           <div className="space-y-6">
             {/* Agent Domain Overview */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">My Jarvis Agent Domain Overview</h2>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">My Jarvis Agent Domain</h2>
               <p className="text-sm text-[#8b949e] mb-6">
-                The Agent domain provides a containerized runtime environment for Claude AI, handling voice generation,
-                tool orchestration, and persistent workspace management across sessions.
+                Pre-deployed Express/Hono servers on Fly.io as static apps. Each user is assigned to a specific agent
+                via the <code className="text-[#a78bfa] bg-[#252525] px-1 rounded">user_instances</code> table.
+                Agents provide dedicated AI processing through Claude Agent SDK integration, streaming NDJSON responses,
+                and JWT-based authentication middleware.
               </p>
 
               <div className="grid grid-cols-7 gap-3">
@@ -233,76 +265,78 @@ export default function Agent() {
               </div>
             </section>
 
-            {/* High-Level Architecture Flow */}
+            {/* High-Level Architecture Flow - Static Apps */}
             <section className="bg-[#0d1117] rounded-xl p-8 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">Agent Architecture Flow</h2>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">Static Apps Architecture Flow</h2>
 
-              <div className="flex items-center justify-center gap-4">
+              <div className="flex items-center justify-center gap-3">
                 {/* Frontend */}
-                <div className="bg-[#252525] rounded-lg p-4 text-center w-28">
-                  <Globe className="w-6 h-6 text-[#6e7681] mx-auto mb-2" />
+                <div className="bg-[#252525] rounded-lg p-3 text-center w-24">
+                  <Globe className="w-5 h-5 text-[#6e7681] mx-auto mb-1" />
                   <div className="text-xs text-[#e6edf3]">Frontend</div>
-                  <div className="text-xs text-[#6e7681]">Next.js App</div>
+                  <div className="text-xs text-[#6e7681]">Next.js</div>
                 </div>
 
-                <ArrowRight className="w-5 h-5 text-[#6e7681]" />
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
-                {/* Agent Server */}
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 text-center w-28">
-                  <Server className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
-                  <div className="text-xs text-[#a78bfa]">Agent Server</div>
-                  <div className="text-xs text-[#6e7681]">Express/Hono</div>
+                {/* Next.js Proxy */}
+                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-3 text-center w-24">
+                  <Server className="w-5 h-5 text-[#58a6ff] mx-auto mb-1" />
+                  <div className="text-xs text-[#58a6ff]">Proxy</div>
+                  <div className="text-xs text-[#6e7681]">JWT Auth</div>
                 </div>
 
-                <ArrowRight className="w-5 h-5 text-[#6e7681]" />
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+
+                {/* Database Lookup */}
+                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center w-24">
+                  <Database className="w-5 h-5 text-[#f0883e] mx-auto mb-1" />
+                  <div className="text-xs text-[#f0883e]">DB Lookup</div>
+                  <div className="text-xs text-[#6e7681]">user_instances</div>
+                </div>
+
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+
+                {/* User Agent */}
+                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-3 text-center w-24">
+                  <Bot className="w-5 h-5 text-[#a78bfa] mx-auto mb-1" />
+                  <div className="text-xs text-[#a78bfa]">User Agent</div>
+                  <div className="text-xs text-[#6e7681]">Fly.io App</div>
+                </div>
+
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
 
                 {/* Claude SDK */}
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 text-center w-28">
-                  <Bot className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
-                  <div className="text-xs text-[#58a6ff]">Claude SDK</div>
-                  <div className="text-xs text-[#6e7681]">AI Runtime</div>
+                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center w-24">
+                  <Cpu className="w-5 h-5 text-[#3fb950] mx-auto mb-1" />
+                  <div className="text-xs text-[#3fb950]">Claude SDK</div>
+                  <div className="text-xs text-[#6e7681]">AI Processing</div>
                 </div>
+              </div>
 
-                <ArrowRight className="w-5 h-5 text-[#6e7681]" />
-
-                {/* MCP Tools */}
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 text-center w-28">
-                  <Wrench className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
-                  <div className="text-xs text-[#3fb950]">MCP Tools</div>
-                  <div className="text-xs text-[#6e7681]">File/Dev/Voice</div>
-                </div>
-
-                <ArrowRight className="w-5 h-5 text-[#6e7681]" />
-
-                {/* Persistent Storage */}
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4 text-center w-28">
-                  <HardDrive className="w-6 h-6 text-[#f0883e] mx-auto mb-2" />
-                  <div className="text-xs text-[#f0883e]">Storage</div>
-                  <div className="text-xs text-[#6e7681]">Volumes</div>
-                </div>
+              {/* Architecture Note */}
+              <div className="mt-6 bg-[#1e1e1e] rounded-lg p-4 text-center">
+                <p className="text-xs text-[#8b949e]">
+                  <span className="text-[#a78bfa] font-medium">No Dynamic Infrastructure</span> - Database-driven routing to pre-deployed agents.
+                  Each user&apos;s <code className="text-[#58a6ff] bg-[#252525] px-1 rounded">fly_app_url</code> from user_instances table.
+                </p>
               </div>
             </section>
 
-            {/* Key Capabilities */}
+            {/* File Locations */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key Capabilities</h2>
-              <div className="grid grid-cols-4 gap-4">
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
-                  <h3 className="text-sm font-medium text-[#3fb950] mb-2">Voice-First AI</h3>
-                  <p className="text-xs text-[#8b949e]">Automatic TTS generation with ElevenLabs integration</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
-                  <h3 className="text-sm font-medium text-[#58a6ff] mb-2">Persistent Workspace</h3>
-                  <p className="text-xs text-[#8b949e]">Volume-mounted storage survives container restarts</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
-                  <h3 className="text-sm font-medium text-[#a78bfa] mb-2">MCP Protocol</h3>
-                  <p className="text-xs text-[#8b949e]">Model Context Protocol for structured tool access</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#f0883e]">
-                  <h3 className="text-sm font-medium text-[#f0883e] mb-2">Auto-Lifecycle</h3>
-                  <p className="text-xs text-[#8b949e]">Smart container management with keepalive monitoring</p>
-                </div>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key File Locations</h2>
+              <div className="grid grid-cols-2 gap-3">
+                {fileLocations.map((loc) => (
+                  <div
+                    key={loc.path}
+                    className="bg-[#252525] rounded-lg p-3 border-l-2"
+                    style={{ borderColor: loc.color }}
+                  >
+                    <code className="text-xs font-mono" style={{ color: loc.color }}>{loc.path}</code>
+                    <p className="text-xs text-[#6e7681] mt-1">{loc.desc}</p>
+                  </div>
+                ))}
               </div>
             </section>
           </div>
@@ -311,84 +345,118 @@ export default function Agent() {
         {/* Server Architecture View */}
         {activeView === "server" && (
           <div className="space-y-6">
-            {/* Express/Hono Runtime Environment */}
+            {/* Express/Hono Runtime */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
               <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Express/Hono Runtime Environment</h2>
               <p className="text-sm text-[#8b949e] mb-6">
-                The agent server runs on Express with Hono middleware, providing a lightweight yet powerful HTTP runtime
-                inside Docker containers.
+                Agent provides Claude SDK integration with comprehensive authentication middleware.
+                Location: <code className="text-[#58a6ff] bg-[#252525] px-1 rounded">/my-jarvis-agent/lib/claude-webui-server/</code>
               </p>
 
-              <div className="grid grid-cols-3 gap-4 mb-6">
-                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center">
-                  <Server className="w-8 h-8 text-[#58a6ff] mx-auto mb-3" />
-                  <h3 className="text-sm font-medium text-[#e6edf3] mb-1">Express Server</h3>
-                  <p className="text-xs text-[#6e7681]">Core HTTP server framework</p>
+              {/* Auth Middleware Code Example */}
+              <div className="bg-[#252525] rounded-lg p-4 mb-6">
+                <div className="flex items-center gap-2 mb-3">
+                  <Shield className="w-4 h-4 text-[#3fb950]" />
+                  <span className="text-sm text-[#e6edf3]">Authentication Middleware</span>
+                  <code className="text-xs text-[#6e7681] ml-auto">/middleware/auth.ts</code>
                 </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center">
-                  <Zap className="w-8 h-8 text-[#3fb950] mx-auto mb-3" />
-                  <h3 className="text-sm font-medium text-[#e6edf3] mb-1">Hono Middleware</h3>
-                  <p className="text-xs text-[#6e7681]">Fast, lightweight routing</p>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center">
-                  <Container className="w-8 h-8 text-[#a78bfa] mx-auto mb-3" />
-                  <h3 className="text-sm font-medium text-[#e6edf3] mb-1">Docker Container</h3>
-                  <p className="text-xs text-[#6e7681]">Isolated execution environment</p>
-                </div>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`export const authMiddleware = createMiddleware<AuthContext>(async (c, next) => {
+  // Check for JWT token in Authorization header or query params
+  let token = c.req.query("token");
+  if (!token) {
+    const authHeader = c.req.header("Authorization");
+    if (authHeader?.startsWith("Bearer ")) {
+      token = authHeader.substring(7);
+    }
+  }
+
+  // Validate JWT and create session context
+  const payload = jwt.verify(token, JWT_SECRET) as JWTPayload;
+  c.set("userId", payload.userId);
+  c.set("sessionId", sessionId);
+
+  return next();
+});`}
+                </pre>
               </div>
             </section>
 
-            {/* Server Configuration */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Server Configuration</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                Environment variables and configuration settings for the agent server.
-              </p>
-
-              <div className="space-y-3">
-                {serverConfig.map((config) => (
-                  <div
-                    key={config.name}
-                    className="flex items-center gap-4 bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#58a6ff]"
-                  >
-                    <div className="w-40">
-                      <code className="text-sm font-mono text-[#58a6ff]">{config.name}</code>
-                    </div>
-                    <div className="w-48">
-                      <code className="text-sm font-mono text-[#3fb950] bg-[#252525] px-2 py-1 rounded">
-                        {config.value}
-                      </code>
-                    </div>
-                    <div className="flex-1 text-sm text-[#6e7681]">{config.description}</div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Application Layer Architecture */}
+            {/* Dual-Service Architecture */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
-              <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Application Layer Architecture</h2>
+              <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Dual-Service Container Architecture</h2>
 
-              <div className="grid grid-cols-4 gap-4">
-                {[
-                  { layer: "Routes", desc: "HTTP endpoint handlers", icon: Network, color: "#58a6ff" },
-                  { layer: "Middleware", desc: "Auth, logging, CORS", icon: Layers, color: "#3fb950" },
-                  { layer: "Services", desc: "Business logic layer", icon: Settings, color: "#a78bfa" },
-                  { layer: "Handlers", desc: "Tool execution logic", icon: Cpu, color: "#f0883e" },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.layer}
-                      className="bg-[#1e1e1e] rounded-lg p-4 text-center border-t-2"
-                      style={{ borderColor: item.color }}
-                    >
-                      <Icon className="w-6 h-6 mx-auto mb-2" style={{ color: item.color }} />
-                      <div className="text-sm font-medium text-[#e6edf3] mb-1">{item.layer}</div>
-                      <div className="text-xs text-[#6e7681]">{item.desc}</div>
-                    </div>
-                  );
-                })}
+              <div className="grid grid-cols-2 gap-4 mb-6">
+                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#a78bfa]">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Server className="w-5 h-5 text-[#a78bfa]" />
+                    <h3 className="text-sm font-medium text-[#e6edf3]">Claude WebUI Server</h3>
+                  </div>
+                  <p className="text-xs text-[#6e7681] mb-2">Hono-based API server for AI interactions</p>
+                  <code className="text-xs text-[#58a6ff] font-mono">Port 10000</code>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#3fb950]">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Terminal className="w-5 h-5 text-[#3fb950]" />
+                    <h3 className="text-sm font-medium text-[#e6edf3]">Terminal WebSocket</h3>
+                  </div>
+                  <p className="text-xs text-[#6e7681] mb-2">Complete workspace with volume mounting</p>
+                  <code className="text-xs text-[#58a6ff] font-mono">Port 3001</code>
+                </div>
+              </div>
+
+              {/* Dockerfile Structure */}
+              <div className="bg-[#252525] rounded-lg p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Box className="w-4 h-4 text-[#79c0ff]" />
+                  <span className="text-sm text-[#e6edf3]">Dockerfile Structure</span>
+                </div>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`WORKDIR /app
+COPY lib/claude-webui-server ./lib/claude-webui-server
+COPY lib/terminal ./lib/terminal
+
+# Build backend server
+RUN npm run build:clean && npm run build:bundle
+
+# Expose ports for API (10000) and terminal WebSocket (3001)
+EXPOSE 10000 3001`}
+                </pre>
+              </div>
+            </section>
+
+            {/* Hono Middleware Stack */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Hono Middleware Stack</h2>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Location: <code className="text-[#3fb950] bg-[#252525] px-1 rounded">/lib/claude-webui-server/app.ts</code>
+              </p>
+
+              <div className="bg-[#252525] rounded-lg p-4">
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`export function createApp(runtime: Runtime, config: AppConfig) {
+  const app = new Hono<ConfigContext>()
+
+  // CORS middleware - accepts requests from Next.js proxy
+  app.use("*", cors({
+    origin: [
+      "https://www.myjarvis.io",
+      "https://my-jarvis-web.vercel.app",
+      "http://localhost:3000"
+    ],
+    credentials: true
+  }))
+
+  // Configuration middleware - runtime context
+  app.use("*", createConfigMiddleware({ runtime, cliPath: config.cliPath }))
+
+  // Keepalive middleware - activity monitoring for auto-stop
+  app.use("*", keepaliveMiddleware)
+
+  // Authentication middleware - JWT validation
+  app.use("*", authMiddleware)
+}`}
+                </pre>
               </div>
             </section>
           </div>
@@ -401,7 +469,9 @@ export default function Agent() {
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
               <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Agent SDK Implementation</h2>
               <p className="text-sm text-[#8b949e] mb-6">
-                Integration with Anthropic&apos;s Claude SDK for AI agent capabilities with streaming support and tool use.
+                Core Dependency: <code className="text-[#a78bfa] bg-[#252525] px-1 rounded">@anthropic-ai/claude-agent-sdk@^0.1.42</code>
+                <br />
+                Pattern: WebUI server proxy to Claude CLI with streaming responses
               </p>
 
               <div className="grid grid-cols-3 gap-4 mb-6">
@@ -410,7 +480,7 @@ export default function Agent() {
                     <Bot className="w-5 h-5 text-[#a78bfa]" />
                     <h3 className="text-sm font-medium text-[#e6edf3]">Claude Client</h3>
                   </div>
-                  <p className="text-xs text-[#6e7681] mb-3">Official Anthropic SDK client instantiation</p>
+                  <p className="text-xs text-[#6e7681] mb-3">Official Anthropic SDK client</p>
                   <div className="bg-[#252525] rounded p-2">
                     <code className="text-xs text-[#8b949e] font-mono">
                       new Anthropic(&#123; apiKey &#125;)
@@ -419,10 +489,10 @@ export default function Agent() {
                 </div>
                 <div className="bg-[#1e1e1e] rounded-lg p-4">
                   <div className="flex items-center gap-2 mb-3">
-                    <MessageSquare className="w-5 h-5 text-[#58a6ff]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">Streaming</h3>
+                    <Wifi className="w-5 h-5 text-[#58a6ff]" />
+                    <h3 className="text-sm font-medium text-[#e6edf3]">Streaming NDJSON</h3>
                   </div>
-                  <p className="text-xs text-[#6e7681] mb-3">Real-time response streaming via SSE</p>
+                  <p className="text-xs text-[#6e7681] mb-3">Real-time response streaming</p>
                   <div className="bg-[#252525] rounded p-2">
                     <code className="text-xs text-[#8b949e] font-mono">
                       stream: true
@@ -432,9 +502,9 @@ export default function Agent() {
                 <div className="bg-[#1e1e1e] rounded-lg p-4">
                   <div className="flex items-center gap-2 mb-3">
                     <Wrench className="w-5 h-5 text-[#3fb950]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">Tool Use</h3>
+                    <h3 className="text-sm font-medium text-[#e6edf3]">MCP Tool Use</h3>
                   </div>
-                  <p className="text-xs text-[#6e7681] mb-3">MCP-based tool definitions and execution</p>
+                  <p className="text-xs text-[#6e7681] mb-3">Tool definitions & execution</p>
                   <div className="bg-[#252525] rounded p-2">
                     <code className="text-xs text-[#8b949e] font-mono">
                       tools: mcpTools
@@ -447,34 +517,31 @@ export default function Agent() {
             {/* CLI Validation & Path Detection */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">CLI Validation &amp; Path Detection</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                Automatic detection and validation of Claude CLI binary for local execution.
+              <p className="text-sm text-[#8b949e] mb-4">
+                Location: <code className="text-[#3fb950] bg-[#252525] px-1 rounded">/lib/claude-webui-server/cli/validation.ts</code>
               </p>
 
               <div className="bg-[#252525] rounded-lg p-4 mb-6">
-                <h3 className="text-sm font-medium text-[#e6edf3] mb-4">Detection Flow</h3>
-                <div className="flex items-center justify-between gap-2">
-                  {[
-                    { step: "1", label: "Check PATH", color: "#6e7681" },
-                    { step: "2", label: "Verify Binary", color: "#58a6ff" },
-                    { step: "3", label: "Test Version", color: "#3fb950" },
-                    { step: "4", label: "Cache Path", color: "#a78bfa" },
-                    { step: "5", label: "Ready", color: "#3fb950" },
-                  ].map((item, i, arr) => (
-                    <div key={item.step} className="flex items-center gap-2 flex-1">
-                      <div className="flex-1 flex items-center gap-2">
-                        <div
-                          className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
-                          style={{ backgroundColor: `${item.color}20`, color: item.color }}
-                        >
-                          {item.step}
-                        </div>
-                        <span className="text-xs text-[#8b949e]">{item.label}</span>
-                      </div>
-                      {i < arr.length - 1 && <ArrowRight className="w-4 h-4 text-[#6e7681]" />}
-                    </div>
-                  ))}
-                </div>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`async function validateClaudeCli(runtime: NodeRuntime, providedPath?: string) {
+  // Try provided path first, then search common locations
+  const candidates = [
+    providedPath,
+    '/usr/local/bin/claude',
+    'claude',
+    await runtime.findExecutable('claude')
+  ].filter(Boolean)
+
+  for (const candidate of candidates) {
+    const result = await runtime.runCommand(candidate, ['--version'])
+    if (result.success && result.stdout.includes('claude-cli')) {
+      return candidate
+    }
+  }
+
+  throw new Error('Claude CLI not found - required for AI processing')
+}`}
+                </pre>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -511,25 +578,27 @@ export default function Agent() {
               </div>
             </section>
 
-            {/* Hono Application Architecture */}
-            <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Hono Application Architecture</h2>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
-                  <Zap className="w-6 h-6 text-[#58a6ff] mb-3" />
-                  <h3 className="text-sm font-medium text-[#58a6ff] mb-2">Fast Routing</h3>
-                  <p className="text-xs text-[#8b949e]">Trie-based router with regex support for high-performance routing</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
-                  <Layers className="w-6 h-6 text-[#3fb950] mb-3" />
-                  <h3 className="text-sm font-medium text-[#3fb950] mb-2">Middleware Stack</h3>
-                  <p className="text-xs text-[#8b949e]">Composable middleware for auth, logging, and request processing</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
-                  <Code2 className="w-6 h-6 text-[#a78bfa] mb-3" />
-                  <h3 className="text-sm font-medium text-[#a78bfa] mb-2">TypeScript Native</h3>
-                  <p className="text-xs text-[#8b949e]">Full type safety with inference for routes and handlers</p>
-                </div>
+            {/* Token Usage Tracking */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+              <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Token Usage Tracking Integration</h2>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Real-time token extraction from Claude SDK responses streamed back to Next.js for database persistence.
+              </p>
+
+              <div className="bg-[#252525] rounded-lg p-4">
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`// Token extraction from Claude SDK stream
+if (streamData.type === 'claude_json' && streamData.data?.usage) {
+  const tokenUpdate = {
+    type: 'token_update',
+    sessionId: request.sessionId,
+    usage: streamData.data.usage
+  }
+
+  // Stream token data back to Next.js for database persistence
+  yield JSON.stringify(tokenUpdate) + '\\n'
+}`}
+                </pre>
               </div>
             </section>
           </div>
@@ -542,203 +611,196 @@ export default function Agent() {
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
               <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Backend-First Voice Architecture</h2>
               <p className="text-sm text-[#8b949e] mb-6">
-                Automatic voice generation system that converts Claude responses to speech using ElevenLabs API,
-                with intelligent caching and streaming delivery.
+                <span className="text-[#3fb950] font-medium">Core Principle:</span> The agent ALWAYS generates voice for ALL assistant messages BEFORE streaming to frontend.
+                <br />
+                Location: <code className="text-[#3fb950] bg-[#252525] px-1 rounded">/handlers/chat.ts lines 280-319</code>
               </p>
 
-              <div className="grid grid-cols-4 gap-4 mb-6">
-                {[
-                  { label: "Text Analysis", desc: "Parse response for TTS", icon: FileCode, color: "#58a6ff" },
-                  { label: "Voice Selection", desc: "Choose voice profile", icon: Mic, color: "#a78bfa" },
-                  { label: "TTS Generation", desc: "ElevenLabs API call", icon: Volume2, color: "#3fb950" },
-                  { label: "Audio Delivery", desc: "Stream to client", icon: Wifi, color: "#f0883e" },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.label}
-                      className="bg-[#1e1e1e] rounded-lg p-4 text-center border-t-2"
-                      style={{ borderColor: item.color }}
-                    >
-                      <Icon className="w-6 h-6 mx-auto mb-2" style={{ color: item.color }} />
-                      <div className="text-xs font-medium text-[#e6edf3] mb-1">{item.label}</div>
-                      <div className="text-xs text-[#6e7681]">{item.desc}</div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Voice Generation Flow */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
-              <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Voice Generation Flow</h2>
-
+              {/* Voice Generation Flow */}
               <div className="bg-[#252525] rounded-lg p-6 mb-6">
-                <div className="flex items-center justify-between gap-4">
-                  {[
-                    { step: "Response", desc: "Claude text output", color: "#6e7681" },
-                    { step: "Extract", desc: "Get speakable text", color: "#58a6ff" },
-                    { step: "Queue", desc: "Add to generation queue", color: "#a78bfa" },
-                    { step: "Generate", desc: "Call ElevenLabs API", color: "#3fb950" },
-                    { step: "Cache", desc: "Store audio file", color: "#f0883e" },
-                    { step: "Stream", desc: "Deliver to client", color: "#3fb950" },
-                  ].map((item, i, arr) => (
-                    <div key={item.step} className="text-center flex-1">
-                      <div
-                        className="rounded-lg p-3 mb-2"
-                        style={{ backgroundColor: `${item.color}20`, border: `1px solid ${item.color}30` }}
-                      >
-                        <div className="text-sm font-medium" style={{ color: item.color }}>
+                <h3 className="text-sm font-medium text-[#e6edf3] mb-4 text-center">Voice Generation Flow</h3>
+                <div className="flex items-center justify-between gap-2">
+                  {voiceGenerationSteps.map((item, i, arr) => (
+                    <div key={item.step} className="flex items-center gap-2 flex-1">
+                      <div className="flex-1 flex flex-col items-center gap-2">
+                        <div
+                          className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
+                          style={{ backgroundColor: `${item.color}20`, color: item.color }}
+                        >
                           {item.step}
                         </div>
+                        <div className="text-xs font-medium text-[#e6edf3]">{item.label}</div>
+                        <div className="text-xs text-[#6e7681] text-center">{item.desc}</div>
                       </div>
-                      <div className="text-xs text-[#6e7681]">{item.desc}</div>
-                      {i < arr.length - 1 && (
-                        <ArrowRight className="w-4 h-4 text-[#6e7681] mx-auto mt-2" />
-                      )}
+                      {i < arr.length - 1 && <ArrowRight className="w-4 h-4 text-[#6e7681]" />}
                     </div>
                   ))}
                 </div>
               </div>
             </section>
 
+            {/* Code Implementation */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+              <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Voice Generation Implementation</h2>
+
+              <div className="bg-[#252525] rounded-lg p-4 mb-6">
+                <div className="flex items-center gap-2 mb-3">
+                  <Volume2 className="w-4 h-4 text-[#3fb950]" />
+                  <span className="text-sm text-[#e6edf3]">CRITICAL: Backend WAITS (await)</span>
+                </div>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`// Voice generation happens BEFORE streaming message
+const textToVoice = extractedText.trim();
+
+// Backend WAITS for voice generation (CRITICAL: await)
+const voiceResult = await generateVoiceResponse({
+  text: textToVoice,
+  voice: 'echo',
+  speed: 1.0
+});
+
+// Attach audioUrl to message BEFORE streaming
+if (voiceResult.success && voiceResult.audioPath) {
+  const audioUrl = generateAudioUrl(voiceResult.audioPath);
+  sdkMessage.message.audioUrl = audioUrl;
+}
+
+// ONLY THEN stream complete message with text+voice
+yield sdkMessage;`}
+                </pre>
+              </div>
+
+              {/* OpenAI TTS Integration */}
+              <div className="bg-[#252525] rounded-lg p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <Mic className="w-4 h-4 text-[#a78bfa]" />
+                  <span className="text-sm text-[#e6edf3]">OpenAI TTS Integration</span>
+                  <code className="text-xs text-[#6e7681] ml-auto">/utils/voiceGenerator.ts</code>
+                </div>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`# Voice generation workflow (Python)
+openai_client = OpenAI(api_key=os.environ['OPENAI_API_KEY'])
+response = openai_client.audio.speech.create(
+    model="tts-1",
+    voice="echo",
+    input=text_content
+)`}
+                </pre>
+              </div>
+            </section>
+
             {/* Key Features */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key Features</h2>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#252525] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <RefreshCw className="w-5 h-5 text-[#58a6ff]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">Smart Caching</h3>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key Voice Features</h2>
+              <div className="grid grid-cols-4 gap-4">
+                {[
+                  { title: "Backend-First", desc: "Voice generation NEVER in frontend", color: "#3fb950" },
+                  { title: "Unified Messages", desc: "Every msg includes text + audioUrl", color: "#58a6ff" },
+                  { title: "Graceful Fallback", desc: "VoicePlayer handles missing audio", color: "#a78bfa" },
+                  { title: "Auto-Play Once", desc: "Intelligent tracking prevents replay", color: "#f0883e" },
+                ].map((item) => (
+                  <div
+                    key={item.title}
+                    className="bg-[#252525] rounded-lg p-4 border-t-2"
+                    style={{ borderColor: item.color }}
+                  >
+                    <h3 className="text-sm font-medium mb-2" style={{ color: item.color }}>{item.title}</h3>
+                    <p className="text-xs text-[#8b949e]">{item.desc}</p>
                   </div>
-                  <p className="text-xs text-[#6e7681]">
-                    Cache generated audio to avoid redundant API calls for identical text
-                  </p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Users className="w-5 h-5 text-[#3fb950]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">Multiple Voices</h3>
-                  </div>
-                  <p className="text-xs text-[#6e7681]">
-                    Support for various voice profiles with user preference storage
-                  </p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Zap className="w-5 h-5 text-[#a78bfa]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">Async Generation</h3>
-                  </div>
-                  <p className="text-xs text-[#6e7681]">
-                    Non-blocking audio generation with status polling support
-                  </p>
-                </div>
+                ))}
               </div>
             </section>
           </div>
         )}
 
-        {/* Request Pipeline View */}
-        {activeView === "pipeline" && (
+        {/* Composio Tool Router View */}
+        {activeView === "composio" && (
           <div className="space-y-6">
-            {/* Authentication & Authorization */}
+            {/* Dynamic MCP Session Architecture */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#d2a8ff]">
+              <h2 className="text-lg font-semibold text-[#d2a8ff] mb-4">Composio Tool Router Integration</h2>
+              <p className="text-sm text-[#8b949e] mb-6">
+                Dynamic MCP sessions for 500+ app integrations. Each user gets isolated Composio entity via Supabase UUID.
+                <br />
+                Integration Point: <code className="text-[#d2a8ff] bg-[#252525] px-1 rounded">/lib/claude-webui-server/executeClaudeCommand()</code>
+              </p>
+
+              {/* Status Warning */}
+              <div className="bg-[#f8514920] border border-[#f85149]/30 rounded-lg p-4 mb-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <AlertCircle className="w-5 h-5 text-[#f85149]" />
+                  <h3 className="text-sm font-medium text-[#f85149]">Current Status: BLOCKED</h3>
+                </div>
+                <p className="text-xs text-[#8b949e]">
+                  esbuild externalization completely ineffective - Composio still bundled causing crashes.
+                  <br />
+                  Evidence: Stack trace shows bundled location: <code className="text-[#f85149]">node_modules/composio-core/index.js (file:///app/.../node.js:66021:17)</code>
+                </p>
+              </div>
+
+              {/* Code Example */}
+              <div className="bg-[#252525] rounded-lg p-4">
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`// Create Composio session per chat
+const composioSession = await composio.create(userId, {
+  toolkits: ['gmail', 'github', 'slack']
+});
+
+// Configure Claude SDK with dynamic MCP URL
+const mcpServers = {
+  composio: {
+    type: 'http',
+    url: composioSession.mcp.url,
+    headers: composioSession.mcp.headers
+  }
+};
+
+// Claude SDK automatically discovers and uses Composio tools
+const response = await claude.query(message, { mcpServers });`}
+                </pre>
+              </div>
+            </section>
+
+            {/* Tool Router Benefits */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
-              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Authentication &amp; Authorization</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                Multi-layer security for all incoming requests with JWT validation and permission checks.
-              </p>
+              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Tool Router Benefits</h2>
 
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#3fb950]">
-                  <Key className="w-6 h-6 text-[#3fb950] mb-3" />
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">JWT Validation</h4>
-                  <p className="text-xs text-[#6e7681]">
-                    Verify token signature, expiration, and claims
-                  </p>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#58a6ff]">
-                  <Shield className="w-6 h-6 text-[#58a6ff] mb-3" />
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Permission Check</h4>
-                  <p className="text-xs text-[#6e7681]">
-                    Verify user has access to requested resource
-                  </p>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#a78bfa]">
-                  <Lock className="w-6 h-6 text-[#a78bfa] mb-3" />
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Rate Limiting</h4>
-                  <p className="text-xs text-[#6e7681]">
-                    Enforce request limits per user/session
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            {/* Chat Request Handling */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
-              <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Chat Request Handling</h2>
-
-              <div className="bg-[#252525] rounded-lg p-4 mb-6">
-                <div className="flex items-center justify-between gap-2">
-                  {[
-                    { step: "Receive", desc: "Accept chat message", icon: MessageSquare },
-                    { step: "Validate", desc: "Check message format", icon: CheckCircle },
-                    { step: "Context", desc: "Load conversation", icon: Database },
-                    { step: "Process", desc: "Send to Claude", icon: Bot },
-                    { step: "Stream", desc: "Return response", icon: Wifi },
-                  ].map((item, i, arr) => {
-                    const Icon = item.icon;
-                    const colors = ["#6e7681", "#3fb950", "#58a6ff", "#a78bfa", "#3fb950"];
-                    return (
-                      <div key={item.step} className="flex items-center gap-2 flex-1">
-                        <div className="flex-1">
-                          <div
-                            className="rounded-lg p-3 text-center border"
-                            style={{
-                              backgroundColor: `${colors[i]}10`,
-                              borderColor: `${colors[i]}30`,
-                            }}
-                          >
-                            <Icon className="w-5 h-5 mx-auto mb-1" style={{ color: colors[i] }} />
-                            <div className="text-xs font-medium" style={{ color: colors[i] }}>
-                              {item.step}
-                            </div>
-                          </div>
-                          <div className="text-xs text-[#6e7681] text-center mt-1">{item.desc}</div>
-                        </div>
-                        {i < arr.length - 1 && (
-                          <ArrowRight className="w-4 h-4 text-[#6e7681] flex-shrink-0" />
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-
-            {/* Token Usage Tracking */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
-              <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Token Usage Tracking</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                Real-time monitoring and logging of API token consumption for cost management.
-              </p>
-
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-3 gap-4 mb-6">
                 {[
-                  { metric: "Input Tokens", desc: "Prompt size tracking", color: "#58a6ff" },
-                  { metric: "Output Tokens", desc: "Response size tracking", color: "#3fb950" },
-                  { metric: "Total Cost", desc: "USD cost calculation", color: "#f0883e" },
-                  { metric: "Rate Limits", desc: "TPM/RPM monitoring", color: "#a78bfa" },
-                ].map((item) => (
-                  <div
-                    key={item.metric}
-                    className="bg-[#1e1e1e] rounded-lg p-4 text-center border-t-2"
-                    style={{ borderColor: item.color }}
-                  >
-                    <Activity className="w-5 h-5 mx-auto mb-2" style={{ color: item.color }} />
-                    <div className="text-sm font-medium text-[#e6edf3] mb-1">{item.metric}</div>
-                    <div className="text-xs text-[#6e7681]">{item.desc}</div>
-                  </div>
-                ))}
+                  { title: "Dynamic Sessions", desc: "Ephemeral MCP URLs with automatic lifecycle management", icon: RefreshCw },
+                  { title: "User Isolation", desc: "Each user gets isolated Composio entity via Supabase UUID", icon: Users },
+                  { title: "OAuth Management", desc: "Composio handles ALL credential storage and refresh", icon: Key },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="bg-[#1e1e1e] rounded-lg p-4">
+                      <Icon className="w-6 h-6 text-[#3fb950] mb-3" />
+                      <h3 className="text-sm font-medium text-[#e6edf3] mb-1">{item.title}</h3>
+                      <p className="text-xs text-[#6e7681]">{item.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* 500+ Apps Integration */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">500+ App Integrations</h2>
+              <div className="grid grid-cols-6 gap-4">
+                {composioCapabilities.map((cap) => {
+                  const Icon = cap.icon;
+                  return (
+                    <div
+                      key={cap.name}
+                      className="bg-[#252525] rounded-lg p-4 text-center border-t-2"
+                      style={{ borderColor: cap.color }}
+                    >
+                      <Icon className="w-6 h-6 mx-auto mb-2" style={{ color: cap.color }} />
+                      <div className="text-sm font-medium text-[#e6edf3]">{cap.name}</div>
+                      <div className="text-xs text-[#6e7681]">{cap.desc}</div>
+                    </div>
+                  );
+                })}
               </div>
             </section>
           </div>
@@ -757,33 +819,28 @@ export default function Agent() {
 
               <div className="bg-[#1e1e1e] rounded-lg p-4 mb-6">
                 <div className="flex items-center justify-between gap-4">
-                  <div className="text-center flex-1">
-                    <div className="bg-[#252525] rounded-lg p-3 mb-2">
-                      <Bot className="w-5 h-5 text-[#a78bfa] mx-auto" />
-                    </div>
-                    <div className="text-xs text-[#a78bfa]">Claude</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                  <div className="text-center flex-1">
-                    <div className="bg-[#f85149]/10 border border-[#f85149]/30 rounded-lg p-3 mb-2">
-                      <Wrench className="w-5 h-5 text-[#f85149] mx-auto" />
-                    </div>
-                    <div className="text-xs text-[#f85149]">MCP Protocol</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                  <div className="text-center flex-1">
-                    <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 mb-2">
-                      <Settings className="w-5 h-5 text-[#3fb950] mx-auto" />
-                    </div>
-                    <div className="text-xs text-[#3fb950]">Tool Handler</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                  <div className="text-center flex-1">
-                    <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-3 mb-2">
-                      <Terminal className="w-5 h-5 text-[#58a6ff] mx-auto" />
-                    </div>
-                    <div className="text-xs text-[#58a6ff]">Execution</div>
-                  </div>
+                  {[
+                    { label: "Claude", icon: Bot, color: "#a78bfa" },
+                    { label: "MCP Protocol", icon: Wrench, color: "#f85149" },
+                    { label: "Tool Handler", icon: Settings, color: "#3fb950" },
+                    { label: "Execution", icon: Terminal, color: "#58a6ff" },
+                  ].map((item, i, arr) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.label} className="flex items-center gap-4 flex-1">
+                        <div className="text-center flex-1">
+                          <div
+                            className="rounded-lg p-3 mb-2"
+                            style={{ backgroundColor: `${item.color}10`, border: `1px solid ${item.color}30` }}
+                          >
+                            <Icon className="w-5 h-5 mx-auto" style={{ color: item.color }} />
+                          </div>
+                          <div className="text-xs" style={{ color: item.color }}>{item.label}</div>
+                        </div>
+                        {i < arr.length - 1 && <ArrowRight className="w-4 h-4 text-[#6e7681]" />}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </section>
@@ -818,32 +875,29 @@ export default function Agent() {
               </div>
             </section>
 
-            {/* Tool Execution */}
-            <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Tool Execution Model</h2>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#252525] rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Tool Input</h4>
-                  <pre className="text-xs text-[#8b949e] font-mono bg-[#0d1117] p-3 rounded overflow-x-auto">
-{`{
-  "type": "tool_use",
-  "name": "Read",
-  "input": {
-    "file_path": "/path/to/file"
+            {/* Terminal Integration */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+              <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Terminal WebSocket Integration</h2>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Location: <code className="text-[#58a6ff] bg-[#252525] px-1 rounded">/lib/terminal/</code>
+              </p>
+
+              <div className="bg-[#252525] rounded-lg p-4">
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`// Terminal WebSocket handler
+app.get('/terminal', upgradeWebSocket((c) => {
+  const pty = spawn('bash', [], {
+    cwd: '/home/node',
+    env: process.env
+  })
+
+  // Bidirectional stream between WebSocket and terminal process
+  return {
+    onMessage: (event) => pty.write(event.data),
+    onClose: () => pty.kill()
   }
-}`}
-                  </pre>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Tool Result</h4>
-                  <pre className="text-xs text-[#8b949e] font-mono bg-[#0d1117] p-3 rounded overflow-x-auto">
-{`{
-  "type": "tool_result",
-  "tool_use_id": "...",
-  "content": "File contents..."
-}`}
-                  </pre>
-                </div>
+}))`}
+                </pre>
               </div>
             </section>
           </div>
@@ -856,29 +910,25 @@ export default function Agent() {
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#79c0ff]">
               <h2 className="text-lg font-semibold text-[#79c0ff] mb-4">Volume Mounting Strategy</h2>
               <p className="text-sm text-[#8b949e] mb-6">
-                Docker volumes provide persistent storage that survives container restarts, enabling
-                continuous workspace access across sessions.
+                Direct volume mounting during machine creation for seamless persistence.
+                Mount Point: <code className="text-[#79c0ff] bg-[#252525] px-1 rounded">/home/node</code> (workspace root)
               </p>
 
               <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#79c0ff]">
-                  <HardDrive className="w-6 h-6 text-[#79c0ff] mb-3" />
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Workspace Volume</h4>
-                  <code className="text-xs text-[#6e7681] font-mono">/home/node/workspace</code>
-                  <p className="text-xs text-[#6e7681] mt-2">User project files and code</p>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#3fb950]">
-                  <Database className="w-6 h-6 text-[#3fb950] mb-3" />
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Memories Volume</h4>
-                  <code className="text-xs text-[#6e7681] font-mono">/home/node/memories</code>
-                  <p className="text-xs text-[#6e7681] mt-2">Persistent AI memory storage</p>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#a78bfa]">
-                  <FolderOpen className="w-6 h-6 text-[#a78bfa] mb-3" />
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Static Apps</h4>
-                  <code className="text-xs text-[#6e7681] font-mono">/home/node/static-apps</code>
-                  <p className="text-xs text-[#6e7681] mt-2">Generated web applications</p>
-                </div>
+                {[
+                  { path: "/home/node/workspace", desc: "User project files and code", icon: FolderOpen, color: "#79c0ff" },
+                  { path: "/home/node/projects/", desc: "Project directories", icon: Folder, color: "#3fb950" },
+                  { path: "/home/node/.ssh/", desc: "SSH keys and configuration", icon: Key, color: "#a78bfa" },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.path} className="bg-[#1e1e1e] rounded-lg p-4 border-l-2" style={{ borderColor: item.color }}>
+                      <Icon className="w-6 h-6 mb-3" style={{ color: item.color }} />
+                      <code className="text-xs font-mono" style={{ color: item.color }}>{item.path}</code>
+                      <p className="text-xs text-[#6e7681] mt-2">{item.desc}</p>
+                    </div>
+                  );
+                })}
               </div>
             </section>
 
@@ -887,53 +937,35 @@ export default function Agent() {
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Workspace Organization</h2>
 
               <div className="bg-[#1e1e1e] rounded-lg p-4">
-                <div className="space-y-2">
-                  {[
-                    { path: "/home/node/", type: "root", desc: "Agent home directory" },
-                    { path: "  workspace/", type: "volume", desc: "User workspace (mounted)" },
-                    { path: "    projects/", type: "dir", desc: "Project directories" },
-                    { path: "    tickets/", type: "dir", desc: "Ticket workspaces" },
-                    { path: "  memories/", type: "volume", desc: "AI memory (mounted)" },
-                    { path: "    profile.md", type: "file", desc: "User profile" },
-                    { path: "    context.md", type: "file", desc: "Active context" },
-                    { path: "  static-apps/", type: "volume", desc: "Generated apps (mounted)" },
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-3 font-mono text-sm">
-                      <span className={
-                        item.type === "root" ? "text-[#f0883e]" :
-                        item.type === "volume" ? "text-[#3fb950]" :
-                        item.type === "dir" ? "text-[#58a6ff]" :
-                        "text-[#6e7681]"
-                      }>
-                        {item.type === "volume" && <Folder className="w-4 h-4 inline mr-1" />}
-                        {item.path}
-                      </span>
-                      <span className="text-xs text-[#6e7681]">{item.desc}</span>
-                    </div>
-                  ))}
-                </div>
+                <pre className="text-xs font-mono overflow-x-auto">
+                  <span className="text-[#f0883e]">/home/node/</span>                    <span className="text-[#6e7681]"># Workspace root (volume-mounted)</span>{"\n"}
+                  <span className="text-[#6e7681]">├──</span> <span className="text-[#79c0ff]">.claude.json</span>              <span className="text-[#6e7681]"># Claude CLI configuration</span>{"\n"}
+                  <span className="text-[#6e7681]">├──</span> <span className="text-[#3fb950]">projects/</span>                 <span className="text-[#6e7681]"># User project directories</span>{"\n"}
+                  <span className="text-[#6e7681]">├──</span> <span className="text-[#a78bfa]">.ssh/</span>                     <span className="text-[#6e7681]"># SSH keys and configuration</span>{"\n"}
+                  <span className="text-[#6e7681]">└──</span> <span className="text-[#58a6ff]">workspace/</span>                <span className="text-[#6e7681]"># Active development files</span>
+                </pre>
               </div>
             </section>
 
             {/* Permission Management */}
-            <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Permission Management</h2>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
-                  <Lock className="w-6 h-6 text-[#3fb950] mb-3" />
-                  <h3 className="text-sm font-medium text-[#3fb950] mb-2">User Isolation</h3>
-                  <p className="text-xs text-[#8b949e]">Each user has isolated workspace with UID/GID mapping</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
-                  <Shield className="w-6 h-6 text-[#58a6ff] mb-3" />
-                  <h3 className="text-sm font-medium text-[#58a6ff] mb-2">File Permissions</h3>
-                  <p className="text-xs text-[#8b949e]">Proper ownership set on mount with node:node</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
-                  <Key className="w-6 h-6 text-[#a78bfa] mb-3" />
-                  <h3 className="text-sm font-medium text-[#a78bfa] mb-2">Access Control</h3>
-                  <p className="text-xs text-[#8b949e]">Read/write restricted to container process</p>
-                </div>
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Permission Management</h2>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Security Model: Container runs as non-root user (<code className="text-[#3fb950]">node:1000</code>)
+                <br />
+                Location: <code className="text-[#3fb950] bg-[#252525] px-1 rounded">/scripts/docker-entrypoint.sh</code>
+              </p>
+
+              <div className="bg-[#252525] rounded-lg p-4">
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`# Docker entrypoint permission fixing
+if [ -d "/home/node" ] && [ "$(stat -c '%u' /home/node)" = "0" ]; then
+    chown -R node:node /home/node
+fi
+
+# Drop privileges and execute as node user
+exec gosu node "$@"`}
+                </pre>
               </div>
             </section>
           </div>
@@ -967,35 +999,25 @@ export default function Agent() {
               </div>
             </section>
 
-            {/* Auto-Stop & Resume */}
+            {/* Keepalive Monitoring */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
-              <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Auto-Stop &amp; Resume</h2>
+              <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Keepalive Monitoring</h2>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Location: <code className="text-[#f0883e] bg-[#252525] px-1 rounded">/middleware/keepalive.ts</code>
+              </p>
 
               <div className="bg-[#252525] rounded-lg p-4 mb-6">
-                <div className="flex items-center justify-between gap-2">
-                  {[
-                    { step: "Active", desc: "Processing requests", color: "#3fb950" },
-                    { step: "Idle Timer", desc: "No activity detected", color: "#f0883e" },
-                    { step: "Auto-Stop", desc: "Container paused", color: "#6e7681" },
-                    { step: "Request", desc: "New request arrives", color: "#58a6ff" },
-                    { step: "Resume", desc: "Container restarted", color: "#3fb950" },
-                  ].map((item, i, arr) => (
-                    <div key={item.step} className="flex items-center gap-2 flex-1">
-                      <div className="flex-1 text-center">
-                        <div
-                          className="rounded-lg px-3 py-2 mb-1"
-                          style={{ backgroundColor: `${item.color}20`, border: `1px solid ${item.color}30` }}
-                        >
-                          <span className="text-xs font-medium" style={{ color: item.color }}>{item.step}</span>
-                        </div>
-                        <span className="text-xs text-[#6e7681]">{item.desc}</span>
-                      </div>
-                      {i < arr.length - 1 && (
-                        <ArrowRight className="w-4 h-4 text-[#6e7681] flex-shrink-0" />
-                      )}
-                    </div>
-                  ))}
-                </div>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`let lastActivityTime = Date.now()
+
+export const keepaliveMiddleware: MiddlewareHandler = async (c, next) => {
+  lastActivityTime = Date.now()
+  await next()
+
+  // Activity recorded - extends container lifetime
+  c.header('X-Last-Activity', lastActivityTime.toString())
+}`}
+                </pre>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -1004,7 +1026,7 @@ export default function Agent() {
                   <div className="space-y-2 text-xs text-[#8b949e]">
                     <div className="flex items-center gap-2">
                       <Clock className="w-3 h-3 text-[#f0883e]" />
-                      Idle timeout (configurable, default 30min)
+                      5-minute inactivity threshold
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="w-3 h-3 text-[#f0883e]" />
@@ -1029,140 +1051,186 @@ export default function Agent() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Play className="w-3 h-3 text-[#3fb950]" />
-                      Scheduled task activation
+                      Instant restart preserving state
                     </div>
                   </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Keepalive Monitoring */}
-            <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Keepalive Monitoring</h2>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
-                  <Wifi className="w-6 h-6 text-[#58a6ff] mb-3" />
-                  <h3 className="text-sm font-medium text-[#58a6ff] mb-2">Ping Interval</h3>
-                  <p className="text-xs text-[#8b949e]">Frontend sends keepalive ping every 60 seconds</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
-                  <Activity className="w-6 h-6 text-[#3fb950] mb-3" />
-                  <h3 className="text-sm font-medium text-[#3fb950] mb-2">Health Check</h3>
-                  <p className="text-xs text-[#8b949e]">Agent responds with status and resource usage</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#f0883e]">
-                  <Clock className="w-6 h-6 text-[#f0883e] mb-3" />
-                  <h3 className="text-sm font-medium text-[#f0883e] mb-2">Timeout Handler</h3>
-                  <p className="text-xs text-[#8b949e]">Missed pings trigger idle state countdown</p>
                 </div>
               </div>
             </section>
           </div>
         )}
 
-        {/* Development Environment View */}
-        {activeView === "devenv" && (
+        {/* Static Apps Deployment View */}
+        {activeView === "deployment" && (
           <div className="space-y-6">
-            {/* Complete Development Stack */}
+            {/* Production Image Architecture */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
-              <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Complete Development Stack</h2>
+              <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Static Apps Deployment Architecture</h2>
               <p className="text-sm text-[#8b949e] mb-6">
-                Full-featured development environment with pre-installed tools and runtimes for any project type.
+                User-specific pre-deployed agents serve authenticated users via database-driven proxy routing.
+                <span className="text-[#3fb950] font-medium"> No dynamic infrastructure needed.</span>
               </p>
 
-              <div className="grid grid-cols-4 gap-4">
-                {devStackFeatures.map((feature) => {
-                  const Icon = feature.icon;
-                  return (
-                    <div key={feature.name} className="bg-[#1e1e1e] rounded-lg p-4 text-center">
-                      <Icon className="w-8 h-8 text-[#58a6ff] mx-auto mb-3" />
-                      <h3 className="text-sm font-medium text-[#e6edf3] mb-1">{feature.name}</h3>
-                      <p className="text-xs text-[#6e7681]">{feature.version}</p>
+              {/* Architecture Diagram */}
+              <div className="bg-[#1e1e1e] rounded-lg p-6 mb-6">
+                <div className="text-center mb-6">
+                  <h3 className="text-sm font-medium text-[#e6edf3] mb-4">Production Image Flow</h3>
+
+                  {/* Top Row - Dev & Prod */}
+                  <div className="flex justify-center gap-8 mb-6">
+                    <div className="bg-[#252525] rounded-lg p-4 w-40">
+                      <GitBranch className="w-5 h-5 text-[#f0883e] mx-auto mb-2" />
+                      <div className="text-xs text-[#f0883e] font-medium">my-jarvis-dev</div>
+                      <div className="text-xs text-[#6e7681]">GitHub linked</div>
+                      <div className="text-xs text-[#6e7681]">For testing</div>
                     </div>
-                  );
-                })}
+                    <ArrowRight className="w-5 h-5 text-[#6e7681] self-center" />
+                    <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 w-40">
+                      <Package className="w-5 h-5 text-[#3fb950] mx-auto mb-2" />
+                      <div className="text-xs text-[#3fb950] font-medium">my-jarvis-prod</div>
+                      <div className="text-xs text-[#6e7681]">Stable image</div>
+                      <div className="text-xs text-[#6e7681]">Version tag</div>
+                    </div>
+                  </div>
+
+                  {/* Arrow Down */}
+                  <ArrowDown className="w-5 h-5 text-[#6e7681] mx-auto mb-4" />
+                  <div className="text-xs text-[#6e7681] mb-4">Provisioning creates from prod image</div>
+
+                  {/* Bottom Row - User Agents */}
+                  <div className="flex justify-center gap-4">
+                    {["erez", "yaron", "alon"].map((user) => (
+                      <div key={user} className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-3 w-36">
+                        <Bot className="w-4 h-4 text-[#a78bfa] mx-auto mb-1" />
+                        <div className="text-xs text-[#a78bfa] font-medium">my-jarvis-{user}</div>
+                        <div className="text-xs text-[#6e7681]">from prod v1.0</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </section>
 
-            {/* SSH Access & Remote Development */}
+            {/* Machine Configuration */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
-              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">SSH Access &amp; Remote Development</h2>
+              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Machine Configuration via Machines API</h2>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Location: <code className="text-[#3fb950] bg-[#252525] px-1 rounded">/lib/admin/provisioning.ts</code>
+              </p>
 
-              <div className="grid grid-cols-2 gap-6">
+              <div className="bg-[#252525] rounded-lg p-4 mb-6">
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`services: [{
+  ports: [
+    { port: 443, handlers: ["tls", "http"] },
+    { port: 80, handlers: ["http"] }
+  ],
+  protocol: "tcp",
+  internal_port: 10000,
+  autostop: true,    // Cost optimization: stop when idle
+  autostart: true,   // Resume on incoming request
+  concurrency: {
+    type: "connections",
+    hard_limit: 25,
+    soft_limit: 20
+  },
+  checks: [{
+    type: "http",
+    interval: "10s",
+    timeout: "2s",
+    grace_period: "5s",
+    method: "get",
+    path: "/health",
+    protocol: "http",
+    port: 10000
+  }]
+}]`}
+                </pre>
+              </div>
+
+              {/* fly deploy vs Machines API */}
+              <div className="grid grid-cols-2 gap-4">
                 <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Terminal className="w-5 h-5 text-[#3fb950]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">SSH Configuration</h3>
-                  </div>
-                  <div className="space-y-3 text-xs">
-                    <div className="flex justify-between">
-                      <span className="text-[#6e7681]">Port:</span>
-                      <code className="text-[#3fb950] font-mono">22 (mapped)</code>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#6e7681]">User:</span>
-                      <code className="text-[#3fb950] font-mono">node</code>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#6e7681]">Auth:</span>
-                      <code className="text-[#3fb950] font-mono">Key-based only</code>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#6e7681]">Shell:</span>
-                      <code className="text-[#3fb950] font-mono">/bin/bash</code>
-                    </div>
+                  <h4 className="text-sm font-medium text-[#f0883e] mb-3">fly deploy (dev)</h4>
+                  <div className="space-y-2 text-xs text-[#8b949e]">
+                    <div>Config source: fly.toml file</div>
+                    <div>Use case: Manual deployment</div>
+                    <div>IP allocation: Automatic</div>
                   </div>
                 </div>
                 <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Code2 className="w-5 h-5 text-[#a78bfa]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">IDE Integration</h3>
-                  </div>
+                  <h4 className="text-sm font-medium text-[#58a6ff] mb-3">Machines API (provisioning)</h4>
                   <div className="space-y-2 text-xs text-[#8b949e]">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      VS Code Remote SSH support
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      JetBrains Gateway compatible
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Vim/Neovim pre-configured
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      tmux session management
-                    </div>
+                    <div>Config source: JSON in API request</div>
+                    <div>Use case: Automated provisioning</div>
+                    <div>IP allocation: Requires GraphQL</div>
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* Additional Tools */}
-            <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Pre-Installed Tools</h2>
-              <div className="grid grid-cols-4 gap-3">
-                {[
-                  { name: "Docker CLI", desc: "Container management", color: "#58a6ff" },
-                  { name: "Git", desc: "Version control", color: "#f0883e" },
-                  { name: "Python 3", desc: "Python runtime", color: "#3fb950" },
-                  { name: "Go", desc: "Go compiler", color: "#79c0ff" },
-                  { name: "Rust", desc: "Rust toolchain", color: "#f85149" },
-                  { name: "Make", desc: "Build automation", color: "#a78bfa" },
-                  { name: "curl/wget", desc: "HTTP clients", color: "#6e7681" },
-                  { name: "jq", desc: "JSON processor", color: "#d2a8ff" },
-                ].map((tool) => (
-                  <div
-                    key={tool.name}
-                    className="bg-[#252525] rounded-lg p-3 text-center border-t-2"
-                    style={{ borderColor: tool.color }}
-                  >
-                    <div className="text-sm font-medium text-[#e6edf3]">{tool.name}</div>
-                    <div className="text-xs text-[#6e7681]">{tool.desc}</div>
+            {/* Provisioning Steps */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+              <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Provisioning Workflow</h2>
+
+              <div className="flex items-center justify-between gap-2 mb-6">
+                {provisioningSteps.map((step, i, arr) => (
+                  <div key={step.num} className="flex items-center gap-2 flex-1">
+                    <div className="flex-1 text-center">
+                      <div className="w-8 h-8 rounded-full bg-[#a78bfa]/20 text-[#a78bfa] flex items-center justify-center mx-auto mb-1 text-sm font-bold">
+                        {step.num}
+                      </div>
+                      <div className="text-xs text-[#e6edf3] font-medium">{step.label}</div>
+                      <div className="text-xs text-[#6e7681]">{step.desc}</div>
+                    </div>
+                    {i < arr.length - 1 && <ArrowRight className="w-4 h-4 text-[#6e7681] flex-shrink-0" />}
                   </div>
                 ))}
+              </div>
+
+              {/* Deployment Commands */}
+              <div className="bg-[#252525] rounded-lg p-4">
+                <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Safe Agent Operations</h4>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`# Safe restart (affects users assigned to this agent)
+fly machine restart --app [AGENT_APP_NAME]
+
+# Safe deployment (updates agent for assigned users)
+fly deploy --app [AGENT_APP_NAME]
+
+# Safe status check
+fly status --app [AGENT_APP_NAME]
+
+# Health endpoint test
+curl https://[USER_AGENT_URL]/health`}
+                </pre>
+              </div>
+            </section>
+
+            {/* Static Apps Configuration */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Static Apps Service</h2>
+              <p className="text-sm text-[#8b949e] mb-4">
+                Location: <code className="text-[#58a6ff] bg-[#252525] px-1 rounded">/lib/machines/static-apps-service.ts</code>
+              </p>
+
+              <div className="bg-[#252525] rounded-lg p-4">
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`// User instance lookup - routes to user's specific agent
+async getUserApp(userId: string) {
+  const instance = await this.databaseService
+    .from('user_instances')
+    .select('*')
+    .eq('user_id', userId)
+    .single()
+
+  return {
+    appUrl: instance.fly_app_url,  // DYNAMIC: User's assigned agent URL
+    appName: instance.app_name,    // DYNAMIC: User's assigned agent name
+    status: instance.status
+  }
+}`}
+                </pre>
               </div>
             </section>
           </div>

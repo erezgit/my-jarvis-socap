@@ -29,118 +29,301 @@ import {
   Box,
   Send,
   Receipt,
+  HardDrive,
+  Cloud,
+  Users,
+  Code,
+  ArrowDown,
+  Play,
+  Settings,
 } from "lucide-react";
 
-type ViewId = "overview" | "api" | "auth" | "proxy" | "messaging" | "tokens" | "errors" | "security";
+type ViewId = "overview" | "static" | "database" | "proxy" | "fly" | "provision" | "tokens" | "security";
 
-// Core responsibilities for the backend
+// Core responsibilities - My Jarvis specific
 const coreResponsibilities = [
-  {
-    id: "api",
-    title: "API Gateway",
-    description: "Route and process all incoming requests with validation",
-    icon: Globe,
-    color: "#58a6ff",
-  },
   {
     id: "auth",
     title: "Authentication",
-    description: "JWT-based session management and user verification",
+    description: "JWT tokens with Supabase Auth integration for user sessions",
     icon: Shield,
     color: "#3fb950",
   },
   {
+    id: "static",
+    title: "Static Apps Service",
+    description: "Database-driven routing to pre-deployed user agents",
+    icon: Server,
+    color: "#58a6ff",
+  },
+  {
     id: "proxy",
-    title: "Proxy Services",
-    description: "Forward requests to Claude API with response streaming",
+    title: "Static Proxy",
+    description: "Direct URL forwarding with streaming and JWT injection",
     icon: RefreshCw,
     color: "#a78bfa",
   },
   {
-    id: "messaging",
-    title: "Message Processing",
-    description: "Process and route messages between frontend and AI",
-    icon: MessageSquare,
+    id: "fly",
+    title: "Fly.io Client",
+    description: "REST + GraphQL API client for machine provisioning",
+    icon: Cloud,
     color: "#f0883e",
   },
   {
     id: "tokens",
     title: "Token Tracking",
-    description: "Real-time monitoring of API token usage and costs",
+    description: "Real-time usage extraction and cost persistence",
     icon: Activity,
     color: "#f85149",
   },
 ];
 
-// API Route Structure
+// API Route Structure - My Jarvis specific
 const apiRoutes = [
-  { path: "/api/auth/*", method: "ALL", description: "Authentication endpoints", color: "#3fb950" },
-  { path: "/api/messages", method: "POST", description: "Send messages to Claude", color: "#58a6ff" },
-  { path: "/api/conversations", method: "GET/POST", description: "Conversation management", color: "#a78bfa" },
-  { path: "/api/proxy/*", method: "ALL", description: "Proxy service endpoints", color: "#f0883e" },
-  { path: "/api/tokens", method: "GET", description: "Token usage statistics", color: "#f85149" },
-  { path: "/api/static-apps/*", method: "ALL", description: "Static app management", color: "#6e7681" },
+  { path: "/api/auth/*", method: "ALL", description: "Supabase Auth endpoints", color: "#3fb950" },
+  { path: "/api/admin/provision", method: "GET", description: "SSE streaming provisioning", color: "#f85149" },
+  { path: "/api/admin/users", method: "GET", description: "User list with passwords", color: "#f85149" },
+  { path: "/api/admin/reset-password", method: "POST", description: "Password reset", color: "#f85149" },
+  { path: "/api/desktop/[userId]/chat", method: "POST", description: "AI conversation proxy", color: "#58a6ff" },
+  { path: "/api/desktop/[userId]/abort/[requestId]", method: "POST", description: "Request cancellation", color: "#a78bfa" },
+  { path: "/api/desktop/[userId]/voice/[filename]", method: "GET", description: "Voice message serving", color: "#f0883e" },
+  { path: "/api/desktop/[userId]/projects/*", method: "ALL", description: "Project operations", color: "#6e7681" },
 ];
 
-// Request Processing Pipeline stages
-const pipelineStages = [
-  { name: "Request", icon: Send, description: "Incoming HTTP request" },
-  { name: "Validate", icon: CheckCircle, description: "Input validation & sanitization" },
-  { name: "Authenticate", icon: Key, description: "JWT verification" },
-  { name: "Authorize", icon: Lock, description: "Permission checks" },
-  { name: "Process", icon: Cpu, description: "Business logic execution" },
-  { name: "Response", icon: Receipt, description: "Format and send response" },
-];
-
-// Error levels
-const errorLevels = [
+// File locations - Actual My Jarvis paths
+const fileLocations = [
   {
-    level: "Application",
-    description: "Business logic errors, validation failures",
-    recovery: "Return structured error response",
+    name: "static-apps-service.ts",
+    path: "/lib/machines/static-apps-service.ts",
+    purpose: "User app lookup and JWT generation",
+    color: "#58a6ff",
+  },
+  {
+    name: "static-proxy.ts",
+    path: "/lib/desktop/static-proxy.ts",
+    purpose: "Direct URL routing to pre-deployed agents",
+    color: "#a78bfa",
+  },
+  {
+    name: "database-service.ts",
+    path: "/app/lib/database/database-service.ts",
+    purpose: "Unified database service with retry logic",
+    color: "#3fb950",
+  },
+  {
+    name: "fly/client.ts",
+    path: "/lib/fly/client.ts",
+    purpose: "Centralized Fly.io API client",
     color: "#f0883e",
   },
   {
-    level: "Service",
-    description: "External API failures, timeout errors",
-    recovery: "Retry with exponential backoff",
+    name: "provisioning.ts",
+    path: "/lib/admin/provisioning.ts",
+    purpose: "11-step user provisioning orchestration",
     color: "#f85149",
   },
   {
-    level: "Infrastructure",
-    description: "Database connection, network issues",
-    recovery: "Circuit breaker, failover",
-    color: "#a371f7",
-  },
-  {
-    level: "Critical",
-    description: "System-wide failures, data corruption",
-    recovery: "Alert + manual intervention",
-    color: "#da3633",
+    name: "token-usage-service.ts",
+    path: "/app/lib/token-tracking/token-usage-service.ts",
+    purpose: "Streaming token extraction and persistence",
+    color: "#a78bfa",
   },
 ];
 
-// Security considerations
-const securityItems = [
-  { title: "Input Validation", description: "Sanitize all user inputs to prevent injection attacks", icon: CheckCircle },
-  { title: "Rate Limiting", description: "Protect against DDoS and brute force attempts", icon: ShieldAlert },
-  { title: "CORS Policy", description: "Strict cross-origin resource sharing configuration", icon: Globe },
-  { title: "Token Security", description: "Secure JWT storage and transmission", icon: Key },
-  { title: "API Key Protection", description: "Server-side only storage of sensitive keys", icon: Lock },
-  { title: "Audit Logging", description: "Track all security-relevant events", icon: Eye },
+// Three-client database architecture
+const databaseClients = [
+  {
+    name: "Browser Client",
+    location: "/lib/supabase/client.ts",
+    pattern: "createBrowserClient<Database>()",
+    useCase: "Frontend React components",
+    color: "#58a6ff",
+  },
+  {
+    name: "Server Client",
+    location: "/lib/supabase/server.ts",
+    pattern: "createServerClient<Database>()",
+    useCase: "API routes with cookies",
+    color: "#3fb950",
+  },
+  {
+    name: "Database Service",
+    location: "/app/lib/database/database-service.ts",
+    pattern: "DatabaseService.withRetry()",
+    useCase: "Backend operations with retry",
+    color: "#a78bfa",
+  },
 ];
+
+// Fly.io client methods
+const flyClientMethods = [
+  { method: "createApp()", api: "REST", desc: "Create Fly app" },
+  { method: "createVolume()", api: "REST", desc: "Provision volume" },
+  { method: "createMachine()", api: "REST", desc: "Deploy machine" },
+  { method: "updateMachine()", api: "REST", desc: "Update config" },
+  { method: "waitForMachineStart()", api: "REST", desc: "Wait for start" },
+  { method: "execCommand()", api: "REST", desc: "Run command" },
+  { method: "restartMachine()", api: "REST", desc: "Restart machine" },
+  { method: "allocateSharedIpv4()", api: "GraphQL", desc: "Get IPv4" },
+  { method: "allocateIpv6()", api: "GraphQL", desc: "Get IPv6" },
+  { method: "listIpAddresses()", api: "GraphQL", desc: "List IPs" },
+];
+
+// Provisioning steps
+const provisioningSteps = [
+  { step: 1, name: "Generate Password", status: "Local crypto", check: "Always new" },
+  { step: 2, name: "Create Supabase User", status: "Supabase Admin API", check: "Skip if exists" },
+  { step: 3, name: "Insert DB Record", status: "Supabase SQL", check: "Upsert pattern" },
+  { step: 4, name: "Create Fly App", status: "Fly REST API", check: "Skip if exists" },
+  { step: 5, name: "Create Volume", status: "Fly REST API", check: "Skip if exists" },
+  { step: 6, name: "Allocate IP", status: "Fly GraphQL API", check: "Skip if exists" },
+  { step: 7, name: "Set Secrets", status: "Fly REST API", check: "Always update" },
+  { step: 8, name: "Deploy Machine", status: "Fly REST API", check: "Create or update" },
+  { step: 9, name: "Wait for Start", status: "Polling loop", check: "30s timeout" },
+  { step: 10, name: "Health Check", status: "HTTP GET /health", check: "5s timeout" },
+  { step: 11, name: "Update Status", status: "Supabase SQL", check: "Set active" },
+];
+
+// Machine configuration
+const machineConfig = {
+  services: [
+    {
+      autostop: true,
+      autostart: true,
+      concurrency: "connections: 20-25",
+      healthCheck: "/health @ 10s",
+    },
+  ],
+};
+
+// Code examples
+const staticAppsCode = `// Static Apps Service - getUserApp()
+// Location: /lib/machines/static-apps-service.ts
+
+async getUserApp(userId: string) {
+  // Query user_instances table for THIS user's specific agent
+  const instance = await this.databaseService
+    .from('user_instances')
+    .select('*')
+    .eq('user_id', userId)
+    .single()
+
+  if (!instance) {
+    throw new Error(\`No agent assigned to user \${userId}\`)
+  }
+
+  return {
+    instanceId: instance.instance_id,
+    appName: instance.app_name,
+    appUrl: instance.fly_app_url, // DYNAMIC: Each user has own URL
+    status: instance.status
+  }
+}`;
+
+const jwtCode = `// Agent Token Generation - 5-minute expiry
+// Location: /lib/machines/static-apps-service.ts
+
+generateAgentToken(userId: string, instanceId?: string, flyAppName?: string): string {
+  return jwt.sign(
+    {
+      userId,
+      instanceId: instanceId || flyAppName,
+      flyAppName: flyAppName,
+      iat: Math.floor(Date.now() / 1000)
+    },
+    this.jwtSecret,
+    { expiresIn: '5m' } // Short-lived for security
+  )
+}`;
+
+const proxyCode = `// Static Proxy - Direct URL routing
+// Location: /lib/desktop/static-proxy.ts
+
+export async function proxyToStaticAgent(
+  request: NextRequest,
+  userId: string,
+  endpoint: string,
+  sessionId: string
+) {
+  const userApp = await staticAppsService.getUserApp(userId)
+  const targetUrl = \`https://\${userApp.appUrl}\${endpoint}\`
+  const token = staticAppsService.generateAgentToken(userId)
+
+  const headers: HeadersInit = {
+    ...Object.fromEntries(request.headers),
+    'X-User-Id': userId,
+    'X-Session-Id': sessionId,
+    'Authorization': \`Bearer \${token}\`,
+    'duplex': 'half'  // CRITICAL: Enables request body streaming
+  }
+
+  const response = await fetch(targetUrl, {
+    method: request.method,
+    headers,
+    body: request.body,
+    duplex: 'half' as const
+  })
+
+  return new Response(response.body, {
+    status: response.status,
+    headers: response.headers
+  })
+}`;
+
+const databaseCode = `// Three-Client Database Architecture
+// Frontend Browser Client: /lib/supabase/client.ts
+export function createClient() {
+  return createBrowserClient<Database>(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  )
+}
+
+// Server-side Client: /lib/supabase/server.ts
+export async function createClient() {
+  return createServerClient<Database>(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { cookies: { /* cookie handling */ } }
+  )
+}
+
+// Database Service: /app/lib/database/database-service.ts
+class DatabaseService {
+  async withRetry<T>(operation: () => Promise<T>, maxRetries = 3) {
+    // Exponential backoff retry logic
+  }
+}`;
+
+const machineConfigCode = `// Machine Configuration - Auto-stop for cost savings
+services: [{
+  autostop: true,    // Stop when idle (Machines API)
+  autostart: true,   // Wake on request (Machines API)
+  concurrency: {
+    type: "connections",
+    hard_limit: 25,
+    soft_limit: 20
+  },
+  checks: [{
+    type: "http",
+    path: "/health",
+    interval: "10s",
+    timeout: "2s"
+  }]
+}]`;
 
 export default function Backend() {
   const [activeView, setActiveView] = useState<ViewId>("overview");
 
   const views = [
     { id: "overview" as ViewId, label: "Overview", icon: Server },
-    { id: "api" as ViewId, label: "API Architecture", icon: Globe },
-    { id: "auth" as ViewId, label: "Auth & DB", icon: Shield },
+    { id: "static" as ViewId, label: "Static Apps", icon: Globe },
+    { id: "database" as ViewId, label: "Database", icon: Database },
     { id: "proxy" as ViewId, label: "Proxy", icon: RefreshCw },
-    { id: "messaging" as ViewId, label: "Messaging", icon: MessageSquare },
+    { id: "fly" as ViewId, label: "Fly.io", icon: Cloud },
+    { id: "provision" as ViewId, label: "Provisioning", icon: Users },
     { id: "tokens" as ViewId, label: "Tokens", icon: BarChart3 },
-    { id: "errors" as ViewId, label: "Errors", icon: AlertTriangle },
     { id: "security" as ViewId, label: "Security", icon: Lock },
   ];
 
@@ -155,18 +338,21 @@ export default function Backend() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-[#e6edf3]">Backend Architecture</h1>
-              <p className="text-sm text-[#6e7681]">Server-side infrastructure and services</p>
+              <p className="text-sm text-[#6e7681]">
+                Next.js 15 API Routes with Static Apps proxy layer
+              </p>
             </div>
           </div>
           <div className="text-xs text-[#6e7681] bg-[#1e1e1e] px-3 py-1.5 rounded-full">
-            Next.js API Routes + Edge Functions
+            my-jarvis-web + my-jarvis-agent
           </div>
         </div>
 
         {/* Core Principle Banner */}
         <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4 text-center">
           <p className="text-lg text-[#58a6ff] italic font-medium">
-            &quot;Secure, scalable, and resilient backend services powering the AI assistant&quot;
+            &quot;Intelligent gateway between frontend and pre-deployed agents with
+            authentication, routing, and streaming proxy capabilities&quot;
           </p>
         </div>
 
@@ -196,11 +382,7 @@ export default function Backend() {
           <div className="space-y-6">
             {/* Backend Domain Overview */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Backend Domain Overview</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                The backend serves as the secure bridge between the frontend application and external services,
-                handling authentication, message processing, and infrastructure management.
-              </p>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Core Responsibilities</h2>
 
               <div className="grid grid-cols-5 gap-4">
                 {coreResponsibilities.map((resp) => {
@@ -227,574 +409,564 @@ export default function Backend() {
 
             {/* Architecture Diagram */}
             <section className="bg-[#0d1117] rounded-xl p-8 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">High-Level Architecture</h2>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">
+                Static Apps Proxy Architecture
+              </h2>
 
-              <div className="flex items-center justify-center gap-6">
-                {/* Client */}
+              <div className="flex items-center justify-center gap-4">
                 <div className="bg-[#252525] rounded-lg p-4 text-center w-28">
                   <Terminal className="w-6 h-6 text-[#6e7681] mx-auto mb-2" />
-                  <div className="text-xs text-[#e6edf3]">Client</div>
+                  <div className="text-xs text-[#e6edf3]">Frontend</div>
                   <div className="text-xs text-[#6e7681]">Browser</div>
                 </div>
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                {/* API Gateway */}
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 text-center w-28">
+                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 text-center w-32">
                   <Globe className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
-                  <div className="text-xs text-[#58a6ff]">API Gateway</div>
-                  <div className="text-xs text-[#6e7681]">Routes</div>
+                  <div className="text-xs text-[#58a6ff]">API Routes</div>
+                  <div className="text-xs text-[#6e7681]">Next.js</div>
                 </div>
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                {/* Auth Layer */}
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 text-center w-28">
+                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 text-center w-32">
                   <Shield className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
-                  <div className="text-xs text-[#3fb950]">Auth Layer</div>
+                  <div className="text-xs text-[#3fb950]">Supabase Auth</div>
                   <div className="text-xs text-[#6e7681]">JWT</div>
                 </div>
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                {/* Service Layer */}
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 text-center w-28">
-                  <Layers className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
-                  <div className="text-xs text-[#a78bfa]">Services</div>
-                  <div className="text-xs text-[#6e7681]">Business Logic</div>
+                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 text-center w-36">
+                  <Database className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
+                  <div className="text-xs text-[#a78bfa]">Static Apps Service</div>
+                  <div className="text-xs text-[#6e7681]">DB Lookup</div>
                 </div>
 
                 <ArrowRight className="w-5 h-5 text-[#6e7681]" />
 
-                {/* External APIs */}
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4 text-center w-28">
-                  <Network className="w-6 h-6 text-[#f0883e] mx-auto mb-2" />
-                  <div className="text-xs text-[#f0883e]">Claude API</div>
-                  <div className="text-xs text-[#6e7681]">External</div>
+                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4 text-center w-32">
+                  <Cloud className="w-6 h-6 text-[#f0883e] mx-auto mb-2" />
+                  <div className="text-xs text-[#f0883e]">Pre-Deployed</div>
+                  <div className="text-xs text-[#6e7681]">Agent</div>
                 </div>
+              </div>
+
+              {/* Return flow */}
+              <div className="mt-4 flex items-center justify-center gap-4 text-xs text-[#6e7681]">
+                <span>Response Stream</span>
+                <span>←</span>
+                <span>Transform</span>
+                <span>←</span>
+                <span>Token Tracking</span>
+                <span>←</span>
+                <span>NDJSON</span>
+                <span>←</span>
+                <span>Agent Response</span>
               </div>
             </section>
 
-            {/* Key Technologies */}
+            {/* Key File Locations */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key File Locations</h2>
+              <div className="grid grid-cols-2 gap-3">
+                {fileLocations.map((file) => (
+                  <div
+                    key={file.name}
+                    className="bg-[#1e1e1e] rounded-lg p-4 border-l-2"
+                    style={{ borderColor: file.color }}
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <Code className="w-4 h-4" style={{ color: file.color }} />
+                      <span className="text-sm font-medium text-[#e6edf3]">{file.name}</span>
+                    </div>
+                    <p className="text-xs font-mono text-[#6e7681] mb-1">{file.path}</p>
+                    <p className="text-xs text-[#8b949e]">{file.purpose}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* Static Apps View */}
+        {activeView === "static" && (
+          <div className="space-y-6">
+            {/* Static Apps Service */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-[#58a6ff]/20 flex items-center justify-center">
+                  <Server className="w-5 h-5 text-[#58a6ff]" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-semibold text-[#58a6ff]">Static Apps Service</h2>
+                  <p className="text-xs text-[#6e7681] font-mono">
+                    /lib/machines/static-apps-service.ts
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-sm text-[#8b949e] mb-6">
+                Database-first static app lookup with single source of truth. No dynamic container creation -
+                pure database lookup for pre-deployed agent routing.
+              </p>
+
+              <div className="grid grid-cols-4 gap-4 mb-6">
+                {[
+                  { step: "1", label: "Database Query", desc: "user_instances table" },
+                  { step: "2", label: "URL Mapping", desc: "Extract fly_app_url" },
+                  { step: "3", label: "Token Generation", desc: "5-minute JWT" },
+                  { step: "4", label: "Proxy Routing", desc: "Forward to agent" },
+                ].map((item, i, arr) => (
+                  <div key={item.step} className="text-center">
+                    <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 mb-2">
+                      <div className="text-lg font-bold text-[#58a6ff] mb-1">{item.step}</div>
+                      <div className="text-xs font-medium text-[#e6edf3]">{item.label}</div>
+                    </div>
+                    <div className="text-xs text-[#6e7681]">{item.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* getUserApp Code */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Key Technologies</h2>
-              <div className="grid grid-cols-4 gap-4">
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
-                  <h3 className="text-sm font-medium text-[#3fb950] mb-2">Next.js API Routes</h3>
-                  <p className="text-xs text-[#8b949e]">Server-side endpoints with built-in routing</p>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">getUserApp() Implementation</h2>
+              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+                {staticAppsCode}
+              </pre>
+            </section>
+
+            {/* JWT Token Generation */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-[#3fb950]/20 flex items-center justify-center">
+                  <Key className="w-5 h-5 text-[#3fb950]" />
                 </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
-                  <h3 className="text-sm font-medium text-[#58a6ff] mb-2">Edge Functions</h3>
-                  <p className="text-xs text-[#8b949e]">Low-latency serverless compute at the edge</p>
+                <div>
+                  <h2 className="text-lg font-semibold text-[#3fb950]">Agent Token Generation</h2>
+                  <p className="text-xs text-[#6e7681]">Short-lived JWT for agent authentication</p>
                 </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
-                  <h3 className="text-sm font-medium text-[#a78bfa] mb-2">Supabase</h3>
-                  <p className="text-xs text-[#8b949e]">PostgreSQL database with real-time features</p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4 mb-6">
+                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center">
+                  <Clock className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
+                  <div className="text-lg font-bold text-[#3fb950]">5 min</div>
+                  <div className="text-xs text-[#6e7681]">Token Expiry</div>
                 </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#f0883e]">
-                  <h3 className="text-sm font-medium text-[#f0883e] mb-2">Anthropic SDK</h3>
-                  <p className="text-xs text-[#8b949e]">Official Claude API client with streaming</p>
+                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center">
+                  <Shield className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
+                  <div className="text-sm font-bold text-[#58a6ff]">HS256</div>
+                  <div className="text-xs text-[#6e7681]">Algorithm</div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center">
+                  <Lock className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
+                  <div className="text-sm font-bold text-[#a78bfa]">Server-Only</div>
+                  <div className="text-xs text-[#6e7681]">Secret Storage</div>
+                </div>
+              </div>
+
+              <pre className="bg-[#252525] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+                {jwtCode}
+              </pre>
+            </section>
+          </div>
+        )}
+
+        {/* Database View */}
+        {activeView === "database" && (
+          <div className="space-y-6">
+            {/* Three-Client Architecture */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+              <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Three-Client Database Architecture</h2>
+              <p className="text-sm text-[#8b949e] mb-6">
+                Optimal authentication and connection handling with three specialized Supabase clients
+              </p>
+
+              <div className="grid grid-cols-3 gap-4 mb-6">
+                {databaseClients.map((client) => (
+                  <div
+                    key={client.name}
+                    className="bg-[#1e1e1e] rounded-lg p-4 border-t-2"
+                    style={{ borderColor: client.color }}
+                  >
+                    <h3 className="text-sm font-bold mb-2" style={{ color: client.color }}>
+                      {client.name}
+                    </h3>
+                    <p className="text-xs font-mono text-[#6e7681] mb-2">{client.location}</p>
+                    <code
+                      className="text-xs px-2 py-1 rounded block mb-2"
+                      style={{ backgroundColor: `${client.color}20`, color: client.color }}
+                    >
+                      {client.pattern}
+                    </code>
+                    <p className="text-xs text-[#8b949e]">{client.useCase}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Database Code */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Client Implementation</h2>
+              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+                {databaseCode}
+              </pre>
+            </section>
+
+            {/* Core Tables */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Core Database Tables</h2>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Database className="w-5 h-5 text-[#58a6ff]" />
+                    <h3 className="text-sm font-medium text-[#e6edf3]">user_instances</h3>
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <div className="flex gap-2">
+                      <span className="text-[#a78bfa] font-mono w-24">user_id</span>
+                      <span className="text-[#6e7681]">UUID (FK to auth.users)</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-[#a78bfa] font-mono w-24">app_name</span>
+                      <span className="text-[#6e7681]">Fly app name</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-[#a78bfa] font-mono w-24">fly_app_url</span>
+                      <span className="text-[#6e7681]">Agent URL</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-[#a78bfa] font-mono w-24">status</span>
+                      <span className="text-[#6e7681]">active/inactive</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-[#a78bfa] font-mono w-24">password</span>
+                      <span className="text-[#6e7681]">For admin access</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Activity className="w-5 h-5 text-[#f85149]" />
+                    <h3 className="text-sm font-medium text-[#e6edf3]">token_usage</h3>
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <div className="flex gap-2">
+                      <span className="text-[#f85149] font-mono w-24">user_id</span>
+                      <span className="text-[#6e7681]">UUID</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-[#f85149] font-mono w-24">session_id</span>
+                      <span className="text-[#6e7681]">Chat session</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-[#f85149] font-mono w-24">input_tokens</span>
+                      <span className="text-[#6e7681]">Prompt size</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-[#f85149] font-mono w-24">output_tokens</span>
+                      <span className="text-[#6e7681]">Response size</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-[#f85149] font-mono w-24">cost</span>
+                      <span className="text-[#6e7681]">USD estimate</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>
           </div>
         )}
 
-        {/* API Architecture View */}
-        {activeView === "api" && (
+        {/* Proxy View */}
+        {activeView === "proxy" && (
           <div className="space-y-6">
-            {/* Request Processing Pipeline */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Request Processing Pipeline</h2>
+            {/* Static Proxy */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-[#a78bfa]/20 flex items-center justify-center">
+                  <RefreshCw className="w-5 h-5 text-[#a78bfa]" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-semibold text-[#a78bfa]">Static Proxy</h2>
+                  <p className="text-xs text-[#6e7681] font-mono">/lib/desktop/static-proxy.ts</p>
+                </div>
+              </div>
 
-              <div className="flex items-center justify-between gap-2 mb-6">
-                {pipelineStages.map((stage, i) => {
-                  const Icon = stage.icon;
-                  const colors = ["#6e7681", "#3fb950", "#58a6ff", "#a78bfa", "#f0883e", "#3fb950"];
-                  return (
-                    <div key={stage.name} className="flex items-center gap-2 flex-1">
-                      <div className="flex-1">
-                        <div
-                          className="rounded-lg p-3 text-center border"
-                          style={{
-                            backgroundColor: `${colors[i]}10`,
-                            borderColor: `${colors[i]}30`,
-                          }}
-                        >
-                          <Icon className="w-5 h-5 mx-auto mb-1" style={{ color: colors[i] }} />
-                          <div className="text-xs font-medium" style={{ color: colors[i] }}>
-                            {stage.name}
-                          </div>
-                          <div className="text-xs text-[#6e7681] mt-1">{stage.description}</div>
-                        </div>
-                      </div>
-                      {i < pipelineStages.length - 1 && (
-                        <ArrowRight className="w-4 h-4 text-[#6e7681] flex-shrink-0" />
-                      )}
-                    </div>
-                  );
-                })}
+              <p className="text-sm text-[#8b949e] mb-6">
+                Direct URL routing to pre-deployed agents with JWT authentication injection and streaming support.
+                Uses &apos;duplex: half&apos; for bidirectional request body streaming.
+              </p>
+
+              {/* Proxy Flow */}
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <div className="bg-[#252525] rounded-lg p-3 text-center w-28">
+                  <Terminal className="w-5 h-5 text-[#6e7681] mx-auto mb-1" />
+                  <div className="text-xs text-[#e6edf3]">Request</div>
+                </div>
+
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+
+                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-3 text-center w-28">
+                  <Database className="w-5 h-5 text-[#58a6ff] mx-auto mb-1" />
+                  <div className="text-xs text-[#58a6ff]">DB Lookup</div>
+                </div>
+
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+
+                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center w-28">
+                  <Key className="w-5 h-5 text-[#3fb950] mx-auto mb-1" />
+                  <div className="text-xs text-[#3fb950]">JWT Gen</div>
+                </div>
+
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+
+                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-3 text-center w-32">
+                  <Send className="w-5 h-5 text-[#a78bfa] mx-auto mb-1" />
+                  <div className="text-xs text-[#a78bfa]">Forward</div>
+                  <div className="text-xs text-[#6e7681]">duplex: half</div>
+                </div>
+
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+
+                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center w-28">
+                  <Cloud className="w-5 h-5 text-[#f0883e] mx-auto mb-1" />
+                  <div className="text-xs text-[#f0883e]">Agent</div>
+                </div>
+              </div>
+
+              {/* Headers */}
+              <div className="bg-[#1e1e1e] rounded-lg p-4">
+                <h3 className="text-sm font-medium text-[#e6edf3] mb-3">Injected Headers</h3>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className="bg-[#252525] rounded px-3 py-2 font-mono">
+                    <span className="text-[#a78bfa]">X-User-Id:</span> <span className="text-[#8b949e]">userId</span>
+                  </div>
+                  <div className="bg-[#252525] rounded px-3 py-2 font-mono">
+                    <span className="text-[#a78bfa]">X-Session-Id:</span> <span className="text-[#8b949e]">sessionId</span>
+                  </div>
+                  <div className="bg-[#252525] rounded px-3 py-2 font-mono">
+                    <span className="text-[#a78bfa]">Authorization:</span> <span className="text-[#8b949e]">Bearer JWT</span>
+                  </div>
+                  <div className="bg-[#252525] rounded px-3 py-2 font-mono">
+                    <span className="text-[#f0883e]">duplex:</span> <span className="text-[#8b949e]">half</span>
+                  </div>
+                </div>
               </div>
             </section>
 
-            {/* API Route Structure */}
+            {/* Proxy Code */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">proxyToStaticAgent() Implementation</h2>
+              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+                {proxyCode}
+              </pre>
+            </section>
+
+            {/* API Routes */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">API Route Structure</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                All API routes follow RESTful conventions with consistent error handling and response formats.
-              </p>
-
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {apiRoutes.map((route) => (
                   <div
                     key={route.path}
-                    className="flex items-center gap-4 bg-[#1e1e1e] rounded-lg p-4 border-l-2"
+                    className="flex items-center gap-4 bg-[#1e1e1e] rounded-lg p-3 border-l-2"
                     style={{ borderColor: route.color }}
                   >
-                    <div className="w-24">
+                    <div className="w-16">
                       <span
-                        className="text-xs font-mono px-2 py-1 rounded"
+                        className="text-xs font-mono px-2 py-0.5 rounded"
                         style={{ backgroundColor: `${route.color}20`, color: route.color }}
                       >
                         {route.method}
                       </span>
                     </div>
                     <div className="flex-1">
-                      <code className="text-sm text-[#e6edf3] font-mono">{route.path}</code>
+                      <code className="text-xs text-[#e6edf3] font-mono">{route.path}</code>
                     </div>
-                    <div className="text-sm text-[#6e7681]">{route.description}</div>
+                    <div className="text-xs text-[#6e7681]">{route.description}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* Fly.io View */}
+        {activeView === "fly" && (
+          <div className="space-y-6">
+            {/* Fly.io Client */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-[#f0883e]/20 flex items-center justify-center">
+                  <Cloud className="w-5 h-5 text-[#f0883e]" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-semibold text-[#f0883e]">Fly.io API Client</h2>
+                  <p className="text-xs text-[#6e7681] font-mono">/lib/fly/client.ts</p>
+                </div>
+              </div>
+
+              <p className="text-sm text-[#8b949e] mb-6">
+                Unified client for all Fly.io API operations. Combines REST (api.machines.dev) and
+                GraphQL (api.fly.io/graphql) endpoints.
+              </p>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h3 className="text-sm font-medium text-[#58a6ff] mb-3">REST API Methods</h3>
+                  <div className="space-y-2">
+                    {flyClientMethods.filter(m => m.api === "REST").map((method) => (
+                      <div key={method.method} className="flex items-center gap-2 text-xs">
+                        <code className="text-[#58a6ff] font-mono bg-[#252525] px-2 py-0.5 rounded">
+                          {method.method}
+                        </code>
+                        <span className="text-[#6e7681]">{method.desc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h3 className="text-sm font-medium text-[#a78bfa] mb-3">GraphQL API Methods</h3>
+                  <div className="space-y-2">
+                    {flyClientMethods.filter(m => m.api === "GraphQL").map((method) => (
+                      <div key={method.method} className="flex items-center gap-2 text-xs">
+                        <code className="text-[#a78bfa] font-mono bg-[#252525] px-2 py-0.5 rounded">
+                          {method.method}
+                        </code>
+                        <span className="text-[#6e7681]">{method.desc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Machine Configuration */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Machine Configuration</h2>
+              <p className="text-sm text-[#8b949e] mb-6">
+                Cost-optimized settings with auto-stop and auto-start for pay-per-use billing
+              </p>
+
+              <div className="grid grid-cols-4 gap-4 mb-6">
+                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center border-t-2 border-[#3fb950]">
+                  <Play className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
+                  <div className="text-sm font-medium text-[#3fb950]">autostart</div>
+                  <div className="text-xs text-[#6e7681]">true</div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center border-t-2 border-[#f85149]">
+                  <Settings className="w-6 h-6 text-[#f85149] mx-auto mb-2" />
+                  <div className="text-sm font-medium text-[#f85149]">autostop</div>
+                  <div className="text-xs text-[#6e7681]">true</div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center border-t-2 border-[#58a6ff]">
+                  <Network className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
+                  <div className="text-sm font-medium text-[#58a6ff]">connections</div>
+                  <div className="text-xs text-[#6e7681]">20-25</div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center border-t-2 border-[#a78bfa]">
+                  <Activity className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
+                  <div className="text-sm font-medium text-[#a78bfa]">health check</div>
+                  <div className="text-xs text-[#6e7681]">/health @ 10s</div>
+                </div>
+              </div>
+
+              <pre className="bg-[#252525] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+                {machineConfigCode}
+              </pre>
+            </section>
+          </div>
+        )}
+
+        {/* Provisioning View */}
+        {activeView === "provision" && (
+          <div className="space-y-6">
+            {/* 11-Step Provisioning */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-[#f85149]/20 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-[#f85149]" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-semibold text-[#f85149]">11-Step User Provisioning</h2>
+                  <p className="text-xs text-[#6e7681] font-mono">/lib/admin/provisioning.ts</p>
+                </div>
+              </div>
+
+              <p className="text-sm text-[#8b949e] mb-6">
+                SSE streaming provisioning with idempotent design. Each step checks for existing resources
+                before creating new ones.
+              </p>
+
+              <div className="grid grid-cols-3 gap-3">
+                {provisioningSteps.map((step) => (
+                  <div
+                    key={step.step}
+                    className="bg-[#1e1e1e] rounded-lg p-3 border-l-2 border-[#f85149]"
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs font-bold text-[#f85149]">{step.step}.</span>
+                      <span className="text-xs text-[#e6edf3]">{step.name}</span>
+                    </div>
+                    <p className="text-xs text-[#6e7681] font-mono">{step.status}</p>
+                    <p className="text-xs text-[#58a6ff]">{step.check}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Response Format */}
-            <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Standard Response Format</h2>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
-                  <h3 className="text-sm font-medium text-[#3fb950] mb-3">Success Response</h3>
-                  <pre className="text-xs text-[#8b949e] font-mono bg-[#0d1117] p-3 rounded overflow-x-auto">
-{`{
-  "success": true,
-  "data": { ... },
-  "meta": {
-    "timestamp": "...",
-    "requestId": "..."
-  }
-}`}
-                  </pre>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#f85149]">
-                  <h3 className="text-sm font-medium text-[#f85149] mb-3">Error Response</h3>
-                  <pre className="text-xs text-[#8b949e] font-mono bg-[#0d1117] p-3 rounded overflow-x-auto">
-{`{
-  "success": false,
-  "error": {
-    "code": "AUTH_FAILED",
-    "message": "...",
-    "details": { ... }
-  }
-}`}
-                  </pre>
-                </div>
-              </div>
-            </section>
-          </div>
-        )}
-
-        {/* Auth & Database View */}
-        {activeView === "auth" && (
-          <div className="space-y-6">
-            {/* JWT-Based Session Management */}
+            {/* Idempotent Design */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
-              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">JWT-Based Session Management</h2>
+              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Idempotent Design Pattern</h2>
               <p className="text-sm text-[#8b949e] mb-6">
-                Secure, stateless authentication using JSON Web Tokens with refresh token rotation.
+                Each step checks for existing resources before creation. Safe to re-run on failures.
               </p>
 
-              <div className="grid grid-cols-3 gap-4 mb-6">
-                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center">
-                  <Key className="w-8 h-8 text-[#3fb950] mx-auto mb-3" />
-                  <h3 className="text-sm font-medium text-[#e6edf3] mb-1">Access Token</h3>
-                  <p className="text-xs text-[#6e7681]">Short-lived (15 min)</p>
-                  <p className="text-xs text-[#6e7681]">Contains user claims</p>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center">
-                  <RefreshCw className="w-8 h-8 text-[#58a6ff] mx-auto mb-3" />
-                  <h3 className="text-sm font-medium text-[#e6edf3] mb-1">Refresh Token</h3>
-                  <p className="text-xs text-[#6e7681]">Long-lived (7 days)</p>
-                  <p className="text-xs text-[#6e7681]">Rotated on use</p>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 text-center">
-                  <Shield className="w-8 h-8 text-[#a78bfa] mx-auto mb-3" />
-                  <h3 className="text-sm font-medium text-[#e6edf3] mb-1">Session Store</h3>
-                  <p className="text-xs text-[#6e7681]">Redis-backed</p>
-                  <p className="text-xs text-[#6e7681]">Revocation support</p>
-                </div>
-              </div>
+              <div className="bg-[#1e1e1e] rounded-lg p-4">
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`// Example: Step 6 - Deploy or update machine
+const existingMachine = existingMachines.data?.find(m => m.name === "app");
 
-              {/* Auth Flow */}
-              <div className="bg-[#252525] rounded-lg p-4">
-                <h3 className="text-sm font-medium text-[#e6edf3] mb-4">Authentication Flow</h3>
-                <div className="flex items-center justify-between gap-2">
-                  {[
-                    { step: "1", label: "Login Request", color: "#6e7681" },
-                    { step: "2", label: "Validate Credentials", color: "#3fb950" },
-                    { step: "3", label: "Generate Tokens", color: "#58a6ff" },
-                    { step: "4", label: "Store Session", color: "#a78bfa" },
-                    { step: "5", label: "Return Tokens", color: "#3fb950" },
-                  ].map((item, i, arr) => (
-                    <div key={item.step} className="flex items-center gap-2 flex-1">
-                      <div className="flex-1 flex items-center gap-2">
-                        <div
-                          className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
-                          style={{ backgroundColor: `${item.color}20`, color: item.color }}
-                        >
-                          {item.step}
-                        </div>
-                        <span className="text-xs text-[#8b949e]">{item.label}</span>
-                      </div>
-                      {i < arr.length - 1 && <ArrowRight className="w-4 h-4 text-[#6e7681]" />}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Database Integration */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
-              <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Database Integration</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                Supabase PostgreSQL with row-level security for multi-tenant data isolation.
-              </p>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Database className="w-5 h-5 text-[#a78bfa]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">Core Tables</h3>
-                  </div>
-                  <div className="space-y-2">
-                    {["users", "conversations", "messages", "sessions", "tokens_usage"].map((table) => (
-                      <div key={table} className="flex items-center gap-2 text-xs">
-                        <Box className="w-3 h-3 text-[#6e7681]" />
-                        <code className="text-[#8b949e] font-mono">{table}</code>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Shield className="w-5 h-5 text-[#3fb950]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">Security Features</h3>
-                  </div>
-                  <div className="space-y-2 text-xs text-[#8b949e]">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Row-Level Security (RLS)
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Encrypted connections (SSL)
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Automatic backups
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Audit logging
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-        )}
-
-        {/* Proxy Architecture View */}
-        {activeView === "proxy" && (
-          <div className="space-y-6">
-            {/* Static Apps Service Architecture */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Infrastructure Management</h2>
-              <h3 className="text-sm text-[#a78bfa] mb-6">Static Apps Service Architecture</h3>
-
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#58a6ff]">
-                  <FileCode className="w-6 h-6 text-[#58a6ff] mb-3" />
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Static File Serving</h4>
-                  <p className="text-xs text-[#6e7681]">
-                    Serve generated HTML/CSS/JS files from isolated user directories
-                  </p>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#3fb950]">
-                  <GitBranch className="w-6 h-6 text-[#3fb950] mb-3" />
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Version Control</h4>
-                  <p className="text-xs text-[#6e7681]">
-                    Track app versions and enable rollback capabilities
-                  </p>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#f0883e]">
-                  <Workflow className="w-6 h-6 text-[#f0883e] mb-3" />
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-2">Deployment Pipeline</h4>
-                  <p className="text-xs text-[#6e7681]">
-                    Automated build and deploy for user-generated apps
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            {/* Request Forwarding System */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
-              <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Request Forwarding System</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                Secure proxy layer that forwards requests to Claude API while managing credentials and rate limits.
-              </p>
-
-              <div className="bg-[#252525] rounded-lg p-4 mb-6">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="text-center flex-1">
-                    <div className="bg-[#1e1e1e] rounded-lg p-3 mb-2">
-                      <Terminal className="w-5 h-5 text-[#6e7681] mx-auto" />
-                    </div>
-                    <div className="text-xs text-[#8b949e]">Client Request</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                  <div className="text-center flex-1">
-                    <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-3 mb-2">
-                      <RefreshCw className="w-5 h-5 text-[#a78bfa] mx-auto" />
-                    </div>
-                    <div className="text-xs text-[#a78bfa]">Proxy Layer</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                  <div className="text-center flex-1">
-                    <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 mb-2">
-                      <Key className="w-5 h-5 text-[#3fb950] mx-auto" />
-                    </div>
-                    <div className="text-xs text-[#3fb950]">Add API Key</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-                  <div className="text-center flex-1">
-                    <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 mb-2">
-                      <Network className="w-5 h-5 text-[#f0883e] mx-auto" />
-                    </div>
-                    <div className="text-xs text-[#f0883e]">Claude API</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Proxy Responsibilities</h4>
-                  <div className="space-y-2 text-xs text-[#8b949e]">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Inject API credentials server-side
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Rate limit enforcement
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Request validation and sanitization
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Response transformation
-                    </div>
-                  </div>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Security Measures</h4>
-                  <div className="space-y-2 text-xs text-[#8b949e]">
-                    <div className="flex items-center gap-2">
-                      <Shield className="w-3 h-3 text-[#58a6ff]" />
-                      API keys never exposed to client
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Shield className="w-3 h-3 text-[#58a6ff]" />
-                      Request signing for integrity
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Shield className="w-3 h-3 text-[#58a6ff]" />
-                      IP-based throttling
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Shield className="w-3 h-3 text-[#58a6ff]" />
-                      Payload size limits
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Response Streaming Architecture */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
-              <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Response Streaming Architecture</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                Real-time streaming of Claude responses using Server-Sent Events (SSE) for optimal user experience.
-              </p>
-
-              <div className="grid grid-cols-4 gap-3">
-                {[
-                  { label: "SSE Connection", desc: "Establish stream", icon: Zap, color: "#58a6ff" },
-                  { label: "Chunk Processing", desc: "Parse tokens", icon: Cpu, color: "#a78bfa" },
-                  { label: "Buffer Management", desc: "Handle backpressure", icon: Layers, color: "#f0883e" },
-                  { label: "Client Delivery", desc: "Real-time updates", icon: Send, color: "#3fb950" },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.label}
-                      className="bg-[#1e1e1e] rounded-lg p-4 text-center"
-                      style={{ borderTop: `2px solid ${item.color}` }}
-                    >
-                      <Icon className="w-6 h-6 mx-auto mb-2" style={{ color: item.color }} />
-                      <div className="text-xs font-medium text-[#e6edf3] mb-1">{item.label}</div>
-                      <div className="text-xs text-[#6e7681]">{item.desc}</div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          </div>
-        )}
-
-        {/* Messaging View */}
-        {activeView === "messaging" && (
-          <div className="space-y-6">
-            {/* Backend Message Processor */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
-              <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Message Processing System</h2>
-              <h3 className="text-sm text-[#8b949e] mb-6">Backend Message Processor</h3>
-
-              <div className="bg-[#252525] rounded-lg p-6 mb-6">
-                <div className="grid grid-cols-5 gap-4">
-                  {[
-                    { step: "Receive", desc: "Accept message from client", color: "#6e7681" },
-                    { step: "Validate", desc: "Check format & permissions", color: "#3fb950" },
-                    { step: "Enrich", desc: "Add context & metadata", color: "#58a6ff" },
-                    { step: "Process", desc: "Send to Claude API", color: "#f0883e" },
-                    { step: "Store", desc: "Persist to database", color: "#a78bfa" },
-                  ].map((item, i, arr) => (
-                    <div key={item.step} className="text-center">
-                      <div
-                        className="w-full rounded-lg p-3 mb-2"
-                        style={{ backgroundColor: `${item.color}20`, border: `1px solid ${item.color}30` }}
-                      >
-                        <div className="text-sm font-medium" style={{ color: item.color }}>
-                          {item.step}
-                        </div>
-                      </div>
-                      <div className="text-xs text-[#6e7681]">{item.desc}</div>
-                      {i < arr.length - 1 && (
-                        <ArrowRight className="w-4 h-4 text-[#6e7681] mx-auto mt-2 rotate-0 md:rotate-0" />
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Message Types Handled</h4>
-                  <div className="space-y-2">
-                    {[
-                      { type: "user_message", desc: "User input to assistant" },
-                      { type: "assistant_response", desc: "Claude API response" },
-                      { type: "tool_call", desc: "Function/tool invocation" },
-                      { type: "tool_result", desc: "Tool execution result" },
-                      { type: "system_message", desc: "System notifications" },
-                    ].map((item) => (
-                      <div key={item.type} className="flex items-center gap-2 text-xs">
-                        <code className="text-[#f0883e] font-mono bg-[#252525] px-2 py-0.5 rounded">
-                          {item.type}
-                        </code>
-                        <span className="text-[#6e7681]">{item.desc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Context Enrichment</h4>
-                  <div className="space-y-2 text-xs text-[#8b949e]">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Conversation history retrieval
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      User preference injection
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      System prompt assembly
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Tool availability mapping
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Tool Operation Detection */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
-              <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Tool Operation Detection</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                Intelligent detection and routing of tool invocations from Claude responses.
-              </p>
-
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Eye className="w-5 h-5 text-[#58a6ff]" />
-                    <h4 className="text-sm font-medium text-[#e6edf3]">Detection</h4>
-                  </div>
-                  <p className="text-xs text-[#6e7681] mb-3">
-                    Parse streaming response for tool_use blocks
-                  </p>
-                  <pre className="text-xs text-[#8b949e] font-mono bg-[#252525] p-2 rounded overflow-x-auto">
-{`{
-  "type": "tool_use",
-  "name": "file_write",
-  "input": {...}
+if (existingMachine) {
+  // Machine exists - UPDATE to ensure correct config
+  await flyClient.updateMachine(appName, machineId, machineConfig);
+  updateStep(6, "success", "Machine updated");
+} else {
+  // Create new machine
+  await flyClient.createMachine(appName, machineConfig);
+  updateStep(6, "success", "Machine created");
 }`}
-                  </pre>
+                </pre>
+              </div>
+            </section>
+
+            {/* Status Legend */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">SSE Status States</h2>
+              <div className="flex items-center gap-6 justify-center">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#6e7681]" />
+                  <span className="text-xs text-[#6e7681]">pending</span>
                 </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Workflow className="w-5 h-5 text-[#f0883e]" />
-                    <h4 className="text-sm font-medium text-[#e6edf3]">Routing</h4>
-                  </div>
-                  <p className="text-xs text-[#6e7681] mb-3">
-                    Route to appropriate tool handler
-                  </p>
-                  <div className="space-y-1 text-xs text-[#8b949e]">
-                    <div>file_* → File System Handler</div>
-                    <div>browser_* → Browser Handler</div>
-                    <div>code_* → Execution Handler</div>
-                  </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#58a6ff] animate-pulse" />
+                  <span className="text-xs text-[#58a6ff]">running</span>
                 </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Send className="w-5 h-5 text-[#3fb950]" />
-                    <h4 className="text-sm font-medium text-[#e6edf3]">Result Return</h4>
-                  </div>
-                  <p className="text-xs text-[#6e7681] mb-3">
-                    Format and return tool results
-                  </p>
-                  <pre className="text-xs text-[#8b949e] font-mono bg-[#252525] p-2 rounded overflow-x-auto">
-{`{
-  "type": "tool_result",
-  "tool_use_id": "...",
-  "content": "..."
-}`}
-                  </pre>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#3fb950]" />
+                  <span className="text-xs text-[#3fb950]">success</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#f0883e]" />
+                  <span className="text-xs text-[#f0883e]">skipped</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#f85149]" />
+                  <span className="text-xs text-[#f85149]">error</span>
                 </div>
               </div>
             </section>
@@ -804,17 +976,30 @@ export default function Backend() {
         {/* Tokens View */}
         {activeView === "tokens" && (
           <div className="space-y-6">
-            {/* Real-Time Token Monitoring */}
+            {/* Token Usage Tracking */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
-              <h2 className="text-lg font-semibold text-[#f85149] mb-4">Token Usage Tracking</h2>
-              <h3 className="text-sm text-[#8b949e] mb-6">Real-Time Token Monitoring</h3>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-[#f85149]/20 flex items-center justify-center">
+                  <Activity className="w-5 h-5 text-[#f85149]" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-semibold text-[#f85149]">Token Usage Service</h2>
+                  <p className="text-xs text-[#6e7681] font-mono">
+                    /app/lib/token-tracking/token-usage-service.ts
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-sm text-[#8b949e] mb-6">
+                Streaming token extraction from AI responses with asynchronous persistence and retry logic
+              </p>
 
               <div className="grid grid-cols-4 gap-4 mb-6">
                 {[
                   { label: "Input Tokens", value: "Prompt size", color: "#58a6ff", icon: Send },
                   { label: "Output Tokens", value: "Response size", color: "#3fb950", icon: Receipt },
-                  { label: "Total Cost", value: "USD estimate", color: "#f0883e", icon: BarChart3 },
-                  { label: "Rate Limit", value: "TPM remaining", color: "#a78bfa", icon: Activity },
+                  { label: "Cache Tokens", value: "Cached context", color: "#a78bfa", icon: HardDrive },
+                  { label: "Cost", value: "USD estimate", color: "#f0883e", icon: BarChart3 },
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
@@ -834,14 +1019,14 @@ export default function Backend() {
               </div>
 
               <div className="bg-[#252525] rounded-lg p-4">
-                <h4 className="text-sm font-medium text-[#e6edf3] mb-4">Tracking Flow</h4>
+                <h4 className="text-sm font-medium text-[#e6edf3] mb-4">Processing Pipeline</h4>
                 <div className="flex items-center justify-between gap-2">
                   {[
-                    { step: "Extract", desc: "Parse usage from API response" },
-                    { step: "Calculate", desc: "Compute costs per model" },
-                    { step: "Aggregate", desc: "Sum by user/conversation" },
-                    { step: "Store", desc: "Persist to database" },
-                    { step: "Report", desc: "Real-time dashboard updates" },
+                    { step: "Extract", desc: "Parse from stream" },
+                    { step: "Calculate", desc: "Apply pricing" },
+                    { step: "Dedupe", desc: "Check session" },
+                    { step: "Persist", desc: "Database upsert" },
+                    { step: "Report", desc: "Frontend update" },
                   ].map((item, i, arr) => (
                     <div key={item.step} className="flex items-center gap-2 flex-1">
                       <div className="flex-1 text-center">
@@ -859,145 +1044,22 @@ export default function Backend() {
               </div>
             </section>
 
-            {/* Usage Analytics */}
+            {/* Token Code */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Usage Analytics Features</h2>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
-                  <Clock className="w-6 h-6 text-[#58a6ff] mb-3" />
-                  <h3 className="text-sm font-medium text-[#58a6ff] mb-2">Historical Tracking</h3>
-                  <p className="text-xs text-[#8b949e]">Daily, weekly, monthly aggregations with trend analysis</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
-                  <BarChart3 className="w-6 h-6 text-[#3fb950] mb-3" />
-                  <h3 className="text-sm font-medium text-[#3fb950] mb-2">Cost Projection</h3>
-                  <p className="text-xs text-[#8b949e]">Forecast monthly costs based on usage patterns</p>
-                </div>
-                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#f0883e]">
-                  <AlertTriangle className="w-6 h-6 text-[#f0883e] mb-3" />
-                  <h3 className="text-sm font-medium text-[#f0883e] mb-2">Quota Alerts</h3>
-                  <p className="text-xs text-[#8b949e]">Configurable alerts when approaching limits</p>
-                </div>
-              </div>
-            </section>
-          </div>
-        )}
-
-        {/* Errors View */}
-        {activeView === "errors" && (
-          <div className="space-y-6">
-            {/* Multi-Level Error Recovery */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
-              <h2 className="text-lg font-semibold text-[#f85149] mb-4">Error Handling & Resilience</h2>
-              <h3 className="text-sm text-[#8b949e] mb-6">Multi-Level Error Recovery</h3>
-
-              <div className="space-y-3">
-                {errorLevels.map((level) => (
-                  <div
-                    key={level.level}
-                    className="flex items-center gap-4 bg-[#1e1e1e] rounded-lg p-4 border-l-4"
-                    style={{ borderColor: level.color }}
-                  >
-                    <div className="w-28">
-                      <span
-                        className="text-sm font-medium px-2 py-1 rounded"
-                        style={{ backgroundColor: `${level.color}20`, color: level.color }}
-                      >
-                        {level.level}
-                      </span>
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-sm text-[#e6edf3]">{level.description}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-xs text-[#6e7681]">Recovery:</p>
-                      <p className="text-xs" style={{ color: level.color }}>{level.recovery}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Logging & Monitoring */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
-              <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Logging & Monitoring</h2>
-
-              <div className="grid grid-cols-2 gap-6">
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Terminal className="w-5 h-5 text-[#58a6ff]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">Log Levels</h3>
-                  </div>
-                  <div className="space-y-2">
-                    {[
-                      { level: "ERROR", color: "#f85149", desc: "Exceptions and failures" },
-                      { level: "WARN", color: "#f0883e", desc: "Potential issues" },
-                      { level: "INFO", color: "#58a6ff", desc: "Key operations" },
-                      { level: "DEBUG", color: "#6e7681", desc: "Detailed traces" },
-                    ].map((item) => (
-                      <div key={item.level} className="flex items-center gap-3">
-                        <code
-                          className="text-xs font-mono px-2 py-0.5 rounded w-16 text-center"
-                          style={{ backgroundColor: `${item.color}20`, color: item.color }}
-                        >
-                          {item.level}
-                        </code>
-                        <span className="text-xs text-[#8b949e]">{item.desc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Activity className="w-5 h-5 text-[#3fb950]" />
-                    <h3 className="text-sm font-medium text-[#e6edf3]">Monitoring Stack</h3>
-                  </div>
-                  <div className="space-y-2 text-xs text-[#8b949e]">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Structured JSON logging
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Request correlation IDs
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Performance metrics collection
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Health check endpoints
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
-                      Alert integration (PagerDuty, Slack)
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Retry Strategy */}
-            <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Retry Strategy</h2>
-              <div className="grid grid-cols-4 gap-3">
-                {[
-                  { attempt: 1, delay: "0ms", action: "Immediate retry" },
-                  { attempt: 2, delay: "1s", action: "Short backoff" },
-                  { attempt: 3, delay: "5s", action: "Medium backoff" },
-                  { attempt: 4, delay: "30s", action: "Final attempt" },
-                ].map((item) => (
-                  <div
-                    key={item.attempt}
-                    className="bg-[#252525] rounded-lg p-4 text-center border-t-2 border-[#f0883e]"
-                  >
-                    <div className="text-lg font-bold text-[#f0883e] mb-1">#{item.attempt}</div>
-                    <div className="text-sm text-[#e6edf3] mb-1">{item.delay}</div>
-                    <div className="text-xs text-[#6e7681]">{item.action}</div>
-                  </div>
-                ))}
-              </div>
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Token Processing Code</h2>
+              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+{`// Token extraction and persistence
+async function saveTokenUsage(userId: string, tokenData: TokenUsageData) {
+  const tokenService = new TokenUsageService(userId)
+  await tokenService.processSessionUsage({
+    sessionId,
+    inputTokens: Number(tokenData.usage.input_tokens),
+    outputTokens: Number(tokenData.usage.output_tokens),
+    cacheCreationTokens: Number(tokenData.usage.cache_creation_tokens),
+    sessionStartedAt: sessionStartTimes.get(sessionId)
+  })
+}`}
+              </pre>
             </section>
           </div>
         )}
@@ -1005,39 +1067,64 @@ export default function Backend() {
         {/* Security View */}
         {activeView === "security" && (
           <div className="space-y-6">
-            {/* Security Considerations */}
+            {/* Security Model */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#3fb950]">
-              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Security Considerations</h2>
-              <p className="text-sm text-[#8b949e] mb-6">
-                Comprehensive security measures to protect user data and prevent unauthorized access.
-              </p>
+              <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Backend Security Model</h2>
 
-              <div className="grid grid-cols-3 gap-4">
-                {securityItems.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={item.title} className="bg-[#1e1e1e] rounded-lg p-4">
-                      <div className="flex items-center gap-2 mb-3">
-                        <Icon className="w-5 h-5 text-[#3fb950]" />
-                        <h3 className="text-sm font-medium text-[#e6edf3]">{item.title}</h3>
-                      </div>
-                      <p className="text-xs text-[#6e7681]">{item.description}</p>
+              <div className="grid grid-cols-2 gap-4 mb-6">
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Shield className="w-5 h-5 text-[#3fb950]" />
+                    <h3 className="text-sm font-medium text-[#e6edf3]">Authentication</h3>
+                  </div>
+                  <div className="space-y-2 text-xs text-[#8b949e]">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                      JWT validation on all user-scoped routes
                     </div>
-                  );
-                })}
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                      5-minute token expiry for agents
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                      Supabase RLS for database access
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Lock className="w-5 h-5 text-[#58a6ff]" />
+                    <h3 className="text-sm font-medium text-[#e6edf3]">Isolation</h3>
+                  </div>
+                  <div className="space-y-2 text-xs text-[#8b949e]">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 text-[#58a6ff]" />
+                      User-specific containers on Fly.io
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 text-[#58a6ff]" />
+                      No cross-user data access
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 text-[#58a6ff]" />
+                      Persistent volumes per user
+                    </div>
+                  </div>
+                </div>
               </div>
             </section>
 
-            {/* Security Layers */}
+            {/* Defense in Depth */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Defense in Depth</h2>
 
               <div className="space-y-3">
                 {[
-                  { layer: "Network", measures: ["TLS 1.3 encryption", "WAF protection", "DDoS mitigation"], color: "#58a6ff" },
-                  { layer: "Application", measures: ["Input validation", "Output encoding", "CSRF protection"], color: "#a78bfa" },
-                  { layer: "Authentication", measures: ["JWT with short expiry", "Refresh token rotation", "Session invalidation"], color: "#3fb950" },
-                  { layer: "Data", measures: ["Encryption at rest", "Field-level encryption", "Data masking"], color: "#f0883e" },
+                  { layer: "Network", measures: ["TLS 1.3 encryption", "Fly.io private network", "No public agent URLs"], color: "#58a6ff" },
+                  { layer: "Authentication", measures: ["Supabase Auth", "Short-lived JWT", "Server-side secrets"], color: "#3fb950" },
+                  { layer: "Authorization", measures: ["User ID validation", "Route-level checks", "Database RLS"], color: "#a78bfa" },
+                  { layer: "Data", measures: ["Encryption at rest", "No client-side secrets", "Isolated volumes"], color: "#f0883e" },
                 ].map((item) => (
                   <div
                     key={item.layer}
@@ -1067,35 +1154,43 @@ export default function Backend() {
               </div>
             </section>
 
-            {/* Security Checklist */}
+            {/* Security Best Practices */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Security Best Practices</h2>
               <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  {[
-                    "Never log sensitive data (passwords, tokens)",
-                    "Use parameterized queries for database access",
-                    "Implement proper error handling without data leakage",
-                    "Regular dependency vulnerability scanning",
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-2 text-sm text-[#8b949e]">
-                      <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0" />
-                      {item}
-                    </div>
-                  ))}
+                <div className="bg-[#252525] rounded-lg p-4">
+                  <h3 className="text-sm font-medium text-[#3fb950] mb-3">Implemented</h3>
+                  <div className="space-y-2">
+                    {[
+                      "JWT tokens generated server-side only",
+                      "Agent URLs never exposed to browser",
+                      "Parameterized database queries",
+                      "Request sanitization on all endpoints",
+                      "Environment-based secrets management",
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
+                        <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                        {item}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  {[
-                    "Least privilege access for all services",
-                    "Secrets management via environment variables",
-                    "Regular security audits and penetration testing",
-                    "Incident response plan documentation",
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-2 text-sm text-[#8b949e]">
-                      <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0" />
-                      {item}
-                    </div>
-                  ))}
+                <div className="bg-[#252525] rounded-lg p-4">
+                  <h3 className="text-sm font-medium text-[#f85149] mb-3">Avoided</h3>
+                  <div className="space-y-2">
+                    {[
+                      "No secrets in client-side code",
+                      "No logging of passwords/tokens",
+                      "No cross-user data access",
+                      "No direct database URLs exposed",
+                      "No sensitive data in error messages",
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
+                        <span className="text-[#f85149]">✕</span>
+                        {item}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </section>

@@ -26,30 +26,41 @@ import {
   Workflow,
   Timer,
   Server,
+  FolderTree,
+  Code,
+  Radio,
+  Volume2,
+  Upload,
+  KeyRound,
+  Users,
+  Terminal,
+  Play,
+  ArrowDown,
 } from "lucide-react";
 
 type ViewId =
   | "overview"
   | "components"
   | "state"
-  | "context"
-  | "patterns"
+  | "streaming"
+  | "admin"
   | "responsive"
   | "performance"
   | "security";
 
-// Core Responsibilities
+// Core Responsibilities - My Jarvis Specific
 const coreResponsibilities = [
   {
     id: "ui-render",
     title: "UI Rendering",
     icon: Monitor,
     color: "#58a6ff",
-    description: "Component-based rendering with React 18+ features",
+    description: "Component-driven architecture built on React 19 and Next.js 15",
     details: [
-      "Server and Client Components",
-      "Streaming SSR capabilities",
+      "Server and Client Components with App Router",
+      "Streaming SSR for AI responses",
       "Suspense boundaries for loading states",
+      "shadcn/ui component library integration",
     ],
   },
   {
@@ -57,110 +68,181 @@ const coreResponsibilities = [
     title: "State Management",
     icon: Database,
     color: "#a78bfa",
-    description: "Hybrid approach combining multiple state solutions",
+    description: "Multi-layer state management approach",
     details: [
-      "TanStack Query for server state",
-      "React Context for UI state",
-      "Local state for component-specific data",
+      "TanStack Query for server state (5-min stale time)",
+      "React Context for chat, settings, tokens",
+      "Component state for local UI interactions",
+      "Optimistic updates for instant feedback",
     ],
   },
   {
     id: "responsive",
-    title: "Responsive Design",
+    title: "Responsive Layout",
     icon: Smartphone,
     color: "#3fb950",
-    description: "Adaptive layouts for all device sizes",
+    description: "Professional IDE-like interface for all devices",
     details: [
-      "Mobile-first approach",
-      "Breakpoint-based layout switching",
-      "Touch-optimized interactions",
+      "Three-panel desktop layout (FileTree, Preview, Chat)",
+      "Tabbed mobile interface with swipe navigation",
+      "Shared ChatPage instance across layouts",
+      "Resizable panels with user preferences",
     ],
   },
   {
     id: "real-time",
-    title: "Real-Time Communication",
+    title: "Real-Time Streaming",
     icon: Zap,
     color: "#f0883e",
-    description: "Live updates and streaming responses",
+    description: "NDJSON streaming through Static Apps proxy",
     details: [
-      "WebSocket connections",
-      "Server-Sent Events",
-      "Optimistic UI updates",
+      "BackendMessageProcessor for stream parsing",
+      "Unified text + voice message components",
+      "Tool operation progress indicators",
+      "Automatic file tree refresh on changes",
     ],
   },
 ];
 
-// Component Architecture
+// File Locations - Actual My Jarvis paths
+const fileLocations = [
+  {
+    name: "ResponsiveLayout.tsx",
+    path: "/components/desktop/layout/ResponsiveLayout.tsx",
+    purpose: "Device detection and layout orchestration",
+    color: "#58a6ff",
+  },
+  {
+    name: "DesktopLayout.tsx",
+    path: "/components/desktop/layout/DesktopLayout.tsx",
+    purpose: "Three-panel desktop interface with resizable panels",
+    color: "#a78bfa",
+  },
+  {
+    name: "MobileLayout.tsx",
+    path: "/components/desktop/layout/MobileLayout.tsx",
+    purpose: "Tabbed mobile interface with h-dvh handling",
+    color: "#3fb950",
+  },
+  {
+    name: "ChatPage.tsx",
+    path: "/components/desktop/ChatPage.tsx",
+    purpose: "Shared chat component between layouts",
+    color: "#f0883e",
+  },
+  {
+    name: "FileTree.tsx",
+    path: "/components/desktop/FileTree.tsx",
+    purpose: "Virtual scrolling file tree with operations",
+    color: "#58a6ff",
+  },
+  {
+    name: "Admin Page",
+    path: "/app/admin/page.tsx",
+    purpose: "PIN-protected user provisioning interface",
+    color: "#f85149",
+  },
+];
+
+// Layout Components with responsibilities
 const layoutComponents = [
   {
     name: "ResponsiveLayout",
     type: "root",
     color: "#58a6ff",
-    description: "Root layout component with breakpoint detection",
+    location: "/components/desktop/layout/ResponsiveLayout.tsx",
+    description: "Root layout with breakpoint detection at 1024px",
     responsibilities: [
-      "Breakpoint detection and management",
+      "window.matchMedia('(min-width: 1024px)') detection",
       "Layout mode switching (desktop/mobile)",
-      "Viewport size monitoring",
-      "Context provision for child components",
+      "Shared ChatPage instance preservation",
+      "Context provider wrapping",
     ],
   },
   {
     name: "DesktopLayout",
     type: "desktop",
     color: "#a78bfa",
-    description: "Three-column layout for larger screens",
+    location: "/components/desktop/layout/DesktopLayout.tsx",
+    description: "Three-panel layout using react-resizable-panels",
     responsibilities: [
-      "Sidebar navigation rendering",
-      "Main content area management",
-      "Panel state coordination",
-      "Keyboard shortcut handling",
+      "FileTree Panel (20% default width)",
+      "FilePreview Panel (50% default width)",
+      "Chat Panel (30% default width)",
+      "Panel width preference persistence",
     ],
   },
   {
     name: "MobileLayout",
     type: "mobile",
     color: "#3fb950",
-    description: "Single-column layout with navigation drawer",
+    location: "/components/desktop/layout/MobileLayout.tsx",
+    description: "Tabbed interface with MobileScrollLock",
     responsibilities: [
-      "Navigation drawer management",
-      "Bottom navigation rendering",
+      "h-dvh for mobile browser chrome handling",
+      "Tab-based navigation (FileTree, Preview, Chat)",
       "Touch gesture handling",
-      "View stack management",
+      "MobileScrollLock for scroll conflicts",
     ],
   },
 ];
 
-// Context Providers
+// Context Providers - My Jarvis specific
 const contextProviders = [
   {
     name: "ChatStateContext",
     icon: MessageSquare,
     color: "#58a6ff",
-    purpose: "Manages active conversation state",
+    purpose: "Conversation state and message streaming",
     state: [
-      "currentConversationId",
-      "messages[]",
-      "isStreaming",
-      "pendingMessage",
+      "messages: Message[]",
+      "isStreaming: boolean",
+      "pendingToolApprovals: ToolOp[]",
+      "conversationId: string",
     ],
-    actions: ["sendMessage", "clearHistory", "setActiveConversation"],
+    actions: ["sendMessage()", "approveToolOp()", "cancelStream()", "clearHistory()"],
   },
   {
     name: "SettingsContext",
     icon: Settings,
     color: "#a78bfa",
-    purpose: "User preferences and configuration",
-    state: ["theme", "fontSize", "voiceEnabled", "notificationsEnabled"],
-    actions: ["updateSetting", "resetToDefaults", "exportSettings"],
+    purpose: "User preferences and panel configuration",
+    state: [
+      "panelWidths: { left, center, right }",
+      "theme: 'dark' | 'light'",
+      "voiceEnabled: boolean",
+      "autoPlayVoice: boolean",
+    ],
+    actions: ["updatePanelWidth()", "toggleVoice()", "resetToDefaults()"],
   },
   {
     name: "TokenUsageContext",
     icon: Coins,
     color: "#3fb950",
-    purpose: "Tracks API token consumption",
-    state: ["tokensUsed", "tokensRemaining", "usageHistory[]"],
-    actions: ["trackUsage", "resetCounter", "getUsageReport"],
+    purpose: "Real-time token consumption monitoring",
+    state: [
+      "tokensUsed: number",
+      "tokenLimit: number",
+      "costEstimate: number",
+      "usageHistory: Usage[]",
+    ],
+    actions: ["trackUsage()", "resetCounter()", "getUsageReport()"],
   },
+];
+
+// SSE Provisioning Steps
+const provisioningSteps = [
+  { step: 1, name: "Generate Password", api: "Local crypto" },
+  { step: 2, name: "Create Supabase User", api: "Supabase Admin API" },
+  { step: 3, name: "Insert DB Record", api: "Supabase SQL" },
+  { step: 4, name: "Create Fly App", api: "Fly.io GraphQL" },
+  { step: 5, name: "Create Volume", api: "Fly.io GraphQL" },
+  { step: 6, name: "Allocate IP", api: "Fly.io GraphQL" },
+  { step: 7, name: "Set Secrets", api: "Fly.io GraphQL" },
+  { step: 8, name: "Deploy Machine", api: "Fly.io Machine API" },
+  { step: 9, name: "Initialize Volume", api: "SSH + script" },
+  { step: 10, name: "Health Check", api: "HTTP GET /health" },
+  { step: 11, name: "Update Status", api: "Supabase SQL" },
 ];
 
 // State Management Strategies
@@ -170,39 +252,42 @@ const stateStrategies = [
     category: "Server State",
     color: "#f0883e",
     icon: RefreshCw,
+    config: "staleTime: 5 minutes",
     features: [
       "Automatic background refetching",
-      "Cache invalidation strategies",
-      "Optimistic updates",
+      "Cache invalidation on file changes",
+      "Optimistic updates for chat messages",
       "Request deduplication",
     ],
-    useCases: ["API data fetching", "Conversation history", "User preferences"],
+    useCases: ["File tree data", "Chat history", "Infrastructure status"],
   },
   {
     name: "React Context",
     category: "Client State",
     color: "#58a6ff",
     icon: Layers,
+    config: "Provider hierarchy",
     features: [
-      "Global UI state sharing",
-      "Theme and preferences",
-      "Authentication state",
-      "Modal/drawer states",
+      "ChatStateContext for messages",
+      "SettingsContext for preferences",
+      "TokenUsageContext for limits",
+      "No prop drilling across layouts",
     ],
-    useCases: ["Layout mode", "Active panel", "User session"],
+    useCases: ["Chat state", "Panel widths", "Voice settings"],
   },
   {
-    name: "Local State",
-    category: "Component State",
+    name: "Component State",
+    category: "Local State",
     color: "#a78bfa",
     icon: Box,
+    config: "useState/useReducer",
     features: [
       "Form input values",
-      "Toggle states",
-      "Temporary UI state",
-      "Animation states",
+      "Modal/dropdown open state",
+      "File selection state",
+      "Animation triggers",
     ],
-    useCases: ["Input fields", "Dropdowns", "Hover states"],
+    useCases: ["Input fields", "UI toggles", "Temporary state"],
   },
 ];
 
@@ -214,19 +299,19 @@ const performanceOptimizations = [
     color: "#3fb950",
     strategies: [
       {
-        name: "Query Cache",
-        description: "TanStack Query caches API responses",
-        ttl: "5 minutes default",
+        name: "TanStack Query Cache",
+        description: "Server state with 5-minute staleness",
+        benefit: "Reduced API calls",
+      },
+      {
+        name: "Static Asset CDN",
+        description: "Vercel Edge caching for assets",
+        benefit: "< 50ms asset load",
       },
       {
         name: "Component Memoization",
-        description: "React.memo for expensive components",
-        ttl: "Until props change",
-      },
-      {
-        name: "Static Asset Caching",
-        description: "Browser caching for images, fonts",
-        ttl: "1 year",
+        description: "React.memo for FileTree items",
+        benefit: "Reduced re-renders",
       },
     ],
   },
@@ -237,40 +322,40 @@ const performanceOptimizations = [
     strategies: [
       {
         name: "Virtual Scrolling",
-        description: "Only render visible items in long lists",
-        benefit: "Handles 10k+ items",
+        description: "File tree handles 10k+ files",
+        benefit: "Constant memory usage",
       },
       {
         name: "Code Splitting",
-        description: "Dynamic imports for route-based splitting",
+        description: "Dynamic imports for PDF viewer, editors",
         benefit: "Smaller initial bundle",
       },
       {
         name: "Suspense Boundaries",
         description: "Progressive loading with fallbacks",
-        benefit: "Better perceived performance",
+        benefit: "Better perceived perf",
       },
     ],
   },
   {
-    category: "Memory",
-    icon: Database,
-    color: "#a78bfa",
+    category: "Streaming",
+    icon: Radio,
+    color: "#f0883e",
     strategies: [
       {
-        name: "Cleanup Effects",
-        description: "Proper useEffect cleanup functions",
-        benefit: "Prevents memory leaks",
+        name: "NDJSON Parsing",
+        description: "BackendMessageProcessor for chunks",
+        benefit: "Real-time AI display",
       },
       {
-        name: "Ref Management",
-        description: "Avoid storing large objects in refs",
-        benefit: "Reduced memory footprint",
+        name: "Incremental Rendering",
+        description: "Token-by-token message display",
+        benefit: "Instant feedback",
       },
       {
-        name: "Event Listener Cleanup",
-        description: "Remove listeners on unmount",
-        benefit: "Prevents stale handlers",
+        name: "Voice Preloading",
+        description: "Generate audio while streaming text",
+        benefit: "No voice delay",
       },
     ],
   },
@@ -279,62 +364,124 @@ const performanceOptimizations = [
 // Security Considerations
 const securityConsiderations = [
   {
+    name: "JWT Authentication",
+    icon: Lock,
+    color: "#f0883e",
+    description: "Secure agent communication through Static proxy",
+    measures: [
+      "JWT tokens generated server-side only",
+      "Agent URL never exposed to browser",
+      "Automatic token refresh on expiry",
+      "Supabase session validation",
+    ],
+  },
+  {
     name: "Input Sanitization",
     icon: Shield,
     color: "#f85149",
     description: "All user inputs sanitized before processing",
     measures: [
-      "XSS prevention via React's default escaping",
-      "URL validation for external links",
+      "React's default XSS escaping",
       "File upload type restrictions",
+      "URL validation for external links",
+      "Sandboxed file preview rendering",
     ],
   },
   {
-    name: "Token Security",
-    icon: Lock,
-    color: "#f0883e",
-    description: "API tokens never exposed to client",
-    measures: [
-      "Server-side API key storage",
-      "Secure cookie for session tokens",
-      "Token rotation on suspicious activity",
-    ],
-  },
-  {
-    name: "Content Security",
-    icon: Eye,
+    name: "Admin Protection",
+    icon: KeyRound,
     color: "#a78bfa",
-    description: "CSP headers and safe content rendering",
+    description: "PIN-protected admin interface",
     measures: [
-      "Strict CSP policy enforcement",
-      "Sandboxed iframe content",
-      "Safe markdown rendering",
+      "Environment-configured PIN code",
+      "No admin routes without PIN auth",
+      "Password visibility toggles",
+      "Secure credential display",
     ],
   },
 ];
 
-// Responsive Breakpoints
-const breakpoints = [
-  { name: "Mobile", minWidth: "0px", maxWidth: "639px", layout: "MobileLayout" },
-  {
-    name: "Tablet",
-    minWidth: "640px",
-    maxWidth: "1023px",
-    layout: "MobileLayout",
-  },
-  {
-    name: "Desktop",
-    minWidth: "1024px",
-    maxWidth: "1279px",
-    layout: "DesktopLayout",
-  },
-  {
-    name: "Large Desktop",
-    minWidth: "1280px",
-    maxWidth: "...",
-    layout: "DesktopLayout",
-  },
-];
+// Code example for responsive detection
+const responsiveCode = `// Location: /components/desktop/layout/ResponsiveLayout.tsx
+const [isDesktop, setIsDesktop] = useState(false)
+
+useEffect(() => {
+  const mediaQuery = window.matchMedia('(min-width: 1024px)')
+  setIsDesktop(mediaQuery.matches)
+
+  const handleChange = () => setIsDesktop(mediaQuery.matches)
+  mediaQuery.addListener(handleChange)
+  return () => mediaQuery.removeListener(handleChange)
+}, [])
+
+// Shared ChatPage instance preserves conversation state
+const chatPageInstance = useMemo(() => <ChatPage />, [])
+
+return isDesktop
+  ? <DesktopLayout chatPage={chatPageInstance} />
+  : <MobileLayout chatPage={chatPageInstance} />`;
+
+// SSE consumption code
+const sseCode = `// Admin page SSE consumption for real-time provisioning
+const eventSource = new EventSource(
+  \`/api/admin/provision?username=\${username}\`
+)
+
+eventSource.onmessage = (event) => {
+  const steps = JSON.parse(event.data)
+  // Update UI with step status: pending/running/success/error
+  setProvisioningSteps(steps)
+}
+
+eventSource.addEventListener('complete', (event) => {
+  const result = JSON.parse(event.data)
+  // Show credentials: email, password, appUrl
+  setCredentials(result)
+  eventSource.close()
+})
+
+eventSource.addEventListener('error', (event) => {
+  const error = JSON.parse(event.data)
+  setError(error.message)
+  eventSource.close()
+})`;
+
+// NDJSON streaming code
+const streamingCode = `// BackendMessageProcessor - NDJSON stream handling
+async function processStream(response: Response) {
+  const reader = response.body?.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+
+    buffer += decoder.decode(value, { stream: true })
+    const lines = buffer.split('\\n')
+    buffer = lines.pop() || ''
+
+    for (const line of lines) {
+      if (!line.trim()) continue
+      const message = JSON.parse(line)
+
+      switch (message.type) {
+        case 'text':
+          appendToCurrentMessage(message.content)
+          break
+        case 'tool_use':
+          showToolApprovalPrompt(message.tool)
+          break
+        case 'file_change':
+          invalidateFileTreeQuery()
+          break
+        case 'voice':
+          preloadVoiceAudio(message.audioUrl)
+          break
+      }
+    }
+  }
+}`;
 
 export default function Frontend() {
   const [activeView, setActiveView] = useState<ViewId>("overview");
@@ -343,8 +490,8 @@ export default function Frontend() {
     { id: "overview" as ViewId, label: "Overview", icon: Layout },
     { id: "components" as ViewId, label: "Components", icon: Layers },
     { id: "state" as ViewId, label: "State", icon: Database },
-    { id: "context" as ViewId, label: "Context", icon: GitBranch },
-    { id: "patterns" as ViewId, label: "Patterns", icon: Workflow },
+    { id: "streaming" as ViewId, label: "Streaming", icon: Radio },
+    { id: "admin" as ViewId, label: "Admin", icon: Users },
     { id: "responsive" as ViewId, label: "Responsive", icon: Smartphone },
     { id: "performance" as ViewId, label: "Performance", icon: Zap },
     { id: "security" as ViewId, label: "Security", icon: Shield },
@@ -364,20 +511,20 @@ export default function Frontend() {
                 Frontend Architecture
               </h1>
               <p className="text-sm text-[#6e7681]">
-                React-based UI with responsive design and real-time capabilities
+                Next.js 15 + React 19 with responsive layout and real-time streaming
               </p>
             </div>
           </div>
           <div className="text-xs text-[#6e7681] bg-[#1e1e1e] px-3 py-1.5 rounded-full">
-            Frontend Domain
+            my-jarvis-web
           </div>
         </div>
 
         {/* Core Principle Banner */}
         <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4 text-center">
           <p className="text-lg text-[#58a6ff] italic font-medium">
-            &quot;Component-driven architecture with separation of concerns
-            between UI, state, and business logic&quot;
+            &quot;Professional development environment interface with real-time AI streaming
+            and unified text + voice message components&quot;
           </p>
         </div>
 
@@ -471,31 +618,58 @@ export default function Frontend() {
                     Framework
                   </h3>
                   <p className="text-xs text-[#8b949e]">
-                    Next.js 14+ with App Router
+                    Next.js 15 App Router
                   </p>
+                  <p className="text-xs text-[#6e7681] mt-1">React 19</p>
                 </div>
                 <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
                   <h3 className="text-sm font-medium text-[#a78bfa] mb-2">
                     Styling
                   </h3>
-                  <p className="text-xs text-[#8b949e]">
-                    Tailwind CSS + CSS Modules
-                  </p>
+                  <p className="text-xs text-[#8b949e]">Tailwind CSS</p>
+                  <p className="text-xs text-[#6e7681] mt-1">shadcn/ui</p>
                 </div>
                 <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
                   <h3 className="text-sm font-medium text-[#3fb950] mb-2">
                     State
                   </h3>
-                  <p className="text-xs text-[#8b949e]">
-                    TanStack Query + Context
-                  </p>
+                  <p className="text-xs text-[#8b949e]">TanStack Query</p>
+                  <p className="text-xs text-[#6e7681] mt-1">React Context</p>
                 </div>
                 <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#f0883e]">
                   <h3 className="text-sm font-medium text-[#f0883e] mb-2">
-                    Icons
+                    Deployment
                   </h3>
-                  <p className="text-xs text-[#8b949e]">Lucide React</p>
+                  <p className="text-xs text-[#8b949e]">Vercel Edge</p>
+                  <p className="text-xs text-[#6e7681] mt-1">CDN caching</p>
                 </div>
+              </div>
+            </section>
+
+            {/* Key File Locations */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
+                Key File Locations
+              </h2>
+              <div className="grid grid-cols-2 gap-3">
+                {fileLocations.map((file) => (
+                  <div
+                    key={file.name}
+                    className="bg-[#1e1e1e] rounded-lg p-4 border-l-2"
+                    style={{ borderColor: file.color }}
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <Code className="w-4 h-4" style={{ color: file.color }} />
+                      <span className="text-sm font-medium text-[#e6edf3]">
+                        {file.name}
+                      </span>
+                    </div>
+                    <p className="text-xs font-mono text-[#6e7681] mb-1">
+                      {file.path}
+                    </p>
+                    <p className="text-xs text-[#8b949e]">{file.purpose}</p>
+                  </div>
+                ))}
               </div>
             </section>
           </div>
@@ -513,7 +687,7 @@ export default function Frontend() {
               {/* Visual Tree */}
               <div className="flex flex-col items-center mb-8">
                 {/* Root */}
-                <div className="bg-[#58a6ff]/10 border-2 border-[#58a6ff] rounded-xl p-4 text-center w-64">
+                <div className="bg-[#58a6ff]/10 border-2 border-[#58a6ff] rounded-xl p-4 text-center w-80">
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <Layout className="w-5 h-5 text-[#58a6ff]" />
                     <span className="text-sm font-bold text-[#58a6ff]">
@@ -521,48 +695,78 @@ export default function Frontend() {
                     </span>
                   </div>
                   <p className="text-xs text-[#6e7681]">
-                    Breakpoint Detection
+                    window.matchMedia(&apos;(min-width: 1024px)&apos;)
                   </p>
                 </div>
 
                 {/* Connector */}
                 <div className="h-8 w-px bg-[#333]" />
                 <div className="flex items-center gap-4">
-                  <div className="h-px w-32 bg-[#333]" />
-                  <div className="h-px w-32 bg-[#333]" />
+                  <div className="h-px w-48 bg-[#333]" />
+                  <div className="h-px w-48 bg-[#333]" />
                 </div>
 
                 {/* Children */}
                 <div className="flex gap-8 mt-4">
-                  <div className="bg-[#a78bfa]/10 border-2 border-[#a78bfa] rounded-xl p-4 text-center w-48">
+                  <div className="bg-[#a78bfa]/10 border-2 border-[#a78bfa] rounded-xl p-4 text-center w-56">
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <Monitor className="w-5 h-5 text-[#a78bfa]" />
                       <span className="text-sm font-bold text-[#a78bfa]">
                         DesktopLayout
                       </span>
                     </div>
-                    <p className="text-xs text-[#6e7681]">
-                      3-column layout
+                    <p className="text-xs text-[#6e7681] mb-2">
+                      Three-panel with react-resizable-panels
                     </p>
-                    <p className="text-xs text-[#8b949e] mt-1">
+                    <div className="flex gap-1 justify-center">
+                      <div className="bg-[#a78bfa]/30 rounded px-2 py-1 text-xs text-[#a78bfa]">
+                        20%
+                      </div>
+                      <div className="bg-[#a78bfa]/30 rounded px-2 py-1 text-xs text-[#a78bfa]">
+                        50%
+                      </div>
+                      <div className="bg-[#a78bfa]/30 rounded px-2 py-1 text-xs text-[#a78bfa]">
+                        30%
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#8b949e] mt-2">
                       width &gt;= 1024px
                     </p>
                   </div>
 
-                  <div className="bg-[#3fb950]/10 border-2 border-[#3fb950] rounded-xl p-4 text-center w-48">
+                  <div className="bg-[#3fb950]/10 border-2 border-[#3fb950] rounded-xl p-4 text-center w-56">
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <Smartphone className="w-5 h-5 text-[#3fb950]" />
                       <span className="text-sm font-bold text-[#3fb950]">
                         MobileLayout
                       </span>
                     </div>
-                    <p className="text-xs text-[#6e7681]">
-                      Single column + drawer
+                    <p className="text-xs text-[#6e7681] mb-2">
+                      Tabbed interface with h-dvh
                     </p>
-                    <p className="text-xs text-[#8b949e] mt-1">
+                    <div className="flex gap-1 justify-center">
+                      <div className="bg-[#3fb950]/30 rounded px-2 py-1 text-xs text-[#3fb950]">
+                        Files
+                      </div>
+                      <div className="bg-[#3fb950]/30 rounded px-2 py-1 text-xs text-[#3fb950]">
+                        Preview
+                      </div>
+                      <div className="bg-[#3fb950]/30 rounded px-2 py-1 text-xs text-[#3fb950]">
+                        Chat
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#8b949e] mt-2">
                       width &lt; 1024px
                     </p>
                   </div>
+                </div>
+
+                {/* Shared ChatPage */}
+                <div className="mt-6 bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3">
+                  <p className="text-xs text-[#f0883e] text-center">
+                    <span className="font-bold">Shared ChatPage Instance</span> -
+                    preserves conversation state during layout transitions
+                  </p>
                 </div>
               </div>
             </section>
@@ -602,18 +806,21 @@ export default function Frontend() {
                           />
                         )}
                       </div>
-                      <div>
+                      <div className="flex-1">
                         <h3
                           className="text-sm font-bold"
                           style={{ color: comp.color }}
                         >
                           {comp.name}
                         </h3>
-                        <p className="text-xs text-[#6e7681]">
-                          {comp.description}
+                        <p className="text-xs font-mono text-[#6e7681]">
+                          {comp.location}
                         </p>
                       </div>
                     </div>
+                    <p className="text-xs text-[#8b949e] mb-3">
+                      {comp.description}
+                    </p>
                     <div className="grid grid-cols-2 gap-2">
                       {comp.responsibilities.map((resp, i) => (
                         <div
@@ -632,6 +839,16 @@ export default function Frontend() {
                 ))}
               </div>
             </section>
+
+            {/* Responsive Detection Code */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
+                Responsive Detection Pattern
+              </h2>
+              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+                {responsiveCode}
+              </pre>
+            </section>
           </div>
         )}
 
@@ -643,8 +860,7 @@ export default function Frontend() {
                 State Management Architecture
               </h2>
               <p className="text-sm text-[#6e7681] mb-6">
-                Hybrid approach combining server state, client state, and
-                component-local state
+                Multi-layer approach: TanStack Query for server state, Context for global UI, component state for local
               </p>
 
               <div className="space-y-4">
@@ -677,6 +893,9 @@ export default function Frontend() {
                               {strategy.category}
                             </span>
                           </div>
+                          <p className="text-xs text-[#6e7681] font-mono mt-1">
+                            {strategy.config}
+                          </p>
                         </div>
                       </div>
 
@@ -726,56 +945,11 @@ export default function Frontend() {
               </div>
             </section>
 
-            {/* State Flow Diagram */}
-            <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">
-                State Flow
-              </h2>
-
-              <div className="flex items-center justify-center gap-4">
-                <div className="bg-[#252525] rounded-lg p-4 text-center w-28">
-                  <Server className="w-6 h-6 text-[#6e7681] mx-auto mb-2" />
-                  <div className="text-xs text-[#e6edf3]">API</div>
-                </div>
-
-                <ArrowRight className="w-5 h-5 text-[#6e7681]" />
-
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4 text-center w-32">
-                  <RefreshCw className="w-6 h-6 text-[#f0883e] mx-auto mb-2" />
-                  <div className="text-xs text-[#f0883e]">TanStack Query</div>
-                  <div className="text-xs text-[#6e7681]">Cache + Fetch</div>
-                </div>
-
-                <ArrowRight className="w-5 h-5 text-[#6e7681]" />
-
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4 text-center w-28">
-                  <Layers className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
-                  <div className="text-xs text-[#58a6ff]">Context</div>
-                  <div className="text-xs text-[#6e7681]">Global UI</div>
-                </div>
-
-                <ArrowRight className="w-5 h-5 text-[#6e7681]" />
-
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 text-center w-28">
-                  <Box className="w-6 h-6 text-[#a78bfa] mx-auto mb-2" />
-                  <div className="text-xs text-[#a78bfa]">Components</div>
-                  <div className="text-xs text-[#6e7681]">Local State</div>
-                </div>
-              </div>
-            </section>
-          </div>
-        )}
-
-        {/* Context View */}
-        {activeView === "context" && (
-          <div className="space-y-6">
+            {/* Context Providers */}
             <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
-              <h2 className="text-lg font-semibold text-[#e6edf3] mb-2">
-                Context Provider Architecture
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">
+                Context Providers
               </h2>
-              <p className="text-sm text-[#6e7681] mb-6">
-                React Context provides global state without prop drilling
-              </p>
 
               <div className="space-y-4">
                 {contextProviders.map((ctx) => {
@@ -837,7 +1011,7 @@ export default function Frontend() {
                                   color: ctx.color,
                                 }}
                               >
-                                {action}()
+                                {action}
                               </span>
                             ))}
                           </div>
@@ -869,132 +1043,276 @@ export default function Frontend() {
           </div>
         )}
 
-        {/* Patterns View */}
-        {activeView === "patterns" && (
+        {/* Streaming View */}
+        {activeView === "streaming" && (
           <div className="space-y-6">
-            {/* File Operation Workflow */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#58a6ff]">
-              <h2 className="text-lg font-semibold text-[#58a6ff] mb-6">
-                File Operation Workflow
+            {/* NDJSON Streaming Architecture */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f0883e]">
+              <h2 className="text-lg font-semibold text-[#f0883e] mb-6">
+                NDJSON Streaming Architecture
               </h2>
 
-              <div className="flex items-center justify-center gap-3">
-                <div className="bg-[#252525] rounded-lg p-3 text-center w-28">
-                  <FileText className="w-5 h-5 text-[#6e7681] mx-auto mb-1" />
-                  <div className="text-xs text-[#e6edf3]">User Request</div>
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <div className="bg-[#252525] rounded-lg p-3 text-center w-32">
+                  <Server className="w-5 h-5 text-[#6e7681] mx-auto mb-1" />
+                  <div className="text-xs text-[#e6edf3]">My Jarvis Agent</div>
+                  <div className="text-xs text-[#6e7681]">Claude SDK</div>
                 </div>
 
-                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-
-                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-3 text-center w-28">
-                  <Shield className="w-5 h-5 text-[#58a6ff] mx-auto mb-1" />
-                  <div className="text-xs text-[#58a6ff]">Validate</div>
+                <div className="flex flex-col items-center">
+                  <ArrowRight className="w-4 h-4 text-[#f0883e]" />
+                  <div className="text-xs text-[#f0883e]">NDJSON</div>
                 </div>
 
-                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-
-                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center w-28">
-                  <Zap className="w-5 h-5 text-[#f0883e] mx-auto mb-1" />
-                  <div className="text-xs text-[#f0883e]">Process</div>
+                <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center w-36">
+                  <Radio className="w-5 h-5 text-[#f0883e] mx-auto mb-1" />
+                  <div className="text-xs text-[#f0883e]">Static Proxy</div>
+                  <div className="text-xs text-[#6e7681]">JWT + duplex</div>
                 </div>
 
-                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-
-                <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-3 text-center w-28">
-                  <RefreshCw className="w-5 h-5 text-[#a78bfa] mx-auto mb-1" />
-                  <div className="text-xs text-[#a78bfa]">Update Cache</div>
+                <div className="flex flex-col items-center">
+                  <ArrowRight className="w-4 h-4 text-[#58a6ff]" />
+                  <div className="text-xs text-[#58a6ff]">Stream</div>
                 </div>
 
-                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+                <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-3 text-center w-40">
+                  <Terminal className="w-5 h-5 text-[#58a6ff] mx-auto mb-1" />
+                  <div className="text-xs text-[#58a6ff]">BackendMessageProcessor</div>
+                  <div className="text-xs text-[#6e7681]">Parse + dispatch</div>
+                </div>
 
-                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center w-28">
-                  <CheckCircle className="w-5 h-5 text-[#3fb950] mx-auto mb-1" />
-                  <div className="text-xs text-[#3fb950]">Render</div>
+                <div className="flex flex-col items-center">
+                  <ArrowRight className="w-4 h-4 text-[#3fb950]" />
+                  <div className="text-xs text-[#3fb950]">Update</div>
+                </div>
+
+                <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center w-32">
+                  <MessageSquare className="w-5 h-5 text-[#3fb950] mx-auto mb-1" />
+                  <div className="text-xs text-[#3fb950]">Chat UI</div>
+                  <div className="text-xs text-[#6e7681]">Text + Voice</div>
+                </div>
+              </div>
+
+              {/* Message Types */}
+              <div className="grid grid-cols-4 gap-4">
+                <div className="bg-[#1e1e1e] rounded-lg p-4 border-t-2 border-[#58a6ff]">
+                  <div className="flex items-center gap-2 mb-2">
+                    <MessageSquare className="w-4 h-4 text-[#58a6ff]" />
+                    <span className="text-sm font-medium text-[#58a6ff]">text</span>
+                  </div>
+                  <p className="text-xs text-[#8b949e]">
+                    Streaming AI response tokens for immediate display
+                  </p>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4 border-t-2 border-[#a78bfa]">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Workflow className="w-4 h-4 text-[#a78bfa]" />
+                    <span className="text-sm font-medium text-[#a78bfa]">tool_use</span>
+                  </div>
+                  <p className="text-xs text-[#8b949e]">
+                    Tool operation progress and approval prompts
+                  </p>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4 border-t-2 border-[#3fb950]">
+                  <div className="flex items-center gap-2 mb-2">
+                    <FolderTree className="w-4 h-4 text-[#3fb950]" />
+                    <span className="text-sm font-medium text-[#3fb950]">file_change</span>
+                  </div>
+                  <p className="text-xs text-[#8b949e]">
+                    Triggers automatic file tree cache invalidation
+                  </p>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4 border-t-2 border-[#f0883e]">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Volume2 className="w-4 h-4 text-[#f0883e]" />
+                    <span className="text-sm font-medium text-[#f0883e]">voice</span>
+                  </div>
+                  <p className="text-xs text-[#8b949e]">
+                    Audio URL for preloading voice playback
+                  </p>
                 </div>
               </div>
             </section>
 
-            {/* Real-Time Chat Integration */}
-            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#a78bfa]">
-              <h2 className="text-lg font-semibold text-[#a78bfa] mb-6">
-                Real-Time Chat Integration
+            {/* Unified Text + Voice */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
+                Unified Text + Voice Components
               </h2>
-
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
+              <div className="bg-[#1e1e1e] rounded-lg p-5">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-[#58a6ff]/20 flex items-center justify-center">
                     <MessageSquare className="w-5 h-5 text-[#58a6ff]" />
-                    <h3 className="text-sm font-medium text-[#58a6ff]">
-                      Message Send
-                    </h3>
                   </div>
-                  <div className="space-y-2 text-xs text-[#8b949e]">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#3fb950]">1.</span> Optimistic UI
-                      update
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-3">
+                      <span className="text-sm font-medium text-[#58a6ff]">Assistant Message</span>
+                      <span className="text-xs bg-[#3fb950]/20 text-[#3fb950] px-2 py-0.5 rounded">
+                        Voice Ready
+                      </span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#3fb950]">2.</span> Send to API
+                    <div className="bg-[#252525] rounded-lg p-4 mb-3">
+                      <p className="text-sm text-[#8b949e]">
+                        Every assistant message displays both text content and voice controls as a single
+                        inseparable unit. Voice is automatically generated for all AI responses.
+                      </p>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#3fb950]">3.</span> Stream response
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#3fb950]">4.</span> Update on
-                      complete
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Zap className="w-5 h-5 text-[#f0883e]" />
-                    <h3 className="text-sm font-medium text-[#f0883e]">
-                      Streaming
-                    </h3>
-                  </div>
-                  <div className="space-y-2 text-xs text-[#8b949e]">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#f0883e]">-</span> Chunk-by-chunk
-                      rendering
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#f0883e]">-</span> Token counting
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#f0883e]">-</span> Progress
-                      indicators
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#f0883e]">-</span> Cancel support
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-[#1e1e1e] rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Database className="w-5 h-5 text-[#a78bfa]" />
-                    <h3 className="text-sm font-medium text-[#a78bfa]">
-                      State Sync
-                    </h3>
-                  </div>
-                  <div className="space-y-2 text-xs text-[#8b949e]">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#a78bfa]">-</span> Context update
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#a78bfa]">-</span> Cache
-                      invalidation
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#a78bfa]">-</span> History append
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#a78bfa]">-</span> Error recovery
+                    <div className="flex items-center gap-3">
+                      <button className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#58a6ff]/20 text-[#58a6ff] text-xs">
+                        <Play className="w-3 h-3" />
+                        Play Voice
+                      </button>
+                      <div className="flex-1 h-6 bg-[#252525] rounded flex items-center px-2">
+                        <div className="flex gap-0.5">
+                          {[...Array(30)].map((_, i) => (
+                            <div
+                              key={i}
+                              className="w-1 bg-[#58a6ff]/40 rounded-sm"
+                              style={{ height: `${Math.random() * 16 + 4}px` }}
+                            />
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
+            </section>
+
+            {/* NDJSON Streaming Code */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
+                BackendMessageProcessor Implementation
+              </h2>
+              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+                {streamingCode}
+              </pre>
+            </section>
+          </div>
+        )}
+
+        {/* Admin View */}
+        {activeView === "admin" && (
+          <div className="space-y-6">
+            {/* Admin Interface Overview */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#f85149]">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-[#f85149]/20 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-[#f85149]" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-semibold text-[#f85149]">
+                    Admin Interface
+                  </h2>
+                  <p className="text-xs text-[#6e7681] font-mono">
+                    /app/admin/page.tsx
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 mb-6">
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h3 className="text-sm font-medium text-[#e6edf3] mb-3">
+                    Key Features
+                  </h3>
+                  <div className="space-y-2">
+                    {[
+                      "PIN-protected access gate",
+                      "User creation form with username validation",
+                      "Real-time SSE progress streaming",
+                      "11-step provisioning status display",
+                      "User list with password management",
+                      "Password visibility toggles",
+                    ].map((feature, i) => (
+                      <div key={i} className="text-xs text-[#8b949e] flex items-center gap-2">
+                        <CheckCircle className="w-3 h-3 text-[#f85149]" />
+                        {feature}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-4">
+                  <h3 className="text-sm font-medium text-[#e6edf3] mb-3">
+                    Security Measures
+                  </h3>
+                  <div className="space-y-2">
+                    {[
+                      "Environment-configured PIN code",
+                      "No admin routes without PIN auth",
+                      "Server-side password generation",
+                      "Secure credential display pattern",
+                      "Session-based access control",
+                      "No credentials in browser storage",
+                    ].map((measure, i) => (
+                      <div key={i} className="text-xs text-[#8b949e] flex items-center gap-2">
+                        <Lock className="w-3 h-3 text-[#f0883e]" />
+                        {measure}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* SSE Provisioning Steps */}
+            <section className="bg-[#0d1117] rounded-xl p-6 border border-[#333]">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
+                SSE Provisioning Steps
+              </h2>
+              <p className="text-sm text-[#6e7681] mb-6">
+                Real-time streaming updates show each step&apos;s status during user provisioning
+              </p>
+
+              <div className="grid grid-cols-3 gap-3">
+                {provisioningSteps.map((step) => (
+                  <div
+                    key={step.step}
+                    className="bg-[#1e1e1e] rounded-lg p-3 border-l-2 border-[#58a6ff]"
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs font-bold text-[#58a6ff]">
+                        {step.step}.
+                      </span>
+                      <span className="text-xs text-[#e6edf3]">{step.name}</span>
+                    </div>
+                    <p className="text-xs text-[#6e7681] font-mono">{step.api}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Status Legend */}
+              <div className="mt-6 flex items-center gap-4 justify-center">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#6e7681]" />
+                  <span className="text-xs text-[#6e7681]">pending</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#58a6ff] animate-pulse" />
+                  <span className="text-xs text-[#58a6ff]">running</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#3fb950]" />
+                  <span className="text-xs text-[#3fb950]">success</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#f0883e]" />
+                  <span className="text-xs text-[#f0883e]">skipped</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#f85149]" />
+                  <span className="text-xs text-[#f85149]">error</span>
+                </div>
+              </div>
+            </section>
+
+            {/* SSE Code Example */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
+                SSE Consumption Pattern
+              </h2>
+              <pre className="bg-[#0d1117] rounded-lg p-4 text-xs text-[#8b949e] overflow-x-auto font-mono">
+                {sseCode}
+              </pre>
             </section>
           </div>
         )}
@@ -1007,53 +1325,45 @@ export default function Frontend() {
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">
                 Breakpoint Management
               </h2>
+              <p className="text-sm text-[#6e7681] mb-4">
+                Mobile-first approach with single breakpoint at 1024px
+              </p>
 
               <div className="space-y-3">
-                {breakpoints.map((bp, i) => (
-                  <div
-                    key={bp.name}
-                    className="flex items-center gap-4 bg-[#1e1e1e] rounded-lg p-4"
-                  >
-                    <div
-                      className="w-24 text-sm font-medium"
-                      style={{
-                        color:
-                          bp.layout === "DesktopLayout" ? "#a78bfa" : "#3fb950",
-                      }}
-                    >
-                      {bp.name}
-                    </div>
-                    <div className="flex-1 bg-[#252525] rounded-full h-3 relative overflow-hidden">
-                      <div
-                        className="absolute inset-y-0 left-0 rounded-full"
-                        style={{
-                          width: `${(i + 1) * 25}%`,
-                          backgroundColor:
-                            bp.layout === "DesktopLayout"
-                              ? "#a78bfa"
-                              : "#3fb950",
-                          opacity: 0.5,
-                        }}
-                      />
-                    </div>
-                    <div className="text-xs text-[#6e7681] w-32 text-right">
-                      {bp.minWidth} - {bp.maxWidth}
-                    </div>
-                    <div
-                      className="text-xs px-2 py-1 rounded"
-                      style={{
-                        backgroundColor:
-                          bp.layout === "DesktopLayout"
-                            ? "#a78bfa20"
-                            : "#3fb95020",
-                        color:
-                          bp.layout === "DesktopLayout" ? "#a78bfa" : "#3fb950",
-                      }}
-                    >
-                      {bp.layout}
-                    </div>
+                <div className="flex items-center gap-4 bg-[#1e1e1e] rounded-lg p-4">
+                  <div className="w-24 text-sm font-medium text-[#3fb950]">
+                    Mobile
                   </div>
-                ))}
+                  <div className="flex-1 bg-[#252525] rounded-full h-3 relative overflow-hidden">
+                    <div
+                      className="absolute inset-y-0 left-0 rounded-full bg-[#3fb950]/50"
+                      style={{ width: "50%" }}
+                    />
+                  </div>
+                  <div className="text-xs text-[#6e7681] w-32 text-right">
+                    0px - 1023px
+                  </div>
+                  <div className="text-xs px-2 py-1 rounded bg-[#3fb950]/20 text-[#3fb950]">
+                    MobileLayout
+                  </div>
+                </div>
+                <div className="flex items-center gap-4 bg-[#1e1e1e] rounded-lg p-4">
+                  <div className="w-24 text-sm font-medium text-[#a78bfa]">
+                    Desktop
+                  </div>
+                  <div className="flex-1 bg-[#252525] rounded-full h-3 relative overflow-hidden">
+                    <div
+                      className="absolute inset-y-0 left-0 rounded-full bg-[#a78bfa]/50"
+                      style={{ width: "100%" }}
+                    />
+                  </div>
+                  <div className="text-xs text-[#6e7681] w-32 text-right">
+                    1024px+
+                  </div>
+                  <div className="text-xs px-2 py-1 rounded bg-[#a78bfa]/20 text-[#a78bfa]">
+                    DesktopLayout
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -1069,21 +1379,27 @@ export default function Frontend() {
                   <div className="flex items-center gap-2 mb-4">
                     <Monitor className="w-5 h-5 text-[#a78bfa]" />
                     <h3 className="text-sm font-bold text-[#a78bfa]">
-                      Desktop Layout
+                      Desktop Three-Panel
                     </h3>
                   </div>
                   <div className="bg-[#1e1e1e] rounded-lg p-3 mb-3">
                     <div className="flex gap-2 h-24">
-                      <div className="w-12 bg-[#a78bfa]/30 rounded" />
-                      <div className="flex-1 bg-[#252525] rounded" />
-                      <div className="w-16 bg-[#a78bfa]/20 rounded" />
+                      <div className="w-12 bg-[#a78bfa]/30 rounded flex items-center justify-center">
+                        <FolderTree className="w-4 h-4 text-[#a78bfa]" />
+                      </div>
+                      <div className="flex-1 bg-[#252525] rounded flex items-center justify-center">
+                        <FileText className="w-4 h-4 text-[#6e7681]" />
+                      </div>
+                      <div className="w-16 bg-[#a78bfa]/20 rounded flex items-center justify-center">
+                        <MessageSquare className="w-4 h-4 text-[#a78bfa]" />
+                      </div>
                     </div>
                   </div>
                   <div className="space-y-1 text-xs text-[#8b949e]">
-                    <div>- Persistent sidebar navigation</div>
-                    <div>- Three-column layout</div>
+                    <div>- react-resizable-panels library</div>
+                    <div>- User preference persistence</div>
+                    <div>- Independent scroll areas</div>
                     <div>- Keyboard shortcuts enabled</div>
-                    <div>- Hover interactions</div>
                   </div>
                 </div>
 
@@ -1092,21 +1408,57 @@ export default function Frontend() {
                   <div className="flex items-center gap-2 mb-4">
                     <Smartphone className="w-5 h-5 text-[#3fb950]" />
                     <h3 className="text-sm font-bold text-[#3fb950]">
-                      Mobile Layout
+                      Mobile Tabbed Interface
                     </h3>
                   </div>
                   <div className="bg-[#1e1e1e] rounded-lg p-3 mb-3">
                     <div className="flex flex-col gap-2 h-24">
-                      <div className="h-6 bg-[#3fb950]/30 rounded" />
+                      <div className="h-6 bg-[#3fb950]/30 rounded flex items-center justify-center gap-4">
+                        <span className="text-xs text-[#3fb950]">Files</span>
+                        <span className="text-xs text-[#6e7681]">Preview</span>
+                        <span className="text-xs text-[#6e7681]">Chat</span>
+                      </div>
                       <div className="flex-1 bg-[#252525] rounded" />
                       <div className="h-8 bg-[#3fb950]/20 rounded" />
                     </div>
                   </div>
                   <div className="space-y-1 text-xs text-[#8b949e]">
-                    <div>- Slide-out navigation drawer</div>
-                    <div>- Single column with stacking</div>
+                    <div>- h-dvh for browser chrome handling</div>
+                    <div>- MobileScrollLock component</div>
+                    <div>- Touch gesture navigation</div>
                     <div>- Bottom navigation bar</div>
-                    <div>- Touch gestures (swipe, tap)</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Component Reuse */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
+                Component Reuse Strategy
+              </h2>
+              <div className="bg-[#252525] rounded-lg p-4">
+                <p className="text-sm text-[#8b949e] mb-4">
+                  Presentation/container separation maximizes component reuse between layouts:
+                </p>
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="bg-[#1e1e1e] rounded-lg p-3 border-t-2 border-[#58a6ff]">
+                    <span className="text-xs font-mono text-[#58a6ff]">ChatPage</span>
+                    <p className="text-xs text-[#6e7681] mt-1">
+                      Single instance shared between layouts
+                    </p>
+                  </div>
+                  <div className="bg-[#1e1e1e] rounded-lg p-3 border-t-2 border-[#3fb950]">
+                    <span className="text-xs font-mono text-[#3fb950]">FileTree</span>
+                    <p className="text-xs text-[#6e7681] mt-1">
+                      Identical functionality, different container
+                    </p>
+                  </div>
+                  <div className="bg-[#1e1e1e] rounded-lg p-3 border-t-2 border-[#a78bfa]">
+                    <span className="text-xs font-mono text-[#a78bfa]">FilePreview</span>
+                    <p className="text-xs text-[#6e7681] mt-1">
+                      Consistent rendering regardless of layout
+                    </p>
                   </div>
                 </div>
               </div>
@@ -1165,9 +1517,7 @@ export default function Frontend() {
                                 color: opt.color,
                               }}
                             >
-                              {"ttl" in strategy
-                                ? strategy.ttl
-                                : strategy.benefit}
+                              {strategy.benefit}
                             </div>
                           </div>
                         ))}
@@ -1181,13 +1531,13 @@ export default function Frontend() {
             {/* Performance Metrics */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
-                Performance Targets
+                Core Web Vitals Targets
               </h2>
               <div className="grid grid-cols-4 gap-4">
                 <div className="bg-[#252525] rounded-lg p-4 text-center border-t-2 border-[#3fb950]">
                   <Timer className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
                   <div className="text-lg font-bold text-[#3fb950]">
-                    &lt; 100ms
+                    &lt; 1.8s
                   </div>
                   <div className="text-xs text-[#6e7681]">FCP Target</div>
                 </div>
@@ -1203,7 +1553,7 @@ export default function Frontend() {
                   <div className="text-lg font-bold text-[#a78bfa]">
                     &lt; 100ms
                   </div>
-                  <div className="text-xs text-[#6e7681]">FID Target</div>
+                  <div className="text-xs text-[#6e7681]">INP Target</div>
                 </div>
                 <div className="bg-[#252525] rounded-lg p-4 text-center border-t-2 border-[#f0883e]">
                   <Layout className="w-6 h-6 text-[#f0883e] mx-auto mb-2" />
@@ -1277,7 +1627,7 @@ export default function Frontend() {
               </div>
             </section>
 
-            {/* Security Checklist */}
+            {/* Security Best Practices */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">
                 Security Best Practices
@@ -1289,11 +1639,11 @@ export default function Frontend() {
                   </h3>
                   <div className="space-y-2">
                     {[
-                      "Sanitize all user inputs",
-                      "Use HTTPS for all requests",
-                      "Implement CSP headers",
-                      "Validate file uploads",
-                      "Use secure cookies",
+                      "Use JWT tokens for agent auth (server-generated)",
+                      "Validate all file uploads (type + size)",
+                      "Implement CSP headers via Next.js",
+                      "Use Supabase session for auth state",
+                      "Clear sensitive data on logout",
                     ].map((item, i) => (
                       <div
                         key={i}
@@ -1307,21 +1657,21 @@ export default function Frontend() {
                 </div>
                 <div className="bg-[#252525] rounded-lg p-4">
                   <h3 className="text-sm font-medium text-[#f85149] mb-3">
-                    Avoid
+                    Never
                   </h3>
                   <div className="space-y-2">
                     {[
-                      "Exposing API keys to client",
-                      "Using dangerouslySetInnerHTML",
-                      "Storing sensitive data in localStorage",
-                      "Disabling CORS protections",
-                      "Trusting client-side validation only",
+                      "Expose agent URL or JWT to browser console",
+                      "Store credentials in localStorage",
+                      "Trust client-side validation alone",
+                      "Render unsanitized user content",
+                      "Log sensitive data to console in production",
                     ].map((item, i) => (
                       <div
                         key={i}
                         className="text-xs text-[#8b949e] flex items-center gap-2"
                       >
-                        <span className="text-[#f85149]">X</span>
+                        <span className="text-[#f85149]">✕</span>
                         {item}
                       </div>
                     ))}
