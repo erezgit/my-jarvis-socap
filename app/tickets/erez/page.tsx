@@ -35,21 +35,6 @@ const allTickets: Ticket[] = [
     log: (<div className="text-sm text-[#8b949e]">Jan 14, 2026 - Research completed by direct agent</div>),
   },
   {
-    id: 202,
-    title: "Vibe Kanban Deep Research",
-    status: "done",
-    steps: [
-      { text: "Fetch official VK documentation", done: true },
-      { text: "Search GitHub for skip-worktree options", done: true },
-      { text: "Review architecture and MCP integration", done: true },
-      { text: "Document findings", done: true },
-    ],
-    requirements: (<><h3 className="text-base font-semibold text-[#e6edf3] mb-3">Key Finding</h3><p className="text-sm text-[#8b949e]">VK always creates worktrees by design. No native direct mode. Our WORKING DIRECTORY workaround is valid.</p></>),
-    architecture: (<><p className="text-sm text-[#8b949e]">See /tickets/202 for full technical notes</p></>),
-    testing: (<><p className="text-sm text-[#8b949e]">Research complete</p></>),
-    log: (<div className="text-sm text-[#8b949e]">Jan 14, 2026 - Research completed by direct agent</div>),
-  },
-  {
     id: 201,
     title: "Direct Mode Research Summary",
     status: "done",
