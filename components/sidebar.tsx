@@ -40,7 +40,7 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <div className="w-14 bg-[#1a1a1a] border-r border-[#333] flex flex-col items-center py-4 gap-2">
+    <div className="hidden md:flex w-14 bg-[#1a1a1a] border-r border-[#333] flex-col items-center py-4 gap-2">
       {/* Logo */}
       <div className="w-9 h-9 rounded-lg bg-[#58a6ff] flex items-center justify-center text-white font-bold text-sm mb-4">
         J
