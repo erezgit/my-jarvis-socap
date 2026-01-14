@@ -19,6 +19,80 @@ const ticketData: Record<string, {
   files: string[];
   nextSteps: string[];
 }> = {
+  "203": {
+    title: "203-🔎 Multi-Agent Orchestration Alternatives Research",
+    status: "Complete",
+    statusColor: "bg-[#238636] text-white",
+    summary: "Comprehensive research on open-source alternatives to Vibe Kanban for multi-agent orchestration. Our goal: orchestrate multiple AI coding agents working directly on main branch without worktree/merge overhead.\n\nKey finding: Most tools use git worktrees for isolation. Direct main branch work is possible with instruction-based workarounds, but no tool natively supports 'direct mode' like we want.",
+    decisions: [
+      { label: "Recommendation", value: "Stay with Vibe Kanban + Direct Mode workaround" },
+      { label: "Best Alternative", value: "Claude Squad / Claude Flow for pure Claude Code orchestration" },
+      { label: "Key Insight", value: "All orchestrators use worktrees - Direct Mode is instruction-based" },
+      { label: "Protocol to Watch", value: "A2A (Agent-to-Agent) protocol for future interoperability" },
+    ],
+    technicalNotes: [
+      "VIBE KANBAN: Our current tool. Free, open-source, supports Claude Code/Codex/Gemini. Uses worktrees. We use Direct Mode workaround for main branch work.",
+      "CLAUDE SQUAD: Terminal app for parallel Claude Code sessions. Uses tmux + git worktrees. Good for 3-5 parallel tasks. Simpler than VK.",
+      "CLAUDE FLOW: Advanced swarm orchestration with 'Queen/Worker' hierarchy. Enterprise-grade. 84.8% SWE-Bench score. More complex than needed.",
+      "OPENHANDS: 65K+ GitHub stars. Model-agnostic. Scales to 1000s of agents. Cloud-native. MIT license. Strong alternative for large-scale work.",
+      "CREWAI: 30K+ stars. Role-based multi-agent framework. Good for defining 'crews' with specialized roles. Used by PwC, AWS.",
+      "LANGGRAPH: Part of LangChain ecosystem. 4.2M monthly downloads. Fastest framework in benchmarks. Graph-based orchestration.",
+      "AUTOGEN (Microsoft): Multi-agent conversation framework. v0.4 has async event-driven architecture. Good for research/prototyping.",
+      "OPEN SWE: LangChain's async coding agent. Cloud-hosted. Works on multiple tasks in parallel. Good for GitHub issue automation.",
+      "GOOSE (Block): Open-source, MCP-native. Supports 25+ LLM providers. Now under Linux Foundation. Extensible architecture.",
+      "A2A PROTOCOL: Google's Agent-to-Agent standard. 50+ partners. Under Linux Foundation. Future standard for agent interoperability.",
+    ],
+    codeSnippets: [
+      {
+        title: "Comparison Table: Multi-Agent Orchestration Tools",
+        language: "markdown",
+        code: `| Tool            | Multi-Agent | Direct Mode | Open Source | Maturity | Agent Isolation    |
+|-----------------|-------------|-------------|-------------|----------|-------------------|
+| Vibe Kanban     | ✅          | ✅ (hack)   | ✅          | Medium   | Git worktrees     |
+| Claude Squad    | ✅          | ❌          | ✅          | Medium   | tmux + worktrees  |
+| Claude Flow     | ✅          | ❌          | ✅          | High     | Swarm hierarchy   |
+| OpenHands       | ✅          | ❌          | ✅ (MIT)    | High     | Sandboxed envs    |
+| CrewAI          | ✅          | ❌          | ✅          | High     | Role separation   |
+| LangGraph       | ✅          | ❌          | ✅          | High     | Graph nodes       |
+| AutoGen         | ✅          | ❌          | ✅          | High     | Message passing   |
+| Open SWE        | ✅          | ❌          | ✅          | Medium   | Cloud sandboxes   |
+| Goose (Block)   | ✅          | ❌          | ✅ (MIT)    | Medium   | MCP extensions    |
+| n8n             | ✅          | N/A         | ✅          | High     | Workflow nodes    |
+
+Legend:
+✅ = Supported | ❌ = Not supported | ✅ (hack) = Workaround available`
+      },
+      {
+        title: "Direct Mode Instruction Pattern (Works with any orchestrator)",
+        language: "markdown",
+        code: `DIRECT MODE - Work on main branch.
+WORKING DIRECTORY: /Users/erezfern/Workspace/jarvis
+
+TASK: [description]
+
+INSTRUCTIONS:
+- Write directly to WORKING DIRECTORY, NOT worktree
+- git add and commit before finishing
+- Use absolute paths for all file operations`
+      },
+    ],
+    architectureFlow: [
+      { from: "Jarvis", action: "chooses orchestrator", to: "VK / Squad / Flow" },
+      { from: "Orchestrator", action: "creates worktree (always)", to: "Agent Worktree" },
+      { from: "Agent", action: "reads WORKING DIRECTORY instruction", to: "Target Path" },
+      { from: "Agent", action: "writes to main repo (Direct Mode)", to: "Main Branch" },
+    ],
+    files: [
+      "Research sources - 40+ web searches across AI agent ecosystem",
+      "CLAUDE.md - Direct Mode pattern documented",
+    ],
+    nextSteps: [
+      "Continue using Vibe Kanban with Direct Mode for most tasks",
+      "Evaluate Claude Squad for simpler parallel workflows",
+      "Monitor A2A protocol adoption for future interoperability",
+      "Consider OpenHands for large-scale agent deployments",
+    ],
+  },
   "193": {
     title: "193-🎯 Vibe Kanban Orchestration Process",
     status: "In Progress",
@@ -268,6 +342,95 @@ INSTRUCTIONS:
     nextSteps: [
       "Use this pattern for all research/docs/config tasks",
       "Use Branch Mode only for code that needs review",
+    ],
+  },
+  "202": {
+    title: "202-🔍 Vibe Kanban Deep Research",
+    status: "Complete",
+    statusColor: "bg-[#238636] text-white",
+    summary: "Comprehensive research on Vibe Kanban from official documentation and community sources. Key finding: VK ALWAYS creates worktrees - this is by design for isolation. No native 'direct mode' exists. Our WORKING DIRECTORY workaround is valid but unofficial.\n\nVK is an orchestration layer for AI coding agents, not a replacement for them. It manages parallel agent execution via git worktrees.",
+    decisions: [
+      { label: "Native Direct Mode", value: "NO - VK always creates worktrees by design" },
+      { label: "Skip Worktree Option", value: "NO - No flag, env var, or setting exists" },
+      { label: "Our Workaround Valid?", value: "YES - Agents CAN write to any path" },
+      { label: "VK Philosophy", value: "Isolation is a prerequisite for autonomy" },
+      { label: "Alternative to VK", value: "Run Claude Code directly without VK for main branch work" },
+    ],
+    implementationSteps: [
+      { text: "Fetched vibekanban.com official documentation", done: true },
+      { text: "Searched GitHub BloopAI/vibe-kanban for skip-worktree options", done: true },
+      { text: "Reviewed all environment variables (only DISABLE_WORKTREE_ORPHAN_CLEANUP exists)", done: true },
+      { text: "Searched feature requests - no direct mode requested", done: true },
+      { text: "Reviewed architecture - Rust backend, worktree is core design", done: true },
+      { text: "Confirmed MCP server integration details", done: true },
+      { text: "Documented best practices from official Vibe Guide", done: true },
+    ],
+    technicalNotes: [
+      "VK architecture: Rust backend (50.8%) + TypeScript frontend (46.4%)",
+      "Data storage: SQLite for workflow state, Git for code state",
+      "Worktree location: ~/.vibe-kanban/workspaces/{workspace_id}/",
+      "Branch naming: vk/{hash}-{task-name} (e.g., vk/3f20-fix-login)",
+      "Environment var DISABLE_WORKTREE_ORPHAN_CLEANUP exists but only for debugging cleanup",
+      "Agents run with --dangerously-skip-permissions or --yolo by default",
+      "MCP server command: npx vibe-kanban@latest --mcp",
+      "Supported agents: Claude Code, Gemini CLI, Codex, Amp, Cursor CLI, Qwen Code, Opencode, Copilot, Droid",
+    ],
+    architectureFlow: [
+      { from: "User", action: "creates task in VK UI", to: "VK Database (SQLite)" },
+      { from: "VK", action: "calls start_workspace_session", to: "Git Service" },
+      { from: "Git Service", action: "creates worktree + branch", to: "Isolated Workspace" },
+      { from: "VK", action: "launches agent in worktree", to: "Agent Process" },
+      { from: "Agent", action: "writes code, commits", to: "Feature Branch" },
+      { from: "User", action: "reviews diff, clicks Merge", to: "Main Branch" },
+    ],
+    codeSnippets: [
+      {
+        title: "MCP Server Configuration",
+        language: "json",
+        code: `{
+  "mcpServers": {
+    "vibe_kanban": {
+      "command": "npx",
+      "args": ["-y", "vibe-kanban@latest", "--mcp"]
+    }
+  }
+}`
+      },
+      {
+        title: "Available MCP Tools",
+        language: "text",
+        code: `list_projects - Get all projects
+list_tasks - Get tasks (requires project_id)
+create_task - Create new task
+get_task - Get task details
+update_task - Modify task
+delete_task - Remove task
+start_workspace_session - Launch agent on task`
+      },
+      {
+        title: "Agent Profile Configuration (profiles.json)",
+        language: "json",
+        code: `{
+  "executors": {
+    "CLAUDE_CODE": {
+      "DEFAULT": { "dangerously_skip_permissions": true },
+      "PLAN": { "plan": true },
+      "ROUTER": { "claude_code_router": true }
+    }
+  }
+}`
+      },
+    ],
+    files: [
+      "vibekanban.com/docs - Official documentation",
+      "github.com/BloopAI/vibe-kanban - Source code (14k+ stars)",
+      "vibekanban.com/vibe-guide - Best practices guide",
+    ],
+    nextSteps: [
+      "Continue using WORKING DIRECTORY workaround for Direct Mode",
+      "Consider running Claude Code directly for main branch work",
+      "Monitor VK GitHub for any direct-mode feature requests",
+      "Document workaround pattern for team reference",
     ],
   },
   "173": {
