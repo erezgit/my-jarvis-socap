@@ -186,7 +186,8 @@ EXPOSE 5173`
       { text: "Phase 2: Discovered workaround - agents can write to any path", done: true },
       { text: "Phase 2: Tested WORKING DIRECTORY instruction pattern", done: true },
       { text: "Phase 2: Documented Direct Mode in CLAUDE.md", done: true },
-      { text: "Phase 3: Test Direct Mode with more agent dispatches", done: false },
+      { text: "Phase 3: Test Direct Mode with more agent dispatches", done: true },
+      { text: "Phase 3: Discovered atomic instructions requirement", done: true },
       { text: "Phase 3: Refine instructions based on agent behavior", done: false },
     ],
     technicalNotes: [
@@ -196,6 +197,7 @@ EXPOSE 5173`
       "Agent ignores worktree path, writes directly to main repo",
       "Changes appear immediately on main - no merge needed!",
       "Worktree still exists but is unused (agent reads from it, writes elsewhere)",
+      "CRITICAL: Direct Mode only works with atomic instructions. Must specify: exact file path, exact before/after text, exact git command. Vague tasks like 'update the ticket' fail - agents need crystal clear single-purpose instructions.",
     ],
     codeSnippets: [
       {
