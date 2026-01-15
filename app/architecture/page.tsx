@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor, Database } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
@@ -13,6 +13,7 @@ import Agent from "@/components/docs/architecture/agent";
 import VibeKanban from "@/components/docs/architecture/vibe-kanban";
 import MyJarvisOnVK from "@/components/docs/architecture/myjarvis-on-vk";
 import ClaudeCodeHooks from "@/components/docs/architecture/claude-code-hooks";
+import SupabaseBestPractices from "@/components/docs/architecture/supabase-best-practices";
 
 // Document definitions
 const documents = [
@@ -23,6 +24,7 @@ const documents = [
   { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
   { id: "myjarvis-on-vk", title: "My Jarvis on VK", icon: Zap, color: "#f59e0b" },
   { id: "claude-code-hooks", title: "Claude Code Hooks", icon: Anchor, color: "#f59e0b" },
+  { id: "supabase-best-practices", title: "Supabase Best Practices", icon: Database, color: "#3ecf8e" },
 ];
 
 // Component map
@@ -34,6 +36,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "vibe-kanban": VibeKanban,
   "myjarvis-on-vk": MyJarvisOnVK,
   "claude-code-hooks": ClaudeCodeHooks,
+  "supabase-best-practices": SupabaseBestPractices,
 };
 
 // Document list component - reused in sidebar and sheet
