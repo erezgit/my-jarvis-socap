@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import { conceptMapping, statusMapping } from "./data";
+import { ArrowRight, Plus, Archive, History, MessageSquare } from "lucide-react";
+import { conceptMapping, statusMapping, chatHistoryArchitecture, sessionManagement } from "./data";
 
 export default function ChatInterfaceTab() {
   return (
@@ -91,6 +91,69 @@ export default function ChatInterfaceTab() {
         </div>
       </section>
 
+      {/* Plus Button / New Chat Flow */}
+      <section className="bg-[#3fb950]/10 rounded-xl p-6 border border-[#3fb950]/30">
+        <div className="flex items-start gap-4">
+          <div className="p-3 bg-[#3fb950]/20 rounded-lg">
+            <Plus className="w-6 h-6 text-[#3fb950]" />
+          </div>
+          <div className="flex-1">
+            <h2 className="text-lg font-semibold text-[#3fb950] mb-2">New Chat Button Flow</h2>
+            <p className="text-sm text-[#8b949e] mb-4">
+              When user clicks Plus to start a new conversation, the current one moves to history.
+            </p>
+
+            <div className="bg-[#1e1e1e] rounded-lg p-4 mb-4">
+              <div className="flex items-center gap-6">
+                {/* Step 1 */}
+                <div className="flex-1 text-center">
+                  <div className="w-12 h-12 mx-auto bg-[#252525] rounded-lg flex items-center justify-center mb-2">
+                    <Plus className="w-6 h-6 text-[#3fb950]" />
+                  </div>
+                  <div className="text-xs text-[#e6edf3]">Click Plus</div>
+                  <div className="text-[10px] text-[#6e7681]">User wants new chat</div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+                {/* Step 2 */}
+                <div className="flex-1 text-center">
+                  <div className="w-12 h-12 mx-auto bg-[#252525] rounded-lg flex items-center justify-center mb-2">
+                    <Archive className="w-6 h-6 text-[#f0883e]" />
+                  </div>
+                  <div className="text-xs text-[#e6edf3]">Archive Current</div>
+                  <div className="text-[10px] text-[#6e7681]">set_archived(true)</div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+                {/* Step 3 */}
+                <div className="flex-1 text-center">
+                  <div className="w-12 h-12 mx-auto bg-[#252525] rounded-lg flex items-center justify-center mb-2">
+                    <MessageSquare className="w-6 h-6 text-[#58a6ff]" />
+                  </div>
+                  <div className="text-xs text-[#e6edf3]">Create New</div>
+                  <div className="text-[10px] text-[#6e7681]">New workspace</div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+                {/* Step 4 */}
+                <div className="flex-1 text-center">
+                  <div className="w-12 h-12 mx-auto bg-[#252525] rounded-lg flex items-center justify-center mb-2">
+                    <History className="w-6 h-6 text-[#a78bfa]" />
+                  </div>
+                  <div className="text-xs text-[#e6edf3]">Old in History</div>
+                  <div className="text-[10px] text-[#6e7681]">Visible in tab</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#f0883e]/10 rounded-lg p-3">
+              <div className="flex items-center gap-2 text-xs">
+                <Archive className="w-4 h-4 text-[#f0883e]" />
+                <span className="text-[#f0883e] font-medium">Archive Timing:</span>
+                <span className="text-[#e6edf3]">{sessionManagement.archiveTiming}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Mode Descriptions */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Chat Panel Modes</h2>
@@ -104,13 +167,13 @@ export default function ChatInterfaceTab() {
           <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
             <div className="text-sm font-medium text-[#a78bfa] mb-2">History Mode</div>
             <p className="text-xs text-[#8b949e]">
-              Browse past conversations. Click to load and continue any previous session.
+              Browse past conversations. Archived workspaces with &apos;Jarvis:&apos; prefix. Click to load and continue.
             </p>
           </div>
           <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
             <div className="text-sm font-medium text-[#3fb950] mb-2">Agents Mode</div>
             <p className="text-xs text-[#8b949e]">
-              View all running agents. See progress, send follow-ups, dispatch new agents manually.
+              Two columns: Working (is_running=true) and Done. View progress, send follow-ups, dismiss done agents.
             </p>
           </div>
         </div>

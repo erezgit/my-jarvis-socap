@@ -15,11 +15,60 @@ import {
   jarvisOnMainCodeLocations,
   jarvisOnMainRisks,
   jarvisOnMainSteps,
+  allOnMainDecision,
 } from "./data";
 
 export default function JarvisOnMainTab() {
   return (
     <div className="space-y-6">
+      {/* DECISION BANNER - Everything on Main */}
+      <section className="bg-[#3fb950]/10 rounded-xl p-6 border border-[#3fb950]/30">
+        <div className="flex items-start gap-4">
+          <div className="p-3 bg-[#3fb950]/20 rounded-lg">
+            <CheckCircle className="w-6 h-6 text-[#3fb950]" />
+          </div>
+          <div className="flex-1">
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="text-lg font-semibold text-[#3fb950]">{allOnMainDecision.title}</h2>
+              <span className="text-xs px-3 py-1 rounded-full bg-[#3fb950]/20 text-[#3fb950] font-medium">
+                DECIDED • Jan 15, 2026
+              </span>
+            </div>
+            <p className="text-sm text-[#8b949e] mb-4">{allOnMainDecision.subtitle}</p>
+
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className="bg-[#1e1e1e] rounded-lg p-3">
+                <h3 className="text-xs font-medium text-[#58a6ff] mb-2">Implementation</h3>
+                <div className="space-y-1 text-xs text-[#8b949e]">
+                  <div><span className="text-[#3fb950]">Jarvis:</span> {allOnMainDecision.implementation.jarvis}</div>
+                  <div><span className="text-[#3fb950]">Agents:</span> {allOnMainDecision.implementation.agents}</div>
+                  <div><span className="text-[#3fb950]">skip_worktree:</span> {allOnMainDecision.implementation.skipWorktree}</div>
+                </div>
+              </div>
+              <div className="bg-[#1e1e1e] rounded-lg p-3">
+                <h3 className="text-xs font-medium text-[#f0883e] mb-2">Rationale</h3>
+                <div className="space-y-1">
+                  {allOnMainDecision.rationale.map((reason, i) => (
+                    <div key={i} className="flex items-start gap-2 text-xs text-[#8b949e]">
+                      <span className="text-[#f0883e]">•</span>
+                      {reason}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#f0883e]/10 rounded-lg p-3">
+              <div className="flex items-center gap-2 text-xs">
+                <Key className="w-4 h-4 text-[#f0883e]" />
+                <span className="text-[#f0883e] font-medium">Key Decision:</span>
+                <span className="text-[#e6edf3]">{allOnMainDecision.keyDecision}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Summary Banner */}
       <section className="bg-[#58a6ff]/10 rounded-xl p-6 border border-[#58a6ff]/30">
         <div className="flex items-start gap-4">

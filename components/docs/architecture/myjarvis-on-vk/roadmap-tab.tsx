@@ -1,7 +1,7 @@
 "use client";
 
-import { CheckCircle, Clock, Zap, FileCode, AlertTriangle, Target } from "lucide-react";
-import { roadmapPhases } from "./data";
+import { CheckCircle, Clock, Zap, FileCode, AlertTriangle, Target, GitBranch } from "lucide-react";
+import { roadmapPhases, allOnMainDecision } from "./data";
 
 // Type for the extended phase data
 interface RoadmapPhase {
@@ -50,6 +50,38 @@ export default function RoadmapTab() {
 
   return (
     <div className="space-y-6">
+      {/* KEY DECISION: Everything on Main */}
+      <section className="bg-[#3fb950]/10 rounded-xl p-6 border border-[#3fb950]/30">
+        <div className="flex items-start gap-4">
+          <div className="p-3 bg-[#3fb950]/20 rounded-lg">
+            <GitBranch className="w-6 h-6 text-[#3fb950]" />
+          </div>
+          <div className="flex-1">
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="text-lg font-semibold text-[#3fb950]">{allOnMainDecision.title}</h2>
+              <span className="text-xs px-3 py-1 rounded-full bg-[#3fb950]/20 text-[#3fb950] font-medium">
+                SIMPLIFIED • Jan 15, 2026
+              </span>
+            </div>
+            <p className="text-sm text-[#8b949e] mb-4">{allOnMainDecision.subtitle}</p>
+            <div className="grid grid-cols-4 gap-3">
+              {allOnMainDecision.rationale.map((reason, i) => (
+                <div key={i} className="bg-[#1e1e1e] rounded-lg p-3 text-center">
+                  <div className="text-xs text-[#e6edf3]">{reason}</div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 bg-[#f0883e]/10 rounded-lg p-3">
+              <div className="flex items-center gap-2 text-xs">
+                <Zap className="w-4 h-4 text-[#f0883e]" />
+                <span className="text-[#f0883e] font-medium">Key Decision:</span>
+                <span className="text-[#e6edf3]">{allOnMainDecision.keyDecision}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Timeline Overview */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Implementation Timeline</h2>
