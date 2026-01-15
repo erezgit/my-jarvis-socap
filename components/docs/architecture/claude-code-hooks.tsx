@@ -551,25 +551,77 @@ export default function ClaudeCodeHooks() {
             {/* Configuration Structure */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
               <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Configuration Structure</h2>
-              <div className="bg-[#252525] rounded-lg p-4">
-                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
+                  <h3 className="text-sm font-medium text-[#58a6ff] mb-3">Settings Format (Direct)</h3>
+                  <p className="text-xs text-[#6e7681] mb-3">For .claude/settings.json</p>
+                  <pre className="text-xs text-[#8b949e] font-mono bg-[#1a1a1a] p-3 rounded overflow-x-auto">
 {`{
   "hooks": {
-    "EventName": [
-      {
-        "matcher": "ToolPattern",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "your-command-here",
-            "timeout": 60
-          }
-        ]
-      }
-    ]
+    "EventName": [...]
   }
 }`}
-                </pre>
+                  </pre>
+                </div>
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
+                  <h3 className="text-sm font-medium text-[#a78bfa] mb-3">Plugin Format (Wrapper)</h3>
+                  <p className="text-xs text-[#6e7681] mb-3">For plugins/hooks.json</p>
+                  <pre className="text-xs text-[#8b949e] font-mono bg-[#1a1a1a] p-3 rounded overflow-x-auto">
+{`{
+  "description": "Optional",
+  "hooks": {
+    "EventName": [...]
+  }
+}`}
+                  </pre>
+                </div>
+              </div>
+            </section>
+
+            {/* Environment Variables */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Environment Variables</h2>
+              <p className="text-sm text-[#8b949e] mb-4">Available in all command hooks:</p>
+              <div className="space-y-2">
+                {[
+                  { var: "$CLAUDE_PROJECT_DIR", desc: "Project root path" },
+                  { var: "$CLAUDE_PLUGIN_ROOT", desc: "Plugin directory (use for portable paths)" },
+                  { var: "$CLAUDE_ENV_FILE", desc: "SessionStart only: persist env vars here" },
+                  { var: "$CLAUDE_CODE_REMOTE", desc: "Set if running in remote context" },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-4 bg-[#252525] rounded-lg p-3">
+                    <code className="text-sm font-mono text-[#f59e0b] w-48">{item.var}</code>
+                    <span className="text-sm text-[#8b949e]">{item.desc}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 bg-[#f59e0b]/10 rounded-lg p-4 border border-[#f59e0b]/30">
+                <p className="text-xs text-[#f59e0b]">
+                  <strong>Best Practice:</strong> Always use {`\${CLAUDE_PLUGIN_ROOT}`} in plugin hook commands for portability
+                </p>
+              </div>
+            </section>
+
+            {/* Hook Lifecycle */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Hook Lifecycle</h2>
+              <div className="bg-[#f85149]/10 rounded-lg p-4 border border-[#f85149]/30 mb-4">
+                <p className="text-sm text-[#f85149]">
+                  <strong>Important:</strong> Hooks are loaded when Claude Code session starts. Changes require restarting Claude Code.
+                </p>
+              </div>
+              <div className="space-y-2">
+                {[
+                  "Editing hooks.json won't affect current session",
+                  "Adding new hook scripts won't be recognized",
+                  "Must restart: exit and run 'claude' again",
+                  "Use /hooks command to review loaded hooks",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
+                    <AlertTriangle className="w-4 h-4 text-[#f0883e] flex-shrink-0" />
+                    <span className="text-sm text-[#e6edf3]">{item}</span>
+                  </div>
+                ))}
               </div>
             </section>
 
