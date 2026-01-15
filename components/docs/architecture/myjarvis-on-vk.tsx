@@ -41,7 +41,8 @@ type ViewId =
   | "react-preview"
   | "multi-tenant"
   | "auth"
-  | "roadmap";
+  | "roadmap"
+  | "jarvis-on-main";
 
 // Core concept points
 const coreConceptPoints = [
@@ -298,6 +299,205 @@ const vkFileRefs = [
   { feature: "Layout", path: "frontend/src/components/ui-new/containers/WorkspacesLayout.tsx", funcs: "Main layout component" },
 ];
 
+// ========== JARVIS ON MAIN DATA ==========
+
+// Key code locations for Jarvis on Main modification
+const jarvisOnMainCodeLocations = [
+  {
+    file: "crates/local-deployment/src/container.rs",
+    component: "LocalContainerService",
+    purpose: "Orchestrates workspace creation and agent execution",
+    keyFunctions: ["create()", "workspace_to_current_dir()", "start_execution_inner()"],
+    changes: "Skip worktree creation, return main repo path as container_ref",
+    priority: "CRITICAL",
+    color: "#f85149",
+  },
+  {
+    file: "crates/services/src/services/workspace_manager.rs",
+    component: "WorkspaceManager",
+    purpose: "Creates git worktrees and manages workspace directories",
+    keyFunctions: ["create_workspace()", "cleanup_workspace()", "ensure_workspace_exists()"],
+    changes: "Add flag to skip worktree creation entirely",
+    priority: "HIGH",
+    color: "#f0883e",
+  },
+  {
+    file: "crates/server/src/routes/task_attempts.rs",
+    component: "create_task_attempt",
+    purpose: "API endpoint that creates workspace with auto-generated branch",
+    keyFunctions: ["create_task_attempt()", "git_branch_from_workspace()"],
+    changes: "Pass 'main' as branch or add skip_branch flag",
+    priority: "HIGH",
+    color: "#f0883e",
+  },
+  {
+    file: "crates/db/src/models/workspace.rs",
+    component: "Workspace model",
+    purpose: "Database model storing container_ref (worktree path)",
+    keyFunctions: ["create()", "find_by_id()"],
+    changes: "Allow container_ref to point to main repo instead of worktree",
+    priority: "MEDIUM",
+    color: "#58a6ff",
+  },
+  {
+    file: "crates/executors/src/executors/claude.rs",
+    component: "ClaudeExecutor",
+    purpose: "Spawns agent process with working directory",
+    keyFunctions: ["spawn()", "spawn_follow_up()"],
+    changes: "None - just receives current_dir, doesn't care about source",
+    priority: "LOW",
+    color: "#3fb950",
+  },
+];
+
+// Worktree creation flow
+const worktreeCreationFlow = [
+  { step: 1, action: "API: create_task_attempt", file: "task_attempts.rs", detail: "Generates branch name via git_branch_from_workspace()" },
+  { step: 2, action: "Workspace::create", file: "workspace.rs", detail: "Inserts DB row with branch name, container_ref=NULL" },
+  { step: 3, action: "deployment.container().start_workspace", file: "task_attempts.rs", detail: "Triggers container creation" },
+  { step: 4, action: "LocalContainerService::create", file: "container.rs", detail: "Calls WorkspaceManager::create_workspace()" },
+  { step: 5, action: "WorkspaceManager::create_workspace", file: "workspace_manager.rs", detail: "Creates worktree dir, runs git worktree add" },
+  { step: 6, action: "Update workspace.container_ref", file: "container.rs", detail: "Stores worktree path in database" },
+  { step: 7, action: "Agent spawn with current_dir", file: "claude.rs", detail: "Uses container_ref as working directory" },
+];
+
+// Risks and mitigations
+const jarvisOnMainRisks = [
+  {
+    risk: "Git conflicts from parallel agents",
+    severity: "HIGH",
+    description: "Multiple agents working on main could create conflicting commits",
+    mitigation: "Only one Jarvis session active at a time, or use git stash between operations",
+    color: "#f85149",
+  },
+  {
+    risk: "No rollback isolation",
+    severity: "MEDIUM",
+    description: "Bad agent changes directly affect main branch - can't just delete worktree",
+    mitigation: "Implement soft rollback via git reset --hard HEAD~N or manual review before commit",
+    color: "#f0883e",
+  },
+  {
+    risk: "VK UI expects worktrees",
+    severity: "MEDIUM",
+    description: "VK frontend may show worktree-specific information (branch badges, etc.)",
+    mitigation: "Set branch='main' in workspace - UI will adapt",
+    color: "#f0883e",
+  },
+  {
+    risk: "Cleanup logic may break",
+    severity: "LOW",
+    description: "cleanup_workspace() tries to remove worktree that doesn't exist",
+    mitigation: "Add null check - if no worktree was created, skip worktree removal",
+    color: "#58a6ff",
+  },
+  {
+    risk: "ensure_workspace_exists fails",
+    severity: "LOW",
+    description: "Function checks if worktree exists, may try to recreate it",
+    mitigation: "Check if container_ref is main repo path, skip worktree verification",
+    color: "#58a6ff",
+  },
+];
+
+// Implementation steps
+const jarvisOnMainSteps = [
+  {
+    step: 1,
+    title: "Add skip_worktree flag to CreateWorkspace",
+    file: "workspace.rs",
+    code: `pub struct CreateWorkspace {
+  pub branch: String,
+  pub agent_working_dir: Option<String>,
+  pub skip_worktree: Option<bool>,  // NEW
+}`,
+    color: "#58a6ff",
+  },
+  {
+    step: 2,
+    title: "Modify WorkspaceManager::create_workspace",
+    file: "workspace_manager.rs",
+    code: `pub async fn create_workspace(..., skip_worktree: bool) {
+  if skip_worktree {
+    // Return main repo path directly
+    return Ok(CreatedWorkspace {
+      path: main_repo_path,
+      branch: "main".to_string(),
+    });
+  }
+  // Existing worktree creation logic
+  ...
+}`,
+    color: "#3fb950",
+  },
+  {
+    step: 3,
+    title: "Update LocalContainerService::create",
+    file: "container.rs",
+    code: `async fn create(&self, workspace: &Workspace) -> Result<ContainerRef> {
+  let skip = workspace.skip_worktree.unwrap_or(false);
+
+  if skip {
+    // Just return main repo path
+    let main_path = self.main_repo_path();
+    Ok(ContainerRef(main_path.to_string()))
+  } else {
+    // Existing worktree logic
+    WorkspaceManager::create_workspace(...)
+  }
+}`,
+    color: "#a78bfa",
+  },
+  {
+    step: 4,
+    title: "Add skip logic to cleanup_workspace",
+    file: "workspace_manager.rs",
+    code: `pub async fn cleanup_workspace(workspace: &Workspace) {
+  // Skip cleanup if no worktree was created
+  if workspace.container_ref == Some(main_repo_path) {
+    return Ok(()); // Nothing to clean up
+  }
+  // Existing worktree removal logic
+  ...
+}`,
+    color: "#f0883e",
+  },
+  {
+    step: 5,
+    title: "Update MCP/API to pass flag",
+    file: "task_attempts.rs",
+    code: `// In create_task_attempt
+let workspace = Workspace::create(
+  pool,
+  &CreateWorkspace {
+    branch: if skip_worktree { "main" } else { git_branch_name },
+    skip_worktree: Some(request.skip_worktree),
+    ...
+  },
+  ...
+).await?;`,
+    color: "#f85149",
+  },
+];
+
+// Safety assessment
+const safetyAssessment = {
+  verdict: "SAFE WITH CONDITIONS",
+  score: "7/10",
+  conditions: [
+    "Only one Jarvis session active at a time",
+    "Implement pre-commit review for agent changes",
+    "Add emergency rollback command",
+    "Test thoroughly before production use",
+  ],
+  benefits: [
+    "No worktree overhead - faster session startup",
+    "Direct changes to main - no merge step needed",
+    "Simpler mental model for Direct Mode",
+    "Reduced disk space from worktrees",
+  ],
+};
+
 export default function MyJarvisOnVK() {
   const [activeView, setActiveView] = useState<ViewId>("overview");
 
@@ -311,6 +511,7 @@ export default function MyJarvisOnVK() {
     { id: "multi-tenant" as ViewId, label: "Multi-Tenant", icon: Users },
     { id: "auth" as ViewId, label: "Auth", icon: Shield },
     { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
+    { id: "jarvis-on-main" as ViewId, label: "Jarvis on Main", icon: GitBranch },
   ];
 
   return (
@@ -636,55 +837,112 @@ export default function MyJarvisOnVK() {
         {/* Chat Interface View */}
         {activeView === "chat-interface" && (
           <div className="space-y-6">
-            {/* UI Layout */}
+            {/* UI Layout - Two Main Panels */}
             <section className="bg-[#1e1e1e] rounded-xl p-6">
-              <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Chat-Centric Layout</h2>
+              <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Two-Panel Layout</h2>
               <p className="text-sm text-[#8b949e] mb-6">
-                One persistent chat IS the Jarvis conversation. Agents appear in panels to the right.
+                Left: My Jarvis App (embedded React app with 3 internal panels). Right: Chat/Agents panel with mode switching.
               </p>
               <div className="bg-[#252525] rounded-xl p-4 border border-[#333]">
-                <div className="flex gap-4 h-64">
-                  {/* History Sidebar */}
-                  <div className="w-32 bg-[#1e1e1e] rounded-lg p-3">
-                    <div className="text-xs text-[#6e7681] mb-3">History</div>
-                    <div className="space-y-2">
-                      <div className="text-xs text-[#8b949e] bg-[#252525] p-2 rounded">Conv 1</div>
-                      <div className="text-xs text-[#8b949e] bg-[#252525] p-2 rounded">Conv 2</div>
-                      <div className="text-xs text-[#58a6ff] bg-[#58a6ff]/10 p-2 rounded border border-[#58a6ff]/30">Active</div>
+                <div className="flex gap-4 h-72">
+                  {/* LEFT SIDE: My Jarvis App (3 internal panels) */}
+                  <div className="flex-1 bg-[#1a1a1a] rounded-lg border border-[#333] overflow-hidden">
+                    <div className="text-xs text-[#f59e0b] bg-[#f59e0b]/10 px-3 py-1.5 border-b border-[#333] font-medium">
+                      MY JARVIS APP (React/Vite)
                     </div>
-                  </div>
-                  {/* Main Chat */}
-                  <div className="flex-1 bg-[#1e1e1e] rounded-lg p-3 flex flex-col">
-                    <div className="text-xs text-[#58a6ff] mb-3 font-medium">JARVIS CHAT</div>
-                    <div className="flex-1 space-y-2">
-                      <div className="bg-[#252525] rounded-lg p-2 text-xs text-[#8b949e] ml-auto w-3/4">
-                        Help me build a feature...
+                    <div className="flex h-[calc(100%-28px)]">
+                      {/* Sidebar */}
+                      <div className="w-12 bg-[#1e1e1e] border-r border-[#333] p-2">
+                        <div className="space-y-2">
+                          <div className="w-8 h-8 bg-[#58a6ff]/20 rounded flex items-center justify-center">
+                            <div className="w-4 h-4 bg-[#58a6ff] rounded-sm"></div>
+                          </div>
+                          <div className="w-8 h-8 bg-[#252525] rounded"></div>
+                          <div className="w-8 h-8 bg-[#252525] rounded"></div>
+                        </div>
                       </div>
-                      <div className="bg-[#3fb950]/10 rounded-lg p-2 text-xs text-[#3fb950] w-3/4">
-                        I&apos;ll dispatch an agent to research...
+                      {/* File List */}
+                      <div className="w-28 bg-[#1e1e1e] border-r border-[#333] p-2">
+                        <div className="text-[10px] text-[#6e7681] mb-2">Files</div>
+                        <div className="space-y-1">
+                          <div className="text-[10px] text-[#8b949e] bg-[#252525] p-1.5 rounded">ticket-1</div>
+                          <div className="text-[10px] text-[#58a6ff] bg-[#58a6ff]/10 p-1.5 rounded border border-[#58a6ff]/30">ticket-2</div>
+                          <div className="text-[10px] text-[#8b949e] bg-[#252525] p-1.5 rounded">roadmap</div>
+                        </div>
                       </div>
-                    </div>
-                    <div className="bg-[#252525] rounded-lg p-2 mt-2">
-                      <span className="text-xs text-[#6e7681]">Type message to Jarvis...</span>
-                    </div>
-                  </div>
-                  {/* Agent Panels */}
-                  <div className="w-40 space-y-3">
-                    <div className="bg-[#1e1e1e] rounded-lg p-3">
-                      <div className="text-xs text-[#3fb950] mb-2">Agent #1</div>
-                      <div className="text-xs text-[#6e7681]">Researching...</div>
-                      <div className="h-1 bg-[#252525] rounded mt-2">
-                        <div className="h-1 bg-[#3fb950] rounded w-3/5"></div>
-                      </div>
-                    </div>
-                    <div className="bg-[#1e1e1e] rounded-lg p-3">
-                      <div className="text-xs text-[#a78bfa] mb-2">Agent #2</div>
-                      <div className="text-xs text-[#6e7681]">Implementing...</div>
-                      <div className="h-1 bg-[#252525] rounded mt-2">
-                        <div className="h-1 bg-[#a78bfa] rounded w-4/5"></div>
+                      {/* Detail Panel */}
+                      <div className="flex-1 bg-[#1e1e1e] p-3">
+                        <div className="text-[10px] text-[#58a6ff] font-medium mb-2">Ticket Details</div>
+                        <div className="space-y-2">
+                          <div className="h-2 bg-[#252525] rounded w-3/4"></div>
+                          <div className="h-2 bg-[#252525] rounded w-1/2"></div>
+                          <div className="h-2 bg-[#252525] rounded w-2/3"></div>
+                          <div className="mt-3 p-2 bg-[#252525] rounded">
+                            <div className="text-[10px] text-[#6e7681]">Progress steps...</div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
+
+                  {/* RIGHT SIDE: Chat Panel with Mode Switching */}
+                  <div className="w-56 bg-[#1a1a1a] rounded-lg border border-[#333] overflow-hidden flex flex-col">
+                    {/* Mode Tabs */}
+                    <div className="flex border-b border-[#333]">
+                      <div className="flex-1 text-[10px] text-[#58a6ff] bg-[#58a6ff]/10 px-2 py-1.5 text-center border-r border-[#333] font-medium">Chat</div>
+                      <div className="flex-1 text-[10px] text-[#6e7681] px-2 py-1.5 text-center border-r border-[#333]">History</div>
+                      <div className="flex-1 text-[10px] text-[#6e7681] px-2 py-1.5 text-center">Agents</div>
+                    </div>
+                    {/* Chat Content (active mode) */}
+                    <div className="flex-1 p-3 flex flex-col">
+                      <div className="flex-1 space-y-2 overflow-y-auto">
+                        <div className="bg-[#252525] rounded p-2 text-[10px] text-[#8b949e] ml-auto w-4/5">
+                          Help me build...
+                        </div>
+                        <div className="bg-[#3fb950]/10 rounded p-2 text-[10px] text-[#3fb950] w-4/5">
+                          I&apos;ll dispatch an agent...
+                        </div>
+                        <div className="bg-[#252525] rounded p-2 text-[10px] text-[#8b949e] ml-auto w-4/5">
+                          Great, thanks!
+                        </div>
+                      </div>
+                      <div className="bg-[#252525] rounded p-2 mt-2">
+                        <span className="text-[10px] text-[#6e7681]">Message Jarvis...</span>
+                      </div>
+                    </div>
+                    {/* Agent Status Bar (always visible) */}
+                    <div className="border-t border-[#333] p-2 bg-[#1e1e1e]">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-[#3fb950] rounded-full animate-pulse"></div>
+                        <span className="text-[10px] text-[#3fb950]">2 agents running</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Mode Descriptions */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Chat Panel Modes</h2>
+              <div className="grid grid-cols-3 gap-4">
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
+                  <div className="text-sm font-medium text-[#58a6ff] mb-2">Chat Mode</div>
+                  <p className="text-xs text-[#8b949e]">
+                    Active conversation with Jarvis. Send messages, receive responses, see agent dispatches in real-time.
+                  </p>
+                </div>
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#a78bfa]">
+                  <div className="text-sm font-medium text-[#a78bfa] mb-2">History Mode</div>
+                  <p className="text-xs text-[#8b949e]">
+                    Browse past conversations. Click to load and continue any previous session.
+                  </p>
+                </div>
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
+                  <div className="text-sm font-medium text-[#3fb950] mb-2">Agents Mode</div>
+                  <p className="text-xs text-[#8b949e]">
+                    View all running agents. See progress, send follow-ups, dispatch new agents manually.
+                  </p>
                 </div>
               </div>
             </section>
@@ -1211,6 +1469,234 @@ pub async fn require_supabase_auth<B>(
                 </div>
               </section>
             ))}
+          </div>
+        )}
+
+        {/* Jarvis on Main View */}
+        {activeView === "jarvis-on-main" && (
+          <div className="space-y-6">
+            {/* Summary Banner */}
+            <section className="bg-[#58a6ff]/10 rounded-xl p-6 border border-[#58a6ff]/30">
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-[#58a6ff]/20 rounded-lg">
+                  <GitBranch className="w-6 h-6 text-[#58a6ff]" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-semibold text-[#58a6ff] mb-2">Deep Dive: Running Jarvis on Main Branch</h2>
+                  <p className="text-sm text-[#8b949e]">
+                    Investigation into VK source code to understand how to enable Jarvis-type sessions to run directly on the main branch
+                    instead of creating git worktrees. This would simplify Direct Mode operations.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Safety Assessment */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Safety Assessment</h2>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <div className={`text-2xl font-bold ${
+                      safetyAssessment.score.startsWith('7') ? 'text-[#f0883e]' :
+                      safetyAssessment.score.startsWith('8') || safetyAssessment.score.startsWith('9') ? 'text-[#3fb950]' :
+                      'text-[#f85149]'
+                    }`}>
+                      {safetyAssessment.score}
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-[#e6edf3]">{safetyAssessment.verdict}</div>
+                      <div className="text-xs text-[#6e7681]">Implementation feasibility score</div>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="text-sm text-[#f0883e] mb-2">Required Conditions:</h3>
+                    <div className="space-y-1">
+                      {safetyAssessment.conditions.map((condition, i) => (
+                        <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
+                          <AlertTriangle className="w-3 h-3 text-[#f0883e]" />
+                          {condition}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-sm text-[#3fb950] mb-2">Benefits:</h3>
+                  <div className="space-y-1">
+                    {safetyAssessment.benefits.map((benefit, i) => (
+                      <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
+                        <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                        {benefit}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* How Worktrees Are Created */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Worktree Creation Flow</h2>
+              <p className="text-sm text-[#8b949e] mb-6">
+                Understanding the exact code path helps identify where to make changes.
+              </p>
+              <div className="space-y-3">
+                {worktreeCreationFlow.map((item) => (
+                  <div key={item.step} className="flex items-center gap-4 bg-[#252525] rounded-lg p-4">
+                    <div className="w-8 h-8 rounded-full bg-[#58a6ff]/20 flex items-center justify-center text-[#58a6ff] font-bold text-sm">
+                      {item.step}
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3">
+                        <code className="text-sm font-mono text-[#58a6ff]">{item.action}</code>
+                        <span className="text-xs text-[#6e7681] bg-[#1e1e1e] px-2 py-1 rounded">{item.file}</span>
+                      </div>
+                      <div className="text-xs text-[#8b949e] mt-1">{item.detail}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Code Locations */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Code Locations Requiring Changes</h2>
+              <div className="space-y-4">
+                {jarvisOnMainCodeLocations.map((loc) => (
+                  <div
+                    key={loc.file}
+                    className="bg-[#252525] rounded-lg p-4 border-l-4"
+                    style={{ borderColor: loc.color }}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <code className="text-sm font-mono" style={{ color: loc.color }}>{loc.file}</code>
+                      <span
+                        className="text-xs px-2 py-1 rounded"
+                        style={{ backgroundColor: `${loc.color}20`, color: loc.color }}
+                      >
+                        {loc.priority}
+                      </span>
+                    </div>
+                    <div className="text-sm text-[#e6edf3] mb-2">{loc.component}</div>
+                    <div className="text-xs text-[#6e7681] mb-3">{loc.purpose}</div>
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      {loc.keyFunctions.map((fn) => (
+                        <code key={fn} className="text-xs bg-[#1e1e1e] px-2 py-1 rounded text-[#8b949e]">{fn}</code>
+                      ))}
+                    </div>
+                    <div className="text-xs text-[#3fb950] bg-[#3fb950]/10 p-2 rounded">
+                      <strong>Change needed:</strong> {loc.changes}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Risks and Mitigations */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Risks & Mitigations</h2>
+              <div className="space-y-4">
+                {jarvisOnMainRisks.map((risk) => (
+                  <div
+                    key={risk.risk}
+                    className="bg-[#252525] rounded-lg p-4"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <AlertTriangle className="w-4 h-4" style={{ color: risk.color }} />
+                        <span className="text-sm font-medium text-[#e6edf3]">{risk.risk}</span>
+                      </div>
+                      <span
+                        className="text-xs px-2 py-1 rounded"
+                        style={{ backgroundColor: `${risk.color}20`, color: risk.color }}
+                      >
+                        {risk.severity}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#8b949e] mb-2">{risk.description}</p>
+                    <div className="text-xs text-[#3fb950] bg-[#3fb950]/10 p-2 rounded flex items-start gap-2">
+                      <Shield className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                      <span><strong>Mitigation:</strong> {risk.mitigation}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Implementation Steps */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Step-by-Step Implementation</h2>
+              <div className="space-y-6">
+                {jarvisOnMainSteps.map((step) => (
+                  <div key={step.step} className="bg-[#252525] rounded-lg p-4">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div
+                        className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm"
+                        style={{ backgroundColor: `${step.color}20`, color: step.color }}
+                      >
+                        {step.step}
+                      </div>
+                      <div>
+                        <div className="text-sm font-medium text-[#e6edf3]">{step.title}</div>
+                        <code className="text-xs text-[#6e7681]">{step.file}</code>
+                      </div>
+                    </div>
+                    <pre className="text-xs text-[#8b949e] font-mono bg-[#1e1e1e] p-3 rounded overflow-x-auto">
+                      {step.code}
+                    </pre>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Key Insight Box */}
+            <section className="bg-[#3fb950]/10 rounded-xl p-6 border border-[#3fb950]/30">
+              <div className="flex items-start gap-4">
+                <div className="p-2 bg-[#3fb950]/20 rounded-lg">
+                  <Key className="w-5 h-5 text-[#3fb950]" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-[#3fb950] mb-2">Key Technical Insight</h3>
+                  <p className="text-sm text-[#8b949e]">
+                    The <code className="text-[#58a6ff]">container_ref</code> field in the workspace database model is the critical piece.
+                    It stores the path where the agent runs. Currently it stores the worktree path, but it could just as easily store
+                    the main repository path. The agent executor doesn&apos;t care where the path points - it just uses it as <code className="text-[#58a6ff]">current_dir</code>.
+                  </p>
+                  <div className="mt-3 p-3 bg-[#1e1e1e] rounded font-mono text-xs text-[#8b949e]">
+                    <div className="text-[#6e7681]">// From container.rs - this is all the executor sees:</div>
+                    <div className="text-[#58a6ff]">fn workspace_to_current_dir(&self, workspace: &Workspace) -&gt; PathBuf {'{'}</div>
+                    <div className="text-[#e6edf3] ml-4">PathBuf::from(workspace.container_ref.clone().unwrap_or_default())</div>
+                    <div className="text-[#58a6ff]">{'}'}</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Conclusion */}
+            <section className="bg-[#1e1e1e] rounded-xl p-6">
+              <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Conclusion</h2>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
+                  <h3 className="text-sm font-medium text-[#3fb950] mb-2">This IS Feasible</h3>
+                  <ul className="space-y-2 text-xs text-[#8b949e]">
+                    <li>• VK architecture supports it - just need to skip worktree creation</li>
+                    <li>• Changes are localized to 3-4 files</li>
+                    <li>• Agent executors don&apos;t need modification</li>
+                    <li>• Can be implemented as opt-in flag</li>
+                  </ul>
+                </div>
+                <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#f0883e]">
+                  <h3 className="text-sm font-medium text-[#f0883e] mb-2">Cautions</h3>
+                  <ul className="space-y-2 text-xs text-[#8b949e]">
+                    <li>• Must prevent parallel sessions on main</li>
+                    <li>• Need rollback strategy for bad changes</li>
+                    <li>• Consider git stash workflow for safety</li>
+                    <li>• Test thoroughly before production use</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
           </div>
         )}
       </div>
