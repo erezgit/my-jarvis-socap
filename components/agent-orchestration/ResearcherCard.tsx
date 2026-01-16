@@ -1,3 +1,7 @@
+'use client';
+
+import { useState } from 'react';
+
 // AGENT: researcher
 // This file is edited directly by the Researcher agent to update status
 
@@ -8,18 +12,11 @@ const statusColors = {
   error: 'bg-red-500',
 };
 
-const statusLabels = {
-  idle: 'Idle',
-  working: 'Working',
-  done: 'Done',
-  error: 'Error',
-};
-
 // ====== AGENT EDITS THIS SECTION ======
-const status = 'done';
+const status: 'idle' | 'working' | 'done' | 'error' = 'done';
+const agentName = 'Researcher';
 const task = 'Claude Code UI alternatives';
 
-// Agent adds entries to this log array as they work
 const log: Array<{time: string, text: string}> = [
   { time: '10:15:01', text: 'Starting research on Claude Code UI alternatives...' },
   { time: '10:15:12', text: 'Search 1: Found Aider, Cline, Cursor, Open WebUI, Amp as top alternatives' },
@@ -37,39 +34,47 @@ const log: Array<{time: string, text: string}> = [
 // ======================================
 
 export function ResearcherCard() {
+  const [expanded, setExpanded] = useState(false);
+
   return (
-    <div className="bg-[#1e1e1e] border border-[#333] rounded-lg p-6 w-80 min-h-[300px] flex flex-col">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-xl font-semibold text-white">Researcher</h3>
+    <div className="px-4 py-3 hover:bg-[#222]">
+      <div className="grid grid-cols-[100px_1fr_100px] gap-4 items-center">
+        {/* Status */}
         <div className="flex items-center gap-2">
-          <div className={`w-3 h-3 rounded-full ${statusColors[status as keyof typeof statusColors]}`} />
-          <span className="text-sm text-gray-400">{statusLabels[status as keyof typeof statusLabels]}</span>
+          <div className={`w-2.5 h-2.5 rounded-full ${statusColors[status]}`} />
+          <span className="text-xs text-gray-400 capitalize">{status}</span>
+        </div>
+
+        {/* Agent / Task */}
+        <div>
+          <span className="text-white font-medium">{agentName}</span>
+          {task && <span className="text-gray-500 ml-2">— {task}</span>}
+        </div>
+
+        {/* Logs Toggle */}
+        <div>
+          <button
+            onClick={() => setExpanded(!expanded)}
+            className="text-xs text-blue-400 hover:text-blue-300"
+          >
+            {expanded ? 'Hide' : `Show (${log.length})`}
+          </button>
         </div>
       </div>
 
-      {task && (
-        <div className="mb-3">
-          <p className="text-sm text-gray-500">Task:</p>
-          <p className="text-sm text-gray-300">{task}</p>
-        </div>
-      )}
-
-      {/* Live Log Feed */}
-      <div className="flex-1 overflow-y-auto">
-        <p className="text-sm text-gray-500 mb-2">Log:</p>
-        <div className="space-y-1 text-xs font-mono">
-          {log.length === 0 ? (
-            <p className="text-gray-600 italic">Waiting to start...</p>
-          ) : (
-            log.map((entry, i) => (
+      {/* Expanded Logs */}
+      {expanded && log.length > 0 && (
+        <div className="mt-3 ml-[100px] pl-4 border-l border-[#333]">
+          <div className="space-y-1 text-xs font-mono max-h-48 overflow-y-auto">
+            {log.map((entry, i) => (
               <div key={i} className="text-gray-400">
                 <span className="text-gray-600">[{entry.time}]</span>{' '}
                 <span className="text-green-400">{entry.text}</span>
               </div>
-            ))
-          )}
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
