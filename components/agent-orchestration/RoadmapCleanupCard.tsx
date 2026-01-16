@@ -14,21 +14,21 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'working';
 const agentName = 'RoadmapCleanup';
 const task = 'Clean Roadmap Design';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Remove sections 1 & 2' },
-  { icon: '○', text: 'Add clean title' },
-  { icon: '○', text: 'Create phase list with colors' },
-  { icon: '○', text: 'Add circle/checkmark icons' },
-  { icon: '○', text: 'Test and commit' },
+  { icon: '✓', text: 'Remove sections 1 & 2' },
+  { icon: '✓', text: 'Add clean title' },
+  { icon: '✓', text: 'Create phase list with colors' },
+  { icon: '✓', text: 'Add circle/checkmark icons' },
+  { icon: '→', text: 'Test and commit' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'All code changes complete. Running build to verify...';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [];

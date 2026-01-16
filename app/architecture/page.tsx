@@ -5,11 +5,11 @@ import { Box, Layers, Layout, Server, Cpu } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
-// Import document components - Current System only
-import SystemOverview from "@/components/docs/architecture/system-overview";
-import Frontend from "@/components/docs/architecture/frontend";
-import Backend from "@/components/docs/architecture/backend";
-import Agent from "@/components/docs/architecture/agent";
+// Import document components - Current System only (now from tab-based folders)
+import SystemOverview from "@/components/docs/architecture/system-overview/index";
+import Frontend from "@/components/docs/architecture/frontend/index";
+import Backend from "@/components/docs/architecture/backend/index";
+import Agent from "@/components/docs/architecture/agent/index";
 
 // Types for document items (labels vs clickable docs)
 type LabelItem = { type: 'label'; title: string };
