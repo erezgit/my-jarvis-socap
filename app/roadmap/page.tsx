@@ -1,14 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Map, CheckCircle2, Rocket, Sparkles } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Map, CheckCircle2, Rocket, Sparkles, Loader2 } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
-// Import document components
-import Current from "@/components/docs/roadmap/current";
-import Mvp from "@/components/docs/roadmap/mvp";
-import Future from "@/components/docs/roadmap/future";
+// Loading component
+const DocLoader = () => (
+  <div className="flex items-center justify-center h-64">
+    <Loader2 className="w-8 h-8 text-[#6e7681] animate-spin" />
+  </div>
+);
+
+// Lazy load document components
+const Current = dynamic(() => import("@/components/docs/roadmap/current"), { loading: DocLoader });
+const Mvp = dynamic(() => import("@/components/docs/roadmap/mvp"), { loading: DocLoader });
+const Future = dynamic(() => import("@/components/docs/roadmap/future"), { loading: DocLoader });
 
 // Document definitions
 const documents = [
