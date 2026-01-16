@@ -2,6 +2,7 @@
 
 import { RoadmapCard } from '@/components/agent-orchestration/RoadmapCard';
 import { PlatformStrategyCard } from '@/components/agent-orchestration/PlatformStrategyCard';
+import { SkillFixerCard } from '@/components/agent-orchestration/SkillFixerCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -28,6 +29,7 @@ export default function AgentOrchestrationPage() {
           <div className="divide-y divide-[#333]">
             <RoadmapCard />
             <PlatformStrategyCard />
+            <SkillFixerCard />
           </div>
         </div>
 
