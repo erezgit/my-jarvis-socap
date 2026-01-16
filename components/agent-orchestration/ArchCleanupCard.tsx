@@ -14,7 +14,7 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'working';
+const status: 'idle' | 'working' | 'done' | 'error' = 'done';
 const agentName = 'ArchCleanup';
 const task = 'Reorganize Architecture Docs';
 
@@ -24,11 +24,11 @@ const steps = [
   { icon: '✓', text: 'Clean Architecture page' },
   { icon: '✓', text: 'Move docs to Jarvis on VK' },
   { icon: '✓', text: 'Add imports & test' },
-  { icon: '→', text: 'Commit changes' },
+  { icon: '✓', text: 'Commit changes' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Build passed! Committing changes to git...';
+const currentStatus = 'Complete! Architecture page has 4 docs, Jarvis on VK has 22 docs in 5 sections.';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [
@@ -38,6 +38,7 @@ const log: Array<{time: string, text: string}> = [
   { time: '00:35', text: 'Added 8 moved docs to Jarvis on VK with 5 section labels' },
   { time: '00:50', text: 'Fixed type error for icon style prop' },
   { time: '00:55', text: 'Build passed successfully' },
+  { time: '01:00', text: 'Committed: 404155d' },
 ];
 // ======================================
 
