@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor, Database, Scale, Users } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor, Database, Scale, Users, Workflow } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
@@ -16,6 +16,7 @@ import ClaudeCodeHooks from "@/components/docs/architecture/claude-code-hooks";
 import SupabaseBestPractices from "@/components/docs/architecture/supabase-best-practices";
 import VkVsClaudeFlow from "@/components/docs/architecture/vk-vs-claudeflow";
 import ClaudeCodeOrchestrators from "@/components/docs/architecture/claude-code-orchestrators";
+import OrchestrationPatterns from "@/components/docs/architecture/orchestration-patterns/index";
 
 // Document definitions
 const documents = [
@@ -24,6 +25,7 @@ const documents = [
   { id: "backend", title: "Backend", icon: Server, color: "#58a6ff" },
   { id: "agent", title: "Agent", icon: Cpu, color: "#f0883e" },
   { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
+  { id: "orchestration-patterns", title: "Orchestration Patterns", icon: Workflow, color: "#a78bfa" },
   { id: "myjarvis-on-vk", title: "My Jarvis on VK", icon: Zap, color: "#f59e0b" },
   { id: "claude-code-hooks", title: "Claude Code Hooks", icon: Anchor, color: "#f59e0b" },
   { id: "supabase-best-practices", title: "Supabase Best Practices", icon: Database, color: "#3ecf8e" },
@@ -38,6 +40,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "backend": Backend,
   "agent": Agent,
   "vibe-kanban": VibeKanban,
+  "orchestration-patterns": OrchestrationPatterns,
   "myjarvis-on-vk": MyJarvisOnVK,
   "claude-code-hooks": ClaudeCodeHooks,
   "supabase-best-practices": SupabaseBestPractices,
