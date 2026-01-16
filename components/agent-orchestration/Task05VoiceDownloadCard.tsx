@@ -13,21 +13,30 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'working';
 const agentName = 'Voice DL';
 const task = 'Add download to Voice History';
 
 const steps = [
-  { icon: '○', text: 'Read current Voice History' },
-  { icon: '○', text: 'Add download button/icon' },
-  { icon: '○', text: 'Implement download logic' },
-  { icon: '○', text: 'Test download works' },
-  { icon: '○', text: 'Commit changes' },
+  { icon: '✓', text: 'Read current Voice History' },
+  { icon: '✓', text: 'Add download button/icon' },
+  { icon: '✓', text: 'Add download API endpoint' },
+  { icon: '✓', text: 'Test & verify download' },
+  { icon: '→', text: 'Commit changes' },
 ];
 
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'Committing changes to main branch...';
 
-const log: Array<{time: string, text: string}> = [];
+const log: Array<{time: string, text: string}> = [
+  { time: '00:01', text: 'Read Voice History page structure' },
+  { time: '00:01', text: 'Read stream API route' },
+  { time: '00:02', text: 'Planning: download icon + endpoint' },
+  { time: '00:03', text: 'Added "Save" column header to table' },
+  { time: '00:03', text: 'Added download icon with SVG to each row' },
+  { time: '00:04', text: 'Created /api/voice-files/download/route.ts' },
+  { time: '00:04', text: 'Uses Content-Disposition: attachment header' },
+  { time: '00:05', text: 'Verified all changes are complete' },
+];
 // ======================================
 
 export function Task05VoiceDownloadCard() {

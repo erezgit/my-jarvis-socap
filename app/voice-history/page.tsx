@@ -102,6 +102,9 @@ export default function VoiceHistoryPage() {
                   <th className="text-left px-4 py-3 text-xs uppercase tracking-wider text-[#6e7681] font-medium w-80">
                     Player
                   </th>
+                  <th className="text-center px-4 py-3 text-xs uppercase tracking-wider text-[#6e7681] font-medium w-16">
+                    Save
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -142,6 +145,31 @@ export default function VoiceHistoryPage() {
                         <source src={file.path} type="audio/mpeg" />
                         Your browser does not support audio playback.
                       </audio>
+                    </td>
+                    <td className="px-4 py-3 text-center">
+                      <a
+                        href={`/api/voice-files/download?file=${encodeURIComponent(file.filename)}`}
+                        download={file.filename}
+                        className="inline-flex items-center justify-center w-8 h-8 rounded-md hover:bg-[#333] transition-colors text-[#8b949e] hover:text-[#e6edf3]"
+                        title="Download voice file"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                      </a>
                     </td>
                   </tr>
                 ))}
