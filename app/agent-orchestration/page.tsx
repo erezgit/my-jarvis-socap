@@ -1,12 +1,5 @@
 'use client';
 
-import { JarvisOnVKPageCard } from '@/components/agent-orchestration/JarvisOnVKPageCard';
-import { LiveReloadArchCard } from '@/components/agent-orchestration/LiveReloadArchCard';
-import { ArchCleanupCard } from '@/components/agent-orchestration/ArchCleanupCard';
-import { ArchSplitCard } from '@/components/agent-orchestration/ArchSplitCard';
-import { RoadmapCleanupCard } from '@/components/agent-orchestration/RoadmapCleanupCard';
-import { IconUnifyCard } from '@/components/agent-orchestration/IconUnifyCard';
-import { LiveReloadResearchCard } from '@/components/agent-orchestration/LiveReloadResearchCard';
 import { DocsPreviewUpdateCard } from '@/components/agent-orchestration/DocsPreviewUpdateCard';
 
 export default function AgentOrchestrationPage() {
@@ -33,13 +26,6 @@ export default function AgentOrchestrationPage() {
           {/* Task Rows */}
           <div className="divide-y divide-[#333]">
             <DocsPreviewUpdateCard />
-            <LiveReloadResearchCard />
-            <IconUnifyCard />
-            <RoadmapCleanupCard />
-            <ArchSplitCard />
-            <ArchCleanupCard />
-            <JarvisOnVKPageCard />
-            <LiveReloadArchCard />
           </div>
         </div>
 
