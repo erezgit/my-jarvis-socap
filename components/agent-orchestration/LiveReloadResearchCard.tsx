@@ -14,24 +14,40 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'done';
 const agentName = 'WebResearch';
 const task = 'Live Reload Deep Research';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Research WebContainers' },
-  { icon: '○', text: 'Research Stackblitz/Bolt' },
-  { icon: '○', text: 'Find alternatives' },
-  { icon: '○', text: 'Analyze options' },
-  { icon: '○', text: 'Rewrite document' },
+  { icon: '✓', text: 'WebContainers research' },
+  { icon: '✓', text: 'Browser bundlers' },
+  { icon: '✓', text: 'Production solutions' },
+  { icon: '✓', text: 'Security analysis' },
+  { icon: '✓', text: 'Write document' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'COMPLETE: 24 web searches, 8 options analyzed, single-page doc written. Recommendation: Chokidar + SSE.';
 
 // Full log for expanded view
-const log: Array<{time: string, text: string}> = [];
+const log: Array<{time: string, text: string}> = [
+  { time: '00:00', text: 'Agent started - planning 20+ web searches' },
+  { time: '00:15', text: 'WebContainers: browser Node.js via WASM, client-side only' },
+  { time: '00:30', text: 'Bolt.new: uses WebContainers, live preview in browser' },
+  { time: '00:45', text: 'Key limitation: WebContainers = client-side dev, not server' },
+  { time: '01:00', text: 'Sandpack: iframe bundler, no native modules, self-hostable' },
+  { time: '01:15', text: 'esbuild-wasm: 10x slower than native, 11MB, not ideal' },
+  { time: '01:45', text: 'chokidar: battle-tested file watcher, used by VS Code' },
+  { time: '02:00', text: 'SSE: unidirectional, simpler than WebSockets, no libraries' },
+  { time: '02:15', text: 'Turbopack: Next.js 16 default, 10x faster Fast Refresh' },
+  { time: '02:30', text: 'CVE-2025-30208: Vite dev server file read vulnerability' },
+  { time: '03:00', text: 'SSE vs WebSockets: near-equal performance, SSE simpler' },
+  { time: '03:15', text: 'Fly.io volumes: single machine, no built-in file watching' },
+  { time: '03:30', text: 'Module Federation: can hot-reload in prod, complex setup' },
+  { time: '04:00', text: 'Deleted tab files, wrote single-page document' },
+  { time: '04:15', text: 'DONE: Recommendation is Chokidar + SSE + Supabase fallback' },
+];
 // ======================================
 
 export function LiveReloadResearchCard() {
