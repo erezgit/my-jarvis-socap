@@ -14,21 +14,21 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'working';
 const agentName = 'ArchSplit';
 const task = 'Split Large Architecture Files';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Split system-overview (940)' },
-  { icon: '○', text: 'Split frontend (1687)' },
-  { icon: '○', text: 'Split backend (1202)' },
-  { icon: '○', text: 'Split agent (1241)' },
+  { icon: '✓', text: 'Split system-overview (940)' },
+  { icon: '✓', text: 'Split frontend (1687)' },
+  { icon: '✓', text: 'Split backend (1202)' },
+  { icon: '→', text: 'Split agent (1241)' },
   { icon: '○', text: 'Update imports & test' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'system-overview (8 files) + frontend (9 files) + backend (9 files) done. Splitting agent.tsx next - reading file structure...';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [];

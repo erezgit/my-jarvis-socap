@@ -4,6 +4,7 @@ import { JarvisOnVKPageCard } from '@/components/agent-orchestration/JarvisOnVKP
 import { LiveReloadArchCard } from '@/components/agent-orchestration/LiveReloadArchCard';
 import { ArchCleanupCard } from '@/components/agent-orchestration/ArchCleanupCard';
 import { ArchSplitCard } from '@/components/agent-orchestration/ArchSplitCard';
+import { RoadmapCleanupCard } from '@/components/agent-orchestration/RoadmapCleanupCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -28,6 +29,7 @@ export default function AgentOrchestrationPage() {
 
           {/* Task Rows */}
           <div className="divide-y divide-[#333]">
+            <RoadmapCleanupCard />
             <ArchSplitCard />
             <ArchCleanupCard />
             <JarvisOnVKPageCard />
