@@ -7,7 +7,7 @@ import {
   Zap,
   Database,
   AlertTriangle,
-  CheckCircle,
+  CheckCircle2,
   XCircle,
   HelpCircle,
   Globe,
@@ -116,7 +116,7 @@ function OptionCard({
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
           <h4 className="text-sm font-medium text-[#3fb950] flex items-center gap-2">
-            <CheckCircle className="w-4 h-4" />
+            <CheckCircle2 className="w-4 h-4" />
             Pros
           </h4>
           <ul className="text-sm text-[#6e7681] space-y-1">

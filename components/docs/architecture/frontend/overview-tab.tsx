@@ -1,6 +1,6 @@
 "use client";
 
-import { Monitor, Database, Smartphone, Zap, CheckCircle, Code } from "lucide-react";
+import { Monitor, Database, Smartphone, Zap, CheckCircle2, Code } from "lucide-react";
 
 const coreResponsibilities = [
   {
@@ -129,7 +129,7 @@ export default function OverviewTab() {
                 <div className="space-y-1">
                   {resp.details.map((detail, i) => (
                     <div key={i} className="text-xs text-[#6e7681] flex items-center gap-2">
-                      <CheckCircle className="w-3 h-3" style={{ color: resp.color }} />
+                      <CheckCircle2 className="w-3 h-3" style={{ color: resp.color }} />
                       {detail}
                     </div>
                   ))}

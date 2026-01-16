@@ -16,7 +16,7 @@ import {
   Mail,
   Calendar,
   Hash,
-  CheckCircle,
+  CheckCircle2,
   AlertCircle,
   Info,
 } from "lucide-react";
@@ -392,7 +392,7 @@ export default function Management() {
                   <div className="space-y-2">
                     {role.permissions.map((permission, i) => (
                       <div key={i} className="flex items-center gap-2 text-sm text-[#8b949e]">
-                        <CheckCircle className="w-4 h-4" style={{ color: role.color }} />
+                        <CheckCircle2 className="w-4 h-4" style={{ color: role.color }} />
                         {permission}
                       </div>
                     ))}

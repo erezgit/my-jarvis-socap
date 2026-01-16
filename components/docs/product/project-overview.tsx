@@ -19,7 +19,7 @@ import {
   Briefcase,
   GraduationCap,
   Rocket,
-  CheckCircle,
+  CheckCircle2,
   ArrowRight,
   Zap,
   Heart,
@@ -602,7 +602,7 @@ export default function ProjectOverview() {
                             <div className="space-y-1">
                               {user.needs.map((need, i) => (
                                 <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
-                                  <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                                  <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                                   {need}
                                 </div>
                               ))}
@@ -780,7 +780,7 @@ export default function ProjectOverview() {
                       <div className="space-y-1">
                         {scenario.capabilities.map((cap, i) => (
                           <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
-                            <CheckCircle className="w-3 h-3" style={{ color: scenario.color }} />
+                            <CheckCircle2 className="w-3 h-3" style={{ color: scenario.color }} />
                             {cap}
                           </div>
                         ))}
@@ -981,7 +981,7 @@ export default function ProjectOverview() {
                       <div className="grid grid-cols-2 gap-2">
                         {tech.details.map((detail, i) => (
                           <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
-                            <CheckCircle className="w-3 h-3" style={{ color: tech.color }} />
+                            <CheckCircle2 className="w-3 h-3" style={{ color: tech.color }} />
                             {detail}
                           </div>
                         ))}
@@ -1009,7 +1009,7 @@ export default function ProjectOverview() {
                   <div className="space-y-2">
                     {futureVision.nearTerm.map((item, i) => (
                       <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
-                        <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                        <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                         {item}
                       </div>
                     ))}

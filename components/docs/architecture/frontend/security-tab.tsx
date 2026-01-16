@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Shield, KeyRound, CheckCircle } from "lucide-react";
+import { Lock, Shield, KeyRound, CheckCircle2 } from "lucide-react";
 
 const securityConsiderations = [
   {
@@ -103,7 +103,7 @@ export default function SecurityTab() {
                 "Clear sensitive data on logout",
               ].map((item, i) => (
                 <div key={i} className="text-xs text-[#8b949e] flex items-center gap-2">
-                  <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                  <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                   {item}
                 </div>
               ))}

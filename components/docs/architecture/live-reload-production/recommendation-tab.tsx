@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  CheckCircle,
+  CheckCircle2,
   ArrowRight,
   Server,
   Radio,

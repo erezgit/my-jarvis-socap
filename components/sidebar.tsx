@@ -25,10 +25,10 @@ const LetterL = () => (
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/agent-orchestration", icon: Network, label: "Agent Orchestration" },
   { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK" },
   { href: "/roadmap", icon: Map, label: "Roadmap" },
   { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
-  { href: "/agent-orchestration", icon: Network, label: "Agent Orchestration" },
   { href: "/tickets/erez", icon: LetterE, label: "Erez Tickets" },
   { href: "/tickets/yaron", icon: LetterY, label: "Yaron Tickets" },
   { href: "/dashboard/lilah", icon: LetterL, label: "Lilah Dashboard" },

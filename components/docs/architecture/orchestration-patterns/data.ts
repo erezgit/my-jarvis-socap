@@ -8,7 +8,7 @@ import {
   MessageSquare,
   Zap,
   Target,
-  CheckCircle,
+  CheckCircle2,
   Clock,
   FileText,
   Search,

@@ -1,6 +1,6 @@
 "use client";
 
-import { Users, CheckCircle, Lock } from "lucide-react";
+import { Users, CheckCircle2, Lock } from "lucide-react";
 
 const provisioningSteps = [
   { step: 1, name: "Generate Password", api: "Local crypto" },
@@ -68,7 +68,7 @@ export default function AdminTab() {
                 "Password visibility toggles",
               ].map((feature, i) => (
                 <div key={i} className="text-xs text-[#8b949e] flex items-center gap-2">
-                  <CheckCircle className="w-3 h-3 text-[#f85149]" />
+                  <CheckCircle2 className="w-3 h-3 text-[#f85149]" />
                   {feature}
                 </div>
               ))}

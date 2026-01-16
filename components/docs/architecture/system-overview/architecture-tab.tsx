@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowDown, CheckCircle } from "lucide-react";
+import { ArrowRight, ArrowDown, CheckCircle2 } from "lucide-react";
 
 const serviceBoundaries = [
   {
@@ -154,7 +154,7 @@ export default function ArchitectureTab() {
               <div className="grid grid-cols-2 gap-2">
                 {boundary.services.map((service, i) => (
                   <div key={i} className="flex items-center gap-2 text-xs text-[#6e7681]">
-                    <CheckCircle className="w-3 h-3" style={{ color: boundary.color }} />
+                    <CheckCircle2 className="w-3 h-3" style={{ color: boundary.color }} />
                     {service}
                   </div>
                 ))}

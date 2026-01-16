@@ -1,6 +1,6 @@
 "use client";
 
-import { Shield, Lock, CheckCircle } from "lucide-react";
+import { Shield, Lock, CheckCircle2 } from "lucide-react";
 
 export default function SecurityTab() {
   return (
@@ -17,15 +17,15 @@ export default function SecurityTab() {
             </div>
             <div className="space-y-2 text-xs text-[#8b949e]">
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                 JWT validation on all user-scoped routes
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                 5-minute token expiry for agents
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                 Supabase RLS for database access
               </div>
             </div>
@@ -37,15 +37,15 @@ export default function SecurityTab() {
             </div>
             <div className="space-y-2 text-xs text-[#8b949e]">
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#58a6ff]" />
+                <CheckCircle2 className="w-3 h-3 text-[#58a6ff]" />
                 User-specific containers on Fly.io
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#58a6ff]" />
+                <CheckCircle2 className="w-3 h-3 text-[#58a6ff]" />
                 No cross-user data access
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#58a6ff]" />
+                <CheckCircle2 className="w-3 h-3 text-[#58a6ff]" />
                 Persistent volumes per user
               </div>
             </div>
@@ -107,7 +107,7 @@ export default function SecurityTab() {
                 "Environment-based secrets management",
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
-                  <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                  <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                   {item}
                 </div>
               ))}

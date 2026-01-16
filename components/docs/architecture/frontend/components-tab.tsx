@@ -1,6 +1,6 @@
 "use client";
 
-import { Layout, Monitor, Smartphone, CheckCircle } from "lucide-react";
+import { Layout, Monitor, Smartphone, CheckCircle2 } from "lucide-react";
 
 const layoutComponents = [
   {
@@ -175,7 +175,7 @@ export default function ComponentsTab() {
                     key={i}
                     className="text-xs text-[#8b949e] flex items-center gap-2 bg-[#252525] rounded px-3 py-2"
                   >
-                    <CheckCircle className="w-3 h-3 flex-shrink-0" style={{ color: comp.color }} />
+                    <CheckCircle2 className="w-3 h-3 flex-shrink-0" style={{ color: comp.color }} />
                     {resp}
                   </div>
                 ))}

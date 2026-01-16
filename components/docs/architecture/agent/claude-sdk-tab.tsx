@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, Wifi, Wrench, CheckCircle } from "lucide-react";
+import { Bot, Wifi, Wrench, CheckCircle2 } from "lucide-react";
 
 const cliValidationCode = `async function validateClaudeCli(runtime: NodeRuntime, providedPath?: string) {
   // Try provided path first, then search common locations
@@ -112,19 +112,19 @@ export default function ClaudeSdkTab() {
             <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Validation Checks</h4>
             <div className="space-y-2 text-xs text-[#8b949e]">
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                 Binary exists and is executable
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                 Version command succeeds
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                 API key configured
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                 MCP tools available
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 export default function BestPracticesTab() {
   return (
@@ -18,7 +18,7 @@ export default function BestPracticesTab() {
             "Keep RLS policies simple and performant",
           ].map((item, i) => (
             <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
-              <CheckCircle className="w-4 h-4 text-[#3ecf8e] flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#3ecf8e] flex-shrink-0" />
               <span className="text-sm text-[#e6edf3]">{item}</span>
             </div>
           ))}
@@ -37,7 +37,7 @@ export default function BestPracticesTab() {
             "Implement rate limiting for public endpoints",
           ].map((item, i) => (
             <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
-              <CheckCircle className="w-4 h-4 text-[#58a6ff] flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#58a6ff] flex-shrink-0" />
               <span className="text-sm text-[#e6edf3]">{item}</span>
             </div>
           ))}
@@ -56,7 +56,7 @@ export default function BestPracticesTab() {
             "Monitor query performance with pg_stat_statements",
           ].map((item, i) => (
             <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
-              <CheckCircle className="w-4 h-4 text-[#f0883e] flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#f0883e] flex-shrink-0" />
               <span className="text-sm text-[#e6edf3]">{item}</span>
             </div>
           ))}

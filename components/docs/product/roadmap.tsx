@@ -10,7 +10,7 @@ import {
   Search,
   ClipboardList,
   Play,
-  CheckCircle,
+  CheckCircle2,
   XCircle,
   Lightbulb,
   Target,
@@ -612,7 +612,7 @@ export default function Roadmap() {
                               <div className="space-y-2">
                                 {issue.investigation.map((item, i) => (
                                   <div key={i} className="flex items-start gap-2 text-sm text-[#8b949e]">
-                                    <CheckCircle className="w-3 h-3 mt-1 text-[#58a6ff] flex-shrink-0" />
+                                    <CheckCircle2 className="w-3 h-3 mt-1 text-[#58a6ff] flex-shrink-0" />
                                     {item}
                                   </div>
                                 ))}
@@ -660,7 +660,7 @@ export default function Roadmap() {
                 </div>
                 <div className="bg-[#3fb950]/5 border-2 border-[#3fb950]/30 rounded-xl p-5">
                   <div className="flex items-center gap-2 mb-4">
-                    <CheckCircle className="w-5 h-5 text-[#3fb950]" />
+                    <CheckCircle2 className="w-5 h-5 text-[#3fb950]" />
                     <h3 className="text-base font-semibold text-[#3fb950]">{methodologyPhases.desiredState.title}</h3>
                   </div>
                   <p className="text-sm text-[#8b949e]">{methodologyPhases.desiredState.description}</p>
@@ -718,7 +718,7 @@ export default function Roadmap() {
                           <div className="grid grid-cols-2 gap-2">
                             {phase.outputs.map((output, i) => (
                               <div key={i} className="flex items-center gap-2 text-sm text-[#8b949e]">
-                                <CheckCircle className="w-4 h-4" style={{ color: phase.color }} />
+                                <CheckCircle2 className="w-4 h-4" style={{ color: phase.color }} />
                                 {output}
                               </div>
                             ))}
@@ -737,7 +737,7 @@ export default function Roadmap() {
               <div className="grid grid-cols-2 gap-3">
                 {methodologyPhases.implementationRequirements.map((req, i) => (
                   <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-4">
-                    <CheckCircle className="w-5 h-5 text-[#3fb950] flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[#3fb950] flex-shrink-0" />
                     <span className="text-sm text-[#8b949e]">{req}</span>
                   </div>
                 ))}
@@ -841,7 +841,7 @@ export default function Roadmap() {
                             <div className="grid grid-cols-2 gap-4">
                               <div className="bg-[#252525] rounded-lg p-4">
                                 <h4 className="text-xs font-medium text-[#3fb950] mb-3 flex items-center gap-2">
-                                  <CheckCircle className="w-4 h-4" />
+                                  <CheckCircle2 className="w-4 h-4" />
                                   Pros
                                 </h4>
                                 <div className="space-y-2">
@@ -876,7 +876,7 @@ export default function Roadmap() {
                               <div className="grid grid-cols-2 gap-2">
                                 {option.approach.map((item, i) => (
                                   <div key={i} className="flex items-start gap-2 text-sm text-[#8b949e]">
-                                    <CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
+                                    <CheckCircle2 className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
                                     {item}
                                   </div>
                                 ))}
@@ -922,7 +922,7 @@ export default function Roadmap() {
                       <div className="grid grid-cols-2 gap-3">
                         {phase.items.map((item, i) => (
                           <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
-                            <CheckCircle className="w-4 h-4 flex-shrink-0" style={{ color: phase.color }} />
+                            <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: phase.color }} />
                             <span className="text-sm text-[#8b949e]">{item}</span>
                           </div>
                         ))}
@@ -1045,7 +1045,7 @@ export default function Roadmap() {
                         <div className="space-y-2">
                           {cat.items.map((item, j) => (
                             <div key={j} className="flex items-center gap-2 text-sm text-[#8b949e]">
-                              <CheckCircle className="w-4 h-4" style={{ color: testingStrategy.userTesting.color }} />
+                              <CheckCircle2 className="w-4 h-4" style={{ color: testingStrategy.userTesting.color }} />
                               {item}
                             </div>
                           ))}
@@ -1071,7 +1071,7 @@ export default function Roadmap() {
                         <div className="space-y-2">
                           {cat.items.map((item, j) => (
                             <div key={j} className="flex items-center gap-2 text-sm text-[#8b949e]">
-                              <CheckCircle className="w-4 h-4" style={{ color: testingStrategy.technicalTesting.color }} />
+                              <CheckCircle2 className="w-4 h-4" style={{ color: testingStrategy.technicalTesting.color }} />
                               {item}
                             </div>
                           ))}

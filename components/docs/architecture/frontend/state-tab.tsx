@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, Settings, Coins, RefreshCw, Layers, Box, CheckCircle } from "lucide-react";
+import { MessageSquare, Settings, Coins, RefreshCw, Layers, Box, CheckCircle2 } from "lucide-react";
 
 const contextProviders = [
   {
@@ -131,7 +131,7 @@ export default function StateTab() {
                     <div className="space-y-1">
                       {strategy.features.map((feature, i) => (
                         <div key={i} className="text-xs text-[#8b949e] flex items-center gap-2">
-                          <CheckCircle className="w-3 h-3" style={{ color: strategy.color }} />
+                          <CheckCircle2 className="w-3 h-3" style={{ color: strategy.color }} />
                           {feature}
                         </div>
                       ))}

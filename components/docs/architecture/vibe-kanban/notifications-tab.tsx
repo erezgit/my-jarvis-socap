@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  CheckCircle,
+  CheckCircle2,
   XCircle,
   Bot,
   MessageSquare,
@@ -25,7 +25,7 @@ export default function NotificationsTab() {
               key={i}
               className="flex items-center gap-3 bg-[#1e1e1e] rounded-lg p-3"
             >
-              <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#3fb950] flex-shrink-0" />
               <span className="text-sm text-[#e6edf3]">{item}</span>
             </div>
           ))}

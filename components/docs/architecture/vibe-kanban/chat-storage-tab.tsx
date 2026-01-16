@@ -4,7 +4,7 @@ import {
   Database,
   Bot,
   ArrowRight,
-  CheckCircle,
+  CheckCircle2,
   FileJson,
   Split,
 } from "lucide-react";
@@ -54,7 +54,7 @@ export default function ChatStorageTab() {
               <ul className="space-y-1">
                 {chatStorageArchitecture.vkDatabase.usedFor.map((use, i) => (
                   <li key={i} className="text-xs text-[#e6edf3] flex items-center gap-2">
-                    <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                    <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                     {use}
                   </li>
                 ))}
@@ -87,7 +87,7 @@ export default function ChatStorageTab() {
               <ul className="space-y-1">
                 {chatStorageArchitecture.claudeCodeFiles.usedFor.map((use, i) => (
                   <li key={i} className="text-xs text-[#e6edf3] flex items-center gap-2">
-                    <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                    <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                     {use}
                   </li>
                 ))}

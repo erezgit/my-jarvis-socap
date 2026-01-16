@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, History, Layers, MessageSquare, CheckCircle, Clock, Archive } from "lucide-react";
+import { Bot, History, Layers, MessageSquare, CheckCircle2, Clock, Archive } from "lucide-react";
 import { executors, agentPanelArchitecture, chatHistoryArchitecture, sessionManagement } from "./data";
 
 export default function AgentsTab() {
@@ -50,7 +50,7 @@ export default function AgentsTab() {
                   </div>
                   <div className="border border-[#6e7681]/30 rounded-lg p-3">
                     <div className="flex items-center gap-2 text-sm text-[#6e7681] mb-2">
-                      <CheckCircle className="w-4 h-4" />
+                      <CheckCircle2 className="w-4 h-4" />
                       Done
                     </div>
                     <div className="space-y-2">

@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle, XCircle } from "lucide-react";
+import { CheckCircle2, XCircle } from "lucide-react";
 import { featureComparison, prosAndCons } from "./data";
 
 export default function FeaturesTab() {
@@ -20,14 +20,14 @@ export default function FeaturesTab() {
               <div className="text-[#e6edf3]">{item.feature}</div>
               <div className="text-center">
                 {item.vibeKanban ? (
-                  <CheckCircle className="w-5 h-5 text-[#3fb950] mx-auto" />
+                  <CheckCircle2 className="w-5 h-5 text-[#3fb950] mx-auto" />
                 ) : (
                   <XCircle className="w-5 h-5 text-[#f85149] mx-auto" />
                 )}
               </div>
               <div className="text-center">
                 {item.claudeFlow ? (
-                  <CheckCircle className="w-5 h-5 text-[#3fb950] mx-auto" />
+                  <CheckCircle2 className="w-5 h-5 text-[#3fb950] mx-auto" />
                 ) : (
                   <XCircle className="w-5 h-5 text-[#f85149] mx-auto" />
                 )}
@@ -45,7 +45,7 @@ export default function FeaturesTab() {
 
           <div className="mb-4">
             <h3 className="text-sm font-medium text-[#3fb950] mb-2 flex items-center gap-2">
-              <CheckCircle className="w-4 h-4" /> Pros
+              <CheckCircle2 className="w-4 h-4" /> Pros
             </h3>
             <ul className="space-y-1">
               {prosAndCons.vibeKanban.pros.map((pro, i) => (
@@ -76,7 +76,7 @@ export default function FeaturesTab() {
 
           <div className="mb-4">
             <h3 className="text-sm font-medium text-[#3fb950] mb-2 flex items-center gap-2">
-              <CheckCircle className="w-4 h-4" /> Pros
+              <CheckCircle2 className="w-4 h-4" /> Pros
             </h3>
             <ul className="space-y-1">
               {prosAndCons.claudeFlow.pros.map((pro, i) => (

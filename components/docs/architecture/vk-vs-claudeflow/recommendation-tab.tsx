@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, Box, CheckCircle, AlertTriangle } from "lucide-react";
+import { Award, Box, CheckCircle2, AlertTriangle } from "lucide-react";
 import { platforms, implementationPhases } from "./data";
 
 export default function RecommendationTab() {
@@ -29,27 +29,27 @@ export default function RecommendationTab() {
               <h4 className="text-sm font-medium text-[#3fb950] mb-2">Why Vibe Kanban?</h4>
               <ul className="space-y-2 text-xs text-[#8b949e]">
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
                   <span><strong className="text-[#e6edf3]">Y Combinator backing</strong> provides confidence in long-term sustainability and support</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
                   <span><strong className="text-[#e6edf3]">Visual task management</strong> aligns with My Jarvis&apos;s goal of helping users manage AI-assisted work</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
                   <span><strong className="text-[#e6edf3]">Git worktree isolation</strong> provides clean separation of work - critical for multi-task scenarios</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
                   <span><strong className="text-[#e6edf3]">Apache 2.0 license</strong> allows commercial use and modification without restrictions</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
                   <span><strong className="text-[#e6edf3]">Full-stack solution</strong> (Rust backend + React frontend) provides a complete codebase to build upon</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
                   <span><strong className="text-[#e6edf3]">MCP integration</strong> already built in - can expose My Jarvis as an MCP server</span>
                 </li>
               </ul>

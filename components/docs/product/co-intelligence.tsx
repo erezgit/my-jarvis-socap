@@ -18,7 +18,7 @@ import {
   Building,
   Scale,
   ArrowRight,
-  CheckCircle,
+  CheckCircle2,
   Circle,
   Lightbulb,
   Heart,
@@ -471,7 +471,7 @@ export default function CoIntelligence() {
                       <div className="space-y-2">
                         {principle.details.map((detail, i) => (
                           <div key={i} className="flex items-start gap-2 text-xs text-[#8b949e]">
-                            <CheckCircle className="w-3 h-3 mt-0.5 flex-shrink-0" style={{ color: principle.color }} />
+                            <CheckCircle2 className="w-3 h-3 mt-0.5 flex-shrink-0" style={{ color: principle.color }} />
                             {detail}
                           </div>
                         ))}
@@ -705,7 +705,7 @@ export default function CoIntelligence() {
                             <div className="space-y-2">
                               {persona.methodologyAdaptation.map((adapt, i) => (
                                 <div key={i} className="flex items-start gap-2 text-xs text-[#8b949e]">
-                                  <CheckCircle
+                                  <CheckCircle2
                                     className="w-3 h-3 mt-0.5 flex-shrink-0"
                                     style={{ color: persona.color }}
                                   />
@@ -801,7 +801,7 @@ export default function CoIntelligence() {
                       <div className="space-y-2">
                         {phase.deliverables.map((deliverable, i) => (
                           <div key={i} className="flex items-start gap-2 text-xs text-[#8b949e]">
-                            <CheckCircle
+                            <CheckCircle2
                               className="w-3 h-3 mt-0.5 flex-shrink-0"
                               style={{ color: phase.color }}
                             />

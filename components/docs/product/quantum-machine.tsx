@@ -8,7 +8,7 @@ import {
   FileText,
   Users,
   ArrowRight,
-  CheckCircle,
+  CheckCircle2,
   TrendingUp,
   Rocket,
   Building,
@@ -252,7 +252,7 @@ const qualityMetrics = [
   {
     metric: "Documentation Consistency",
     status: "Improved",
-    icon: CheckCircle,
+    icon: CheckCircle2,
     color: "#3fb950",
     description: "Standardized format and style across all docs",
   },
@@ -398,7 +398,7 @@ export default function QuantumMachine() {
                         <div className="space-y-2 pt-4 border-t border-[#333]">
                           {benefit.details.map((detail, i) => (
                             <div key={i} className="flex items-start gap-2 text-xs text-[#8b949e]">
-                              <CheckCircle className="w-3 h-3 mt-0.5 flex-shrink-0" style={{ color: benefit.color }} />
+                              <CheckCircle2 className="w-3 h-3 mt-0.5 flex-shrink-0" style={{ color: benefit.color }} />
                               {detail}
                             </div>
                           ))}
@@ -542,7 +542,7 @@ export default function QuantumMachine() {
                         {project.applications.map((app, i) => (
                           <div key={i} className="bg-[#252525] rounded-lg p-3">
                             <div className="flex items-start gap-2 text-xs text-[#8b949e]">
-                              <CheckCircle className="w-3 h-3 mt-0.5 flex-shrink-0" style={{ color: project.color }} />
+                              <CheckCircle2 className="w-3 h-3 mt-0.5 flex-shrink-0" style={{ color: project.color }} />
                               {app}
                             </div>
                           </div>
@@ -659,7 +659,7 @@ export default function QuantumMachine() {
                             <div className="space-y-2">
                               {phase.deliverables.map((deliverable, i) => (
                                 <div key={i} className="flex items-start gap-2 text-sm text-[#8b949e]">
-                                  <CheckCircle
+                                  <CheckCircle2
                                     className="w-4 h-4 mt-0.5 flex-shrink-0"
                                     style={{ color: phase.color }}
                                   />

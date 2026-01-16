@@ -5,7 +5,7 @@ import {
   Server,
   Users,
   ArrowRight,
-  CheckCircle,
+  CheckCircle2,
 } from "lucide-react";
 import { criticalDecisions } from "./data";
 
@@ -36,7 +36,7 @@ export default function KeyDecisionsTab() {
                   <div className="space-y-2">
                     {decision.details.map((detail, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
                         <span className="text-sm text-[#8b949e]">{detail}</span>
                       </div>
                     ))}

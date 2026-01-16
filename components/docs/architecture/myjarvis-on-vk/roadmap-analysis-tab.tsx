@@ -2,7 +2,7 @@
 
 import {
   AlertTriangle,
-  CheckCircle,
+  CheckCircle2,
   Clock,
   ArrowRight,
   Target,
@@ -321,7 +321,7 @@ export default function RoadmapAnalysisTab() {
       {/* Well-Defined Decisions */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <div className="flex items-center gap-2 mb-4">
-          <CheckCircle className="w-5 h-5 text-[#3fb950]" />
+          <CheckCircle2 className="w-5 h-5 text-[#3fb950]" />
           <h2 className="text-lg font-semibold text-[#3fb950]">Well-Defined Areas</h2>
         </div>
         <p className="text-sm text-[#8b949e] mb-4">

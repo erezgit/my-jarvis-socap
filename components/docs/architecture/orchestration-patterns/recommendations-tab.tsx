@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CheckCircle, Clock, Target, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Target, Zap } from "lucide-react";
 import { recommendations } from "./data";
 
 export default function RecommendationsTab() {
@@ -67,7 +67,7 @@ export default function RecommendationsTab() {
 
         <div className="space-y-3">
           <div className="flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 text-[#3fb950] flex-shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-sm text-[#e6edf3] font-medium">Use parallel agents for independent features</p>
               <p className="text-xs text-[#8b949e]">
@@ -77,7 +77,7 @@ export default function RecommendationsTab() {
           </div>
 
           <div className="flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 text-[#3fb950] flex-shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-sm text-[#e6edf3] font-medium">Update agent cards for visibility</p>
               <p className="text-xs text-[#8b949e]">
@@ -87,7 +87,7 @@ export default function RecommendationsTab() {
           </div>
 
           <div className="flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 text-[#3fb950] flex-shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-sm text-[#e6edf3] font-medium">Use follow-up API for guidance</p>
               <p className="text-xs text-[#8b949e]">
@@ -97,7 +97,7 @@ export default function RecommendationsTab() {
           </div>
 
           <div className="flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 text-[#3fb950] flex-shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-sm text-[#e6edf3] font-medium">Add notification curl to agent instructions</p>
               <p className="text-xs text-[#8b949e]">

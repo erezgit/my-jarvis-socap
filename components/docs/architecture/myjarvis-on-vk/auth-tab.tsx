@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CheckCircle, Copy, ExternalLink } from "lucide-react";
+import { ArrowRight, CheckCircle2, Copy, ExternalLink } from "lucide-react";
 
 // Updated auth flow for React-first approach
 const authFlow = [
@@ -229,28 +229,28 @@ function App() {
         <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Changes to VK React App</h2>
         <div className="space-y-3">
           <div className="flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 text-[#3fb950] mt-0.5 flex-shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] mt-0.5 flex-shrink-0" />
             <div>
               <div className="text-sm text-[#e6edf3]">Add Supabase client and auth hooks</div>
               <div className="text-xs text-[#6e7681]">Copy lib/supabase.ts and hooks/useAuth.ts from my-jarvis-web</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 text-[#3fb950] mt-0.5 flex-shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] mt-0.5 flex-shrink-0" />
             <div>
               <div className="text-sm text-[#e6edf3]">Add Login/Signup pages as routes</div>
               <div className="text-xs text-[#6e7681]">Copy components from my-jarvis-web, adapt to Vite/React Router</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 text-[#3fb950] mt-0.5 flex-shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] mt-0.5 flex-shrink-0" />
             <div>
               <div className="text-sm text-[#e6edf3]">Modify API client to use dynamic fly_app_url</div>
               <div className="text-xs text-[#6e7681]">Instead of static VITE_API_URL, use fly_app_url from auth state</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 text-[#3fb950] mt-0.5 flex-shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] mt-0.5 flex-shrink-0" />
             <div>
               <div className="text-sm text-[#e6edf3]">Add auth guard to App.tsx</div>
               <div className="text-xs text-[#6e7681]">Check session on load, redirect to login if needed</div>

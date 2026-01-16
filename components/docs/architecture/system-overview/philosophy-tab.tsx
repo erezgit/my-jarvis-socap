@@ -7,7 +7,7 @@ import {
   DollarSign,
   Lock,
   RefreshCw,
-  CheckCircle,
+  CheckCircle2,
 } from "lucide-react";
 
 const designPrinciples = [
@@ -141,7 +141,7 @@ export default function PhilosophyTab() {
                   <div className="space-y-2">
                     {principle.details.map((detail, i) => (
                       <div key={i} className="flex items-center gap-2 text-sm text-[#6e7681]">
-                        <CheckCircle
+                        <CheckCircle2
                           className="w-4 h-4"
                           style={{ color: principle.color }}
                         />

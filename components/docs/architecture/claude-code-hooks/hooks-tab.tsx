@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle, AlertTriangle } from "lucide-react";
+import { CheckCircle2, AlertTriangle } from "lucide-react";
 import { hookEvents } from "./data";
 
 export default function HooksTab() {
@@ -111,7 +111,7 @@ export default function HooksTab() {
                 "Voice output triggering",
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                  <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                   <span className="text-xs text-[#8b949e]">{item}</span>
                 </div>
               ))}

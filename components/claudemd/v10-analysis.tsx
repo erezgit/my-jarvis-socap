@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileText, GitBranch, Layers, Target, Zap, MessageSquare, Brain, Settings, Shield, BookOpen, Database, CheckCircle, ArrowRight, Volume2, Clock, Users, Folder } from "lucide-react";
+import { FileText, GitBranch, Layers, Target, Zap, MessageSquare, Brain, Settings, Shield, BookOpen, Database, CheckCircle2, ArrowRight, Volume2, Clock, Users, Folder } from "lucide-react";
 
 type ViewId = "architecture" | "rules" | "behavioral-dna" | "guides" | "comparison";
 
@@ -52,7 +52,7 @@ const criticalRules = [
     id: "verification",
     number: 3,
     title: "Self-Verification Protocol",
-    icon: CheckCircle,
+    icon: CheckCircle2,
     color: "#3fb950",
     summary: "Run self-check before every task",
     enforcement: "non_negotiable",
@@ -407,7 +407,7 @@ export default function V10AnalysisComponent() {
                               <div className="space-y-1">
                                 {rule.details.map((detail, i) => (
                                   <div key={i} className="text-xs text-[#8b949e] flex items-start gap-2">
-                                    <CheckCircle className="w-3 h-3 mt-0.5" style={{ color: rule.color }} />
+                                    <CheckCircle2 className="w-3 h-3 mt-0.5" style={{ color: rule.color }} />
                                     {detail}
                                   </div>
                                 ))}
@@ -468,7 +468,7 @@ export default function V10AnalysisComponent() {
                                 <div className="space-y-1">
                                   {rule.required?.map((item, i) => (
                                     <div key={i} className="text-xs text-[#8b949e] flex items-start gap-2">
-                                      <CheckCircle className="w-3 h-3 mt-0.5 text-[#3fb950]" />
+                                      <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#3fb950]" />
                                       {item}
                                     </div>
                                   ))}

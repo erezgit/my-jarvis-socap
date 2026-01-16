@@ -2,7 +2,7 @@
 
 import {
   Shield,
-  CheckCircle,
+  CheckCircle2,
   XCircle,
   MessageSquare,
   Layers,
@@ -24,7 +24,7 @@ export default function OverviewTab() {
         <div className="grid grid-cols-4 gap-4">
           {[
             { icon: Shield, title: "Validate", desc: "Operations before they execute", color: "#58a6ff" },
-            { icon: CheckCircle, title: "Enforce", desc: "Policies and standards", color: "#3fb950" },
+            { icon: CheckCircle2, title: "Enforce", desc: "Policies and standards", color: "#3fb950" },
             { icon: MessageSquare, title: "Add Context", desc: "To conversations", color: "#a78bfa" },
             { icon: Layers, title: "Integrate", desc: "External tools and workflows", color: "#f0883e" },
           ].map((item) => {
@@ -86,7 +86,7 @@ export default function OverviewTab() {
               "Trigger notifications and external integrations",
             ].map((item, i) => (
               <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
-                <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#3fb950] flex-shrink-0" />
                 <span className="text-sm text-[#e6edf3]">{item}</span>
               </div>
             ))}

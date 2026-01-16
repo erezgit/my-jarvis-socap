@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import { vkInheritance, vkTables, vkFileRefs } from "./data";
 
 export default function VkFoundationTab() {
@@ -15,7 +15,7 @@ export default function VkFoundationTab() {
         <div className="grid grid-cols-2 gap-3">
           {vkInheritance.keep.map((item) => (
             <div key={item.item} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
-              <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#3fb950] flex-shrink-0" />
               <div>
                 <span className="text-sm text-[#e6edf3]">{item.item}</span>
                 <span className="text-xs text-[#6e7681] ml-2">({item.detail})</span>

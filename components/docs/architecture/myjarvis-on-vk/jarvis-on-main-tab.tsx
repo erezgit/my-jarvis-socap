@@ -6,7 +6,7 @@ import {
   Eye,
   Shield,
   AlertTriangle,
-  CheckCircle,
+  CheckCircle2,
 } from "lucide-react";
 import {
   researchSummary,
@@ -25,7 +25,7 @@ export default function JarvisOnMainTab() {
       <section className="bg-[#3fb950]/10 rounded-xl p-6 border border-[#3fb950]/30">
         <div className="flex items-start gap-4">
           <div className="p-3 bg-[#3fb950]/20 rounded-lg">
-            <CheckCircle className="w-6 h-6 text-[#3fb950]" />
+            <CheckCircle2 className="w-6 h-6 text-[#3fb950]" />
           </div>
           <div className="flex-1">
             <div className="flex items-center justify-between mb-2">
@@ -130,7 +130,7 @@ export default function JarvisOnMainTab() {
               <div className="space-y-1">
                 {safetyAssessment.benefits.map((benefit, i) => (
                   <div key={i} className="flex items-center gap-2 text-xs text-[#8b949e]">
-                    <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                    <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                     {benefit}
                   </div>
                 ))}

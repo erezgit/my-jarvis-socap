@@ -7,7 +7,7 @@ import {
   Eye,
   ArrowRight,
   ArrowDown,
-  CheckCircle,
+  CheckCircle2,
 } from "lucide-react";
 import { previewOptions } from "./data";
 
@@ -107,7 +107,7 @@ export default function ReactPreviewTab() {
                 <div className="space-y-1">
                   {opt.pros.map((pro, i) => (
                     <div key={i} className="text-xs text-[#8b949e] flex items-center gap-1">
-                      <CheckCircle className="w-3 h-3 text-[#3fb950]" />
+                      <CheckCircle2 className="w-3 h-3 text-[#3fb950]" />
                       {pro}
                     </div>
                   ))}

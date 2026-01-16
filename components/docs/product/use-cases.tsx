@@ -13,7 +13,7 @@ import {
   FolderOpen,
   Clock,
   Target,
-  CheckCircle,
+  CheckCircle2,
   ArrowRight,
   Lightbulb,
   TrendingUp,
@@ -495,7 +495,7 @@ export default function UseCases() {
                               <div className="space-y-1">
                                 {useCase.examples.map((example, i) => (
                                   <div key={i} className="flex items-start gap-2 text-xs text-[#8b949e]">
-                                    <CheckCircle className="w-3 h-3 mt-0.5" style={{ color: useCase.color }} />
+                                    <CheckCircle2 className="w-3 h-3 mt-0.5" style={{ color: useCase.color }} />
                                     {example}
                                   </div>
                                 ))}
@@ -748,15 +748,15 @@ export default function UseCases() {
                     <h4 className="text-sm font-medium text-[#58a6ff] mb-2">Structured Input</h4>
                     <ul className="text-xs text-[#8b949e] space-y-1">
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-3 h-3 mt-0.5 text-[#58a6ff]" />
+                        <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#58a6ff]" />
                         Chunked source materials
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-3 h-3 mt-0.5 text-[#58a6ff]" />
+                        <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#58a6ff]" />
                         Clear requirements
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-3 h-3 mt-0.5 text-[#58a6ff]" />
+                        <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#58a6ff]" />
                         Defined scope
                       </li>
                     </ul>
@@ -765,15 +765,15 @@ export default function UseCases() {
                     <h4 className="text-sm font-medium text-[#a78bfa] mb-2">Persistent Process</h4>
                     <ul className="text-xs text-[#8b949e] space-y-1">
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-3 h-3 mt-0.5 text-[#a78bfa]" />
+                        <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#a78bfa]" />
                         Ticket-based tracking
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-3 h-3 mt-0.5 text-[#a78bfa]" />
+                        <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#a78bfa]" />
                         Cross-session context
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-3 h-3 mt-0.5 text-[#a78bfa]" />
+                        <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#a78bfa]" />
                         Iterative refinement
                       </li>
                     </ul>
@@ -782,15 +782,15 @@ export default function UseCases() {
                     <h4 className="text-sm font-medium text-[#3fb950] mb-2">Valuable Output</h4>
                     <ul className="text-xs text-[#8b949e] space-y-1">
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-3 h-3 mt-0.5 text-[#3fb950]" />
+                        <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#3fb950]" />
                         Defined format
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-3 h-3 mt-0.5 text-[#3fb950]" />
+                        <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#3fb950]" />
                         Measurable quality
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-3 h-3 mt-0.5 text-[#3fb950]" />
+                        <CheckCircle2 className="w-3 h-3 mt-0.5 text-[#3fb950]" />
                         Actionable results
                       </li>
                     </ul>

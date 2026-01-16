@@ -11,7 +11,7 @@ import {
   Users,
   Layers,
   ArrowRight,
-  CheckCircle,
+  CheckCircle2,
   XCircle,
   Rocket,
   Clock,
@@ -120,7 +120,7 @@ const persistenceComparison = {
   },
   after: {
     title: "With Jarvis Methodology",
-    icon: CheckCircle,
+    icon: CheckCircle2,
     color: "#3fb950",
     points: [
       "Sessions resume from exact stopping point",
@@ -608,13 +608,13 @@ export default function Methodology() {
                 {/* After */}
                 <div className="bg-[#3fb950]/5 border-2 border-[#3fb950]/30 rounded-xl p-5">
                   <div className="flex items-center gap-3 mb-4">
-                    <CheckCircle className="w-6 h-6 text-[#3fb950]" />
+                    <CheckCircle2 className="w-6 h-6 text-[#3fb950]" />
                     <h3 className="text-base font-semibold text-[#3fb950]">{persistenceComparison.after.title}</h3>
                   </div>
                   <div className="space-y-3">
                     {persistenceComparison.after.points.map((point, i) => (
                       <div key={i} className="flex items-start gap-2">
-                        <CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
                         <span className="text-sm text-[#8b949e]">{point}</span>
                       </div>
                     ))}
@@ -690,7 +690,7 @@ export default function Methodology() {
                           <div className="grid grid-cols-3 gap-3">
                             {benefit.metrics.map((metric, i) => (
                               <div key={i} className="bg-[#252525] rounded-lg p-3 flex items-center gap-2">
-                                <CheckCircle className="w-4 h-4 flex-shrink-0" style={{ color: benefit.color }} />
+                                <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: benefit.color }} />
                                 <span className="text-xs text-[#8b949e]">{metric}</span>
                               </div>
                             ))}
@@ -760,7 +760,7 @@ export default function Methodology() {
                       <div className="space-y-2 mb-4">
                         {level.features.map((feature, i) => (
                           <div key={i} className="flex items-start gap-2">
-                            <CheckCircle className="w-3 h-3 mt-1 flex-shrink-0" style={{ color: level.color }} />
+                            <CheckCircle2 className="w-3 h-3 mt-1 flex-shrink-0" style={{ color: level.color }} />
                             <span className="text-xs text-[#8b949e]">{feature}</span>
                           </div>
                         ))}
