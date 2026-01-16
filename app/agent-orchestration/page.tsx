@@ -1,10 +1,7 @@
 'use client';
 
-import { Task01RoadmapCard } from '@/components/agent-orchestration/Task01RoadmapCard';
-import { Task02VKValidationCard } from '@/components/agent-orchestration/Task02VKValidationCard';
-import { Task03DesktopAppCard } from '@/components/agent-orchestration/Task03DesktopAppCard';
-import { Task04VoiceHistoryCard } from '@/components/agent-orchestration/Task04VoiceHistoryCard';
-import { Task05VoiceDownloadCard } from '@/components/agent-orchestration/Task05VoiceDownloadCard';
+import { RoadmapCard } from '@/components/agent-orchestration/RoadmapCard';
+import { PlatformStrategyCard } from '@/components/agent-orchestration/PlatformStrategyCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -29,11 +26,8 @@ export default function AgentOrchestrationPage() {
 
           {/* Task Rows */}
           <div className="divide-y divide-[#333]">
-            <Task01RoadmapCard />
-            <Task02VKValidationCard />
-            <Task03DesktopAppCard />
-            <Task04VoiceHistoryCard />
-            <Task05VoiceDownloadCard />
+            <RoadmapCard />
+            <PlatformStrategyCard />
           </div>
         </div>
 

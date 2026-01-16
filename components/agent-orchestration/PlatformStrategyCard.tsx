@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-// TASK: 01-roadmap
-// Create the master roadmap for My Jarvis on Vibe Kanban rebuild
+// TASK: 03-desktop-app
+// Evaluate desktop app options: Coworker, Tauri, Electron, etc.
 
 const statusColors = {
   idle: 'bg-gray-500',
@@ -14,30 +14,23 @@ const statusColors = {
 
 // ====== AGENT EDITS THIS SECTION ======
 const status: 'idle' | 'working' | 'done' | 'error' = 'done';
-const agentName = 'Roadmap';
-const task = 'Master roadmap for VK rebuild';
+const agentName = 'Platform Strategy';
+const task = 'Desktop/Web/Mobile Analysis';
 
 const steps = [
-  { icon: '✓', text: 'List all design decisions' },
-  { icon: '✓', text: 'Identify dependencies' },
-  { icon: '✓', text: 'Sequence into phases' },
-  { icon: '✓', text: 'Write roadmap document' },
-  { icon: '○', text: 'Get user review' },
+  { icon: '✓', text: 'Research Desktop options (Electron/Tauri/Coworker)' },
+  { icon: '✓', text: 'Analyze Web approach (Next.js responsive)' },
+  { icon: '✓', text: 'Evaluate Mobile options (RN/Flutter/PWA)' },
+  { icon: '✓', text: 'Create Platform Strategy tab' },
+  { icon: '✓', text: 'Make recommendation' },
 ];
 
-const currentStatus = 'Complete! Created "Roadmap Analysis" tab with: 5 well-defined areas, 6 areas needing discussion, phase dependencies, and 5 prioritized next discussions.';
+const currentStatus = 'Done. Recommendation: Web-first (PWA), Desktop via Tauri wrapper, Mobile only if needed.';
 
-const log: Array<{time: string, text: string}> = [
-  { time: '19:30', text: 'Started reviewing MyJarvisOnVK architecture document' },
-  { time: '19:31', text: 'Read all 10 tabs: Overview, Key Decisions, VK Foundation, Chat Interface, Agents, React Preview, Multi-Tenant, Auth, Roadmap, Jarvis on Main' },
-  { time: '19:32', text: 'Identified key decisions and dependencies across tabs' },
-  { time: '19:35', text: 'Created roadmap-analysis-tab.tsx with comprehensive analysis' },
-  { time: '19:36', text: 'Added Roadmap Analysis tab to architecture document index' },
-  { time: '19:37', text: 'Analysis complete: 5 well-defined, 6 need discussion, 5 critical dependencies, 4 risks identified' },
-];
+const log: Array<{time: string, text: string}> = [];
 // ======================================
 
-export function Task01RoadmapCard() {
+export function PlatformStrategyCard() {
   const [expanded, setExpanded] = useState(false);
 
   return (
