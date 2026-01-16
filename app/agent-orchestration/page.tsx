@@ -1,10 +1,8 @@
 'use client';
 
-import { AgentArchitectCard } from '@/components/agent-orchestration/AgentArchitectCard';
-import { AgentScoutCard } from '@/components/agent-orchestration/AgentScoutCard';
-import { ResearcherCard } from '@/components/agent-orchestration/ResearcherCard';
-import { ImplementerCard } from '@/components/agent-orchestration/ImplementerCard';
-import { ExplorerCard } from '@/components/agent-orchestration/ExplorerCard';
+import { Task01RoadmapCard } from '@/components/agent-orchestration/Task01RoadmapCard';
+import { Task02VKValidationCard } from '@/components/agent-orchestration/Task02VKValidationCard';
+import { Task03DesktopAppCard } from '@/components/agent-orchestration/Task03DesktopAppCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -12,8 +10,8 @@ export default function AgentOrchestrationPage() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-white mb-1">Agent Orchestration</h1>
-          <p className="text-gray-400 text-sm">Real-time view of dispatched agents • Click row to expand logs</p>
+          <h1 className="text-2xl font-bold text-white mb-1">My Jarvis on VK - Rebuild</h1>
+          <p className="text-gray-400 text-sm">Task-based agents • Click row to expand logs</p>
         </div>
 
         {/* Agent Table */}
@@ -27,13 +25,11 @@ export default function AgentOrchestrationPage() {
             <div>Current Status</div>
           </div>
 
-          {/* Agent Rows */}
+          {/* Task Rows */}
           <div className="divide-y divide-[#333]">
-            <AgentArchitectCard />
-            <AgentScoutCard />
-            <ResearcherCard />
-            <ImplementerCard />
-            <ExplorerCard />
+            <Task01RoadmapCard />
+            <Task02VKValidationCard />
+            <Task03DesktopAppCard />
           </div>
         </div>
 
