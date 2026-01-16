@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor, Database, Scale, Users, Workflow } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor, Database, Scale, Users, Workflow, Monitor, RefreshCw } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
@@ -17,10 +17,14 @@ import SupabaseBestPractices from "@/components/docs/architecture/supabase-best-
 import VkVsClaudeFlow from "@/components/docs/architecture/vk-vs-claudeflow";
 import ClaudeCodeOrchestrators from "@/components/docs/architecture/claude-code-orchestrators";
 import OrchestrationPatterns from "@/components/docs/architecture/orchestration-patterns/index";
+import TauriArchitecture from "@/components/docs/architecture/tauri-architecture/index";
+import LiveReloadProduction from "@/components/docs/architecture/live-reload-production/index";
 
 // Document definitions - My Jarvis on VK first (main focus)
 const documents = [
   { id: "myjarvis-on-vk", title: "My Jarvis on VK", icon: Zap, color: "#f59e0b" },
+  { id: "tauri-architecture", title: "Tauri Desktop", icon: Monitor, color: "#3fb950" },
+  { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
   { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
   { id: "orchestration-patterns", title: "Orchestration Patterns", icon: Workflow, color: "#a78bfa" },
   { id: "system-overview", title: "System Overview", icon: Layers, color: "#58a6ff" },
@@ -46,6 +50,8 @@ const componentMap: Record<string, React.ComponentType> = {
   "supabase-best-practices": SupabaseBestPractices,
   "vk-vs-cf-analysis": VkVsClaudeFlow,
   "cc-orchestrators": ClaudeCodeOrchestrators,
+  "tauri-architecture": TauriArchitecture,
+  "live-reload-production": LiveReloadProduction,
 };
 
 // Document list component - reused in sidebar and sheet
