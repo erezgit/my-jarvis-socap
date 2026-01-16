@@ -14,7 +14,7 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'working';
+const status: 'idle' | 'working' | 'done' | 'error' = 'done';
 const agentName = 'DocBot';
 const task = 'Update React Preview Docs';
 
@@ -24,11 +24,11 @@ const steps = [
   { icon: '✓', text: 'Update react-preview-tab' },
   { icon: '✓', text: 'Update data file' },
   { icon: '✓', text: 'Delete cloned projects' },
-  { icon: '→', text: 'Commit changes' },
+  { icon: '✓', text: 'Commit changes' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Cloned repos deleted. Committing all changes to git...';
+const currentStatus = 'Complete! Docs now show the 4-step Vite + sandbox + iframe pattern with real code examples.';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [
@@ -38,6 +38,7 @@ const log: Array<{time: string, text: string}> = [
   { time: '00:02', text: 'Updated react-preview-data.ts with 4 implementation steps' },
   { time: '00:02', text: 'Rewrote react-preview-tab.tsx with new content' },
   { time: '00:03', text: 'Deleted lovable-clone and Adorable directories' },
+  { time: '00:04', text: 'Committed: 47a2816 Update React preview docs' },
 ];
 // ======================================
 
