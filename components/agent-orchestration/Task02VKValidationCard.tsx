@@ -3,7 +3,23 @@
 import { useState } from 'react';
 
 // TASK: 02-vk-validation
-// Validate VK is the right choice vs alternatives (Agent Room, etc)
+// Validate VK is the right choice vs alternatives
+//
+// KEY COMPETITOR: Claude Code Agentrooms (https://claudecode.run)
+// - Multi-agent orchestration platform for collaborative development
+// - Hub-and-spoke model: React frontend + Deno orchestrator (localhost:8080) + agent network
+// - @agent-name syntax to route tasks to specialized agents
+// - Uses existing Claude subscription (no separate API keys)
+// - Supports local + remote agents (hybrid deployment)
+// - File-based inter-agent communication
+// - Desktop apps: Electron for Windows/macOS/Linux
+// - GitHub: baryhuang/claude-code-by-agents
+//
+// COMPARISON POINTS:
+// - VK: Worktree-based isolation, SQLite sessions, REST follow-up API
+// - Agentrooms: HTTP endpoints per agent, file-based dependencies, Deno backend
+// - Both: Multi-agent, desktop apps, orchestration
+// - Key difference: VK uses Claude Code CLI directly, Agentrooms wraps it
 
 const statusColors = {
   idle: 'bg-gray-500',
@@ -18,14 +34,14 @@ const agentName = 'VK Validation';
 const task = 'Confirm VK vs alternatives';
 
 const steps = [
-  { icon: '○', text: 'Research Agent Room' },
-  { icon: '○', text: 'Compare chat experiences' },
-  { icon: '○', text: 'Evaluate WebSocket stability' },
-  { icon: '○', text: 'Check other candidates' },
+  { icon: '○', text: 'Deep dive Agentrooms arch' },
+  { icon: '○', text: 'Compare orchestration models' },
+  { icon: '○', text: 'Evaluate chat/UX approaches' },
+  { icon: '○', text: 'Check stability & maturity' },
   { icon: '○', text: 'Make recommendation' },
 ];
 
-const currentStatus = 'Waiting. Need to reach 100% confidence that VK is the right foundation for chat/agent orchestration.';
+const currentStatus = 'Waiting. Compare VK vs Claude Code Agentrooms (claudecode.run) - both are multi-agent orchestration platforms.';
 
 const log: Array<{time: string, text: string}> = [];
 // ======================================
