@@ -4,34 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap } from "lucide-react";
 
-// Custom letter icons for ticket owners
-const LetterE = () => (
-  <div className="w-5 h-5 rounded text-xs font-bold flex items-center justify-center bg-[#58a6ff] text-white">
-    E
-  </div>
-);
-
-const LetterY = () => (
-  <div className="w-5 h-5 rounded text-xs font-bold flex items-center justify-center bg-[#a78bfa] text-white">
-    Y
-  </div>
-);
-
-const LetterL = () => (
-  <div className="w-5 h-5 rounded text-xs font-bold flex items-center justify-center bg-[#f778ba] text-white">
-    L
-  </div>
-);
-
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/agent-orchestration", icon: Network, label: "Agent Orchestration" },
   { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK" },
   { href: "/roadmap", icon: Map, label: "Roadmap" },
   { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
-  { href: "/tickets/erez", icon: LetterE, label: "Erez Tickets" },
-  { href: "/tickets/yaron", icon: LetterY, label: "Yaron Tickets" },
-  { href: "/dashboard/lilah", icon: LetterL, label: "Lilah Dashboard" },
   { href: "/skills", icon: BookOpen, label: "Skills" },
   { href: "/voice-history", icon: Volume2, label: "Voice History" },
   { href: "/architecture", icon: Box, label: "Architecture" },
@@ -55,9 +33,6 @@ export function Sidebar() {
         const isActive = pathname === item.href ||
           (item.href !== "/" && pathname.startsWith(item.href));
 
-        // Check if it's a custom component (LetterE, LetterY, LetterL) or lucide icon
-        const isCustomIcon = Icon === LetterE || Icon === LetterY || Icon === LetterL;
-
         return (
           <Link
             key={item.href}
@@ -69,7 +44,7 @@ export function Sidebar() {
             }`}
             title={item.label}
           >
-            {isCustomIcon ? <Icon /> : <Icon className="w-5 h-5" />}
+            <Icon className="w-5 h-5" />
           </Link>
         );
       })}

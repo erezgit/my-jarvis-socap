@@ -5,35 +5,16 @@ import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileDrawer } from "@/components/ui/mobile-drawer";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode } from "lucide-react";
-
-// Custom letter icons for ticket owners
-const LetterE = () => (
-  <div className="w-5 h-5 rounded text-xs font-bold flex items-center justify-center bg-[#58a6ff] text-white">
-    E
-  </div>
-);
-
-const LetterY = () => (
-  <div className="w-5 h-5 rounded text-xs font-bold flex items-center justify-center bg-[#a78bfa] text-white">
-    Y
-  </div>
-);
-
-const LetterL = () => (
-  <div className="w-5 h-5 rounded text-xs font-bold flex items-center justify-center bg-[#f778ba] text-white">
-    L
-  </div>
-);
+import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap } from "lucide-react";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/agent-orchestration", icon: Network, label: "Agent Orchestration" },
+  { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK" },
   { href: "/roadmap", icon: Map, label: "Roadmap" },
   { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
-  { href: "/tickets/erez", icon: LetterE, label: "Erez Tickets" },
-  { href: "/tickets/yaron", icon: LetterY, label: "Yaron Tickets" },
-  { href: "/dashboard/lilah", icon: LetterL, label: "Lilah Dashboard" },
   { href: "/skills", icon: BookOpen, label: "Skills" },
+  { href: "/voice-history", icon: Volume2, label: "Voice History" },
   { href: "/architecture", icon: Box, label: "Architecture" },
   { href: "/product", icon: Package, label: "Product" },
   { href: "/users", icon: Users, label: "Users" },
@@ -42,8 +23,6 @@ const navItems = [
 // Pages that have a file list panel
 const pagesWithFileList = [
   "/roadmap",
-  "/tickets/erez",
-  "/tickets/yaron",
   "/skills",
   "/architecture",
   "/claudemd",
@@ -101,7 +80,6 @@ export function MobileHeader() {
             const Icon = item.icon;
             const isActive = pathname === item.href ||
               (item.href !== "/" && pathname.startsWith(item.href));
-            const isCustomIcon = Icon === LetterE || Icon === LetterY || Icon === LetterL;
 
             return (
               <Link
@@ -114,7 +92,7 @@ export function MobileHeader() {
                     : "text-[#8b949e] hover:bg-[#252525] hover:text-white"
                 }`}
               >
-                {isCustomIcon ? <Icon /> : <Icon className="w-5 h-5" />}
+                <Icon className="w-5 h-5" />
                 <span className="text-sm">{item.label}</span>
               </Link>
             );
