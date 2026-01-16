@@ -15,6 +15,7 @@ import {
   Target,
   Scale,
   Smartphone,
+  Package,
 } from "lucide-react";
 
 import OverviewTab from "./overview-tab";
@@ -30,6 +31,7 @@ import JarvisOnMainTab from "./jarvis-on-main-tab";
 import RoadmapAnalysisTab from "./roadmap-analysis-tab";
 import VkVsAgentroomsTab from "./vk-vs-agentrooms-tab";
 import PlatformStrategyTab from "./platform-strategy-tab";
+import TauriStrategyTab from "./tauri-strategy-tab";
 
 type ViewId =
   | "overview"
@@ -44,7 +46,8 @@ type ViewId =
   | "jarvis-on-main"
   | "roadmap-analysis"
   | "vk-vs-agentrooms"
-  | "platform-strategy";
+  | "platform-strategy"
+  | "tauri-strategy";
 
 export default function MyJarvisOnVK() {
   const [activeView, setActiveView] = useState<ViewId>("overview");
@@ -63,6 +66,7 @@ export default function MyJarvisOnVK() {
     { id: "roadmap-analysis" as ViewId, label: "Roadmap Analysis", icon: Target },
     { id: "vk-vs-agentrooms" as ViewId, label: "VK vs Agentrooms", icon: Scale },
     { id: "platform-strategy" as ViewId, label: "Platform Strategy", icon: Smartphone },
+    { id: "tauri-strategy" as ViewId, label: "Tauri Simplified", icon: Package },
   ];
 
   const renderTab = () => {
@@ -93,6 +97,8 @@ export default function MyJarvisOnVK() {
         return <VkVsAgentroomsTab />;
       case "platform-strategy":
         return <PlatformStrategyTab />;
+      case "tauri-strategy":
+        return <TauriStrategyTab />;
       default:
         return <OverviewTab />;
     }
