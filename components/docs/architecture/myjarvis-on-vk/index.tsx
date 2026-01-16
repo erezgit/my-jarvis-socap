@@ -12,6 +12,8 @@ import {
   GitBranch,
   AlertTriangle,
   Zap,
+  Target,
+  Scale,
 } from "lucide-react";
 
 import OverviewTab from "./overview-tab";
@@ -24,6 +26,8 @@ import MultiTenantTab from "./multi-tenant-tab";
 import AuthTab from "./auth-tab";
 import RoadmapTab from "./roadmap-tab";
 import JarvisOnMainTab from "./jarvis-on-main-tab";
+import RoadmapAnalysisTab from "./roadmap-analysis-tab";
+import VkVsAgentroomsTab from "./vk-vs-agentrooms-tab";
 
 type ViewId =
   | "overview"
@@ -35,7 +39,9 @@ type ViewId =
   | "multi-tenant"
   | "auth"
   | "roadmap"
-  | "jarvis-on-main";
+  | "jarvis-on-main"
+  | "roadmap-analysis"
+  | "vk-vs-agentrooms";
 
 export default function MyJarvisOnVK() {
   const [activeView, setActiveView] = useState<ViewId>("overview");
@@ -51,6 +57,7 @@ export default function MyJarvisOnVK() {
     { id: "auth" as ViewId, label: "Auth", icon: Shield },
     { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
     { id: "jarvis-on-main" as ViewId, label: "Jarvis on Main", icon: GitBranch },
+    { id: "roadmap-analysis" as ViewId, label: "Roadmap Analysis", icon: Target },
   ];
 
   const renderTab = () => {
@@ -75,6 +82,8 @@ export default function MyJarvisOnVK() {
         return <RoadmapTab />;
       case "jarvis-on-main":
         return <JarvisOnMainTab />;
+      case "roadmap-analysis":
+        return <RoadmapAnalysisTab />;
       default:
         return <OverviewTab />;
     }
