@@ -122,14 +122,6 @@
     animation: fadeIn 0.2s ease-out;
   }
   
-  /* Jarvis Orb animations */
-  .animate-gradient-shift {
-    animation: gradient-shift 8s ease-in-out infinite;
-  }
-  
-  .animate-pulse-slow {
-    animation: pulse-slow 4s ease-in-out infinite;
-  }
 }
 
 @keyframes slideIn {
@@ -150,28 +142,6 @@
   }
 }
 
-@keyframes gradient-shift {
-  0%, 100% {
-    transform: rotate(0deg) scale(1);
-  }
-  33% {
-    transform: rotate(120deg) scale(1.1);
-  }
-  66% {
-    transform: rotate(240deg) scale(0.95);
-  }
-}
-
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
 
 /* ========================================
    Component Styles - Jarvis KB Dashboard

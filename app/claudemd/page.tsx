@@ -1,14 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { FileCode, Target, MessageSquare, GitBranch, FileText } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
-import UseCasesComponent from "@/components/claudemd/use-cases";
-import ConversationFlowComponent from "@/components/claudemd/conversation-flow";
-import AnalysisComponent from "@/components/claudemd/analysis";
-import V96AnalysisComponent from "@/components/claudemd/v96-analysis";
-import V10AnalysisComponent from "@/components/claudemd/v10-analysis";
+
+// Loading component for lazy-loaded docs
+function DocLoader() {
+  return (
+    <div className="flex items-center justify-center h-64">
+      <div className="text-[#6e7681]">Loading...</div>
+    </div>
+  );
+}
+
+// Lazy load document components - only loads when selected
+const UseCasesComponent = dynamic(() => import("@/components/claudemd/use-cases"), { loading: DocLoader });
+const ConversationFlowComponent = dynamic(() => import("@/components/claudemd/conversation-flow"), { loading: DocLoader });
+const AnalysisComponent = dynamic(() => import("@/components/claudemd/analysis"), { loading: DocLoader });
+const V96AnalysisComponent = dynamic(() => import("@/components/claudemd/v96-analysis"), { loading: DocLoader });
+const V10AnalysisComponent = dynamic(() => import("@/components/claudemd/v10-analysis"), { loading: DocLoader });
 
 type DocId = "use-cases" | "conversation-flow" | "analysis" | "v96" | "v10";
 

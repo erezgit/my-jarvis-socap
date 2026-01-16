@@ -1,15 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Box, Layers, Layout, Server, Cpu } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
-// Import document components - Current System only (now from tab-based folders)
-import SystemOverview from "@/components/docs/architecture/system-overview/index";
-import Frontend from "@/components/docs/architecture/frontend/index";
-import Backend from "@/components/docs/architecture/backend/index";
-import Agent from "@/components/docs/architecture/agent/index";
+// Loading component for lazy-loaded docs
+function DocLoader() {
+  return (
+    <div className="flex items-center justify-center h-64">
+      <div className="text-[#6e7681]">Loading...</div>
+    </div>
+  );
+}
+
+// Lazy load document components - only loads when selected
+const SystemOverview = dynamic(() => import("@/components/docs/architecture/system-overview/index"), { loading: DocLoader });
+const Frontend = dynamic(() => import("@/components/docs/architecture/frontend/index"), { loading: DocLoader });
+const Backend = dynamic(() => import("@/components/docs/architecture/backend/index"), { loading: DocLoader });
+const Agent = dynamic(() => import("@/components/docs/architecture/agent/index"), { loading: DocLoader });
 
 // Types for document items (labels vs clickable docs)
 type LabelItem = { type: 'label'; title: string };

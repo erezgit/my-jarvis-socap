@@ -1,17 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Package, FileText, Target, Brain, Briefcase, Cpu, Map } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
-// Import document components
-import ProjectOverview from "@/components/docs/product/project-overview";
-import Methodology from "@/components/docs/product/methodology";
-import CoIntelligence from "@/components/docs/product/co-intelligence";
-import UseCases from "@/components/docs/product/use-cases";
-import QuantumMachine from "@/components/docs/product/quantum-machine";
-import Roadmap from "@/components/docs/product/roadmap";
+// Loading component for lazy-loaded docs
+function DocLoader() {
+  return (
+    <div className="flex items-center justify-center h-64">
+      <div className="text-[#6e7681]">Loading...</div>
+    </div>
+  );
+}
+
+// Lazy load document components - only loads when selected
+const ProjectOverview = dynamic(() => import("@/components/docs/product/project-overview"), { loading: DocLoader });
+const Methodology = dynamic(() => import("@/components/docs/product/methodology"), { loading: DocLoader });
+const CoIntelligence = dynamic(() => import("@/components/docs/product/co-intelligence"), { loading: DocLoader });
+const UseCases = dynamic(() => import("@/components/docs/product/use-cases"), { loading: DocLoader });
+const QuantumMachine = dynamic(() => import("@/components/docs/product/quantum-machine"), { loading: DocLoader });
+const Roadmap = dynamic(() => import("@/components/docs/product/roadmap"), { loading: DocLoader });
 
 // Document definitions
 const documents = [

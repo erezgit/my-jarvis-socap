@@ -52,8 +52,7 @@ export default function VoiceHistoryPage() {
 
   useEffect(() => {
     fetchFiles();
-    const interval = setInterval(fetchFiles, 5000);
-    return () => clearInterval(interval);
+    // Removed 5-second polling - use manual refresh instead
   }, [fetchFiles]);
 
   return (
@@ -65,9 +64,12 @@ export default function VoiceHistoryPage() {
           <p className="text-xs text-[#6e7681] mt-1">Last 10 voice messages</p>
         </div>
         <div className="flex items-center gap-4">
-          <span className="text-xs text-[#6e7681]">
-            Auto-refresh: 5s
-          </span>
+          <button
+            onClick={fetchFiles}
+            className="px-3 py-1.5 text-xs bg-[#1a1a1a] hover:bg-[#252525] text-[#8b949e] hover:text-[#e6edf3] rounded-md border border-[#333] transition-colors"
+          >
+            Refresh
+          </button>
           <span className="text-xs text-[#8b949e]">
             Updated: {lastRefresh.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })}
           </span>

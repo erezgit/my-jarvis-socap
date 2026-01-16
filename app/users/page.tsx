@@ -1,13 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Users, BarChart3, Settings } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
-// Import document components
-import Analytics from "@/components/docs/users/analytics";
-import Management from "@/components/docs/users/management";
+// Loading component for lazy-loaded docs
+function DocLoader() {
+  return (
+    <div className="flex items-center justify-center h-64">
+      <div className="text-[#6e7681]">Loading...</div>
+    </div>
+  );
+}
+
+// Lazy load document components - only loads when selected
+const Analytics = dynamic(() => import("@/components/docs/users/analytics"), { loading: DocLoader });
+const Management = dynamic(() => import("@/components/docs/users/management"), { loading: DocLoader });
 
 // Document definitions
 const documents = [
