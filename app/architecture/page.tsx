@@ -14,7 +14,7 @@ import VibeKanban from "@/components/docs/architecture/vibe-kanban/index";
 import MyJarvisOnVK from "@/components/docs/architecture/myjarvis-on-vk";
 import ClaudeCodeHooks from "@/components/docs/architecture/claude-code-hooks";
 import SupabaseBestPractices from "@/components/docs/architecture/supabase-best-practices";
-import VibeKanbanVsClaudeFlow from "./vibekanban-vs-claudeflow/page";
+import VkVsClaudeFlow from "@/components/docs/architecture/vk-vs-claudeflow";
 
 // Document definitions
 const documents = [
@@ -39,7 +39,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "myjarvis-on-vk": MyJarvisOnVK,
   "claude-code-hooks": ClaudeCodeHooks,
   "supabase-best-practices": SupabaseBestPractices,
-  "vk-vs-cf-analysis": VibeKanbanVsClaudeFlow,
+  "vk-vs-cf-analysis": VkVsClaudeFlow,
 };
 
 // Document list component - reused in sidebar and sheet
