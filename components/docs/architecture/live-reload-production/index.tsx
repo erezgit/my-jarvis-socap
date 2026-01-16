@@ -32,8 +32,9 @@ import {
 // Topics covered: WebContainers, Bolt.new, Lovable, Base44,
 //   Sandpack, esbuild-wasm, chokidar, SSE, Supabase Realtime,
 //   Turbopack, security analysis
-// KEY FINDING: Bolt.new/Lovable use WebContainers to run entire
-//   Node.js/Vite runtime IN THE BROWSER - no remote server for preview
+// KEY FINDING: Bolt.new uses WebContainers (browser-side)
+//   Lovable uses Fly.io Firecracker MicroVMs (server-side)
+//   TWO DIFFERENT APPROACHES - both achieve instant preview
 // ============================================================
 
 export default function LiveReloadProduction() {
@@ -210,7 +211,7 @@ export default function LiveReloadProduction() {
                     <Box className="w-5 h-5 text-[#3fb950]" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-[#e6edf3]">StackBlitz WebContainers (Bolt.new / Lovable)</h3>
+                    <h3 className="text-lg font-semibold text-[#e6edf3]">StackBlitz WebContainers (Bolt.new)</h3>
                     <p className="text-sm text-[#6e7681]">Run Node.js/Vite entirely in browser via WASM</p>
                   </div>
                 </div>
@@ -220,8 +221,9 @@ export default function LiveReloadProduction() {
               </div>
 
               <div className="bg-[#58a6ff]/10 rounded-lg p-3 mb-3 text-xs text-[#58a6ff]">
-                <strong>🔍 January 2026 Research Update:</strong> This is how Bolt.new, Lovable, and Base44
-                achieve instant React preview. The entire Node.js runtime runs in the browser - no remote server needed for rendering.
+                <strong>🔍 January 2026 Research Update:</strong> This is how Bolt.new achieves instant React preview.
+                The entire Node.js runtime runs in the browser - no remote server needed for rendering.
+                <strong className="text-[#f0883e]"> Note: Lovable uses a DIFFERENT approach (server-side Fly.io sandboxes).</strong>
               </div>
 
               <div className="grid grid-cols-2 gap-4 mb-3">
@@ -505,11 +507,11 @@ export default function LiveReloadProduction() {
             <Target className="w-8 h-8 text-[#3fb950] mt-1 flex-shrink-0" />
             <div>
               <h2 className="text-xl font-bold text-[#3fb950] mb-2">
-                Final Recommendation: WebContainers (Like Bolt.new & Lovable)
+                Final Recommendation: Two Proven Approaches
               </h2>
               <p className="text-[#e6edf3] leading-relaxed">
-                Use <strong>StackBlitz WebContainers</strong> to run the entire Node.js/Vite environment
-                in the browser. This is the proven approach used by Bolt.new ($40M ARR), Lovable, and Base44.
+                Two proven approaches exist: <strong>WebContainers</strong> (Bolt.new - browser-side) or
+                <strong>Server-side sandboxes</strong> (Lovable - Fly.io). See the Lovable Architecture doc for the server approach.
               </p>
             </div>
           </div>
@@ -577,12 +579,11 @@ export default function LiveReloadProduction() {
         {/* Key Insight */}
         <section className="bg-[#a78bfa]/10 rounded-xl p-4 text-center">
           <p className="text-[#a78bfa] italic text-lg">
-            &quot;Run the runtime in the browser, not the server.&quot;
+            &quot;Choose your architecture based on your constraints.&quot;
           </p>
           <p className="text-sm text-[#6e7681] mt-2">
-            Bolt.new and Lovable don&apos;t use remote servers for preview rendering.
-            The entire Node.js/Vite environment runs client-side via WebContainers.
-            This eliminates latency and enables true instant feedback.
+            <strong>Bolt.new:</strong> WebContainers in browser - zero server load, works offline, Chrome-optimized.<br/>
+            <strong>Lovable:</strong> Fly.io MicroVMs - stronger isolation, works in all browsers, leverages existing infra.
           </p>
         </section>
 
