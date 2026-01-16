@@ -24,7 +24,7 @@ const steps = [
   { icon: '✓', text: 'Document simplified deviations' },
   { icon: '✓', text: 'Add adapter architecture' },
   { icon: '✓', text: 'Update myjarvis-on-vk index' },
-  { icon: '→', text: 'Commit changes' },
+  { icon: '✓', text: 'Commit changes' },
 ];
 
 // Current status paragraph - what's happening right now
@@ -40,6 +40,7 @@ const log: Array<{time: string, text: string}> = [
   { time: '00:05', text: 'Created visual architecture diagram showing 100% shared layers' },
   { time: '00:06', text: 'Updated index.tsx - added import, ViewId, tab entry, and switch case' },
   { time: '00:07', text: 'File already existed - checking if index changes staged correctly' },
+  { time: '00:08', text: 'Task complete - tauri-strategy-tab.tsx was previously committed in dfe0a02' },
 ];
 // ======================================
 
