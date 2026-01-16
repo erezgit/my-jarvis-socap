@@ -16,7 +16,7 @@ import {
   jarvisOnMainRisks,
   jarvisOnMainSteps,
   allOnMainDecision,
-} from "./data/jarvis-on-main-data";
+} from "../data/jarvis-on-main-data";
 
 export default function JarvisOnMainTab() {
   return (

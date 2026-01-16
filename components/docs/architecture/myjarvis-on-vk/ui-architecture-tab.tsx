@@ -1,16 +1,42 @@
 "use client";
 
 import { ArrowRight, Plus, Archive, History, MessageSquare } from "lucide-react";
-import { conceptMapping, statusMapping, chatHistoryArchitecture, sessionManagement } from "./data/chat-interface-data";
 
-export default function ChatInterfaceTab() {
+// VK to Jarvis concept mapping
+const conceptMapping = [
+  { vk: "Project", jarvis: "User Account", color: "#58a6ff" },
+  { vk: "Task", jarvis: "Conversation", color: "#3fb950" },
+  { vk: "Workspace", jarvis: "Agent Context", color: "#a78bfa" },
+  { vk: "Session", jarvis: "Agent Dispatch", color: "#f0883e" },
+  { vk: "Execution Process", jarvis: "Agent Action", color: "#f85149" },
+];
+
+// Task status mapping
+const statusMapping = [
+  { status: "todo", meaning: "Draft conversation (not started)", color: "#6e7681" },
+  { status: "inprogress", meaning: "Active conversation with running agents", color: "#58a6ff" },
+  { status: "inreview", meaning: "Waiting for user review", color: "#f0883e" },
+  { status: "done", meaning: "Completed conversation", color: "#3fb950" },
+  { status: "cancelled", meaning: "Abandoned/deleted conversation", color: "#f85149" },
+];
+
+// Session flow
+const sessionFlow = [
+  { step: 1, action: "User opens My Jarvis", result: "Load or create Jarvis workspace" },
+  { step: 2, action: "User sends message", result: "Create session, start execution" },
+  { step: 3, action: "User clicks Plus (new chat)", result: "Archive current, create new workspace" },
+  { step: 4, action: "User views history", result: "Show archived Jarvis workspaces" },
+  { step: 5, action: "User clicks history item", result: "Load that workspace's sessions" },
+];
+
+export default function UiArchitectureTab() {
   return (
     <div className="space-y-6">
-      {/* UI Layout - Two Main Panels */}
+      {/* UI Layout - Two Main Panels (simplified) */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Two-Panel Layout</h2>
         <p className="text-sm text-[#8b949e] mb-6">
-          Left: My Jarvis App (embedded React app with 3 internal panels). Right: Chat/Agents panel with mode switching.
+          Left: My Jarvis App (embedded React app with 3 internal panels). Right: Chat panel with History view.
         </p>
         <div className="bg-[#252525] rounded-xl p-4 border border-[#333]">
           <div className="flex gap-4 h-72">
@@ -54,13 +80,12 @@ export default function ChatInterfaceTab() {
               </div>
             </div>
 
-            {/* RIGHT SIDE: Chat Panel with Mode Switching */}
+            {/* RIGHT SIDE: Chat Panel with History Tab */}
             <div className="w-56 bg-[#1a1a1a] rounded-lg border border-[#333] overflow-hidden flex flex-col">
-              {/* Mode Tabs */}
+              {/* Mode Tabs - simplified: just Chat and History */}
               <div className="flex border-b border-[#333]">
                 <div className="flex-1 text-[10px] text-[#58a6ff] bg-[#58a6ff]/10 px-2 py-1.5 text-center border-r border-[#333] font-medium">Chat</div>
-                <div className="flex-1 text-[10px] text-[#6e7681] px-2 py-1.5 text-center border-r border-[#333]">History</div>
-                <div className="flex-1 text-[10px] text-[#6e7681] px-2 py-1.5 text-center">Agents</div>
+                <div className="flex-1 text-[10px] text-[#6e7681] px-2 py-1.5 text-center">History</div>
               </div>
               {/* Chat Content (active mode) */}
               <div className="flex-1 p-3 flex flex-col">
@@ -89,6 +114,9 @@ export default function ChatInterfaceTab() {
             </div>
           </div>
         </div>
+        <p className="text-xs text-[#6e7681] mt-3 text-center">
+          Note: Agents are now a full page accessible from the sidebar, not a tab in the chat panel
+        </p>
       </section>
 
       {/* Plus Button / New Chat Flow */}
@@ -147,17 +175,17 @@ export default function ChatInterfaceTab() {
               <div className="flex items-center gap-2 text-xs">
                 <Archive className="w-4 h-4 text-[#f0883e]" />
                 <span className="text-[#f0883e] font-medium">Archive Timing:</span>
-                <span className="text-[#e6edf3]">{sessionManagement.archiveTiming}</span>
+                <span className="text-[#e6edf3]">Archive when NEW session sends first message - prevents empty history entries</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Mode Descriptions */}
+      {/* Mode Descriptions - simplified */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Chat Panel Modes</h2>
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 gap-4">
           <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#58a6ff]">
             <div className="text-sm font-medium text-[#58a6ff] mb-2">Chat Mode</div>
             <p className="text-xs text-[#8b949e]">
@@ -170,12 +198,30 @@ export default function ChatInterfaceTab() {
               Browse past conversations. Archived workspaces with &apos;Jarvis:&apos; prefix. Click to load and continue.
             </p>
           </div>
-          <div className="bg-[#252525] rounded-lg p-4 border-t-2 border-[#3fb950]">
-            <div className="text-sm font-medium text-[#3fb950] mb-2">Agents Mode</div>
-            <p className="text-xs text-[#8b949e]">
-              Two columns: Working (is_running=true) and Done. View progress, send follow-ups, dismiss done agents.
-            </p>
-          </div>
+        </div>
+        <p className="text-xs text-[#6e7681] mt-4 text-center">
+          Agents panel is now a dedicated page accessible from the main sidebar (see Agents Orchestration page)
+        </p>
+      </section>
+
+      {/* Session Flow */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Session Flow</h2>
+        <p className="text-sm text-[#8b949e] mb-6">
+          Each Jarvis conversation is a workspace. History uses VK&apos;s existing archive mechanism.
+        </p>
+        <div className="space-y-3">
+          {sessionFlow.map((item) => (
+            <div key={item.step} className="flex items-center gap-4 bg-[#252525] rounded-lg p-4">
+              <div className="w-8 h-8 rounded-full bg-[#58a6ff]/20 flex items-center justify-center text-[#58a6ff] font-bold text-sm">
+                {item.step}
+              </div>
+              <div className="flex-1">
+                <div className="text-sm text-[#e6edf3]">{item.action}</div>
+                <div className="text-xs text-[#6e7681]">→ {item.result}</div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

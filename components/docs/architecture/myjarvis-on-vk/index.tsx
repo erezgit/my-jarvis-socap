@@ -3,104 +3,109 @@
 import { useState } from "react";
 import {
   Layers,
-  MessageSquare,
-  Bot,
   Monitor,
-  Users,
   Shield,
-  Workflow,
-  GitBranch,
-  AlertTriangle,
   Zap,
+  FolderArchive,
+  ChevronDown,
+  ChevronRight,
+  Bot,
+  Users,
+  GitBranch,
+  Workflow,
   Target,
   Scale,
   Smartphone,
   Package,
 } from "lucide-react";
 
-import OverviewTab from "./overview-tab";
-import KeyDecisionsTab from "./key-decisions-tab";
-import VkFoundationTab from "./vk-foundation-tab";
-import ChatInterfaceTab from "./chat-interface-tab";
-import AgentsTab from "./agents-tab";
+// Core 4 docs
+import SystemOverviewTab from "./system-overview-tab";
+import UiArchitectureTab from "./ui-architecture-tab";
 import ReactPreviewTab from "./react-preview-tab";
-import MultiTenantTab from "./multi-tenant-tab";
-import AuthTab from "./auth-tab";
-import RoadmapTab from "./roadmap-tab";
-import JarvisOnMainTab from "./jarvis-on-main-tab";
-import RoadmapAnalysisTab from "./roadmap-analysis-tab";
-import VkVsAgentroomsTab from "./vk-vs-agentrooms-tab";
-import PlatformStrategyTab from "./platform-strategy-tab";
-import TauriStrategyTab from "./tauri-strategy-tab";
+import AuthBackendTab from "./auth-backend-tab";
+
+// Archived docs
+import AgentsTab from "./archive/agents-tab";
+import MultiTenantTab from "./archive/multi-tenant-tab";
+import JarvisOnMainTab from "./archive/jarvis-on-main-tab";
+import RoadmapTab from "./archive/roadmap-tab";
+import RoadmapAnalysisTab from "./archive/roadmap-analysis-tab";
+import PlatformStrategyTab from "./archive/platform-strategy-tab";
+import TauriStrategyTab from "./archive/tauri-strategy-tab";
+import VkVsAgentroomsTab from "./archive/vk-vs-agentrooms-tab";
 
 type ViewId =
-  | "overview"
-  | "decisions"
-  | "vk-foundation"
-  | "chat-interface"
-  | "agents"
+  | "system-overview"
+  | "ui-architecture"
   | "react-preview"
+  | "auth-backend"
+  // Archived
+  | "agents"
   | "multi-tenant"
-  | "auth"
-  | "roadmap"
   | "jarvis-on-main"
+  | "roadmap"
   | "roadmap-analysis"
-  | "vk-vs-agentrooms"
   | "platform-strategy"
-  | "tauri-strategy";
+  | "tauri-strategy"
+  | "vk-vs-agentrooms";
 
 export default function MyJarvisOnVK() {
-  const [activeView, setActiveView] = useState<ViewId>("overview");
+  const [activeView, setActiveView] = useState<ViewId>("system-overview");
+  const [archiveExpanded, setArchiveExpanded] = useState(false);
 
-  const views = [
-    { id: "overview" as ViewId, label: "Overview", icon: Layers },
-    { id: "decisions" as ViewId, label: "Key Decisions", icon: AlertTriangle },
-    { id: "vk-foundation" as ViewId, label: "VK Foundation", icon: Zap },
-    { id: "chat-interface" as ViewId, label: "Chat Interface", icon: MessageSquare },
-    { id: "agents" as ViewId, label: "Agents", icon: Bot },
-    { id: "react-preview" as ViewId, label: "React Preview", icon: Monitor },
+  // Core 4 docs - always visible
+  const coreViews = [
+    { id: "system-overview" as ViewId, label: "System Overview", icon: Layers },
+    { id: "ui-architecture" as ViewId, label: "UI Architecture", icon: Monitor },
+    { id: "react-preview" as ViewId, label: "React Preview", icon: Zap },
+    { id: "auth-backend" as ViewId, label: "Auth & Backend", icon: Shield },
+  ];
+
+  // Archived docs - hidden by default
+  const archivedViews = [
+    { id: "agents" as ViewId, label: "Agents (old)", icon: Bot },
     { id: "multi-tenant" as ViewId, label: "Multi-Tenant", icon: Users },
-    { id: "auth" as ViewId, label: "Auth", icon: Shield },
-    { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
     { id: "jarvis-on-main" as ViewId, label: "Jarvis on Main", icon: GitBranch },
+    { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
     { id: "roadmap-analysis" as ViewId, label: "Roadmap Analysis", icon: Target },
-    { id: "vk-vs-agentrooms" as ViewId, label: "VK vs Agentrooms", icon: Scale },
     { id: "platform-strategy" as ViewId, label: "Platform Strategy", icon: Smartphone },
     { id: "tauri-strategy" as ViewId, label: "Tauri Simplified", icon: Package },
+    { id: "vk-vs-agentrooms" as ViewId, label: "VK vs Agentrooms", icon: Scale },
   ];
+
+  const isArchived = archivedViews.some(v => v.id === activeView);
 
   const renderTab = () => {
     switch (activeView) {
-      case "overview":
-        return <OverviewTab />;
-      case "decisions":
-        return <KeyDecisionsTab />;
-      case "vk-foundation":
-        return <VkFoundationTab />;
-      case "chat-interface":
-        return <ChatInterfaceTab />;
-      case "agents":
-        return <AgentsTab />;
+      // Core 4
+      case "system-overview":
+        return <SystemOverviewTab />;
+      case "ui-architecture":
+        return <UiArchitectureTab />;
       case "react-preview":
         return <ReactPreviewTab />;
+      case "auth-backend":
+        return <AuthBackendTab />;
+      // Archived
+      case "agents":
+        return <AgentsTab />;
       case "multi-tenant":
         return <MultiTenantTab />;
-      case "auth":
-        return <AuthTab />;
-      case "roadmap":
-        return <RoadmapTab />;
       case "jarvis-on-main":
         return <JarvisOnMainTab />;
+      case "roadmap":
+        return <RoadmapTab />;
       case "roadmap-analysis":
         return <RoadmapAnalysisTab />;
-      case "vk-vs-agentrooms":
-        return <VkVsAgentroomsTab />;
       case "platform-strategy":
         return <PlatformStrategyTab />;
       case "tauri-strategy":
         return <TauriStrategyTab />;
+      case "vk-vs-agentrooms":
+        return <VkVsAgentroomsTab />;
       default:
-        return <OverviewTab />;
+        return <SystemOverviewTab />;
     }
   };
 
@@ -119,7 +124,7 @@ export default function MyJarvisOnVK() {
             </div>
           </div>
           <div className="text-xs text-[#6e7681] bg-[#1e1e1e] px-3 py-1.5 rounded-full">
-            VK + React + Supabase
+            4 Core Docs + 8 Archived
           </div>
         </div>
 
@@ -130,26 +135,84 @@ export default function MyJarvisOnVK() {
           </p>
         </div>
 
-        {/* View Selector */}
-        <div className="flex flex-wrap gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit">
-          {views.map((view) => {
-            const Icon = view.icon;
-            return (
-              <button
-                key={view.id}
-                onClick={() => setActiveView(view.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                  activeView === view.id
-                    ? "bg-[#252525] text-[#e6edf3]"
-                    : "text-[#6e7681] hover:text-[#e6edf3]"
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {view.label}
-              </button>
-            );
-          })}
+        {/* Core Tabs - Always Visible */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit">
+            {coreViews.map((view) => {
+              const Icon = view.icon;
+              return (
+                <button
+                  key={view.id}
+                  onClick={() => setActiveView(view.id)}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
+                    activeView === view.id && !isArchived
+                      ? "bg-[#252525] text-[#e6edf3]"
+                      : "text-[#6e7681] hover:text-[#e6edf3]"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  {view.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Archive Section - Expandable */}
+          <div className="bg-[#1a1a1a] rounded-lg overflow-hidden">
+            <button
+              onClick={() => setArchiveExpanded(!archiveExpanded)}
+              className="flex items-center gap-2 px-4 py-2 w-full text-left text-sm text-[#6e7681] hover:text-[#8b949e] transition-colors"
+            >
+              {archiveExpanded ? (
+                <ChevronDown className="w-4 h-4" />
+              ) : (
+                <ChevronRight className="w-4 h-4" />
+              )}
+              <FolderArchive className="w-4 h-4" />
+              <span>Archive ({archivedViews.length} docs)</span>
+              {isArchived && (
+                <span className="ml-2 text-xs bg-[#f0883e]/20 text-[#f0883e] px-2 py-0.5 rounded">
+                  viewing archived
+                </span>
+              )}
+            </button>
+
+            {archiveExpanded && (
+              <div className="flex flex-wrap gap-2 px-4 pb-3">
+                {archivedViews.map((view) => {
+                  const Icon = view.icon;
+                  return (
+                    <button
+                      key={view.id}
+                      onClick={() => setActiveView(view.id)}
+                      className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                        activeView === view.id
+                          ? "bg-[#252525] text-[#f0883e]"
+                          : "text-[#6e7681] hover:text-[#8b949e] bg-[#252525]/50"
+                      }`}
+                    >
+                      <Icon className="w-3 h-3" />
+                      {view.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
+
+        {/* Archived Content Notice */}
+        {isArchived && (
+          <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 flex items-center gap-3">
+            <FolderArchive className="w-5 h-5 text-[#f0883e]" />
+            <div>
+              <span className="text-sm text-[#f0883e] font-medium">Archived Document</span>
+              <span className="text-xs text-[#6e7681] ml-2">
+                This content has been consolidated into the core docs but is preserved for reference.
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* Tab Content */}
         {renderTab()}

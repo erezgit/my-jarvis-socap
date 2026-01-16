@@ -14,24 +14,34 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'working';
 const agentName = 'Archivist';
 const task = 'Consolidate VK Docs';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Analyze all 16 tab files' },
-  { icon: '○', text: 'Create 4 core docs' },
-  { icon: '○', text: 'Move 8 to archive folder' },
-  { icon: '○', text: 'Update index with expand' },
-  { icon: '○', text: 'Commit changes' },
+  { icon: '✓', text: 'Analyze all 16 tab files' },
+  { icon: '✓', text: 'Create 4 core docs' },
+  { icon: '✓', text: 'Move 8 to archive folder' },
+  { icon: '✓', text: 'Update index with expand' },
+  { icon: '→', text: 'Commit changes' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'Committing all changes to git...';
 
 // Full log for expanded view
-const log: Array<{time: string, text: string}> = [];
+const log: Array<{time: string, text: string}> = [
+  { time: '00:00', text: 'Agent started - analyzing 16 tab files' },
+  { time: '01:30', text: 'Read all 16 tabs and 8 data files' },
+  { time: '02:00', text: 'Created system-overview-tab.tsx' },
+  { time: '03:30', text: 'Created ui-architecture-tab.tsx' },
+  { time: '04:30', text: 'Created auth-backend-tab.tsx' },
+  { time: '05:00', text: 'Moved 8 files to archive folder' },
+  { time: '05:30', text: 'Updated index.tsx with expandable archive' },
+  { time: '06:00', text: 'Fixed import paths in archived files' },
+  { time: '06:30', text: 'Committing changes' },
+];
 // ======================================
 
 export function DocsConsolidationCard() {

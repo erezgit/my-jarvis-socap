@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle, Circle } from "lucide-react";
-import { roadmapPhases } from "./data/roadmap-data";
+import { roadmapPhases } from "../data/roadmap-data";
 
 // Type for the phase data
 interface RoadmapPhase {

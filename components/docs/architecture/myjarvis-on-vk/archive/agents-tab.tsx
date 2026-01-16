@@ -1,8 +1,8 @@
 "use client";
 
 import { Bot, History, Layers, MessageSquare, CheckCircle2, Clock, Archive } from "lucide-react";
-import { executors, agentPanelArchitecture } from "./data/agents-data";
-import { chatHistoryArchitecture, sessionManagement } from "./data/chat-interface-data";
+import { executors, agentPanelArchitecture } from "../data/agents-data";
+import { chatHistoryArchitecture, sessionManagement } from "../data/chat-interface-data";
 
 export default function AgentsTab() {
   return (
