@@ -37,6 +37,7 @@ export function Sidebar() {
           <Link
             key={item.href}
             href={item.href}
+            prefetch={false}
             className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
               isActive
                 ? "bg-[#333] text-white"
@@ -55,6 +56,7 @@ export function Sidebar() {
       {/* Bottom icon */}
       <Link
         href="/"
+        prefetch={false}
         className="w-10 h-10 rounded-lg flex items-center justify-center text-[#6e7681] hover:bg-[#252525] hover:text-white transition-colors"
         title="Settings"
       >

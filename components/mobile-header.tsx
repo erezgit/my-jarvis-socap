@@ -85,6 +85,7 @@ export function MobileHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={false}
                 onClick={closeSidebar}
                 className={`flex items-center gap-3 px-4 py-3 transition-colors ${
                   isActive
@@ -102,6 +103,7 @@ export function MobileHeader() {
           <div className="border-t border-[#333] mt-4 pt-2">
             <Link
               href="/"
+              prefetch={false}
               onClick={closeSidebar}
               className="flex items-center gap-3 px-4 py-3 text-[#8b949e] hover:bg-[#252525] hover:text-white transition-colors"
             >
