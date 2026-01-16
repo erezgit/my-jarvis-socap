@@ -32,21 +32,21 @@ const LoadingSpinner = () => (
   </div>
 );
 
-// Dynamic imports - components only load when selected
-const OverviewTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/overview-tab"), { loading: LoadingSpinner });
-const KeyDecisionsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/key-decisions-tab"), { loading: LoadingSpinner });
-const VkFoundationTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/vk-foundation-tab"), { loading: LoadingSpinner });
-const ChatInterfaceTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/chat-interface-tab"), { loading: LoadingSpinner });
-const AgentsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/agents-tab"), { loading: LoadingSpinner });
+// Dynamic imports - Core 4 docs
+const SystemOverviewTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/system-overview-tab"), { loading: LoadingSpinner });
+const UiArchitectureTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/ui-architecture-tab"), { loading: LoadingSpinner });
 const ReactPreviewTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/react-preview-tab"), { loading: LoadingSpinner });
-const MultiTenantTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/multi-tenant-tab"), { loading: LoadingSpinner });
-const AuthTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/auth-tab"), { loading: LoadingSpinner });
-const RoadmapTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/roadmap-tab"), { loading: LoadingSpinner });
-const JarvisOnMainTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/jarvis-on-main-tab"), { loading: LoadingSpinner });
-const RoadmapAnalysisTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/roadmap-analysis-tab"), { loading: LoadingSpinner });
-const VkVsAgentroomsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/vk-vs-agentrooms-tab"), { loading: LoadingSpinner });
-const PlatformStrategyTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/platform-strategy-tab"), { loading: LoadingSpinner });
-const TauriStrategyTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/tauri-strategy-tab"), { loading: LoadingSpinner });
+const AuthBackendTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/auth-backend-tab"), { loading: LoadingSpinner });
+
+// Dynamic imports - Archived docs
+const AgentsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/agents-tab"), { loading: LoadingSpinner });
+const MultiTenantTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/multi-tenant-tab"), { loading: LoadingSpinner });
+const RoadmapTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/roadmap-tab"), { loading: LoadingSpinner });
+const JarvisOnMainTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/jarvis-on-main-tab"), { loading: LoadingSpinner });
+const RoadmapAnalysisTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/roadmap-analysis-tab"), { loading: LoadingSpinner });
+const VkVsAgentroomsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/vk-vs-agentrooms-tab"), { loading: LoadingSpinner });
+const PlatformStrategyTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/platform-strategy-tab"), { loading: LoadingSpinner });
+const TauriStrategyTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/tauri-strategy-tab"), { loading: LoadingSpinner });
 
 // Moved from Architecture page - also dynamic
 const VibeKanban = dynamic(() => import("@/components/docs/architecture/vibe-kanban/index"), { loading: LoadingSpinner });
@@ -65,38 +65,18 @@ type DocumentItem = LabelItem | DocItem;
 
 // Document definitions with labels for organization
 const documents: DocumentItem[] = [
-  // Planning section - at top for quick access to implementation checklist
-  { type: 'label', title: 'Planning' },
-  { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#3fb950" },
-  { id: "roadmap-analysis", title: "Roadmap Analysis", icon: Target, color: "#f59e0b" },
-  { id: "platform-strategy", title: "Platform Strategy", icon: Smartphone, color: "#f59e0b" },
-
-  // Architecture - Core (5 docs max)
-  { type: 'label', title: 'Architecture' },
-  { id: "overview", title: "Overview", icon: Layers, color: "#f59e0b" },
-  { id: "vk-foundation", title: "VK Foundation", icon: Zap, color: "#f59e0b" },
-  { id: "key-decisions", title: "Key Decisions", icon: AlertTriangle, color: "#f59e0b" },
-  { id: "multi-tenant", title: "Multi-Tenant", icon: Users, color: "#f59e0b" },
-  { id: "auth", title: "Authentication", icon: Shield, color: "#f59e0b" },
-
-  // Architecture - Features (4 docs)
-  { type: 'label', title: 'Features' },
-  { id: "agents", title: "Agents", icon: Bot, color: "#f59e0b" },
-  { id: "jarvis-on-main", title: "Jarvis on Main", icon: GitBranch, color: "#f59e0b" },
-  { id: "chat-interface", title: "Chat Interface", icon: MessageSquare, color: "#f59e0b" },
-  { id: "react-preview", title: "React Preview", icon: Monitor, color: "#f59e0b" },
+  // Core 4 Docs - Always at top
+  { type: 'label', title: 'Core Architecture' },
+  { id: "system-overview", title: "System Overview", icon: Layers, color: "#3fb950" },
+  { id: "ui-architecture", title: "UI Architecture", icon: Monitor, color: "#3fb950" },
+  { id: "react-preview", title: "React Preview", icon: Zap, color: "#3fb950" },
+  { id: "auth-backend", title: "Auth & Backend", icon: Shield, color: "#3fb950" },
 
   // Research section
   { type: 'label', title: 'Research' },
   { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
   { id: "vk-vs-cf-analysis", title: "VK vs Claude Flow", icon: Scale, color: "#f59e0b" },
   { id: "cc-orchestrators", title: "CC Orchestrators", icon: Users, color: "#f59e0b" },
-  { id: "vk-vs-agentrooms", title: "VK vs AgentRooms", icon: Scale, color: "#f59e0b" },
-
-  // Desktop section
-  { type: 'label', title: 'Desktop' },
-  { id: "tauri-strategy", title: "Tauri Strategy", icon: Monitor, color: "#3fb950" },
-  { id: "tauri-architecture", title: "Tauri Desktop", icon: Monitor, color: "#3fb950" },
 
   // Developer Tools section
   { type: 'label', title: 'Developer Tools' },
@@ -104,25 +84,37 @@ const documents: DocumentItem[] = [
   { id: "orchestration-patterns", title: "Orchestration Patterns", icon: Workflow, color: "#a78bfa" },
   { id: "claude-code-hooks", title: "Claude Code Hooks", icon: Anchor, color: "#f59e0b" },
   { id: "supabase-best-practices", title: "Supabase Best Practices", icon: Database, color: "#3ecf8e" },
+
+  // Archived section
+  { type: 'label', title: 'Archive' },
+  { id: "agents", title: "Agents (old)", icon: Bot, color: "#6e7681" },
+  { id: "multi-tenant", title: "Multi-Tenant", icon: Users, color: "#6e7681" },
+  { id: "jarvis-on-main", title: "Jarvis on Main", icon: GitBranch, color: "#6e7681" },
+  { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#6e7681" },
+  { id: "roadmap-analysis", title: "Roadmap Analysis", icon: Target, color: "#6e7681" },
+  { id: "platform-strategy", title: "Platform Strategy", icon: Smartphone, color: "#6e7681" },
+  { id: "tauri-strategy", title: "Tauri Strategy", icon: Monitor, color: "#6e7681" },
+  { id: "tauri-architecture", title: "Tauri Desktop", icon: Monitor, color: "#6e7681" },
+  { id: "vk-vs-agentrooms", title: "VK vs AgentRooms", icon: Scale, color: "#6e7681" },
 ];
 
 // Component map
 const componentMap: Record<string, React.ComponentType> = {
-  "overview": OverviewTab,
-  "vk-foundation": VkFoundationTab,
-  "key-decisions": KeyDecisionsTab,
+  // Core 4 docs
+  "system-overview": SystemOverviewTab,
+  "ui-architecture": UiArchitectureTab,
+  "react-preview": ReactPreviewTab,
+  "auth-backend": AuthBackendTab,
+  // Archived docs
+  "agents": AgentsTab,
+  "multi-tenant": MultiTenantTab,
+  "jarvis-on-main": JarvisOnMainTab,
   "roadmap": RoadmapTab,
   "roadmap-analysis": RoadmapAnalysisTab,
   "platform-strategy": PlatformStrategyTab,
   "tauri-strategy": TauriStrategyTab,
-  "auth": AuthTab,
-  "multi-tenant": MultiTenantTab,
-  "agents": AgentsTab,
-  "jarvis-on-main": JarvisOnMainTab,
-  "chat-interface": ChatInterfaceTab,
-  "react-preview": ReactPreviewTab,
   "vk-vs-agentrooms": VkVsAgentroomsTab,
-  // Moved from Architecture
+  // Research & Tools
   "vibe-kanban": VibeKanban,
   "orchestration-patterns": OrchestrationPatterns,
   "claude-code-hooks": ClaudeCodeHooks,
@@ -196,7 +188,7 @@ function DocumentList({
 }
 
 export default function JarvisOnVKPage() {
-  const [selectedDoc, setSelectedDoc] = useState("roadmap");
+  const [selectedDoc, setSelectedDoc] = useState("system-overview");
   const { fileListOpen, closeFileList } = useMobileNav();
   const SelectedComponent = componentMap[selectedDoc];
 
