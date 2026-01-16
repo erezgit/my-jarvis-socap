@@ -5,6 +5,7 @@ import { LiveReloadArchCard } from '@/components/agent-orchestration/LiveReloadA
 import { ArchCleanupCard } from '@/components/agent-orchestration/ArchCleanupCard';
 import { ArchSplitCard } from '@/components/agent-orchestration/ArchSplitCard';
 import { RoadmapCleanupCard } from '@/components/agent-orchestration/RoadmapCleanupCard';
+import { IconUnifyCard } from '@/components/agent-orchestration/IconUnifyCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -29,6 +30,7 @@ export default function AgentOrchestrationPage() {
 
           {/* Task Rows */}
           <div className="divide-y divide-[#333]">
+            <IconUnifyCard />
             <RoadmapCleanupCard />
             <ArchSplitCard />
             <ArchCleanupCard />
