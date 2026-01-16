@@ -15,6 +15,10 @@ import {
   Target,
   Scale,
   Smartphone,
+  RefreshCw,
+  ListTodo,
+  Anchor,
+  Database,
 } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
@@ -35,22 +39,59 @@ import VkVsAgentroomsTab from "@/components/docs/architecture/myjarvis-on-vk/vk-
 import PlatformStrategyTab from "@/components/docs/architecture/myjarvis-on-vk/platform-strategy-tab";
 import TauriStrategyTab from "@/components/docs/architecture/myjarvis-on-vk/tauri-strategy-tab";
 
-// Document definitions with icons
-const documents = [
+// Moved from Architecture page
+import VibeKanban from "@/components/docs/architecture/vibe-kanban/index";
+import ClaudeCodeHooks from "@/components/docs/architecture/claude-code-hooks";
+import SupabaseBestPractices from "@/components/docs/architecture/supabase-best-practices";
+import VkVsClaudeFlow from "@/components/docs/architecture/vk-vs-claudeflow";
+import ClaudeCodeOrchestrators from "@/components/docs/architecture/claude-code-orchestrators";
+import OrchestrationPatterns from "@/components/docs/architecture/orchestration-patterns/index";
+import TauriArchitecture from "@/components/docs/architecture/tauri-architecture/index";
+import LiveReloadProduction from "@/components/docs/architecture/live-reload-production/index";
+
+// Types for document items (labels vs clickable docs)
+type LabelItem = { type: 'label'; title: string };
+type DocItem = { type?: 'doc'; id: string; title: string; icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; color: string };
+type DocumentItem = LabelItem | DocItem;
+
+// Document definitions with labels for organization
+const documents: DocumentItem[] = [
+  // Research section
+  { type: 'label', title: 'Research' },
+  { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
+  { id: "vk-vs-cf-analysis", title: "VK vs Claude Flow", icon: Scale, color: "#f59e0b" },
+  { id: "cc-orchestrators", title: "CC Orchestrators", icon: Users, color: "#f59e0b" },
+  { id: "vk-vs-agentrooms", title: "VK vs AgentRooms", icon: Scale, color: "#f59e0b" },
+
+  // Architecture section (existing)
+  { type: 'label', title: 'Architecture' },
   { id: "overview", title: "Overview", icon: Layers, color: "#f59e0b" },
   { id: "vk-foundation", title: "VK Foundation", icon: Zap, color: "#f59e0b" },
   { id: "key-decisions", title: "Key Decisions", icon: AlertTriangle, color: "#f59e0b" },
-  { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#f59e0b" },
-  { id: "roadmap-analysis", title: "Roadmap Analysis", icon: Target, color: "#f59e0b" },
-  { id: "platform-strategy", title: "Platform Strategy", icon: Smartphone, color: "#f59e0b" },
-  { id: "tauri-strategy", title: "Tauri Strategy", icon: Monitor, color: "#3fb950" },
-  { id: "auth", title: "Authentication", icon: Shield, color: "#f59e0b" },
   { id: "multi-tenant", title: "Multi-Tenant", icon: Users, color: "#f59e0b" },
+  { id: "auth", title: "Authentication", icon: Shield, color: "#f59e0b" },
   { id: "agents", title: "Agents", icon: Bot, color: "#f59e0b" },
   { id: "jarvis-on-main", title: "Jarvis on Main", icon: GitBranch, color: "#f59e0b" },
   { id: "chat-interface", title: "Chat Interface", icon: MessageSquare, color: "#f59e0b" },
   { id: "react-preview", title: "React Preview", icon: Monitor, color: "#f59e0b" },
-  { id: "vk-vs-agentrooms", title: "VK vs AgentRooms", icon: Scale, color: "#f59e0b" },
+
+  // Planning section
+  { type: 'label', title: 'Planning' },
+  { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#f59e0b" },
+  { id: "roadmap-analysis", title: "Roadmap Analysis", icon: Target, color: "#f59e0b" },
+  { id: "platform-strategy", title: "Platform Strategy", icon: Smartphone, color: "#f59e0b" },
+
+  // Desktop section
+  { type: 'label', title: 'Desktop' },
+  { id: "tauri-strategy", title: "Tauri Strategy", icon: Monitor, color: "#3fb950" },
+  { id: "tauri-architecture", title: "Tauri Desktop", icon: Monitor, color: "#3fb950" },
+
+  // Developer Tools section
+  { type: 'label', title: 'Developer Tools' },
+  { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
+  { id: "orchestration-patterns", title: "Orchestration Patterns", icon: Workflow, color: "#a78bfa" },
+  { id: "claude-code-hooks", title: "Claude Code Hooks", icon: Anchor, color: "#f59e0b" },
+  { id: "supabase-best-practices", title: "Supabase Best Practices", icon: Database, color: "#3ecf8e" },
 ];
 
 // Component map
@@ -69,6 +110,15 @@ const componentMap: Record<string, React.ComponentType> = {
   "chat-interface": ChatInterfaceTab,
   "react-preview": ReactPreviewTab,
   "vk-vs-agentrooms": VkVsAgentroomsTab,
+  // Moved from Architecture
+  "vibe-kanban": VibeKanban,
+  "orchestration-patterns": OrchestrationPatterns,
+  "claude-code-hooks": ClaudeCodeHooks,
+  "supabase-best-practices": SupabaseBestPractices,
+  "vk-vs-cf-analysis": VkVsClaudeFlow,
+  "cc-orchestrators": ClaudeCodeOrchestrators,
+  "tauri-architecture": TauriArchitecture,
+  "live-reload-production": LiveReloadProduction,
 };
 
 // Document list component - reused in sidebar and sheet
@@ -81,7 +131,23 @@ function DocumentList({
 }) {
   return (
     <div className="space-y-1 p-4">
-      {documents.map((doc) => {
+      {documents.map((item, index) => {
+        // Render label
+        if (item.type === 'label') {
+          return (
+            <div
+              key={`label-${index}`}
+              className="pt-4 pb-2 first:pt-0"
+            >
+              <span className="text-xs font-semibold text-[#6e7681] uppercase tracking-wider">
+                {item.title}
+              </span>
+            </div>
+          );
+        }
+
+        // Render document button
+        const doc = item as DocItem;
         const Icon = doc.icon;
         const isSelected = selectedDoc === doc.id;
         return (
@@ -118,7 +184,7 @@ function DocumentList({
 }
 
 export default function JarvisOnVKPage() {
-  const [selectedDoc, setSelectedDoc] = useState("overview");
+  const [selectedDoc, setSelectedDoc] = useState("live-reload-production");
   const { fileListOpen, closeFileList } = useMobileNav();
   const SelectedComponent = componentMap[selectedDoc];
 

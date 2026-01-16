@@ -1,38 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Layers, Layout, Server, Cpu, ListTodo, Anchor, Database, Scale, Users, Workflow, Monitor, RefreshCw } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
-// Import document components
+// Import document components - Current System only
 import SystemOverview from "@/components/docs/architecture/system-overview";
 import Frontend from "@/components/docs/architecture/frontend";
 import Backend from "@/components/docs/architecture/backend";
 import Agent from "@/components/docs/architecture/agent";
-import VibeKanban from "@/components/docs/architecture/vibe-kanban/index";
-import ClaudeCodeHooks from "@/components/docs/architecture/claude-code-hooks";
-import SupabaseBestPractices from "@/components/docs/architecture/supabase-best-practices";
-import VkVsClaudeFlow from "@/components/docs/architecture/vk-vs-claudeflow";
-import ClaudeCodeOrchestrators from "@/components/docs/architecture/claude-code-orchestrators";
-import OrchestrationPatterns from "@/components/docs/architecture/orchestration-patterns/index";
-import TauriArchitecture from "@/components/docs/architecture/tauri-architecture/index";
-import LiveReloadProduction from "@/components/docs/architecture/live-reload-production/index";
 
-// Document definitions
-const documents = [
-  { id: "tauri-architecture", title: "Tauri Desktop", icon: Monitor, color: "#3fb950" },
-  { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
-  { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
-  { id: "orchestration-patterns", title: "Orchestration Patterns", icon: Workflow, color: "#a78bfa" },
+// Types for document items (labels vs clickable docs)
+type LabelItem = { type: 'label'; title: string };
+type DocItem = { type?: 'doc'; id: string; title: string; icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; color: string };
+type DocumentItem = LabelItem | DocItem;
+
+// Document definitions - Current System only
+const documents: DocumentItem[] = [
+  { type: 'label', title: 'Current System' },
   { id: "system-overview", title: "System Overview", icon: Layers, color: "#58a6ff" },
   { id: "frontend", title: "Frontend", icon: Layout, color: "#3fb950" },
   { id: "backend", title: "Backend", icon: Server, color: "#58a6ff" },
   { id: "agent", title: "Agent", icon: Cpu, color: "#f0883e" },
-  { id: "claude-code-hooks", title: "Claude Code Hooks", icon: Anchor, color: "#f59e0b" },
-  { id: "supabase-best-practices", title: "Supabase Best Practices", icon: Database, color: "#3ecf8e" },
-  { id: "vk-vs-cf-analysis", title: "VK vs Claude Flow", icon: Scale, color: "#f59e0b" },
-  { id: "cc-orchestrators", title: "CC Orchestrators", icon: Users, color: "#f59e0b" },
 ];
 
 // Component map
@@ -41,14 +31,6 @@ const componentMap: Record<string, React.ComponentType> = {
   "frontend": Frontend,
   "backend": Backend,
   "agent": Agent,
-  "vibe-kanban": VibeKanban,
-  "orchestration-patterns": OrchestrationPatterns,
-  "claude-code-hooks": ClaudeCodeHooks,
-  "supabase-best-practices": SupabaseBestPractices,
-  "vk-vs-cf-analysis": VkVsClaudeFlow,
-  "cc-orchestrators": ClaudeCodeOrchestrators,
-  "tauri-architecture": TauriArchitecture,
-  "live-reload-production": LiveReloadProduction,
 };
 
 // Document list component - reused in sidebar and sheet
@@ -61,7 +43,23 @@ function DocumentList({
 }) {
   return (
     <div className="space-y-1 p-4">
-      {documents.map((doc) => {
+      {documents.map((item, index) => {
+        // Render label
+        if (item.type === 'label') {
+          return (
+            <div
+              key={`label-${index}`}
+              className="pt-4 pb-2 first:pt-0"
+            >
+              <span className="text-xs font-semibold text-[#6e7681] uppercase tracking-wider">
+                {item.title}
+              </span>
+            </div>
+          );
+        }
+
+        // Render document button
+        const doc = item as DocItem;
         const Icon = doc.icon;
         const isSelected = selectedDoc === doc.id;
         return (
@@ -98,7 +96,7 @@ function DocumentList({
 }
 
 export default function ArchitecturePage() {
-  const [selectedDoc, setSelectedDoc] = useState("tauri-architecture");
+  const [selectedDoc, setSelectedDoc] = useState("system-overview");
   const { fileListOpen, closeFileList } = useMobileNav();
   const SelectedComponent = componentMap[selectedDoc];
 

@@ -14,24 +14,31 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'working';
 const agentName = 'ArchCleanup';
 const task = 'Reorganize Architecture Docs';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Add section labels to sidebars' },
-  { icon: '○', text: 'Clean Architecture page' },
-  { icon: '○', text: 'Move docs to Jarvis on VK' },
-  { icon: '○', text: 'Group with labels' },
-  { icon: '○', text: 'Test and commit' },
+  { icon: '✓', text: 'Add section labels' },
+  { icon: '✓', text: 'Clean Architecture page' },
+  { icon: '✓', text: 'Move docs to Jarvis on VK' },
+  { icon: '✓', text: 'Add imports & test' },
+  { icon: '→', text: 'Commit changes' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'Build passed! Committing changes to git...';
 
 // Full log for expanded view
-const log: Array<{time: string, text: string}> = [];
+const log: Array<{time: string, text: string}> = [
+  { time: '00:00', text: 'Agent started - read architecture and jarvis-on-vk pages' },
+  { time: '00:15', text: 'Created label type system in Architecture page' },
+  { time: '00:20', text: 'Cleaned Architecture - kept only Current System docs' },
+  { time: '00:35', text: 'Added 8 moved docs to Jarvis on VK with 5 section labels' },
+  { time: '00:50', text: 'Fixed type error for icon style prop' },
+  { time: '00:55', text: 'Build passed successfully' },
+];
 // ======================================
 
 export function ArchCleanupCard() {
