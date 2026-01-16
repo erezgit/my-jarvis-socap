@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor, Database } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor, Database, Scale } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
@@ -10,10 +10,11 @@ import SystemOverview from "@/components/docs/architecture/system-overview";
 import Frontend from "@/components/docs/architecture/frontend";
 import Backend from "@/components/docs/architecture/backend";
 import Agent from "@/components/docs/architecture/agent";
-import VibeKanban from "@/components/docs/architecture/vibe-kanban";
+import VibeKanban from "@/components/docs/architecture/vibe-kanban/index";
 import MyJarvisOnVK from "@/components/docs/architecture/myjarvis-on-vk";
 import ClaudeCodeHooks from "@/components/docs/architecture/claude-code-hooks";
 import SupabaseBestPractices from "@/components/docs/architecture/supabase-best-practices";
+import VibeKanbanVsClaudeFlow from "./vibekanban-vs-claudeflow/page";
 
 // Document definitions
 const documents = [
@@ -25,6 +26,7 @@ const documents = [
   { id: "myjarvis-on-vk", title: "My Jarvis on VK", icon: Zap, color: "#f59e0b" },
   { id: "claude-code-hooks", title: "Claude Code Hooks", icon: Anchor, color: "#f59e0b" },
   { id: "supabase-best-practices", title: "Supabase Best Practices", icon: Database, color: "#3ecf8e" },
+  { id: "vk-vs-cf-analysis", title: "VK vs Claude Flow", icon: Scale, color: "#f59e0b" },
 ];
 
 // Component map
@@ -37,6 +39,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "myjarvis-on-vk": MyJarvisOnVK,
   "claude-code-hooks": ClaudeCodeHooks,
   "supabase-best-practices": SupabaseBestPractices,
+  "vk-vs-cf-analysis": VibeKanbanVsClaudeFlow,
 };
 
 // Document list component - reused in sidebar and sheet
