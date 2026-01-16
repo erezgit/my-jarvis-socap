@@ -18,15 +18,15 @@ import VkVsClaudeFlow from "@/components/docs/architecture/vk-vs-claudeflow";
 import ClaudeCodeOrchestrators from "@/components/docs/architecture/claude-code-orchestrators";
 import OrchestrationPatterns from "@/components/docs/architecture/orchestration-patterns/index";
 
-// Document definitions
+// Document definitions - My Jarvis on VK first (main focus)
 const documents = [
+  { id: "myjarvis-on-vk", title: "My Jarvis on VK", icon: Zap, color: "#f59e0b" },
+  { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
+  { id: "orchestration-patterns", title: "Orchestration Patterns", icon: Workflow, color: "#a78bfa" },
   { id: "system-overview", title: "System Overview", icon: Layers, color: "#58a6ff" },
   { id: "frontend", title: "Frontend", icon: Layout, color: "#3fb950" },
   { id: "backend", title: "Backend", icon: Server, color: "#58a6ff" },
   { id: "agent", title: "Agent", icon: Cpu, color: "#f0883e" },
-  { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
-  { id: "orchestration-patterns", title: "Orchestration Patterns", icon: Workflow, color: "#a78bfa" },
-  { id: "myjarvis-on-vk", title: "My Jarvis on VK", icon: Zap, color: "#f59e0b" },
   { id: "claude-code-hooks", title: "Claude Code Hooks", icon: Anchor, color: "#f59e0b" },
   { id: "supabase-best-practices", title: "Supabase Best Practices", icon: Database, color: "#3ecf8e" },
   { id: "vk-vs-cf-analysis", title: "VK vs Claude Flow", icon: Scale, color: "#f59e0b" },
@@ -95,7 +95,7 @@ function DocumentList({
 }
 
 export default function ArchitecturePage() {
-  const [selectedDoc, setSelectedDoc] = useState("system-overview");
+  const [selectedDoc, setSelectedDoc] = useState("myjarvis-on-vk");
   const { fileListOpen, closeFileList } = useMobileNav();
   const SelectedComponent = componentMap[selectedDoc];
 
