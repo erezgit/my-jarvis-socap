@@ -33,6 +33,7 @@ import JarvisOnMainTab from "@/components/docs/architecture/myjarvis-on-vk/jarvi
 import RoadmapAnalysisTab from "@/components/docs/architecture/myjarvis-on-vk/roadmap-analysis-tab";
 import VkVsAgentroomsTab from "@/components/docs/architecture/myjarvis-on-vk/vk-vs-agentrooms-tab";
 import PlatformStrategyTab from "@/components/docs/architecture/myjarvis-on-vk/platform-strategy-tab";
+import TauriStrategyTab from "@/components/docs/architecture/myjarvis-on-vk/tauri-strategy-tab";
 
 // Document definitions with icons
 const documents = [
@@ -42,6 +43,7 @@ const documents = [
   { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#f59e0b" },
   { id: "roadmap-analysis", title: "Roadmap Analysis", icon: Target, color: "#f59e0b" },
   { id: "platform-strategy", title: "Platform Strategy", icon: Smartphone, color: "#f59e0b" },
+  { id: "tauri-strategy", title: "Tauri Strategy", icon: Monitor, color: "#3fb950" },
   { id: "auth", title: "Authentication", icon: Shield, color: "#f59e0b" },
   { id: "multi-tenant", title: "Multi-Tenant", icon: Users, color: "#f59e0b" },
   { id: "agents", title: "Agents", icon: Bot, color: "#f59e0b" },
@@ -59,6 +61,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "roadmap": RoadmapTab,
   "roadmap-analysis": RoadmapAnalysisTab,
   "platform-strategy": PlatformStrategyTab,
+  "tauri-strategy": TauriStrategyTab,
   "auth": AuthTab,
   "multi-tenant": MultiTenantTab,
   "agents": AgentsTab,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Layers, Layout, Server, Cpu, ListTodo, Zap, Anchor, Database, Scale, Users, Workflow, Monitor, RefreshCw } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, ListTodo, Anchor, Database, Scale, Users, Workflow, Monitor, RefreshCw } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
@@ -11,7 +11,6 @@ import Frontend from "@/components/docs/architecture/frontend";
 import Backend from "@/components/docs/architecture/backend";
 import Agent from "@/components/docs/architecture/agent";
 import VibeKanban from "@/components/docs/architecture/vibe-kanban/index";
-import MyJarvisOnVK from "@/components/docs/architecture/myjarvis-on-vk";
 import ClaudeCodeHooks from "@/components/docs/architecture/claude-code-hooks";
 import SupabaseBestPractices from "@/components/docs/architecture/supabase-best-practices";
 import VkVsClaudeFlow from "@/components/docs/architecture/vk-vs-claudeflow";
@@ -20,9 +19,8 @@ import OrchestrationPatterns from "@/components/docs/architecture/orchestration-
 import TauriArchitecture from "@/components/docs/architecture/tauri-architecture/index";
 import LiveReloadProduction from "@/components/docs/architecture/live-reload-production/index";
 
-// Document definitions - My Jarvis on VK first (main focus)
+// Document definitions
 const documents = [
-  { id: "myjarvis-on-vk", title: "My Jarvis on VK", icon: Zap, color: "#f59e0b" },
   { id: "tauri-architecture", title: "Tauri Desktop", icon: Monitor, color: "#3fb950" },
   { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
   { id: "vibe-kanban", title: "Vibe Kanban", icon: ListTodo, color: "#a78bfa" },
@@ -45,7 +43,6 @@ const componentMap: Record<string, React.ComponentType> = {
   "agent": Agent,
   "vibe-kanban": VibeKanban,
   "orchestration-patterns": OrchestrationPatterns,
-  "myjarvis-on-vk": MyJarvisOnVK,
   "claude-code-hooks": ClaudeCodeHooks,
   "supabase-best-practices": SupabaseBestPractices,
   "vk-vs-cf-analysis": VkVsClaudeFlow,
@@ -101,7 +98,7 @@ function DocumentList({
 }
 
 export default function ArchitecturePage() {
-  const [selectedDoc, setSelectedDoc] = useState("myjarvis-on-vk");
+  const [selectedDoc, setSelectedDoc] = useState("tauri-architecture");
   const { fileListOpen, closeFileList } = useMobileNav();
   const SelectedComponent = componentMap[selectedDoc];
 
