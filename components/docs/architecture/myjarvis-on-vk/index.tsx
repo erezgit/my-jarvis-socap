@@ -14,6 +14,7 @@ import {
   Zap,
   Target,
   Scale,
+  Smartphone,
 } from "lucide-react";
 
 import OverviewTab from "./overview-tab";
@@ -28,6 +29,7 @@ import RoadmapTab from "./roadmap-tab";
 import JarvisOnMainTab from "./jarvis-on-main-tab";
 import RoadmapAnalysisTab from "./roadmap-analysis-tab";
 import VkVsAgentroomsTab from "./vk-vs-agentrooms-tab";
+import PlatformStrategyTab from "./platform-strategy-tab";
 
 type ViewId =
   | "overview"
@@ -41,7 +43,8 @@ type ViewId =
   | "roadmap"
   | "jarvis-on-main"
   | "roadmap-analysis"
-  | "vk-vs-agentrooms";
+  | "vk-vs-agentrooms"
+  | "platform-strategy";
 
 export default function MyJarvisOnVK() {
   const [activeView, setActiveView] = useState<ViewId>("overview");
@@ -58,6 +61,8 @@ export default function MyJarvisOnVK() {
     { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
     { id: "jarvis-on-main" as ViewId, label: "Jarvis on Main", icon: GitBranch },
     { id: "roadmap-analysis" as ViewId, label: "Roadmap Analysis", icon: Target },
+    { id: "vk-vs-agentrooms" as ViewId, label: "VK vs Agentrooms", icon: Scale },
+    { id: "platform-strategy" as ViewId, label: "Platform Strategy", icon: Smartphone },
   ];
 
   const renderTab = () => {
@@ -84,6 +89,10 @@ export default function MyJarvisOnVK() {
         return <JarvisOnMainTab />;
       case "roadmap-analysis":
         return <RoadmapAnalysisTab />;
+      case "vk-vs-agentrooms":
+        return <VkVsAgentroomsTab />;
+      case "platform-strategy":
+        return <PlatformStrategyTab />;
       default:
         return <OverviewTab />;
     }
