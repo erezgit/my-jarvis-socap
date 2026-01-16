@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import {
   Zap,
   Layers,
@@ -19,35 +20,43 @@ import {
   ListTodo,
   Anchor,
   Database,
+  Loader2,
 } from "lucide-react";
 import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileSheet } from "@/components/ui/mobile-sheet";
 
-// Import tab components from existing location
-import OverviewTab from "@/components/docs/architecture/myjarvis-on-vk/overview-tab";
-import KeyDecisionsTab from "@/components/docs/architecture/myjarvis-on-vk/key-decisions-tab";
-import VkFoundationTab from "@/components/docs/architecture/myjarvis-on-vk/vk-foundation-tab";
-import ChatInterfaceTab from "@/components/docs/architecture/myjarvis-on-vk/chat-interface-tab";
-import AgentsTab from "@/components/docs/architecture/myjarvis-on-vk/agents-tab";
-import ReactPreviewTab from "@/components/docs/architecture/myjarvis-on-vk/react-preview-tab";
-import MultiTenantTab from "@/components/docs/architecture/myjarvis-on-vk/multi-tenant-tab";
-import AuthTab from "@/components/docs/architecture/myjarvis-on-vk/auth-tab";
-import RoadmapTab from "@/components/docs/architecture/myjarvis-on-vk/roadmap-tab";
-import JarvisOnMainTab from "@/components/docs/architecture/myjarvis-on-vk/jarvis-on-main-tab";
-import RoadmapAnalysisTab from "@/components/docs/architecture/myjarvis-on-vk/roadmap-analysis-tab";
-import VkVsAgentroomsTab from "@/components/docs/architecture/myjarvis-on-vk/vk-vs-agentrooms-tab";
-import PlatformStrategyTab from "@/components/docs/architecture/myjarvis-on-vk/platform-strategy-tab";
-import TauriStrategyTab from "@/components/docs/architecture/myjarvis-on-vk/tauri-strategy-tab";
+// Loading component for dynamic imports
+const LoadingSpinner = () => (
+  <div className="flex items-center justify-center h-64">
+    <Loader2 className="w-8 h-8 text-[#6e7681] animate-spin" />
+  </div>
+);
 
-// Moved from Architecture page
-import VibeKanban from "@/components/docs/architecture/vibe-kanban/index";
-import ClaudeCodeHooks from "@/components/docs/architecture/claude-code-hooks";
-import SupabaseBestPractices from "@/components/docs/architecture/supabase-best-practices";
-import VkVsClaudeFlow from "@/components/docs/architecture/vk-vs-claudeflow";
-import ClaudeCodeOrchestrators from "@/components/docs/architecture/claude-code-orchestrators";
-import OrchestrationPatterns from "@/components/docs/architecture/orchestration-patterns/index";
-import TauriArchitecture from "@/components/docs/architecture/tauri-architecture/index";
-import LiveReloadProduction from "@/components/docs/architecture/live-reload-production/index";
+// Dynamic imports - components only load when selected
+const OverviewTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/overview-tab"), { loading: LoadingSpinner });
+const KeyDecisionsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/key-decisions-tab"), { loading: LoadingSpinner });
+const VkFoundationTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/vk-foundation-tab"), { loading: LoadingSpinner });
+const ChatInterfaceTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/chat-interface-tab"), { loading: LoadingSpinner });
+const AgentsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/agents-tab"), { loading: LoadingSpinner });
+const ReactPreviewTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/react-preview-tab"), { loading: LoadingSpinner });
+const MultiTenantTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/multi-tenant-tab"), { loading: LoadingSpinner });
+const AuthTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/auth-tab"), { loading: LoadingSpinner });
+const RoadmapTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/roadmap-tab"), { loading: LoadingSpinner });
+const JarvisOnMainTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/jarvis-on-main-tab"), { loading: LoadingSpinner });
+const RoadmapAnalysisTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/roadmap-analysis-tab"), { loading: LoadingSpinner });
+const VkVsAgentroomsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/vk-vs-agentrooms-tab"), { loading: LoadingSpinner });
+const PlatformStrategyTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/platform-strategy-tab"), { loading: LoadingSpinner });
+const TauriStrategyTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/tauri-strategy-tab"), { loading: LoadingSpinner });
+
+// Moved from Architecture page - also dynamic
+const VibeKanban = dynamic(() => import("@/components/docs/architecture/vibe-kanban/index"), { loading: LoadingSpinner });
+const ClaudeCodeHooks = dynamic(() => import("@/components/docs/architecture/claude-code-hooks"), { loading: LoadingSpinner });
+const SupabaseBestPractices = dynamic(() => import("@/components/docs/architecture/supabase-best-practices"), { loading: LoadingSpinner });
+const VkVsClaudeFlow = dynamic(() => import("@/components/docs/architecture/vk-vs-claudeflow"), { loading: LoadingSpinner });
+const ClaudeCodeOrchestrators = dynamic(() => import("@/components/docs/architecture/claude-code-orchestrators"), { loading: LoadingSpinner });
+const OrchestrationPatterns = dynamic(() => import("@/components/docs/architecture/orchestration-patterns/index"), { loading: LoadingSpinner });
+const TauriArchitecture = dynamic(() => import("@/components/docs/architecture/tauri-architecture/index"), { loading: LoadingSpinner });
+const LiveReloadProduction = dynamic(() => import("@/components/docs/architecture/live-reload-production/index"), { loading: LoadingSpinner });
 
 // Types for document items (labels vs clickable docs)
 type LabelItem = { type: 'label'; title: string };

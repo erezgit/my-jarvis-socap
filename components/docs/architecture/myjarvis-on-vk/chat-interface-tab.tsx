@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Plus, Archive, History, MessageSquare } from "lucide-react";
-import { conceptMapping, statusMapping, chatHistoryArchitecture, sessionManagement } from "./data";
+import { conceptMapping, statusMapping, chatHistoryArchitecture, sessionManagement } from "./data/chat-interface-data";
 
 export default function ChatInterfaceTab() {
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2, ArrowRight } from "lucide-react";
-import { vkInheritance, vkTables, vkFileRefs } from "./data";
+import { vkInheritance, vkTables, vkFileRefs } from "./data/vk-foundation-data";
 
 export default function VkFoundationTab() {
   return (

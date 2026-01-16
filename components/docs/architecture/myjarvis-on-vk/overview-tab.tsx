@@ -8,7 +8,7 @@ import {
   Bot,
   ArrowRight,
 } from "lucide-react";
-import { coreConceptPoints } from "./data";
+import { coreConceptPoints } from "./data/overview-data";
 
 export default function OverviewTab() {
   return (

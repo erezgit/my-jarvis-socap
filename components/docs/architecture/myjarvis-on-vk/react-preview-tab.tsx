@@ -9,7 +9,7 @@ import {
   ArrowDown,
   CheckCircle2,
 } from "lucide-react";
-import { previewOptions } from "./data";
+import { previewOptions } from "./data/react-preview-data";
 
 export default function ReactPreviewTab() {
   return (

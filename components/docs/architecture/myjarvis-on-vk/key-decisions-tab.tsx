@@ -7,7 +7,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
-import { criticalDecisions } from "./data";
+import { criticalDecisions } from "./data/key-decisions-data";
 
 export default function KeyDecisionsTab() {
   return (
