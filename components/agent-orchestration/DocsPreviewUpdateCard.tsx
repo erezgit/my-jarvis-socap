@@ -14,24 +14,31 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'working';
 const agentName = 'DocBot';
 const task = 'Update React Preview Docs';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Extract code examples' },
-  { icon: '○', text: 'Update react-preview-tab' },
-  { icon: '○', text: 'Delete cloned projects' },
-  { icon: '○', text: 'Commit changes' },
-  { icon: '○', text: 'Final verification' },
+  { icon: '✓', text: 'Extract code examples' },
+  { icon: '✓', text: 'Update react-preview-tab' },
+  { icon: '✓', text: 'Update data file' },
+  { icon: '✓', text: 'Delete cloned projects' },
+  { icon: '→', text: 'Commit changes' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'Cloned repos deleted. Committing all changes to git...';
 
 // Full log for expanded view
-const log: Array<{time: string, text: string}> = [];
+const log: Array<{time: string, text: string}> = [
+  { time: '00:00', text: 'Started task - reading source files' },
+  { time: '00:01', text: 'Extracted: Beam.Sandbox + expose_port(3000) + npm run dev' },
+  { time: '00:01', text: 'Extracted: Freestyle requestDevServer pattern' },
+  { time: '00:02', text: 'Updated react-preview-data.ts with 4 implementation steps' },
+  { time: '00:02', text: 'Rewrote react-preview-tab.tsx with new content' },
+  { time: '00:03', text: 'Deleted lovable-clone and Adorable directories' },
+];
 // ======================================
 
 export function DocsPreviewUpdateCard() {
