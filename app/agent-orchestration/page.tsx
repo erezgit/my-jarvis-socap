@@ -3,6 +3,7 @@
 import { ResearcherCard } from '@/components/agent-orchestration/ResearcherCard';
 import { ImplementerCard } from '@/components/agent-orchestration/ImplementerCard';
 import { ExplorerCard } from '@/components/agent-orchestration/ExplorerCard';
+import { AgentScoutCard } from '@/components/agent-orchestration/AgentScoutCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -25,6 +26,7 @@ export default function AgentOrchestrationPage() {
 
           {/* Agent Rows */}
           <div className="divide-y divide-[#333]">
+            <AgentScoutCard />
             <ResearcherCard />
             <ImplementerCard />
             <ExplorerCard />
