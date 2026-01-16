@@ -262,96 +262,233 @@ export default function LovableApproach() {
           </div>
         </section>
 
-        {/* ==================== SECTION 3: OPEN SOURCE EXAMPLES ==================== */}
+        {/* ==================== SECTION 3: CLONED PROJECTS ANALYSIS ==================== */}
         <section className="space-y-6">
           <h2 className="text-xl font-bold text-[#e6edf3] flex items-center gap-3">
             <GitBranch className="w-5 h-5 text-[#58a6ff]" />
-            Open Source Examples to Learn From
+            Cloned Projects for Analysis
           </h2>
 
-          <div className="grid gap-4">
-            {/* Beam Lovable Clone */}
+          <div className="bg-[#58a6ff]/10 rounded-lg p-4 mb-4 text-sm">
+            <strong className="text-[#58a6ff]">📁 Local copies at:</strong>
+            <code className="ml-2 text-xs bg-[#1e1e1e] px-2 py-1 rounded text-[#8b949e]">
+              /Users/erezfern/Workspace/jarvis/lovable-clone
+            </code>
+            <span className="mx-2 text-[#6e7681]">and</span>
+            <code className="text-xs bg-[#1e1e1e] px-2 py-1 rounded text-[#8b949e]">
+              /Users/erezfern/Workspace/jarvis/Adorable
+            </code>
+          </div>
+
+          <div className="grid gap-6">
+            {/* Project 1: beam-cloud/lovable-clone */}
             <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-5">
-              <div className="flex items-start justify-between mb-3">
+              <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-lg bg-[#3fb950]/20">
                     <Code className="w-5 h-5 text-[#3fb950]" />
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-[#e6edf3]">beam-cloud/lovable-clone</h3>
-                    <p className="text-sm text-[#6e7681]">Simple clone using BAML + FastMCP + Beam</p>
+                    <p className="text-sm text-[#6e7681]">Python + BAML + Beam Cloud sandboxes</p>
                   </div>
                 </div>
-                <a href="https://github.com/beam-cloud/lovable-clone" target="_blank" rel="noopener noreferrer"
-                   className="text-[#3fb950] text-xs px-2 py-1 rounded bg-[#1e1e1e] hover:bg-[#252525]">
-                  GitHub →
-                </a>
+                <span className="text-[#3fb950] text-xs px-2 py-1 rounded bg-[#1e1e1e]">Best Match</span>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 mb-3">
+              {/* Architecture breakdown */}
+              <div className="grid grid-cols-3 gap-3 mb-4">
                 <div className="bg-[#1e1e1e] rounded-lg p-3">
-                  <div className="text-xs text-[#58a6ff] mb-1">Model Client</div>
+                  <div className="text-xs text-[#58a6ff] mb-1 font-medium">Model Client</div>
                   <div className="text-xs text-[#6e7681]">BAML for typed prompts</div>
+                  <div className="text-xs text-[#3fb950] mt-1">baml_src/build.baml</div>
                 </div>
                 <div className="bg-[#1e1e1e] rounded-lg p-3">
-                  <div className="text-xs text-[#a78bfa] mb-1">Sandbox</div>
+                  <div className="text-xs text-[#a78bfa] mb-1 font-medium">Sandbox</div>
                   <div className="text-xs text-[#6e7681]">Beam compute container</div>
+                  <div className="text-xs text-[#3fb950] mt-1">src/tools.py</div>
                 </div>
                 <div className="bg-[#1e1e1e] rounded-lg p-3">
-                  <div className="text-xs text-[#3fb950] mb-1">Agent</div>
-                  <div className="text-xs text-[#6e7681]">WebSocket streaming</div>
+                  <div className="text-xs text-[#f0883e] mb-1 font-medium">Agent</div>
+                  <div className="text-xs text-[#6e7681]">WebSocket real-time</div>
+                  <div className="text-xs text-[#3fb950] mt-1">src/agent.py</div>
                 </div>
               </div>
 
-              <div className="bg-[#1e1e1e] rounded-lg p-3 text-xs font-mono text-[#6e7681]">
-                <div className="text-[#58a6ff]"># Architecture</div>
-                <div>├── baml_src/          <span className="text-[#6e7681]"># Prompt definitions</span></div>
-                <div>├── frontend/          <span className="text-[#6e7681]"># React + Vite + shadcn</span></div>
-                <div>└── src/agent.py       <span className="text-[#6e7681]"># WebSocket handler</span></div>
+              {/* Key Code Insight */}
+              <div className="bg-[#1e1e1e] rounded-lg p-4 mb-3">
+                <div className="text-xs text-[#f0883e] mb-2 font-medium">🔑 How It Spawns Sandboxes (src/tools.py)</div>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`sandbox = Sandbox(
+    name="lovable-clone",
+    cpu=1,
+    memory=1024,
+    image=image,  # Node:20 + Vite + shadcn
+    keep_warm_seconds=300,
+).create()
+
+url = sandbox.expose_port(3000)
+sandbox.process.exec("npm run dev -- --host :: --port 3000")`}
+                </pre>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="text-xs">
+                  <div className="text-[#3fb950] font-medium mb-1">✓ What We Can Learn</div>
+                  <ul className="text-[#6e7681] space-y-1">
+                    <li>• Simple, clean architecture (~200 lines)</li>
+                    <li>• BAML for structured AI responses</li>
+                    <li>• WebSocket streaming pattern</li>
+                    <li>• Sandbox file sync via fs API</li>
+                  </ul>
+                </div>
+                <div className="text-xs">
+                  <div className="text-[#f85149] font-medium mb-1">✗ Differences from Lovable</div>
+                  <ul className="text-[#6e7681] space-y-1">
+                    <li>• Uses Beam, not Fly.io</li>
+                    <li>• No AST parsing in browser</li>
+                    <li>• No Git integration</li>
+                    <li>• No authentication/multi-user</li>
+                  </ul>
+                </div>
               </div>
             </div>
 
-            {/* Other Examples */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-[#1e1e1e] rounded-lg p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <Code className="w-4 h-4 text-[#58a6ff]" />
-                  <a href="https://github.com/dyad-sh/dyad" target="_blank" rel="noopener noreferrer"
-                     className="text-sm font-medium text-[#58a6ff] hover:underline">dyad-sh/dyad</a>
+            {/* Project 2: freestyle-sh/Adorable */}
+            <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-5">
+              <div className="flex items-start justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-[#a78bfa]/20">
+                    <Code className="w-5 h-5 text-[#a78bfa]" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-[#e6edf3]">freestyle-sh/Adorable</h3>
+                    <p className="text-sm text-[#6e7681]">Next.js + Anthropic + Freestyle Sandboxes</p>
+                  </div>
                 </div>
-                <p className="text-xs text-[#6e7681] mb-2">Local, open-source AI app builder. Runs on your machine.</p>
-                <div className="text-xs text-[#3fb950]">No sign-up required • Fully local</div>
+                <span className="text-[#a78bfa] text-xs px-2 py-1 rounded bg-[#1e1e1e]">Production Ready</span>
               </div>
 
-              <div className="bg-[#1e1e1e] rounded-lg p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <Code className="w-4 h-4 text-[#a78bfa]" />
-                  <a href="https://github.com/freestyle-sh/Adorable" target="_blank" rel="noopener noreferrer"
-                     className="text-sm font-medium text-[#a78bfa] hover:underline">freestyle-sh/Adorable</a>
+              {/* Architecture breakdown */}
+              <div className="grid grid-cols-4 gap-3 mb-4">
+                <div className="bg-[#1e1e1e] rounded-lg p-3">
+                  <div className="text-xs text-[#58a6ff] mb-1 font-medium">Framework</div>
+                  <div className="text-xs text-[#6e7681]">Next.js + Drizzle</div>
                 </div>
-                <p className="text-xs text-[#6e7681] mb-2">Open source Lovable. AI agent for websites via chat.</p>
-                <div className="text-xs text-[#f0883e]">PostgreSQL • Anthropic • Redis</div>
+                <div className="bg-[#1e1e1e] rounded-lg p-3">
+                  <div className="text-xs text-[#3fb950] mb-1 font-medium">AI Agent</div>
+                  <div className="text-xs text-[#6e7681]">Mastra + Claude</div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-3">
+                  <div className="text-xs text-[#a78bfa] mb-1 font-medium">Sandbox</div>
+                  <div className="text-xs text-[#6e7681]">Freestyle SDK</div>
+                </div>
+                <div className="bg-[#1e1e1e] rounded-lg p-3">
+                  <div className="text-xs text-[#f0883e] mb-1 font-medium">Auth</div>
+                  <div className="text-xs text-[#6e7681]">Stack Auth</div>
+                </div>
               </div>
 
-              <div className="bg-[#1e1e1e] rounded-lg p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <Code className="w-4 h-4 text-[#f0883e]" />
-                  <a href="https://github.com/nextify-limited/libra" target="_blank" rel="noopener noreferrer"
-                     className="text-sm font-medium text-[#f0883e] hover:underline">nextify-limited/libra</a>
-                </div>
-                <p className="text-xs text-[#6e7681] mb-2">Open-source V0/Lovable alternative for Cloudflare Workers.</p>
-                <div className="text-xs text-[#58a6ff]">D1 • Workers • Queues</div>
+              {/* Key Code Insight */}
+              <div className="bg-[#1e1e1e] rounded-lg p-4 mb-3">
+                <div className="text-xs text-[#f0883e] mb-2 font-medium">🔑 How It Creates Dev Servers (src/actions/create-app.ts)</div>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`// Git repo per user
+const repo = await freestyle.createGitRepository({
+  name: "Unnamed App",
+  source: { type: "git", url: templates[templateId].repo },
+});
+
+// Dev server per user
+const { mcpEphemeralUrl, fs } = await freestyle.requestDevServer({
+  repoId: repo.repoId,
+});
+
+// AI can then write files via MCP + fs`}
+                </pre>
               </div>
 
-              <div className="bg-[#1e1e1e] rounded-lg p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <Code className="w-4 h-4 text-[#3fb950]" />
-                  <a href="https://github.com/firecrawl/open-lovable" target="_blank" rel="noopener noreferrer"
-                     className="text-sm font-medium text-[#3fb950] hover:underline">firecrawl/open-lovable</a>
-                </div>
-                <p className="text-xs text-[#6e7681] mb-2">Clone any website as a modern React app in seconds.</p>
-                <div className="text-xs text-[#a78bfa]">Firecrawl • Multi-AI providers</div>
+              {/* Agent Definition */}
+              <div className="bg-[#1e1e1e] rounded-lg p-4 mb-3">
+                <div className="text-xs text-[#3fb950] mb-2 font-medium">📦 Mastra Agent (src/mastra/agents/builder.ts)</div>
+                <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
+{`export const builderAgent = new Agent({
+  name: "BuilderAgent",
+  model: anthropic("claude-3-7-sonnet-20250219"),
+  instructions: SYSTEM_MESSAGE,
+  memory,  // PostgreSQL-backed
+  tools: { update_todo_list: todoTool },
+});`}
+                </pre>
               </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="text-xs">
+                  <div className="text-[#3fb950] font-medium mb-1">✓ What We Can Learn</div>
+                  <ul className="text-[#6e7681] space-y-1">
+                    <li>• Full production architecture</li>
+                    <li>• Git repo per user pattern</li>
+                    <li>• Mastra framework for agents</li>
+                    <li>• Auth + Database + Redis setup</li>
+                  </ul>
+                </div>
+                <div className="text-xs">
+                  <div className="text-[#f85149] font-medium mb-1">✗ Dependencies</div>
+                  <ul className="text-[#6e7681] space-y-1">
+                    <li>• Freestyle (proprietary sandbox)</li>
+                    <li>• Stack Auth (external service)</li>
+                    <li>• Morph API (optional fast apply)</li>
+                    <li>• More complex setup</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Comparison Table */}
+            <div className="bg-[#1e1e1e] rounded-xl p-5">
+              <h3 className="text-sm font-medium text-[#e6edf3] mb-4">Side-by-Side Comparison</h3>
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="border-b border-[#333]">
+                    <th className="text-left py-2 px-3 text-[#6e7681]">Aspect</th>
+                    <th className="text-left py-2 px-3 text-[#3fb950]">lovable-clone</th>
+                    <th className="text-left py-2 px-3 text-[#a78bfa]">Adorable</th>
+                    <th className="text-left py-2 px-3 text-[#58a6ff]">My Jarvis (target)</th>
+                  </tr>
+                </thead>
+                <tbody className="text-[#8b949e]">
+                  <tr className="border-b border-[#252525]">
+                    <td className="py-2 px-3 font-medium text-[#e6edf3]">Backend</td>
+                    <td className="py-2 px-3">Python (FastAPI)</td>
+                    <td className="py-2 px-3">Next.js (TypeScript)</td>
+                    <td className="py-2 px-3">Express + Fly.io</td>
+                  </tr>
+                  <tr className="border-b border-[#252525]">
+                    <td className="py-2 px-3 font-medium text-[#e6edf3]">AI Framework</td>
+                    <td className="py-2 px-3">BAML + OpenAI</td>
+                    <td className="py-2 px-3">Mastra + Claude</td>
+                    <td className="py-2 px-3">Claude Code agents</td>
+                  </tr>
+                  <tr className="border-b border-[#252525]">
+                    <td className="py-2 px-3 font-medium text-[#e6edf3]">Sandbox</td>
+                    <td className="py-2 px-3">Beam Cloud</td>
+                    <td className="py-2 px-3">Freestyle SDK</td>
+                    <td className="py-2 px-3">Fly.io Machines</td>
+                  </tr>
+                  <tr className="border-b border-[#252525]">
+                    <td className="py-2 px-3 font-medium text-[#e6edf3]">Complexity</td>
+                    <td className="py-2 px-3 text-[#3fb950]">~200 lines</td>
+                    <td className="py-2 px-3 text-[#f0883e]">~5000+ lines</td>
+                    <td className="py-2 px-3">TBD</td>
+                  </tr>
+                  <tr className="border-b border-[#252525]">
+                    <td className="py-2 px-3 font-medium text-[#e6edf3]">Best For</td>
+                    <td className="py-2 px-3">Learning concepts</td>
+                    <td className="py-2 px-3">Production reference</td>
+                    <td className="py-2 px-3">Our implementation</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
