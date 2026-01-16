@@ -14,24 +14,38 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'done';
 const agentName = 'LiveReloadArch';
 const task = 'Production Live Reload';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Research WebContainers' },
-  { icon: '○', text: 'Research Vite in prod' },
-  { icon: '○', text: 'Analyze file-watch options' },
-  { icon: '○', text: 'Compare approaches' },
-  { icon: '○', text: 'Write architecture doc' },
+  { icon: '✓', text: 'Research WebContainers' },
+  { icon: '✓', text: 'Research Vite in prod' },
+  { icon: '✓', text: 'Analyze file-watch options' },
+  { icon: '✓', text: 'Compare approaches' },
+  { icon: '✓', text: 'Write architecture doc' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'DONE! Recommend: Chokidar + SSE + Supabase hybrid. Vite HMR is dev-only (CVE-2025-30208). Full docs at /components/docs/architecture/live-reload-production/';
 
 // Full log for expanded view
-const log: Array<{time: string, text: string}> = [];
+const log: Array<{time: string, text: string}> = [
+  { time: '00:00', text: 'Agent started - beginning WebContainers research' },
+  { time: '01:30', text: 'WebContainers: browser-based Node.js via WASM, has fs.watch API' },
+  { time: '02:00', text: 'Vite: NOT for production (security vulns CVE-2025-30208), HMR dev-only' },
+  { time: '02:30', text: 'Chokidar v5 stable, good for file watching on Fly volumes' },
+  { time: '03:00', text: 'SSE simpler than WebSocket for one-way server→client updates' },
+  { time: '03:30', text: 'Supabase Realtime: works but has scaling limits (100 channels, 200 users/channel)' },
+  { time: '04:00', text: 'Module Federation: production issues in 2025, not suitable' },
+  { time: '04:30', text: 'Turbopack: Next.js 16 default but for build speed, not live reload' },
+  { time: '05:00', text: 'Created overview-tab.tsx with problem/goal/flow diagrams' },
+  { time: '06:00', text: 'Created options-tab.tsx with 6 options analyzed in detail' },
+  { time: '07:00', text: 'Created recommendation-tab.tsx with implementation plan' },
+  { time: '07:30', text: 'Created index.tsx main component with tabs' },
+  { time: '08:00', text: 'COMPLETE - All docs committed to git' },
+];
 // ======================================
 
 export function LiveReloadArchCard() {
