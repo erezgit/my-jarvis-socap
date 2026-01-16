@@ -3,6 +3,8 @@
 import { Task01RoadmapCard } from '@/components/agent-orchestration/Task01RoadmapCard';
 import { Task02VKValidationCard } from '@/components/agent-orchestration/Task02VKValidationCard';
 import { Task03DesktopAppCard } from '@/components/agent-orchestration/Task03DesktopAppCard';
+import { Task04VoiceHistoryCard } from '@/components/agent-orchestration/Task04VoiceHistoryCard';
+import { Task05VoiceDownloadCard } from '@/components/agent-orchestration/Task05VoiceDownloadCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -10,8 +12,8 @@ export default function AgentOrchestrationPage() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-white mb-1">My Jarvis on VK - Rebuild</h1>
-          <p className="text-gray-400 text-sm">Task-based agents • Click row to expand logs</p>
+          <h1 className="text-2xl font-bold text-white mb-1">Orchestration Dashboard</h1>
+          <p className="text-gray-400 text-sm">My Jarvis on VK - Rebuild</p>
         </div>
 
         {/* Agent Table */}
@@ -30,6 +32,8 @@ export default function AgentOrchestrationPage() {
             <Task01RoadmapCard />
             <Task02VKValidationCard />
             <Task03DesktopAppCard />
+            <Task04VoiceHistoryCard />
+            <Task05VoiceDownloadCard />
           </div>
         </div>
 
