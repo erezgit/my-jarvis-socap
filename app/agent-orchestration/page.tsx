@@ -5,6 +5,7 @@ import { PlatformStrategyCard } from '@/components/agent-orchestration/PlatformS
 import { TauriArchitectCard } from '@/components/agent-orchestration/TauriArchitectCard';
 import { JarvisOnVKPageCard } from '@/components/agent-orchestration/JarvisOnVKPageCard';
 import { LiveReloadArchCard } from '@/components/agent-orchestration/LiveReloadArchCard';
+import { TauriStrategyCard } from '@/components/agent-orchestration/TauriStrategyCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -32,6 +33,7 @@ export default function AgentOrchestrationPage() {
             <RoadmapCard />
             <PlatformStrategyCard />
             <TauriArchitectCard />
+            <TauriStrategyCard />
             <JarvisOnVKPageCard />
             <LiveReloadArchCard />
           </div>
