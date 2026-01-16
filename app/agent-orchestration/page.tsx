@@ -1,5 +1,6 @@
 'use client';
 
+import { AgentArchitectCard } from '@/components/agent-orchestration/AgentArchitectCard';
 import { AgentScoutCard } from '@/components/agent-orchestration/AgentScoutCard';
 import { ResearcherCard } from '@/components/agent-orchestration/ResearcherCard';
 import { ImplementerCard } from '@/components/agent-orchestration/ImplementerCard';
@@ -28,6 +29,7 @@ export default function AgentOrchestrationPage() {
 
           {/* Agent Rows */}
           <div className="divide-y divide-[#333]">
+            <AgentArchitectCard />
             <AgentScoutCard />
             <ResearcherCard />
             <ImplementerCard />
