@@ -56,30 +56,33 @@ type DocumentItem = LabelItem | DocItem;
 
 // Document definitions with labels for organization
 const documents: DocumentItem[] = [
-  // Research section
-  { type: 'label', title: 'Research' },
-  { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
-  { id: "vk-vs-cf-analysis", title: "VK vs Claude Flow", icon: Scale, color: "#f59e0b" },
-  { id: "cc-orchestrators", title: "CC Orchestrators", icon: Users, color: "#f59e0b" },
-  { id: "vk-vs-agentrooms", title: "VK vs AgentRooms", icon: Scale, color: "#f59e0b" },
+  // Planning section - at top for quick access to implementation checklist
+  { type: 'label', title: 'Planning' },
+  { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#3fb950" },
+  { id: "roadmap-analysis", title: "Roadmap Analysis", icon: Target, color: "#f59e0b" },
+  { id: "platform-strategy", title: "Platform Strategy", icon: Smartphone, color: "#f59e0b" },
 
-  // Architecture section (existing)
+  // Architecture - Core (5 docs max)
   { type: 'label', title: 'Architecture' },
   { id: "overview", title: "Overview", icon: Layers, color: "#f59e0b" },
   { id: "vk-foundation", title: "VK Foundation", icon: Zap, color: "#f59e0b" },
   { id: "key-decisions", title: "Key Decisions", icon: AlertTriangle, color: "#f59e0b" },
   { id: "multi-tenant", title: "Multi-Tenant", icon: Users, color: "#f59e0b" },
   { id: "auth", title: "Authentication", icon: Shield, color: "#f59e0b" },
+
+  // Architecture - Features (4 docs)
+  { type: 'label', title: 'Features' },
   { id: "agents", title: "Agents", icon: Bot, color: "#f59e0b" },
   { id: "jarvis-on-main", title: "Jarvis on Main", icon: GitBranch, color: "#f59e0b" },
   { id: "chat-interface", title: "Chat Interface", icon: MessageSquare, color: "#f59e0b" },
   { id: "react-preview", title: "React Preview", icon: Monitor, color: "#f59e0b" },
 
-  // Planning section
-  { type: 'label', title: 'Planning' },
-  { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#f59e0b" },
-  { id: "roadmap-analysis", title: "Roadmap Analysis", icon: Target, color: "#f59e0b" },
-  { id: "platform-strategy", title: "Platform Strategy", icon: Smartphone, color: "#f59e0b" },
+  // Research section
+  { type: 'label', title: 'Research' },
+  { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
+  { id: "vk-vs-cf-analysis", title: "VK vs Claude Flow", icon: Scale, color: "#f59e0b" },
+  { id: "cc-orchestrators", title: "CC Orchestrators", icon: Users, color: "#f59e0b" },
+  { id: "vk-vs-agentrooms", title: "VK vs AgentRooms", icon: Scale, color: "#f59e0b" },
 
   // Desktop section
   { type: 'label', title: 'Desktop' },
@@ -184,7 +187,7 @@ function DocumentList({
 }
 
 export default function JarvisOnVKPage() {
-  const [selectedDoc, setSelectedDoc] = useState("live-reload-production");
+  const [selectedDoc, setSelectedDoc] = useState("roadmap");
   const { fileListOpen, closeFileList } = useMobileNav();
   const SelectedComponent = componentMap[selectedDoc];
 
