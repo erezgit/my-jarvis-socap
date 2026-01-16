@@ -3,6 +3,7 @@
 import { RoadmapCard } from '@/components/agent-orchestration/RoadmapCard';
 import { PlatformStrategyCard } from '@/components/agent-orchestration/PlatformStrategyCard';
 import { SkillFixerCard } from '@/components/agent-orchestration/SkillFixerCard';
+import { TauriArchitectCard } from '@/components/agent-orchestration/TauriArchitectCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -30,6 +31,7 @@ export default function AgentOrchestrationPage() {
             <RoadmapCard />
             <PlatformStrategyCard />
             <SkillFixerCard />
+            <TauriArchitectCard />
           </div>
         </div>
 
