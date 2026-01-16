@@ -14,24 +14,37 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'working';
 const agentName = 'TauriArchitect';
 const task = 'SaaS vs Desktop Analysis';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Map all system layers' },
-  { icon: '○', text: 'Identify deviations' },
+  { icon: '✓', text: 'Map all system layers' },
+  { icon: '→', text: 'Identify deviations' },
   { icon: '○', text: 'Assess code changes' },
   { icon: '○', text: 'Find blockers/risks' },
   { icon: '○', text: 'Write architecture doc' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'Complete mapping done. Now analyzing SaaS→Desktop deviations for each layer. Creating architecture doc structure...';
 
 // Full log for expanded view
-const log: Array<{time: string, text: string}> = [];
+const log: Array<{time: string, text: string}> = [
+  { time: '00:00', text: 'Agent started - analyzing SaaS vs Desktop architecture' },
+  { time: '00:01', text: 'Locating my-jarvis-web and my-jarvis-agent codebases...' },
+  { time: '00:02', text: 'Read package.json for both web and agent' },
+  { time: '00:03', text: 'Analyzed deployment.ts configs - Electron legacy removed' },
+  { time: '00:04', text: 'Read Supabase client and auth flow' },
+  { time: '00:05', text: 'Analyzed chat route and static-proxy.ts' },
+  { time: '00:06', text: 'Read terminal WebSocket server (node-pty)' },
+  { time: '00:07', text: 'Read Dockerfile and fly.toml - Docker-based deployment' },
+  { time: '00:08', text: 'Analyzed database.types.ts - Supabase schema' },
+  { time: '00:09', text: 'Read auth middleware - JWT + in-memory sessions' },
+  { time: '00:10', text: 'Read voiceGenerator.ts - OpenAI TTS direct call' },
+  { time: '00:11', text: 'All layers mapped. Beginning deviation analysis...' },
+];
 // ======================================
 
 export function TauriArchitectCard() {
