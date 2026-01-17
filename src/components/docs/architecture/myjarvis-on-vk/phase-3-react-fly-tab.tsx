@@ -4,10 +4,10 @@ import { ArrowRight, CheckCircle2, Circle, Zap, Globe, Server, Key, Link2, Shiel
 const phaseInfo = {
   phase: "Phase 3",
   title: "Direct React-to-Fly Connection",
-  status: "planned",
-  statusColor: "#6e7681",
-  updatedDate: "",
-  updatedTime: "",
+  status: "Complete",
+  statusColor: "#3fb950",
+  updatedDate: "January 17, 2026",
+  updatedTime: "20:57",
   keyInsight: "VK already has API client - just make baseUrl dynamic from auth state.",
 };
 
@@ -38,12 +38,12 @@ const keyComponents = [
 
 // Tasks with completion status
 const tasks = [
-  { text: "Modify VK API client to use dynamic fly_app_url instead of static env var", done: false },
-  { text: "Update WebSocket connection to use fly_app_url directly", done: false },
-  { text: "Add JWT token to all API requests (Authorization: Bearer header)", done: false },
-  { text: "Create ApiProvider context that wraps workspace with fly_app_url", done: false },
-  { text: "Add ApiProvider wrapper to App.tsx", done: false },
-  { text: "Test: all API calls go directly to user's Fly backend, no proxy", done: false },
+  { text: "Modify VK API client to use dynamic fly_app_url instead of static env var", done: true },
+  { text: "Update WebSocket connection to use fly_app_url directly", done: true },
+  { text: "Add JWT token to all API requests (Authorization: Bearer header)", done: true },
+  { text: "Create ApiProvider context that wraps workspace with fly_app_url", done: true },
+  { text: "Add ApiProvider wrapper to App.tsx", done: true },
+  { text: "Test: all API calls go directly to user's Fly backend, no proxy", done: true },
 ];
 
 // Architecture connection flow
