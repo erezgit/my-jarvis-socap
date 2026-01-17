@@ -14,7 +14,7 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'done';
+const status: 'idle' | 'working' | 'done' | 'error' = 'working';
 const agentName = 'Phase1';
 const task = 'Fork & Deploy VK Base';
 
@@ -24,11 +24,12 @@ const steps = [
   { icon: '✓', text: 'Extract backend' },
   { icon: '✓', text: 'Deploy to Vercel' },
   { icon: '✓', text: 'Deploy to Fly.io' },
-  { icon: '✓', text: 'Verify connection' },
+  { icon: '→', text: 'Configure CORS/WS' },
+  { icon: '○', text: 'Verify connection' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Phase 1 COMPLETE! Frontend: my-jarvis-web-vk.vercel.app | Backend: my-jarvis-agent-vk.fly.dev';
+const currentStatus = 'Both live! Need CORS/WebSocket config for frontend→backend connection.';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [
@@ -42,7 +43,7 @@ const log: Array<{time: string, text: string}> = [
   { time: '18:21', text: 'Fixed Dockerfile, build 3 in progress...' },
   { time: '18:35', text: 'Build 3 SUCCESS! 13m compile, image pushed' },
   { time: '18:36', text: 'Fly.io LIVE: my-jarvis-agent-vk.fly.dev (health: 200)' },
-  { time: '18:36', text: 'PHASE 1 COMPLETE!' },
+  { time: '18:55', text: 'Status corrected - CORS/WebSocket config remaining' },
 ];
 // ======================================
 

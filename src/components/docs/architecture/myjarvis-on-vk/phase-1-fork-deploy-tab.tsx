@@ -4,11 +4,11 @@ import { ArrowRight, CheckCircle2, Circle, GitFork, Cloud, Server, Globe, Extern
 const phaseInfo = {
   phase: "Phase 1",
   title: "Fork & Deploy Base",
-  status: "Complete",
-  statusColor: "#3fb950",
+  status: "In Progress",
+  statusColor: "#f0883e",
   updatedDate: "January 17, 2026",
-  updatedTime: "18:40",
-  keyInsight: "Split architecture proven! React on Vercel + Rust on Fly.io both live and healthy.",
+  updatedTime: "18:55",
+  keyInsight: "Both deployed! Need CORS/WebSocket config for frontend→backend connection.",
 };
 
 // Repositories
@@ -39,8 +39,11 @@ const tasks = [
   { text: "Extract VK frontend/ into my-jarvis-web-vk as standalone Vite app", done: true },
   { text: "Extract VK crates/ into my-jarvis-agent-vk for independent deployment", done: true },
   { text: "Deploy my-jarvis-web-vk to Vercel (connect repo to Vercel project)", done: true },
-  { text: "Deploy my-jarvis-agent-vk to Fly.io (single test instance)", done: true },
-  { text: "Verify backend health endpoint responds (200 OK)", done: true },
+  { text: "Create /admin-vk page in my-jarvis-web (copy from /admin, adapt for VK backend)", done: false },
+  { text: "Admin-VK provisioning: Create Fly app, volume, machine with my-jarvis-agent-vk image", done: false },
+  { text: "Deploy my-jarvis-agent-vk to Fly.io (single test instance via Admin-VK)", done: true },
+  { text: "Configure CORS and WebSocket connection between Vercel → Fly", done: false },
+  { text: "Verify: React on Vercel can connect to Rust on Fly.io", done: false },
 ];
 
 // Architecture diagram data
@@ -378,27 +381,40 @@ export default function Phase1ForkDeployTab() {
       </section>
 
       {/* Deliverable */}
-      <section className="bg-[#3fb950]/10 rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#3fb950] mb-2 flex items-center gap-2">
-          <CheckCircle2 className="w-5 h-5" />
-          Deliverable - COMPLETE
+      <section className="bg-[#f0883e]/10 rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#f0883e] mb-2 flex items-center gap-2">
+          <Circle className="w-5 h-5" />
+          Deliverable - IN PROGRESS
         </h2>
         <p className="text-sm text-[#e6edf3] mb-4">
-          VK successfully split into React (Vercel) + Rust (Fly.io). Both deployments are live and healthy.
+          Both deployments live. Need to configure CORS/WebSocket so frontend can connect to backend.
         </p>
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div className="bg-[#252525] rounded-lg p-3">
-            <div className="text-[#58a6ff] font-medium mb-1">Frontend</div>
-            <a href="https://my-jarvis-web-vk.vercel.app" target="_blank" rel="noopener noreferrer" className="text-[#3fb950] hover:underline text-xs">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[#58a6ff] font-medium">Frontend</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#3fb950]/20 text-[#3fb950]">LIVE</span>
+            </div>
+            <a href="https://my-jarvis-web-vk.vercel.app" target="_blank" rel="noopener noreferrer" className="text-[#8b949e] hover:underline text-xs">
               my-jarvis-web-vk.vercel.app
             </a>
           </div>
           <div className="bg-[#252525] rounded-lg p-3">
-            <div className="text-[#3fb950] font-medium mb-1">Backend</div>
-            <a href="https://my-jarvis-agent-vk.fly.dev" target="_blank" rel="noopener noreferrer" className="text-[#3fb950] hover:underline text-xs">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[#3fb950] font-medium">Backend</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#3fb950]/20 text-[#3fb950]">LIVE</span>
+            </div>
+            <a href="https://my-jarvis-agent-vk.fly.dev" target="_blank" rel="noopener noreferrer" className="text-[#8b949e] hover:underline text-xs">
               my-jarvis-agent-vk.fly.dev (health: 200)
             </a>
           </div>
+        </div>
+        <div className="mt-4 bg-[#252525] rounded-lg p-3">
+          <div className="text-xs text-[#f0883e] font-medium mb-1">Remaining:</div>
+          <ul className="text-xs text-[#8b949e] space-y-1">
+            <li>• Configure CORS and WebSocket connection</li>
+            <li>• Verify frontend can connect to backend</li>
+          </ul>
         </div>
       </section>
     </div>
