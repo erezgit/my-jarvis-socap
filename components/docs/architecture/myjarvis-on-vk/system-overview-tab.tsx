@@ -16,9 +16,11 @@ import {
   Layers,
   MessageSquare,
   Monitor,
+  Radio,
+  RefreshCw,
 } from "lucide-react";
 
-// Core concept points - from overview
+// Core concept points - UPDATED based on Jan 17, 2026 architecture discussion
 const coreConceptPoints = [
   {
     title: "VK Foundation",
@@ -39,18 +41,36 @@ const coreConceptPoints = [
     color: "#3fb950",
   },
   {
-    title: "Live React Preview",
-    description: "Dynamic React app rendering with Vite hot reload",
+    title: "Live React Dashboard",
+    description: "Personal My Jarvis App per user - Jarvis controls the UI, user sees knowledge work",
     icon: Monitor,
     color: "#a78bfa",
   },
   {
-    title: "Multi-Tenant Auth",
-    description: "Supabase authentication with user isolation via user_id",
-    icon: Shield,
+    title: "Single Machine",
+    description: "Agent + Vite dev server on same Fly machine. Two ports, auto-stop/wake.",
+    icon: Server,
     color: "#f85149",
   },
 ];
+
+// NEW: The key architectural insight - NOT Lovable/Bolt model
+const architectureInsight = {
+  title: "My Jarvis is NOT a Code Builder",
+  notThis: [
+    "User builds apps (Lovable/Bolt model)",
+    "Preview shows user-generated code",
+    "Ephemeral sandboxes for code execution",
+    "AI generates code for user to deploy",
+  ],
+  butThis: [
+    "Jarvis controls a personal dashboard for each user",
+    "User does knowledge work (research, planning, analysis)",
+    "Jarvis updates the UI to display results",
+    "The app IS the interface between Jarvis and user",
+  ],
+  keyQuote: "Each user gets their own My Jarvis app. Jarvis writes to it. User sees it instantly via Vite HMR.",
+};
 
 // VK inheritance table - from vk-foundation
 const vkInheritance = {
@@ -80,61 +100,93 @@ const vkTables = [
   { name: "execution_processes", purpose: "Individual agent runs", key: "session_id", color: "#f85149" },
 ];
 
-// Critical Architecture Decisions - from key-decisions
+// Critical Architecture Decisions - UPDATED Jan 17, 2026
 const criticalDecisions = [
   {
-    title: "Two-Piece Architecture",
-    description: "One React app (with auth), one Fly backend per user. No proxy layer.",
+    title: "Single Fly Machine = Agent + Preview",
+    description: "One machine per user runs BOTH the Vibe Kanban agent AND the My Jarvis App dev server.",
     details: [
-      "VK React app becomes the main product - includes login, signup, workspace",
-      "React connects DIRECTLY to user's Fly.io backend (no Vercel proxy)",
-      "Next.js marketing site built separately later - only for SEO/landing pages",
-      "Maximum simplicity: React + Fly, that's it",
+      "Port 3100: Vibe Kanban agent (Rust/Axum) - handles chat, agent orchestration",
+      "Port 3000: Vite dev server - serves the user's personal My Jarvis App",
+      "Same persistent volume stores agent workspace AND app codebase",
+      "Auto-stop after 5 min, wake in 2-3 seconds when user returns",
     ],
     color: "#3fb950",
-    icon: Cloud,
+    icon: Server,
   },
   {
-    title: "Supabase Auth in React App",
-    description: "Login/signup pages copied from my-jarvis-web into VK React frontend.",
+    title: "Two WebSockets, Different Purposes",
+    description: "Each WebSocket handles one concern. No mixing. Clean separation.",
     details: [
-      "Supabase client added directly to VK React app",
-      "Login page is default landing - authenticated users skip to workspace",
-      "After auth, React calls Supabase edge function to get fly_app_url",
-      "JWT token used for all direct Fly.io API calls",
+      "WebSocket 1 (VK): Chat messages, agent status, user commands → Control channel",
+      "WebSocket 2 (Vite HMR): File change detection, hot module replacement → Preview updates",
+      "Browser connects to both independently via iframe embedding",
+      "Fly.io handles WebSocket upgrade headers automatically",
     ],
     color: "#58a6ff",
-    icon: Zap,
+    icon: Radio,
   },
   {
-    title: "Direct React-to-Fly Connection",
-    description: "No proxy middleware. React talks directly to user's Fly backend.",
+    title: "Vite Dev Server for Preview (Lovable Pattern)",
+    description: "Exactly how Lovable does it. Dev server + iframe = instant updates.",
     details: [
-      "After login, React stores fly_app_url in memory/localStorage",
-      "All API/WebSocket calls go directly to https://{fly_app_url}",
-      "JWT token in Authorization header for every request",
-      "Faster than proxy approach - no Vercel latency in the middle",
+      "Vite detects file changes via filesystem watch",
+      "HMR pushes updates through its WebSocket (<100ms latency)",
+      "iframe loads user's personal My Jarvis App from Fly URL",
+      "Agent writes file → Vite reloads → User sees change instantly",
     ],
     color: "#a78bfa",
-    icon: Database,
+    icon: RefreshCw,
   },
   {
-    title: "user_instances Table (Existing)",
-    description: "Reuse the existing user_instances table from my-jarvis-web.",
+    title: "NOT E2B - Fly.io for Persistence",
+    description: "E2B is ephemeral sandboxes ($22/user/mo if always-on). Fly.io is persistent ($2-5/user/mo).",
     details: [
-      "user_id → fly_app_name, fly_app_url, status",
-      "Supabase edge function looks up user's instance after auth",
-      "Returns fly_app_url to React app",
-      "Same provisioning flow we already built",
+      "E2B charges per-second - designed for short tasks, not personal dashboards",
+      "Fly.io: fixed cost, persistent volume, auto-stop, perfect for our use case",
+      "Each user's My Jarvis App persists and evolves over time",
+      "Lovable uses Fly.io for exactly this reason",
     ],
     color: "#f0883e",
-    icon: GitBranch,
+    icon: Database,
   },
 ];
 
 export default function SystemOverviewTab() {
   return (
     <div className="space-y-6">
+      {/* KEY INSIGHT: Not Lovable/Bolt - NEW section */}
+      <section className="bg-[#f59e0b]/10 rounded-xl p-6 border border-[#f59e0b]/30">
+        <h2 className="text-lg font-semibold text-[#f59e0b] mb-4">{architectureInsight.title}</h2>
+        <div className="grid grid-cols-2 gap-4 mb-4">
+          <div className="bg-[#f85149]/10 rounded-lg p-4 border border-[#f85149]/20">
+            <div className="text-sm font-medium text-[#f85149] mb-3">❌ NOT This (Lovable/Bolt)</div>
+            <div className="space-y-2">
+              {architectureInsight.notThis.map((item, i) => (
+                <div key={i} className="text-xs text-[#8b949e] flex items-start gap-2">
+                  <span className="text-[#f85149]">•</span>
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="bg-[#3fb950]/10 rounded-lg p-4 border border-[#3fb950]/20">
+            <div className="text-sm font-medium text-[#3fb950] mb-3">✓ THIS (My Jarvis)</div>
+            <div className="space-y-2">
+              {architectureInsight.butThis.map((item, i) => (
+                <div key={i} className="text-xs text-[#e6edf3] flex items-start gap-2">
+                  <span className="text-[#3fb950]">•</span>
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="bg-[#252525] rounded-lg p-4 text-center">
+          <p className="text-sm text-[#f59e0b] font-medium">&quot;{architectureInsight.keyQuote}&quot;</p>
+        </div>
+      </section>
+
       {/* Core Concepts - from overview */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#e6edf3] mb-6">Core Concepts</h2>
@@ -327,36 +379,68 @@ export default function SystemOverviewTab() {
         </div>
       </section>
 
-      {/* Deployment Architecture - from key-decisions */}
+      {/* Deployment Architecture - UPDATED Jan 17, 2026 */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">Deployment Architecture</h2>
-        <div className="flex items-center justify-center gap-4 text-center">
-          <div className="bg-[#3fb950]/10 rounded-lg p-4 w-32">
-            <Globe className="w-6 h-6 text-[#3fb950] mx-auto mb-2" />
-            <div className="text-xs text-[#3fb950] font-medium">Vercel</div>
-            <div className="text-xs text-[#6e7681]">React (static)</div>
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-6 text-center">Single Machine Architecture (per user)</h2>
+        <div className="bg-[#252525] rounded-xl p-6">
+          {/* Browser and Main App */}
+          <div className="flex items-start justify-center gap-8 mb-6">
+            <div className="bg-[#1e1e1e] rounded-lg p-4 w-48 text-center">
+              <Users className="w-6 h-6 text-[#6e7681] mx-auto mb-2" />
+              <div className="text-xs text-[#e6edf3] font-medium">User&apos;s Browser</div>
+              <div className="text-xs text-[#6e7681] mt-2">Main React App (Vercel)</div>
+              <div className="text-xs text-[#6e7681]">+ iframe (My Jarvis App)</div>
+            </div>
           </div>
-          <div className="flex flex-col items-center gap-1">
-            <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-            <span className="text-xs text-[#6e7681]">HTTPS</span>
+
+          {/* Arrows to Fly Machine */}
+          <div className="flex justify-center gap-24 mb-4">
+            <div className="flex flex-col items-center">
+              <div className="h-8 w-px bg-[#58a6ff]"></div>
+              <span className="text-xs text-[#58a6ff]">WS :3100</span>
+              <span className="text-xs text-[#6e7681]">Chat/Agent</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <div className="h-8 w-px bg-[#3fb950]"></div>
+              <span className="text-xs text-[#3fb950]">WS :3000</span>
+              <span className="text-xs text-[#6e7681]">Vite HMR</span>
+            </div>
           </div>
-          <div className="bg-[#252525] rounded-lg p-4 w-32">
-            <Users className="w-6 h-6 text-[#6e7681] mx-auto mb-2" />
-            <div className="text-xs text-[#e6edf3]">Browser</div>
-            <div className="text-xs text-[#6e7681]">User</div>
-          </div>
-          <div className="flex flex-col items-center gap-1">
-            <ArrowRight className="w-4 h-4 text-[#6e7681]" />
-            <span className="text-xs text-[#58a6ff]">WebSocket</span>
-          </div>
-          <div className="bg-[#58a6ff]/10 rounded-lg p-4 w-32">
-            <Server className="w-6 h-6 text-[#58a6ff] mx-auto mb-2" />
-            <div className="text-xs text-[#58a6ff] font-medium">Fly.io</div>
-            <div className="text-xs text-[#6e7681]">Rust (sleeps)</div>
+
+          {/* Fly Machine */}
+          <div className="bg-[#f0883e]/10 rounded-lg p-4 border border-[#f0883e]/30">
+            <div className="text-center mb-4">
+              <Server className="w-6 h-6 text-[#f0883e] mx-auto mb-1" />
+              <div className="text-sm text-[#f0883e] font-medium">Fly.io Machine (user123.fly.dev)</div>
+              <div className="text-xs text-[#6e7681]">Auto-stop 5 min | Wake 2-3 sec</div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="bg-[#58a6ff]/10 rounded-lg p-3 border border-[#58a6ff]/20">
+                <div className="text-xs text-[#58a6ff] font-medium mb-1">Port 3100: VK Agent</div>
+                <div className="text-xs text-[#6e7681]">Rust/Axum backend</div>
+                <div className="text-xs text-[#6e7681]">Claude Code executor</div>
+                <div className="text-xs text-[#6e7681]">Chat WebSocket</div>
+              </div>
+              <div className="bg-[#3fb950]/10 rounded-lg p-3 border border-[#3fb950]/20">
+                <div className="text-xs text-[#3fb950] font-medium mb-1">Port 3000: Vite Dev</div>
+                <div className="text-xs text-[#6e7681]">My Jarvis App</div>
+                <div className="text-xs text-[#6e7681]">HMR WebSocket</div>
+                <div className="text-xs text-[#6e7681]">&lt;100ms hot reload</div>
+              </div>
+            </div>
+
+            <div className="mt-4 bg-[#a78bfa]/10 rounded-lg p-3 border border-[#a78bfa]/20">
+              <div className="text-xs text-[#a78bfa] font-medium mb-1">Persistent Volume</div>
+              <div className="flex gap-4">
+                <div className="text-xs text-[#6e7681]">/agent/ - VK workspace</div>
+                <div className="text-xs text-[#6e7681]">/app/ - My Jarvis App code</div>
+              </div>
+            </div>
           </div>
         </div>
         <p className="text-xs text-[#6e7681] text-center mt-4">
-          WebSockets bypass Vercel → connect directly to Fly.io
+          Same machine, same volume, two ports. Agent writes files → Vite HMR updates → User sees instantly.
         </p>
       </section>
 

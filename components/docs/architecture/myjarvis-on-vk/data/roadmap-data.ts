@@ -1,10 +1,12 @@
-// Implementation phases - used by roadmap-tab
+// Implementation phases - UPDATED Jan 17, 2026 based on architecture discussion
+// Key insight: My Jarvis is NOT Lovable/Bolt. It's a personal dashboard Jarvis controls.
+
 export const roadmapPhases = [
   {
     phase: "Phase 0",
     title: "Local Development Setup",
     duration: "Day 1-2",
-    status: "current",
+    status: "completed",
     tasks: [
       "Clone VK repository, understand codebase structure",
       "Set up local dev environment (Rust, Node, SQLite)",
@@ -21,7 +23,7 @@ export const roadmapPhases = [
     phase: "Phase 1",
     title: "Add Auth to VK React App",
     duration: "Day 3-5",
-    status: "next",
+    status: "completed",
     tasks: [
       "Copy login/signup pages from my-jarvis-web into VK frontend",
       "Add Supabase client (lib/supabase.ts) - adapt for Vite env vars",
@@ -40,7 +42,7 @@ export const roadmapPhases = [
     phase: "Phase 2",
     title: "Direct React-to-Fly Connection",
     duration: "Week 1",
-    status: "planned",
+    status: "completed",
     tasks: [
       "Modify VK API client to use dynamic fly_app_url instead of static env var",
       "Update WebSocket connection to use fly_app_url directly",
@@ -59,107 +61,168 @@ export const roadmapPhases = [
     phase: "Phase 3",
     title: "Two-Panel Chat UI",
     duration: "Week 2",
-    status: "planned",
+    status: "current",
     tasks: [
-      "Replace kanban layout with two-panel: My Jarvis App (left) + Chat (right)",
+      "Replace kanban layout with two-panel: My Jarvis App iframe (left) + Chat (right)",
       "Create chat panel with three modes: Chat, History, Agents",
-      "Build My Jarvis App panel with: Sidebar + File List + Detail Panel",
+      "Build My Jarvis App panel as iframe container (NOT file tree)",
       "Add agent status bar (always visible at bottom of chat)",
       "Implement VK → Jarvis concept mapping: Task→Conversation, Workspace→Agent Context",
     ],
-    deliverable: "New UI layout with chat-centric interface replacing kanban board",
+    deliverable: "New UI layout with chat-centric interface and iframe preview",
     dependencies: ["Phase 2"],
-    keyComponents: ["ChatPanel", "ConversationHistory", "AgentStatusBar", "MyJarvisAppPanel"],
+    keyComponents: ["ChatPanel", "ConversationHistory", "AgentStatusBar", "PreviewIframe"],
+    keyInsight: "The iframe IS the My Jarvis App. No file tree needed anymore.",
     color: "#a78bfa",
   },
   {
     phase: "Phase 4",
-    title: "Agent Orchestration Panel",
+    title: "Vite Dev Server Integration",
     duration: "Week 3",
-    status: "planned",
+    status: "next",
     tasks: [
-      "Create ActiveAgentsPanel component showing all running agents",
-      "Implement WebSocket streaming for real-time agent status updates",
-      "Add agent dispatch UI from Jarvis chat input with executor selection",
-      "Build agent follow-up dialog (send message to running/completed agent)",
-      "Create agent completion notification system",
-      "Add 'Merge to Main' and 'View Changes' buttons for completed agents",
+      "Add Vite dev server to Fly machine startup script",
+      "Configure fly.toml to expose port 3000 (Vite) AND port 3100 (VK agent)",
+      "Set up My Jarvis App template on persistent volume (/app/)",
+      "Create iframe component that loads user's Vite URL (user123.fly.dev:3000)",
+      "Test: Agent writes file → Vite HMR → iframe updates in <100ms",
+      "Handle machine wake: ensure both processes start together",
     ],
-    deliverable: "Users dispatch multiple agents, see progress, send follow-ups, merge results",
+    deliverable: "Vite dev server running alongside VK agent, HMR working in iframe",
     dependencies: ["Phase 3"],
-    keyComponents: ["ActiveAgentsPanel", "AgentCard", "FollowUpDialog", "AgentStatusStream"],
-    executors: ["CLAUDE_CODE (primary)", "CODEX", "GEMINI", "CURSOR_AGENT", "OPENCODE"],
+    keyFiles: ["fly.toml", "start.sh", "app/vite.config.ts"],
+    keyInsight: "Two WebSockets: VK WebSocket for chat/agent, Vite WebSocket for HMR. Both independent.",
+    codeExample: `# fly.toml
+[[services]]
+  internal_port = 3100  # VK Agent
+  protocol = "tcp"
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
+
+[[services]]
+  internal_port = 3000  # Vite Dev Server
+  protocol = "tcp"
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 3000`,
     color: "#f0883e",
   },
   {
     phase: "Phase 5",
-    title: "Live React Preview",
+    title: "Agent → App Write Flow",
     duration: "Week 4",
     status: "planned",
     tasks: [
-      "Set up Vite dev server management per user workspace",
-      "Create PreviewContainer component with iframe embedding",
-      "Implement file change → Vite HMR → preview refresh pipeline (<100ms)",
-      "Build component list derived from user's workspace files",
-      "Add 'Create Page' / 'Edit Component' quick actions in UI",
+      "Define conventions: Jarvis writes to /app/src/ for UI updates",
+      "Create standard component templates Jarvis knows how to update",
+      "Implement 'show research results' → agent writes to /app/src/pages/research.tsx",
+      "Implement 'create ticket view' → agent writes to /app/src/pages/tickets/[id].tsx",
+      "Test full flow: user request → agent processes → writes file → user sees in iframe",
+      "Add error boundary in My Jarvis App for graceful failure handling",
     ],
-    deliverable: "My Jarvis App panel shows live React app that updates as agents work",
+    deliverable: "Complete flow from user request to visible UI update in My Jarvis App",
     dependencies: ["Phase 4"],
     keyInsight: "Jarvis controls CODE, not browser. Edit file → Vite reloads → browser reflects instantly.",
     innovation: "The app IS the conversation output. Each user's app becomes unique over time.",
+    conventions: [
+      "/app/src/pages/ - Jarvis creates pages here",
+      "/app/src/components/ - Reusable components",
+      "/app/src/data/ - JSON data files for dynamic content",
+      "/app/src/lib/ - Utilities and helpers",
+    ],
     color: "#f59e0b",
   },
   {
     phase: "Phase 6",
-    title: "Deploy to Production",
+    title: "Production Hardening",
     duration: "Week 5",
     status: "planned",
     tasks: [
-      "Deploy VK React app to Vercel (static files, includes login page)",
-      "Verify direct connection from Vercel-hosted React to user's Fly backend",
-      "Set up Fly.io auto-sleep after 5 min inactivity, wake on connection",
-      "Configure SQLite on persistent volume: VK metadata + Claude memory",
-      "Test machine wake latency and session recovery",
-      "Implement Git backup: periodic commits to private repo",
+      "Implement HMR error handling (don't crash on bad code)",
+      "Add TypeScript checking before hot reload (warn but don't block)",
+      "Create graceful degradation when Vite server restarts",
+      "Implement iframe loading states and error boundaries",
+      "Test machine wake/sleep cycle with both processes",
+      "Add health checks for both VK agent and Vite server",
     ],
-    deliverable: "Production deployment: React on Vercel, direct to Fly, no proxy",
+    deliverable: "Rock-solid preview that handles errors gracefully",
     dependencies: ["Phase 5"],
-    architecture: "Vercel (static React) → Direct → Fly.io (per-user) + Supabase (auth + user_instances)",
-    costNote: "No proxy overhead. React is static. Fly sleeps when idle. Minimal cost.",
+    keyInsight: "Dev server is NOT production server. This is intentional - HMR only works in dev mode.",
     color: "#3ecf8e",
   },
   {
     phase: "Phase 7",
-    title: "Production Polish & Billing",
+    title: "Deploy & Polish",
     duration: "Week 6-7",
     status: "planned",
     tasks: [
-      "Load testing: verify user isolation under 50+ concurrent users",
-      "Implement workspace cleanup automation (orphan worktrees, stale sessions)",
-      "Add rate limiting and usage quotas per user tier",
-      "Set up monitoring and alerting (errors, latency, agent failures)",
-      "Integrate Stripe for billing: free (limited) → pro ($10/mo) → enterprise ($20/mo)",
+      "Deploy to production Fly.io with auto-stop/wake",
+      "Verify two-port configuration works in production",
+      "Load testing: verify isolation with 50+ concurrent users",
+      "Implement workspace cleanup automation",
+      "Set up monitoring: Vite process health, HMR latency metrics",
       "Create admin dashboard for user management",
     ],
-    deliverable: "Production-ready system supporting 100+ paying users",
+    deliverable: "Production-ready system supporting 100+ users",
     dependencies: ["Phase 6"],
+    costNote: "~$2-5/user/month for Fly machine (much cheaper than E2B's $22/user/month)",
     goal: "100 paying users at $10-20/month within 3 months of launch",
     color: "#f85149",
   },
   {
     phase: "Phase 8",
-    title: "Marketing Site (Later)",
+    title: "Future: Advanced Features",
     duration: "As needed",
     status: "planned",
     tasks: [
-      "Build Next.js marketing site separately when needed for growth",
-      "Landing page, pricing, blog, docs - all SEO-optimized",
-      "Completely separate from product - different repo, different deploy",
-      "Links to myjarvis.app for actual product access",
+      "User-initiated component creation ('add a calendar widget')",
+      "My Jarvis App templates for different user types (researcher, manager, developer)",
+      "Git backup of user's My Jarvis App code",
+      "Export/share My Jarvis App as standalone",
+      "Multi-device sync for My Jarvis App state",
     ],
-    deliverable: "SEO-optimized marketing site for customer acquisition",
+    deliverable: "Advanced personalization and sharing features",
     dependencies: ["Phase 7"],
-    keyInsight: "Marketing site is NOT part of MVP. Build it when you need SEO for growth.",
+    keyInsight: "Each user's My Jarvis App evolves uniquely based on their needs.",
     color: "#6e7681",
   },
+];
+
+// Key architectural decisions (for reference)
+export const architectureDecisions = {
+  whyNotE2B: [
+    "E2B charges per-second ($0.03/hour) - $22/user/month if always-on",
+    "E2B is designed for ephemeral tasks, not persistent personal dashboards",
+    "We need persistent state that evolves over time",
+    "Fly.io gives us fixed monthly cost with auto-stop/wake",
+  ],
+  whyViteDevMode: [
+    "HMR only works in dev mode - this is the point",
+    "Dev server is lightweight, designed for this exact use case",
+    "Lovable uses this exact pattern with Fly.io",
+    "No security concern: each user only sees their own machine",
+  ],
+  whySameMachine: [
+    "Same lifecycle: wake together, sleep together",
+    "Shared persistent volume for agent workspace and app code",
+    "Simpler than coordinating two machines",
+    "Cost effective: one machine per user, not two",
+  ],
+  twoWebSockets: [
+    "WebSocket 1 (port 3100): VK agent - chat, commands, agent status",
+    "WebSocket 2 (port 3000): Vite HMR - file changes, hot reload",
+    "Browser connects to both independently",
+    "No mixing concerns - clean separation",
+  ],
+};
+
+// The flow diagram data
+export const flowSteps = [
+  { step: 1, actor: "User", action: "Sends message in chat", target: "VK WebSocket" },
+  { step: 2, actor: "VK Agent", action: "Processes request (research, analysis, etc.)", target: "Claude Code" },
+  { step: 3, actor: "VK Agent", action: "Writes result to /app/src/pages/results.tsx", target: "Persistent Volume" },
+  { step: 4, actor: "Vite", action: "Detects file change via filesystem watch", target: "HMR System" },
+  { step: 5, actor: "Vite", action: "Pushes HMR update through WebSocket", target: "Browser iframe" },
+  { step: 6, actor: "Browser", action: "Hot reloads component (<100ms)", target: "User sees result" },
 ];

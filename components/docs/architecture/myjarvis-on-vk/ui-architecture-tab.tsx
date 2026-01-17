@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Plus, Archive, History, MessageSquare } from "lucide-react";
+import { ArrowRight, Plus, Archive, History, MessageSquare, Radio, RefreshCw, Server } from "lucide-react";
 
 // VK to Jarvis concept mapping
 const conceptMapping = [
@@ -10,6 +10,29 @@ const conceptMapping = [
   { vk: "Session", jarvis: "Agent Dispatch", color: "#f0883e" },
   { vk: "Execution Process", jarvis: "Agent Action", color: "#f85149" },
 ];
+
+// NEW: Two WebSocket architecture - UPDATED Jan 17, 2026
+const webSocketArchitecture = {
+  title: "Two Independent WebSockets",
+  description: "Browser connects to both. Each handles one concern. No mixing.",
+  sockets: [
+    {
+      name: "VK WebSocket",
+      port: 3100,
+      purpose: "Control Channel",
+      handles: ["Chat messages", "Agent status updates", "User commands", "Session management"],
+      color: "#58a6ff",
+    },
+    {
+      name: "Vite HMR WebSocket",
+      port: 3000,
+      purpose: "Preview Updates",
+      handles: ["File change detection", "Hot module replacement", "Component refresh", "Instant UI updates"],
+      color: "#3fb950",
+    },
+  ],
+  keyInsight: "iframe connects directly to Vite. Main app connects to VK. Both work independently.",
+};
 
 // Task status mapping
 const statusMapping = [
@@ -32,50 +55,62 @@ const sessionFlow = [
 export default function UiArchitectureTab() {
   return (
     <div className="space-y-6">
-      {/* UI Layout - Two Main Panels (simplified) */}
+      {/* NEW: Two WebSocket Architecture Section */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6 border border-[#f59e0b]/30">
+        <h2 className="text-lg font-semibold text-[#f59e0b] mb-4">{webSocketArchitecture.title}</h2>
+        <p className="text-sm text-[#8b949e] mb-6">{webSocketArchitecture.description}</p>
+
+        <div className="grid grid-cols-2 gap-4 mb-6">
+          {webSocketArchitecture.sockets.map((socket) => (
+            <div
+              key={socket.name}
+              className="rounded-lg p-4 border"
+              style={{ backgroundColor: `${socket.color}10`, borderColor: `${socket.color}30` }}
+            >
+              <div className="flex items-center gap-2 mb-3">
+                <Radio className="w-4 h-4" style={{ color: socket.color }} />
+                <span className="text-sm font-medium" style={{ color: socket.color }}>{socket.name}</span>
+                <span className="text-xs text-[#6e7681] ml-auto">:{socket.port}</span>
+              </div>
+              <div className="text-xs text-[#e6edf3] mb-2">{socket.purpose}</div>
+              <div className="space-y-1">
+                {socket.handles.map((item, i) => (
+                  <div key={i} className="text-xs text-[#8b949e] flex items-center gap-2">
+                    <span style={{ color: socket.color }}>•</span>
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="bg-[#252525] rounded-lg p-4 text-center">
+          <p className="text-sm text-[#f59e0b]">{webSocketArchitecture.keyInsight}</p>
+        </div>
+      </section>
+
+      {/* UI Layout - Two Main Panels - UPDATED for iframe */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Two-Panel Layout</h2>
         <p className="text-sm text-[#8b949e] mb-6">
-          Left: My Jarvis App (embedded React app with 3 internal panels). Right: Chat panel with History view.
+          Left: My Jarvis App iframe (served from Vite on port 3000). Right: Chat panel connected to VK on port 3100.
         </p>
         <div className="bg-[#252525] rounded-xl p-4 border border-[#333]">
           <div className="flex gap-4 h-72">
-            {/* LEFT SIDE: My Jarvis App (3 internal panels) */}
+            {/* LEFT SIDE: My Jarvis App as iframe */}
             <div className="flex-1 bg-[#1a1a1a] rounded-lg border border-[#333] overflow-hidden">
-              <div className="text-xs text-[#f59e0b] bg-[#f59e0b]/10 px-3 py-1.5 border-b border-[#333] font-medium">
-                MY JARVIS APP (React/Vite)
+              <div className="text-xs text-[#3fb950] bg-[#3fb950]/10 px-3 py-1.5 border-b border-[#333] font-medium flex items-center gap-2">
+                <RefreshCw className="w-3 h-3" />
+                iframe: user123.fly.dev:3000 (Vite HMR)
               </div>
-              <div className="flex h-[calc(100%-28px)]">
-                {/* Sidebar */}
-                <div className="w-12 bg-[#1e1e1e] border-r border-[#333] p-2">
-                  <div className="space-y-2">
-                    <div className="w-8 h-8 bg-[#58a6ff]/20 rounded flex items-center justify-center">
-                      <div className="w-4 h-4 bg-[#58a6ff] rounded-sm"></div>
-                    </div>
-                    <div className="w-8 h-8 bg-[#252525] rounded"></div>
-                    <div className="w-8 h-8 bg-[#252525] rounded"></div>
-                  </div>
-                </div>
-                {/* File List */}
-                <div className="w-28 bg-[#1e1e1e] border-r border-[#333] p-2">
-                  <div className="text-[10px] text-[#6e7681] mb-2">Files</div>
-                  <div className="space-y-1">
-                    <div className="text-[10px] text-[#8b949e] bg-[#252525] p-1.5 rounded">ticket-1</div>
-                    <div className="text-[10px] text-[#58a6ff] bg-[#58a6ff]/10 p-1.5 rounded border border-[#58a6ff]/30">ticket-2</div>
-                    <div className="text-[10px] text-[#8b949e] bg-[#252525] p-1.5 rounded">roadmap</div>
-                  </div>
-                </div>
-                {/* Detail Panel */}
-                <div className="flex-1 bg-[#1e1e1e] p-3">
-                  <div className="text-[10px] text-[#58a6ff] font-medium mb-2">Ticket Details</div>
-                  <div className="space-y-2">
-                    <div className="h-2 bg-[#252525] rounded w-3/4"></div>
-                    <div className="h-2 bg-[#252525] rounded w-1/2"></div>
-                    <div className="h-2 bg-[#252525] rounded w-2/3"></div>
-                    <div className="mt-3 p-2 bg-[#252525] rounded">
-                      <div className="text-[10px] text-[#6e7681]">Progress steps...</div>
-                    </div>
-                  </div>
+              <div className="h-[calc(100%-28px)] bg-[#1e1e1e] p-4 flex flex-col items-center justify-center">
+                <Server className="w-8 h-8 text-[#3fb950] mb-3" />
+                <div className="text-sm text-[#e6edf3] mb-2">My Jarvis App</div>
+                <div className="text-xs text-[#6e7681] text-center">
+                  Personal dashboard controlled by Jarvis<br/>
+                  Updates instantly via Vite HMR<br/>
+                  <span className="text-[#3fb950]">&lt;100ms hot reload</span>
                 </div>
               </div>
             </div>
@@ -115,8 +150,61 @@ export default function UiArchitectureTab() {
           </div>
         </div>
         <p className="text-xs text-[#6e7681] mt-3 text-center">
-          Note: Agents are now a full page accessible from the sidebar, not a tab in the chat panel
+          iframe is self-contained - Vite HMR handles all updates. Main app only needs to embed it.
         </p>
+      </section>
+
+      {/* NEW: iframe Implementation Code */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6 border border-[#3fb950]/30">
+        <h2 className="text-lg font-semibold text-[#3fb950] mb-4">iframe Implementation</h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          The simplest possible implementation. Let Vite handle everything.
+        </p>
+        <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-xs overflow-x-auto">
+          <pre className="text-[#e6edf3]">{`// PreviewIframe.tsx
+interface PreviewIframeProps {
+  flyAppUrl: string;  // e.g., "user123.fly.dev"
+}
+
+export function PreviewIframe({ flyAppUrl }: PreviewIframeProps) {
+  const [key, setKey] = useState(0);
+
+  // Vite URL - port 3000 for dev server
+  const viteUrl = \`https://\${flyAppUrl}:3000\`;
+
+  return (
+    <div className="h-full w-full relative">
+      {/* Refresh button - just increments key */}
+      <button
+        onClick={() => setKey(k => k + 1)}
+        className="absolute top-2 right-2 z-10"
+      >
+        <RefreshCw className="w-4 h-4" />
+      </button>
+
+      {/* The magic: iframe connects directly to Vite */}
+      {/* HMR WebSocket is handled automatically inside */}
+      <iframe
+        key={key}  // Change key to force full refresh
+        src={viteUrl}
+        className="w-full h-full border-0"
+        sandbox="allow-scripts allow-same-origin allow-forms"
+        title="My Jarvis App"
+      />
+    </div>
+  );
+}`}</pre>
+        </div>
+        <div className="mt-4 bg-[#252525] rounded-lg p-3">
+          <div className="text-xs text-[#3fb950] font-medium mb-2">Why this works:</div>
+          <div className="text-xs text-[#8b949e] space-y-1">
+            <div>• Vite dev server runs on port 3000, serves the My Jarvis App</div>
+            <div>• iframe loads the app directly from Vite</div>
+            <div>• Vite&apos;s HMR WebSocket runs inside the iframe automatically</div>
+            <div>• When agent writes a file, Vite detects it and pushes update to iframe</div>
+            <div>• Main app doesn&apos;t need to know about refreshes at all</div>
+          </div>
+        </div>
       </section>
 
       {/* Plus Button / New Chat Flow */}
