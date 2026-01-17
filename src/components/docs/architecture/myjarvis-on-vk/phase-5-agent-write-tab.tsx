@@ -22,11 +22,11 @@ const appSetup = {
 
 // Tasks with completion status
 const tasks = [
-  { text: "Clone my-jarvis-app into /volume/app/ on Fly machine (the user's personal dashboard)", done: false },
-  { text: "Configure Jarvis (via CLAUDE.md in my-jarvis-agent-vk) to know about /app/ directory", done: false },
+  { text: "Clone my-jarvis-app into /home/node/app/ on Fly machine (the user's personal dashboard)", done: true },
+  { text: "Configure Jarvis (via CLAUDE.md in my-jarvis-agent-vk) to know about /app/ directory", done: true },
   { text: "Test: Jarvis writes a file to /app/src/ → Vite HMR triggers → iframe updates", done: false },
   { text: "Verify full flow: user sends message → agent processes → writes file → user sees result in iframe", done: false },
-  { text: "Add error boundary in My Jarvis App for graceful failure if agent writes bad code", done: false },
+  { text: "Add error boundary in My Jarvis App for graceful failure if agent writes bad code", done: true },
 ];
 
 // Flow diagram data - the complete write flow
