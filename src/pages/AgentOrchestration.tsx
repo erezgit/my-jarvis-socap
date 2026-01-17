@@ -1,9 +1,3 @@
-import { AgentPhase2Card } from '@/components/agent-orchestration/AgentPhase2Card';
-import { AgentPhase3Card } from '@/components/agent-orchestration/AgentPhase3Card';
-import { AgentPhase4Card } from '@/components/agent-orchestration/AgentPhase4Card';
-import { AgentPhase5Card } from '@/components/agent-orchestration/AgentPhase5Card';
-import { AgentPhase6Card } from '@/components/agent-orchestration/AgentPhase6Card';
-
 export default function AgentOrchestrationPage() {
   return (
     <div className="min-h-screen bg-[#121212] p-6">
@@ -11,25 +5,15 @@ export default function AgentOrchestrationPage() {
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-white mb-1">Orchestration Dashboard</h1>
-          <p className="text-gray-400 text-sm">My Jarvis on VK - Phase 2-6 Architecture Docs</p>
+          <p className="text-gray-400 text-sm">My Jarvis on VK - Ready for Phase 1 Implementation</p>
         </div>
-        {/* Agent Table */}
-        <div className="bg-[#1a1a1a] border border-[#333] rounded-lg overflow-hidden">
-          {/* Table Header */}
-          <div className="grid grid-cols-[70px_100px_180px_1fr_1fr] gap-3 px-4 py-2 bg-[#252525] border-b border-[#333] text-xs text-gray-400 font-medium uppercase tracking-wide">
-            <div>Status</div>
-            <div>Agent</div>
-            <div>Task</div>
-            <div>Progress</div>
-            <div>Current Status</div>
-          </div>
-          {/* Agent Cards */}
-          <div className="divide-y divide-[#333]">
-            <AgentPhase2Card />
-            <AgentPhase3Card />
-            <AgentPhase4Card />
-            <AgentPhase5Card />
-            <AgentPhase6Card />
+        {/* Empty State */}
+        <div className="bg-[#1a1a1a] border border-[#333] rounded-lg p-12 text-center">
+          <div className="text-4xl mb-4">✅</div>
+          <h2 className="text-xl font-semibold text-white mb-2">Architecture Docs Complete</h2>
+          <p className="text-gray-400 mb-4">Phases 2-6 architecture documents are done.</p>
+          <div className="text-sm text-gray-500">
+            Next: Dispatch Phase 1 agent to fork & deploy VK
           </div>
         </div>
         {/* Legend */}
