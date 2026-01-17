@@ -28,7 +28,7 @@ const steps = [
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Phase 6 complete! Claude CLI v2.1.12 on Fly, terminal server code committed. Deploy to test.';
+const currentStatus = 'Phase 6 complete! Backend + frontend done. Terminal button in sidebar, /terminal page with xterm.js.';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [
@@ -47,6 +47,9 @@ const log: Array<{time: string, text: string}> = [
   { time: '00:13', text: 'Updated fly.toml - TERMINAL_PORT=3001' },
   { time: '00:14', text: 'Verified terminal_proxy.rs matches vite_proxy.rs pattern' },
   { time: '00:15', text: 'Committed to my-jarvis-agent-vk: a89941f' },
+  { time: '00:16', text: 'Added Terminal icon to sidebar (next to Settings)' },
+  { time: '00:17', text: 'Created /terminal page with xterm.js' },
+  { time: '00:18', text: 'Added @xterm/xterm and @xterm/addon-fit deps' },
 ];
 // ======================================
 

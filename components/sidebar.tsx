@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap, Server } from "lucide-react";
+import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap, Server, Terminal } from "lucide-react";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
@@ -54,7 +54,15 @@ export function Sidebar() {
       {/* Spacer */}
       <div className="flex-1" />
 
-      {/* Bottom icon */}
+      {/* Bottom icons */}
+      <Link
+        href="/terminal"
+        prefetch={false}
+        className="w-10 h-10 rounded-lg flex items-center justify-center text-[#6e7681] hover:bg-[#252525] hover:text-white transition-colors"
+        title="Terminal"
+      >
+        <Terminal className="w-5 h-5" />
+      </Link>
       <Link
         href="/"
         prefetch={false}
