@@ -19,8 +19,9 @@ import {
   Package,
 } from "lucide-react";
 
-// Core 4 docs
+// Core 5 docs
 import SystemOverviewTab from "./system-overview-tab";
+import RoadmapTab from "./roadmap-tab";
 import UiArchitectureTab from "./ui-architecture-tab";
 import ReactPreviewTab from "./react-preview-tab";
 import AuthBackendTab from "./auth-backend-tab";
@@ -29,7 +30,6 @@ import AuthBackendTab from "./auth-backend-tab";
 import AgentsTab from "./archive/agents-tab";
 import MultiTenantTab from "./archive/multi-tenant-tab";
 import JarvisOnMainTab from "./archive/jarvis-on-main-tab";
-import RoadmapTab from "./archive/roadmap-tab";
 import RoadmapAnalysisTab from "./archive/roadmap-analysis-tab";
 import PlatformStrategyTab from "./archive/platform-strategy-tab";
 import TauriStrategyTab from "./archive/tauri-strategy-tab";
@@ -37,6 +37,7 @@ import VkVsAgentroomsTab from "./archive/vk-vs-agentrooms-tab";
 
 type ViewId =
   | "system-overview"
+  | "roadmap"
   | "ui-architecture"
   | "react-preview"
   | "auth-backend"
@@ -44,7 +45,6 @@ type ViewId =
   | "agents"
   | "multi-tenant"
   | "jarvis-on-main"
-  | "roadmap"
   | "roadmap-analysis"
   | "platform-strategy"
   | "tauri-strategy"
@@ -54,9 +54,10 @@ export default function MyJarvisOnVK() {
   const [activeView, setActiveView] = useState<ViewId>("system-overview");
   const [archiveExpanded, setArchiveExpanded] = useState(false);
 
-  // Core 4 docs - always visible
+  // Core 5 docs - always visible
   const coreViews = [
     { id: "system-overview" as ViewId, label: "System Overview", icon: Layers },
+    { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
     { id: "ui-architecture" as ViewId, label: "UI Architecture", icon: Monitor },
     { id: "react-preview" as ViewId, label: "React Preview", icon: Zap },
     { id: "auth-backend" as ViewId, label: "Auth & Backend", icon: Shield },
@@ -67,7 +68,6 @@ export default function MyJarvisOnVK() {
     { id: "agents" as ViewId, label: "Agents (old)", icon: Bot },
     { id: "multi-tenant" as ViewId, label: "Multi-Tenant", icon: Users },
     { id: "jarvis-on-main" as ViewId, label: "Jarvis on Main", icon: GitBranch },
-    { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
     { id: "roadmap-analysis" as ViewId, label: "Roadmap Analysis", icon: Target },
     { id: "platform-strategy" as ViewId, label: "Platform Strategy", icon: Smartphone },
     { id: "tauri-strategy" as ViewId, label: "Tauri Simplified", icon: Package },
@@ -124,7 +124,7 @@ export default function MyJarvisOnVK() {
             </div>
           </div>
           <div className="text-xs text-[#6e7681] bg-[#1e1e1e] px-3 py-1.5 rounded-full">
-            4 Core Docs + 8 Archived
+            5 Core Docs + 7 Archived
           </div>
         </div>
 

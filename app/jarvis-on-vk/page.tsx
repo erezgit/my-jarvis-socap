@@ -32,8 +32,9 @@ const LoadingSpinner = () => (
   </div>
 );
 
-// Dynamic imports - Core 4 docs
+// Dynamic imports - Core 5 docs
 const SystemOverviewTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/system-overview-tab"), { loading: LoadingSpinner });
+const RoadmapTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/roadmap-tab"), { loading: LoadingSpinner });
 const UiArchitectureTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/ui-architecture-tab"), { loading: LoadingSpinner });
 const ReactPreviewTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/react-preview-tab"), { loading: LoadingSpinner });
 const AuthBackendTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/auth-backend-tab"), { loading: LoadingSpinner });
@@ -41,7 +42,6 @@ const AuthBackendTab = dynamic(() => import("@/components/docs/architecture/myja
 // Dynamic imports - Archived docs
 const AgentsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/agents-tab"), { loading: LoadingSpinner });
 const MultiTenantTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/multi-tenant-tab"), { loading: LoadingSpinner });
-const RoadmapTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/roadmap-tab"), { loading: LoadingSpinner });
 const JarvisOnMainTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/jarvis-on-main-tab"), { loading: LoadingSpinner });
 const RoadmapAnalysisTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/roadmap-analysis-tab"), { loading: LoadingSpinner });
 const VkVsAgentroomsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/vk-vs-agentrooms-tab"), { loading: LoadingSpinner });
@@ -65,9 +65,10 @@ type DocumentItem = LabelItem | DocItem;
 
 // Document definitions with labels for organization
 const documents: DocumentItem[] = [
-  // Core 4 Docs - Always at top
+  // Core 5 Docs - Always at top
   { type: 'label', title: 'Core Architecture' },
   { id: "system-overview", title: "System Overview", icon: Layers, color: "#3fb950" },
+  { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#3fb950" },
   { id: "ui-architecture", title: "UI Architecture", icon: Monitor, color: "#3fb950" },
   { id: "react-preview", title: "React Preview", icon: Zap, color: "#3fb950" },
   { id: "auth-backend", title: "Auth & Backend", icon: Shield, color: "#3fb950" },
@@ -90,7 +91,6 @@ const documents: DocumentItem[] = [
   { id: "agents", title: "Agents (old)", icon: Bot, color: "#6e7681" },
   { id: "multi-tenant", title: "Multi-Tenant", icon: Users, color: "#6e7681" },
   { id: "jarvis-on-main", title: "Jarvis on Main", icon: GitBranch, color: "#6e7681" },
-  { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#6e7681" },
   { id: "roadmap-analysis", title: "Roadmap Analysis", icon: Target, color: "#6e7681" },
   { id: "platform-strategy", title: "Platform Strategy", icon: Smartphone, color: "#6e7681" },
   { id: "tauri-strategy", title: "Tauri Strategy", icon: Monitor, color: "#6e7681" },
@@ -100,8 +100,9 @@ const documents: DocumentItem[] = [
 
 // Component map
 const componentMap: Record<string, React.ComponentType> = {
-  // Core 4 docs
+  // Core 5 docs
   "system-overview": SystemOverviewTab,
+  "roadmap": RoadmapTab,
   "ui-architecture": UiArchitectureTab,
   "react-preview": ReactPreviewTab,
   "auth-backend": AuthBackendTab,
@@ -109,7 +110,6 @@ const componentMap: Record<string, React.ComponentType> = {
   "agents": AgentsTab,
   "multi-tenant": MultiTenantTab,
   "jarvis-on-main": JarvisOnMainTab,
-  "roadmap": RoadmapTab,
   "roadmap-analysis": RoadmapAnalysisTab,
   "platform-strategy": PlatformStrategyTab,
   "tauri-strategy": TauriStrategyTab,
