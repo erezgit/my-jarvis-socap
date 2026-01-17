@@ -14,24 +14,31 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'done';
 const agentName = 'Phase2';
 const task = 'Auth & User Setup Doc';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Read roadmap & Phase 1' },
-  { icon: '○', text: 'Analyze VK auth code' },
-  { icon: '○', text: 'Research Supabase 2026' },
-  { icon: '○', text: 'Write architecture doc' },
-  { icon: '○', text: 'Commit work' },
+  { icon: '✓', text: 'Read roadmap & Phase 1' },
+  { icon: '✓', text: 'Analyze VK auth code' },
+  { icon: '✓', text: 'Research Supabase 2026' },
+  { icon: '✓', text: 'Write architecture doc' },
+  { icon: '✓', text: 'Commit work' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting to start...';
+const currentStatus = 'Created phase-2-auth-user-tab.tsx with full auth architecture: Supabase client for Vite, useAuth hook, auth guard, edge function for fly_app_url lookup, code examples, and flow diagrams.';
 
 // Full log for expanded view
-const log: Array<{time: string, text: string}> = [];
+const log: Array<{time: string, text: string}> = [
+  { time: '19:15', text: 'Read Phase 1 doc and roadmap data' },
+  { time: '19:18', text: 'Analyzed VK auth code in crates/remote/src/auth/' },
+  { time: '19:20', text: 'Read my-jarvis-web login page and supabase client' },
+  { time: '19:22', text: 'Researched Vite + Supabase patterns via WebSearch' },
+  { time: '19:28', text: 'Created phase-2-auth-user-tab.tsx' },
+  { time: '19:30', text: 'Updated agent card status' },
+];
 // ======================================
 
 export function AgentPhase2Card() {
