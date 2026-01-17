@@ -1,5 +1,10 @@
 'use client';
 
+import { AgentPhase2Card } from '@/components/agent-orchestration/AgentPhase2Card';
+import { AgentPhase3Card } from '@/components/agent-orchestration/AgentPhase3Card';
+import { AgentPhase4Card } from '@/components/agent-orchestration/AgentPhase4Card';
+import { AgentPhase5Card } from '@/components/agent-orchestration/AgentPhase5Card';
+
 export default function AgentOrchestrationPage() {
   return (
     <div className="min-h-screen bg-[#121212] p-6">
@@ -7,7 +12,7 @@ export default function AgentOrchestrationPage() {
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-white mb-1">Orchestration Dashboard</h1>
-          <p className="text-gray-400 text-sm">My Jarvis on VK - Rebuild</p>
+          <p className="text-gray-400 text-sm">My Jarvis on VK - Phase 2-5 Architecture Docs</p>
         </div>
 
         {/* Agent Table */}
@@ -21,11 +26,12 @@ export default function AgentOrchestrationPage() {
             <div>Current Status</div>
           </div>
 
-          {/* Task Rows - Empty */}
+          {/* Agent Cards */}
           <div className="divide-y divide-[#333]">
-            <div className="px-4 py-8 text-center text-gray-500 text-sm">
-              No active agents
-            </div>
+            <AgentPhase2Card />
+            <AgentPhase3Card />
+            <AgentPhase4Card />
+            <AgentPhase5Card />
           </div>
         </div>
 
