@@ -148,37 +148,35 @@ export const roadmapPhases = [
   },
   {
     phase: "Phase 6",
-    title: "Simplify UI to Chat + History",
+    title: "Terminal Integration",
     duration: "Week 5",
     status: "planned",
     tasks: [
-      "Strip VK UI down to ONLY: Chat panel + History toggle + Plus button",
-      "Remove: settings page, project selector, top bar, all VK branding",
-      "Add two-panel layout: My Jarvis App iframe (left) + Chat panel (right)",
-      "Convert Kanban board to History view (single column list of old conversations)",
-      "Plus button creates new conversation, moves current to history",
-      "User sees ONLY chat interface - doesn't know about VK underneath",
+      "Add terminal server (Node.js) to Fly machine startup script",
+      "Copy terminal-handler-http.ts from my-jarvis-desktop (ws + node-pty)",
+      "Configure path routing: /terminal → Node terminal server on port 3001",
+      "Add TerminalComponent.tsx using @xterm/xterm and @xterm/addon-fit",
+      "Create terminal tab/panel in UI alongside Chat and Preview",
+      "Test: User opens terminal → runs 'claude' → interactive Claude Code session",
+      "Handle terminal resize events (xterm sends resize to node-pty)",
+      "Add heartbeat mechanism to clean up zombie terminal sessions",
     ],
-    deliverable: "Clean chat UI with history - user thinks they're talking to Jarvis, not using VK",
+    deliverable: "Interactive terminal in browser - users can run Claude Code directly",
     dependencies: ["Phase 5"],
-    keyComponents: ["ChatPanel", "HistoryList", "PreviewIframe"],
-    keyInsight: "VK becomes invisible infrastructure. User sees Chat + History + My Jarvis App. That's it.",
-    uiLayout: `
-┌─────────────────────────────────────────────────────────────┐
-│  [Chat] [History] [+]                                       │
-├──────────────────────────┬──────────────────────────────────┤
-│                          │                                  │
-│   My Jarvis App          │   Chat View (default)            │
-│   (iframe)               │   - Talk to Jarvis               │
-│                          │   - No VK branding visible       │
-│                          │                                  │
-│                          │   OR                             │
-│                          │                                  │
-│                          │   History View                   │
-│                          │   - Single column list           │
-│                          │   - Click → switch to that chat  │
-│                          │                                  │
-└──────────────────────────┴──────────────────────────────────┘`,
+    keyComponents: ["TerminalComponent", "TerminalHandler", "start.sh"],
+    keyInsight: "Node.js terminal sidecar for interactive Claude Code. Single port 443, THREE WebSocket paths: /api/* (VK), /vite-ws (HMR), /terminal (PTY shell).",
+    terminalArchitecture: {
+      backendStack: "Node.js with ws + node-pty packages",
+      frontendStack: "React with @xterm/xterm + @xterm/addon-fit",
+      wsPath: "/terminal",
+      port: 3001,
+      source: "Copied from my-jarvis-desktop/lib/terminal/terminal-handler-http.ts",
+    },
+    threeWebSocketPaths: {
+      api: "/api/* → VK Agent (Rust, :3100) - chat, commands",
+      vite: "/vite-ws → Vite HMR (Node, :5173) - hot reload",
+      terminal: "/terminal → Terminal server (Node, :3001) - PTY shell",
+    },
     color: "#f0883e",
   },
   {

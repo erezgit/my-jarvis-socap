@@ -11,6 +11,7 @@ import {
   Anchor,
   Database,
   Loader2,
+  Terminal,
 } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
@@ -30,6 +31,7 @@ const Phase2AuthUserTab = lazy(() => import("../components/docs/architecture/myj
 const Phase3ReactFlyTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-3-react-fly-tab"));
 const Phase4ViteServerTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-4-vite-server-tab"));
 const Phase5AgentWriteTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-5-agent-write-tab"));
+const Phase6TerminalTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-6-terminal-tab"));
 const UiArchitectureTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/ui-architecture-tab"));
 const ReactPreviewTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/react-preview-tab"));
 const AuthBackendTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/auth-backend-tab"));
@@ -58,6 +60,7 @@ const documents: DocumentItem[] = [
   { id: "phase-3-react-fly", title: "Phase 3: React-to-Fly", icon: Zap, color: "#a78bfa" },
   { id: "phase-4-vite-server", title: "Phase 4: Vite Dev Server", icon: RefreshCw, color: "#f59e0b" },
   { id: "phase-5-agent-write", title: "Phase 5: Agent Write Flow", icon: GitBranch, color: "#3ecf8e" },
+  { id: "phase-6-terminal", title: "Phase 6: Terminal Integration", icon: Terminal, color: "#f0883e" },
   { id: "ui-architecture", title: "UI Architecture", icon: Monitor, color: "#6e7681" },
   { id: "react-preview", title: "React Preview", icon: Zap, color: "#6e7681" },
   { id: "auth-backend", title: "Auth & Backend", icon: Shield, color: "#6e7681" },
@@ -81,6 +84,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "phase-3-react-fly": Phase3ReactFlyTab,
   "phase-4-vite-server": Phase4ViteServerTab,
   "phase-5-agent-write": Phase5AgentWriteTab,
+  "phase-6-terminal": Phase6TerminalTab,
   "ui-architecture": UiArchitectureTab,
   "react-preview": ReactPreviewTab,
   "auth-backend": AuthBackendTab,
