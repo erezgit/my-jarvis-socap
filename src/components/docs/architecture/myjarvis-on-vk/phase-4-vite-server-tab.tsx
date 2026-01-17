@@ -4,23 +4,23 @@ import { ArrowRight, CheckCircle2, Circle, Zap, Server, Globe, HardDrive, Code, 
 const phaseInfo = {
   phase: "Phase 4",
   title: "Vite Dev Server Integration",
-  status: "In Progress",
-  statusColor: "#3fb950",
-  updatedDate: "January 17, 2026",
-  updatedTime: "19:15",
+  status: "planned",
+  statusColor: "#6e7681",
+  updatedDate: "",
+  updatedTime: "",
   keyInsight: "Single port 443, two WebSocket paths. VK agent at /api/*, Vite HMR at /vite-ws. No dedicated IPv4 = $0 extra cost.",
 };
 
 // Tasks with completion status
 const tasks = [
-  { text: "Add Vite dev server to Fly machine startup script", done: true },
-  { text: "Configure path-based routing in VK Rust backend: /api/* → VK agent, /vite-ws → Vite HMR", done: true },
-  { text: "Configure Vite with hmr.path='/vite-ws' and hmr.clientPort=443", done: true },
-  { text: "Clone my-jarvis-app as template to persistent volume (/app/)", done: true },
+  { text: "Add Vite dev server to Fly machine startup script", done: false },
+  { text: "Configure path-based routing in VK Rust backend: /api/* → VK agent, /vite-ws → Vite HMR", done: false },
+  { text: "Configure Vite with hmr.path='/vite-ws' and hmr.clientPort=443", done: false },
+  { text: "Clone my-jarvis-app as template to persistent volume (/app/)", done: false },
   { text: "Create iframe component that loads user's Vite URL", done: false },
   { text: "Test: Agent writes file → Vite HMR → iframe updates in <100ms", done: false },
-  { text: "Handle machine wake: ensure both processes start together", done: true },
-  { text: "Directory layout: /volume/agent/ (VK workspace) + /volume/app/ (Vite project)", done: true },
+  { text: "Handle machine wake: ensure both processes start together", done: false },
+  { text: "Directory layout: /volume/agent/ (VK workspace) + /volume/app/ (Vite project)", done: false },
 ];
 
 // Architecture flow
