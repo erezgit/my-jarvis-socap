@@ -492,47 +492,87 @@ export default function Phase2AuthUserTab() {
         </p>
       </section>
 
-      {/* VK Auth vs Supabase Auth */}
+      {/* THREE SEPARATE SYSTEMS - Important Clarification */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Auth Systems: VK vs Supabase</h2>
-        <div className="bg-[#252525] rounded-xl p-6">
-          <div className="flex gap-6">
-            {/* VK Auth */}
-            <div className="flex-1 border-r border-[#30363d] pr-6">
-              <div className="flex items-center gap-2 mb-3">
-                <Server className="w-5 h-5 text-[#58a6ff]" />
-                <span className="text-sm font-medium text-[#58a6ff]">VK Backend Auth</span>
-              </div>
-              <ul className="text-xs text-[#8b949e] space-y-2">
-                <li>• JWT tokens for API authentication</li>
-                <li>• OAuth with GitHub/Google</li>
-                <li>• Session management in PostgreSQL</li>
-                <li>• Access tokens (2 min TTL)</li>
-                <li>• Refresh tokens (1 year TTL)</li>
-                <li className="text-[#f0883e]">• WE DON'T USE THIS</li>
-              </ul>
-            </div>
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Three Separate Systems (Don't Confuse Them!)</h2>
 
-            {/* Supabase Auth */}
-            <div className="flex-1 pl-6">
-              <div className="flex items-center gap-2 mb-3">
-                <Shield className="w-5 h-5 text-[#3fb950]" />
-                <span className="text-sm font-medium text-[#3fb950]">Supabase Auth</span>
-              </div>
-              <ul className="text-xs text-[#8b949e] space-y-2">
-                <li>• Email/password authentication</li>
-                <li>• Session stored in browser</li>
-                <li>• user_instances table lookup</li>
-                <li>• Returns fly_app_url</li>
-                <li>• Simple, single-purpose</li>
-                <li className="text-[#3fb950]">• THIS IS WHAT WE USE</li>
-              </ul>
+        {/* Critical callout */}
+        <div className="bg-[#f0883e]/10 rounded-lg p-4 mb-6">
+          <p className="text-sm text-[#f0883e] font-medium">
+            ⚠️ These are THREE independent systems. We only ADD a login gate. We don't replace or modify anything inside VK.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-4">
+          {/* 1. OUR Login Gate */}
+          <div className="bg-[#3fb950]/10 rounded-xl p-4 border border-[#3fb950]/30">
+            <div className="flex items-center gap-2 mb-3">
+              <Shield className="w-5 h-5 text-[#3fb950]" />
+              <span className="text-sm font-medium text-[#3fb950]">1. OUR Login Gate</span>
+            </div>
+            <ul className="text-xs text-[#8b949e] space-y-2">
+              <li>• Supabase email/password</li>
+              <li>• User logs in once</li>
+              <li>• We lookup fly_app_url</li>
+              <li>• Login token in browser cookie</li>
+              <li>• That's IT - done with Supabase</li>
+            </ul>
+            <div className="mt-3 text-xs text-[#3fb950] font-medium">
+              ✓ THIS IS WHAT WE BUILD
+            </div>
+          </div>
+
+          {/* 2. VK Internal Auth */}
+          <div className="bg-[#252525] rounded-xl p-4 border border-[#30363d]">
+            <div className="flex items-center gap-2 mb-3">
+              <Server className="w-5 h-5 text-[#58a6ff]" />
+              <span className="text-sm font-medium text-[#58a6ff]">2. VK Internal Auth</span>
+            </div>
+            <ul className="text-xs text-[#8b949e] space-y-2">
+              <li>• JWT for VK's own API calls</li>
+              <li>• OAuth with GitHub/Google</li>
+              <li>• VK uses this internally</li>
+              <li>• Lives in VK's Postgres</li>
+              <li>• We don't see or touch this</li>
+            </ul>
+            <div className="mt-3 text-xs text-[#6e7681]">
+              → DON'T TOUCH - works automatically
+            </div>
+          </div>
+
+          {/* 3. VK Session & Storage */}
+          <div className="bg-[#252525] rounded-xl p-4 border border-[#30363d]">
+            <div className="flex items-center gap-2 mb-3">
+              <Database className="w-5 h-5 text-[#a78bfa]" />
+              <span className="text-sm font-medium text-[#a78bfa]">3. VK Session & Storage</span>
+            </div>
+            <ul className="text-xs text-[#8b949e] space-y-2">
+              <li>• Claude Agent SDK → JSON files</li>
+              <li>• VK SQLite → task history</li>
+              <li>• Chat messages, session data</li>
+              <li>• Persistent volume on Fly.io</li>
+              <li>• What you see in Prisma</li>
+            </ul>
+            <div className="mt-3 text-xs text-[#6e7681]">
+              → DON'T TOUCH - works automatically
             </div>
           </div>
         </div>
-        <p className="text-xs text-[#6e7681] mt-3 text-center">
-          VK's auth system is powerful but complex. For My Jarvis, we only need Supabase for login + fly_app_url lookup.
-        </p>
+
+        {/* Flow explanation */}
+        <div className="mt-6 bg-[#252525] rounded-lg p-4">
+          <p className="text-xs text-[#e6edf3] mb-2 font-medium">How they connect:</p>
+          <div className="flex items-center gap-2 text-xs text-[#8b949e]">
+            <span className="bg-[#3fb950]/20 text-[#3fb950] px-2 py-1 rounded">User logs in (Supabase)</span>
+            <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+            <span className="bg-[#58a6ff]/20 text-[#58a6ff] px-2 py-1 rounded">Gets fly_app_url</span>
+            <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+            <span className="bg-[#a78bfa]/20 text-[#a78bfa] px-2 py-1 rounded">VK works as normal</span>
+          </div>
+          <p className="text-xs text-[#6e7681] mt-3">
+            We're just adding a gate. After login, VK's internal auth and storage work exactly as they always did.
+          </p>
+        </div>
       </section>
 
       {/* Auto-Project Creation Flow */}
