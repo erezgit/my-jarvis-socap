@@ -73,7 +73,7 @@ export default function RoadmapTab() {
     <div className="space-y-6">
       {/* Clean Title */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#e6edf3]">Implementation Roadmap</h1>
+        <h1 className="text-2xl font-bold text-[#e6edf3]">Implementation Roadmap ✓</h1>
         <p className="text-sm text-[#6e7681] mt-1">My Jarvis on Vibe Kanban</p>
       </div>
 

@@ -53,22 +53,15 @@ export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_ANON_KEY
 );
 
-// Type-safe database access
-export type Database = {
-  public: {
-    Tables: {
-      user_instances: {
-        Row: {
-          id: string;
-          user_id: string;
-          fly_app_name: string;
-          fly_app_url: string;
-          status: string;
-        };
-      };
-    };
-  };
-};`,
+// Type-safe database access - copy from my-jarvis-web/lib/supabase/types.ts
+// The full types file is already in the existing codebase
+// Just import and use:
+import type { Database } from '../lib/supabase/types';
+
+// user_instances Row type includes:
+// id, user_id, fly_app_name, fly_app_url, status,
+// created_at, provisioned_at, last_accessed, waiting_list_id,
+// password, agent_version (2 fields NOT in types.ts yet!)`,
 
   useAuthHook: `// hooks/useAuth.ts
 import { useEffect, useState } from 'react';
@@ -208,26 +201,51 @@ VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 # Row Level Security on Supabase protects the data`,
 };
 
-// Database schema
+// Database schema - ACTUAL from Supabase MCP query (Jan 17, 2026)
 const databaseSchema = {
-  userInstances: `-- user_instances table (already exists in Supabase)
-CREATE TABLE user_instances (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID REFERENCES auth.users(id),
-  fly_app_name TEXT NOT NULL,
-  fly_app_url TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'pending',
-  created_at TIMESTAMPTZ DEFAULT now(),
-  provisioned_at TIMESTAMPTZ,
-  last_accessed TIMESTAMPTZ
-);
+  userInstances: `-- user_instances table (ALREADY EXISTS in Supabase)
+-- DO NOT CREATE - just use it!
 
--- RLS Policy: Users can only see their own instances
-ALTER TABLE user_instances ENABLE ROW LEVEL SECURITY;
+-- Actual schema from production (verified via Supabase MCP):
+user_instances {
+  id: uuid (PK, default: uuid_generate_v4())
+  user_id: uuid | null (unique, references auth.users)
+  waiting_list_id: uuid | null (FK to waiting_list)
+  fly_app_name: text (required, unique)
+  fly_app_url: text (required)
+  status: text (required) -- 'pending' | 'active' | 'suspended'
+  created_at: timestamp | null (default: now())
+  provisioned_at: timestamp | null
+  last_accessed: timestamp | null
+  password: text | null -- For user's Jarvis instance
+  agent_version: text | null -- Version of deployed agent
+}
 
-CREATE POLICY "Users can view own instances"
-  ON user_instances FOR SELECT
-  USING (auth.uid() = user_id);`,
+-- Related table:
+waiting_list {
+  id: uuid (PK, default: uuid_generate_v4())
+  email: text (required, unique)
+  name: text (required)
+  status: text (default: 'pending') -- 'pending' | 'approved' | 'rejected'
+  signup_date: timestamp | null (default: now())
+  about: text | null
+  notes: text | null
+}
+
+-- Related table:
+signup_codes {
+  id: uuid (PK, default: uuid_generate_v4())
+  code: text (required, unique)
+  status: text (default: 'unused')
+  waiting_list_id: uuid | null (FK to waiting_list)
+  user_id: uuid | null
+  created_at: timestamp | null (default: now())
+  expires_at: timestamp | null
+  used_at: timestamp | null
+}
+
+-- RLS is already configured in production
+-- Project ref: ocvkyhlfdjrvvipljbsa`,
 };
 
 export default function Phase2AuthUserTab() {
