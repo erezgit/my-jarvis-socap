@@ -17,11 +17,13 @@ import {
   Scale,
   Smartphone,
   Package,
+  GitFork,
 } from "lucide-react";
 
-// Core 5 docs
+// Core docs
 import SystemOverviewTab from "./system-overview-tab";
 import RoadmapTab from "./roadmap-tab";
+import Phase1ForkDeployTab from "./phase-1-fork-deploy-tab";
 import UiArchitectureTab from "./ui-architecture-tab";
 import ReactPreviewTab from "./react-preview-tab";
 import AuthBackendTab from "./auth-backend-tab";
@@ -38,6 +40,7 @@ import VkVsAgentroomsTab from "./archive/vk-vs-agentrooms-tab";
 type ViewId =
   | "system-overview"
   | "roadmap"
+  | "phase-1"
   | "ui-architecture"
   | "react-preview"
   | "auth-backend"
@@ -54,10 +57,11 @@ export default function MyJarvisOnVK() {
   const [activeView, setActiveView] = useState<ViewId>("system-overview");
   const [archiveExpanded, setArchiveExpanded] = useState(false);
 
-  // Core 5 docs - always visible
+  // Core docs - always visible
   const coreViews = [
     { id: "system-overview" as ViewId, label: "System Overview", icon: Layers },
     { id: "roadmap" as ViewId, label: "Roadmap", icon: Workflow },
+    { id: "phase-1" as ViewId, label: "Phase 1: Fork & Deploy", icon: GitFork },
     { id: "ui-architecture" as ViewId, label: "UI Architecture", icon: Monitor },
     { id: "react-preview" as ViewId, label: "React Preview", icon: Zap },
     { id: "auth-backend" as ViewId, label: "Auth & Backend", icon: Shield },
@@ -78,9 +82,11 @@ export default function MyJarvisOnVK() {
 
   const renderTab = () => {
     switch (activeView) {
-      // Core 4
+      // Core docs
       case "system-overview":
         return <SystemOverviewTab />;
+      case "phase-1":
+        return <Phase1ForkDeployTab />;
       case "ui-architecture":
         return <UiArchitectureTab />;
       case "react-preview":
@@ -124,7 +130,7 @@ export default function MyJarvisOnVK() {
             </div>
           </div>
           <div className="text-xs text-[#6e7681] bg-[#1e1e1e] px-3 py-1.5 rounded-full">
-            5 Core Docs + 7 Archived
+            6 Core Docs + 7 Archived
           </div>
         </div>
 
