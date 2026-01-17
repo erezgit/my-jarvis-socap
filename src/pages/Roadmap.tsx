@@ -97,7 +97,9 @@ export default function RoadmapPage() {
       </div>
       {/* Right Content Area */}
       <div className="flex-1 overflow-y-auto bg-[#1a1a1a]">
-        <SelectedComponent />
+        <Suspense fallback={<DocLoader />}>
+          <SelectedComponent />
+        </Suspense>
       </div>
       {/* Mobile Sheet for Document Selection */}
       <MobileSheet open={fileListOpen} onClose={closeFileList} title="Select Document">
