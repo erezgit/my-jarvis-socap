@@ -38,6 +38,7 @@ const RoadmapTab = dynamic(() => import("@/components/docs/architecture/myjarvis
 const UiArchitectureTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/ui-architecture-tab"), { loading: LoadingSpinner });
 const ReactPreviewTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/react-preview-tab"), { loading: LoadingSpinner });
 const AuthBackendTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/auth-backend-tab"), { loading: LoadingSpinner });
+const Phase1ImplementationLog = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/phase-1-implementation-log"), { loading: LoadingSpinner });
 
 // Dynamic imports - Archived docs
 const AgentsTab = dynamic(() => import("@/components/docs/architecture/myjarvis-on-vk/archive/agents-tab"), { loading: LoadingSpinner });
@@ -73,6 +74,10 @@ const documents: DocumentItem[] = [
   { id: "react-preview", title: "React Preview", icon: Zap, color: "#3fb950" },
   { id: "auth-backend", title: "Auth & Backend", icon: Shield, color: "#3fb950" },
 
+  // Phase 1 Implementation (current work)
+  { type: 'label', title: 'Phase 1: Fork & Deploy' },
+  { id: "phase-1-impl-log", title: "Implementation Log", icon: GitBranch, color: "#58a6ff" },
+
   // Research section
   { type: 'label', title: 'Research' },
   { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
@@ -106,6 +111,8 @@ const componentMap: Record<string, React.ComponentType> = {
   "ui-architecture": UiArchitectureTab,
   "react-preview": ReactPreviewTab,
   "auth-backend": AuthBackendTab,
+  // Phase 1 Implementation
+  "phase-1-impl-log": Phase1ImplementationLog,
   // Archived docs
   "agents": AgentsTab,
   "multi-tenant": MultiTenantTab,
@@ -207,7 +214,7 @@ export default function JarvisOnVKPage() {
             <Zap className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-[#e6edf3]">Jarvis on VK</h1>
+            <h1 className="text-lg font-bold text-[#e6edf3]">Jarvis on VK Implementation</h1>
             <p className="text-xs text-[#6e7681]">Knowledge base</p>
           </div>
         </div>

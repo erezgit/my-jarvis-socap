@@ -5,12 +5,13 @@ import { useMobileNav } from "@/contexts/mobile-nav";
 import { MobileDrawer } from "@/components/ui/mobile-drawer";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap } from "lucide-react";
+import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap, Server } from "lucide-react";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/agent-orchestration", icon: Network, label: "Agent Orchestration" },
-  { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK" },
+  { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK Implementation" },
+  { href: "/jarvis-vk", icon: Server, label: "Jarvis VK Architecture" },
   { href: "/roadmap", icon: Map, label: "Roadmap" },
   { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
   { href: "/skills", icon: BookOpen, label: "Skills" },
@@ -28,6 +29,8 @@ const pagesWithFileList = [
   "/claudemd",
   "/product",
   "/users",
+  "/jarvis-on-vk",
+  "/jarvis-vk",
 ];
 
 export function MobileHeader() {
