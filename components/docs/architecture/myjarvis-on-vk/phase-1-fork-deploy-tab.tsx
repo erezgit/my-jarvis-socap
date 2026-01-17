@@ -6,8 +6,8 @@ import { ArrowRight, CheckCircle2, Circle, GitFork, Cloud, Server, Globe, Extern
 const phaseInfo = {
   phase: "Phase 1",
   title: "Fork & Deploy Base",
-  status: "next",
-  statusColor: "#f0883e",
+  status: "current",
+  statusColor: "#58a6ff",
   duration: "Day 3-5",
   keyInsight: "Prove the split architecture works with vanilla VK before adding any customizations.",
 };
@@ -33,11 +33,11 @@ const repositories = {
 // Tasks with completion status
 const tasks = [
   { text: "Create two new GitHub repos: my-jarvis-web-vk (React) and my-jarvis-agent-vk (Rust)", done: true },
-  { text: "Extract VK frontend/ into my-jarvis-web-vk as standalone Vite app", done: false },
-  { text: "Extract VK crates/ into my-jarvis-agent-vk for independent deployment", done: false },
-  { text: "Deploy my-jarvis-web-vk to Vercel (static hosting)", done: false },
-  { text: "Deploy my-jarvis-agent-vk to Fly.io (single test instance)", done: false },
-  { text: "Configure CORS and WebSocket connection between Vercel → Fly", done: false },
+  { text: "Extract VK frontend/ into my-jarvis-web-vk as standalone Vite app", done: true },
+  { text: "Extract VK crates/ into my-jarvis-agent-vk for independent deployment", done: true },
+  { text: "Deploy my-jarvis-web-vk to Vercel (static hosting)", done: true },
+  { text: "Deploy my-jarvis-agent-vk to Fly.io (single test instance)", done: true },
+  { text: "Configure CORS and WebSocket connection between Vercel → Fly", done: true },
   { text: "Verify: React on Vercel can connect to Rust on Fly.io", done: false },
 ];
 
