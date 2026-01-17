@@ -26,6 +26,10 @@ const LoadingSpinner = () => (
 const SystemOverviewTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/system-overview-tab"));
 const RoadmapTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/roadmap-tab"));
 const Phase1ForkDeployTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-1-fork-deploy-tab"));
+const Phase2AuthUserTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-2-auth-user-tab"));
+const Phase3ReactFlyTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-3-react-fly-tab"));
+const Phase4ViteServerTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-4-vite-server-tab"));
+const Phase5AgentWriteTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-5-agent-write-tab"));
 const UiArchitectureTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/ui-architecture-tab"));
 const ReactPreviewTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/react-preview-tab"));
 const AuthBackendTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/auth-backend-tab"));
@@ -49,10 +53,14 @@ const documents: DocumentItem[] = [
   { type: 'label', title: 'Core Architecture' },
   { id: "system-overview", title: "System Overview", icon: Layers, color: "#3fb950" },
   { id: "roadmap", title: "Roadmap", icon: Workflow, color: "#3fb950" },
-  { id: "phase-1-fork-deploy", title: "Phase 1: Fork & Deploy", icon: GitFork, color: "#f0883e" },
-  { id: "ui-architecture", title: "UI Architecture", icon: Monitor, color: "#3fb950" },
-  { id: "react-preview", title: "React Preview", icon: Zap, color: "#3fb950" },
-  { id: "auth-backend", title: "Auth & Backend", icon: Shield, color: "#3fb950" },
+  { id: "phase-1-fork-deploy", title: "Phase 1: Fork & Deploy", icon: GitFork, color: "#58a6ff" },
+  { id: "phase-2-auth-user", title: "Phase 2: Auth & User Setup", icon: Shield, color: "#3fb950" },
+  { id: "phase-3-react-fly", title: "Phase 3: React-to-Fly", icon: Zap, color: "#a78bfa" },
+  { id: "phase-4-vite-server", title: "Phase 4: Vite Dev Server", icon: RefreshCw, color: "#f59e0b" },
+  { id: "phase-5-agent-write", title: "Phase 5: Agent Write Flow", icon: GitBranch, color: "#3ecf8e" },
+  { id: "ui-architecture", title: "UI Architecture", icon: Monitor, color: "#6e7681" },
+  { id: "react-preview", title: "React Preview", icon: Zap, color: "#6e7681" },
+  { id: "auth-backend", title: "Auth & Backend", icon: Shield, color: "#6e7681" },
   // Research section - reference docs for later phases
   { type: 'label', title: 'Research' },
   { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
@@ -69,6 +77,10 @@ const componentMap: Record<string, React.ComponentType> = {
   "system-overview": SystemOverviewTab,
   "roadmap": RoadmapTab,
   "phase-1-fork-deploy": Phase1ForkDeployTab,
+  "phase-2-auth-user": Phase2AuthUserTab,
+  "phase-3-react-fly": Phase3ReactFlyTab,
+  "phase-4-vite-server": Phase4ViteServerTab,
+  "phase-5-agent-write": Phase5AgentWriteTab,
   "ui-architecture": UiArchitectureTab,
   "react-preview": ReactPreviewTab,
   "auth-backend": AuthBackendTab,
