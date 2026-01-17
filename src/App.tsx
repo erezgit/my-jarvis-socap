@@ -7,6 +7,7 @@ import { MobileHeader } from './components/mobile-header'
 import Dashboard from './pages/Dashboard'
 import AgentOrchestration from './pages/AgentOrchestration'
 import JarvisOnVK from './pages/JarvisOnVK'
+import JarvisVK from './pages/JarvisVK'
 import Roadmap from './pages/Roadmap'
 import ClaudeMD from './pages/ClaudeMD'
 import Skills from './pages/Skills'
@@ -29,6 +30,7 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/agent-orchestration" element={<AgentOrchestration />} />
             <Route path="/jarvis-on-vk" element={<JarvisOnVK />} />
+            <Route path="/jarvis-vk" element={<JarvisVK />} />
             <Route path="/roadmap" element={<Roadmap />} />
             <Route path="/claudemd" element={<ClaudeMD />} />
             <Route path="/skills" element={<Skills />} />

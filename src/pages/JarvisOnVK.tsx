@@ -180,8 +180,8 @@ export default function JarvisOnVKPage() {
             <Zap className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-[#e6edf3]">Jarvis on VK</h1>
-            <p className="text-xs text-[#6e7681]">Knowledge base</p>
+            <h1 className="text-lg font-bold text-[#e6edf3]">Jarvis on VK Implementation</h1>
+            <p className="text-xs text-[#6e7681]">Implementation roadmap</p>
           </div>
         </div>
 
