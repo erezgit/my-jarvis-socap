@@ -27,21 +27,37 @@ interface RoadmapPhase {
 }
 
 // Task completion status - track which tasks are done
+// Updated Jan 17, 2026 - Phase 0 complete, Phase 1 in progress (8/9 tasks done)
 const taskStatus: Record<string, boolean> = {
-  // Phase 0 - all done
+  // Phase 0 - ALL DONE ✓
   "Clone VK repository, understand codebase structure": true,
   "Set up local dev environment (Rust, Node, SQLite)": true,
   "Run VK locally, verify agents work end-to-end": true,
   "Study VK database schema: projects → tasks → workspaces → sessions": true,
   "Identify key files: container.rs, workspace_manager.rs, claude.rs": true,
-  // Phase 1
+
+  // Phase 1 - IN PROGRESS (8/9 tasks done, Jan 17, 2026)
+  "Create two new GitHub repos: my-jarvis-web-vk (React) and my-jarvis-agent-vk (Rust)": true,
+  "Extract VK frontend/ into my-jarvis-web-vk as standalone Vite app": true,
+  "Extract VK crates/ into my-jarvis-agent-vk for independent deployment": true,
+  "Deploy my-jarvis-web-vk to Vercel (static hosting, connect repo to Vercel project)": true,
+  "Create /admin-vk page in my-jarvis-web (copy from /admin, adapt for VK Rust backend)": false, // Not started yet
+  "Admin-VK provisioning: Create Fly app, volume, machine with my-jarvis-agent-vk image": false, // Not started yet
+  "Deploy my-jarvis-agent-vk to Fly.io (single test instance for Erez via Admin-VK)": true, // Done manually, not via Admin-VK
+  "Configure CORS and WebSocket connection between Vercel → Fly": true,
+  "Verify: React on Vercel can connect to Rust on Fly.io": false, // Pending - Create button test
+
+  // Phase 2 - NOT STARTED
   "Copy login/signup pages from my-jarvis-web into VK frontend": false,
   "Add Supabase client (lib/supabase.ts) - adapt for Vite env vars": false,
   "Create useAuth hook that returns user + flyAppUrl": false,
   "Add auth guard to App.tsx - show login if no session": false,
   "Create Supabase edge function to lookup user_instances → fly_app_url": false,
+  "Auto-create one VK project per user on first login (user's workspace)": false,
+  "Hide project selector in UI - user doesn't need to see it": false,
   "Test: login → get fly_app_url → connect to Fly backend": false,
-  // All other phases default to false
+
+  // Phase 3-12: All tasks default to false (not started)
 };
 
 // Status badge colors

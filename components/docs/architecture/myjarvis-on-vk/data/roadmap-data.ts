@@ -1,12 +1,14 @@
 // Implementation phases - UPDATED Jan 17, 2026 based on architecture discussion
 // Key insight: My Jarvis is NOT Lovable/Bolt. It's a personal dashboard Jarvis controls.
+// User doesn't know about VK - they just see Chat + History + My Jarvis App
+// User provisioning is MANUAL via Admin Panel (not automated)
 
 export const roadmapPhases = [
   {
     phase: "Phase 0",
     title: "Local Development Setup",
     duration: "Day 1-2",
-    status: "current",
+    status: "completed",
     tasks: [
       "Clone VK repository, understand codebase structure",
       "Set up local dev environment (Rust, Node, SQLite)",
@@ -18,36 +20,42 @@ export const roadmapPhases = [
     dependencies: [],
     keyFiles: ["crates/local-deployment/src/container.rs", "crates/services/src/services/workspace_manager.rs"],
     keyInsight: "Understand VK's architecture before modifying. Local iteration is faster than deploying broken code.",
-    color: "#6e7681",
+    color: "#3fb950",
   },
   {
     phase: "Phase 1",
     title: "Fork & Deploy Base",
     duration: "Day 3-5",
-    status: "next",
+    status: "current",
     tasks: [
       "Create two new GitHub repos: my-jarvis-web-vk (React) and my-jarvis-agent-vk (Rust)",
       "Extract VK frontend/ into my-jarvis-web-vk as standalone Vite app",
       "Extract VK crates/ into my-jarvis-agent-vk for independent deployment",
-      "Deploy my-jarvis-web-vk to Vercel (static hosting)",
-      "Deploy my-jarvis-agent-vk to Fly.io (single test instance)",
+      "Deploy my-jarvis-web-vk to Vercel (static hosting, connect repo to Vercel project)",
+      "Create /admin-vk page in my-jarvis-web (copy from /admin, adapt for VK Rust backend)",
+      "Admin-VK provisioning: Create Fly app, volume, machine with my-jarvis-agent-vk image",
+      "Deploy my-jarvis-agent-vk to Fly.io (single test instance for Erez via Admin-VK)",
       "Configure CORS and WebSocket connection between Vercel → Fly",
       "Verify: React on Vercel can connect to Rust on Fly.io",
     ],
-    deliverable: "Vanilla VK split into React (Vercel) + Rust (Fly.io), working together",
+    deliverable: "Vanilla VK split into React (Vercel) + Rust (Fly.io), working together. Admin-VK panel provisions VK-based instances.",
     dependencies: ["Phase 0"],
-    keyFiles: ["my-jarvis-web-vk/vite.config.ts", "my-jarvis-agent-vk/fly.toml", "vercel.json"],
-    keyInsight: "Prove the split architecture works with vanilla VK before adding any customizations.",
+    keyFiles: ["my-jarvis-web-vk/vite.config.ts", "my-jarvis-agent-vk/fly.toml", "my-jarvis-web/app/admin-vk/page.tsx"],
+    keyInsight: "Prove the split architecture works with vanilla VK before adding any customizations. Admin-VK is separate from existing Admin - don't disrupt current my-jarvis-web admin.",
     repositories: {
       frontend: "https://github.com/erezgit/my-jarvis-web-vk",
       backend: "https://github.com/erezgit/my-jarvis-agent-vk",
-      note: "Later: retire my-jarvis-web and my-jarvis-agent, rename these to take their place",
+    },
+    adminPanel: {
+      location: "my-jarvis-web/app/admin-vk/",
+      copiedFrom: "my-jarvis-web/app/admin/",
+      changes: "Adapt provisioning to deploy my-jarvis-agent-vk image instead of my-jarvis-agent",
     },
     color: "#58a6ff",
   },
   {
     phase: "Phase 2",
-    title: "Add Auth to VK React App",
+    title: "Add Auth & User Setup",
     duration: "Week 1",
     status: "planned",
     tasks: [
@@ -56,12 +64,14 @@ export const roadmapPhases = [
       "Create useAuth hook that returns user + flyAppUrl",
       "Add auth guard to App.tsx - show login if no session",
       "Create Supabase edge function to lookup user_instances → fly_app_url",
+      "Auto-create one VK project per user on first login (user's workspace)",
+      "Hide project selector in UI - user doesn't need to see it",
       "Test: login → get fly_app_url → connect to Fly backend",
     ],
-    deliverable: "VK React app has login page, authenticated users connect to their Fly backend",
+    deliverable: "VK React app has login, users auto-get a project, connect to their Fly backend",
     dependencies: ["Phase 1"],
     keyFiles: ["lib/supabase.ts", "hooks/useAuth.ts", "App.tsx"],
-    keyInsight: "Copy from my-jarvis-web, adapt to Vite. No new auth logic needed.",
+    keyInsight: "Copy from my-jarvis-web, adapt to Vite. One project per user, auto-created, hidden from UI. User provisioning is MANUAL via Admin Panel.",
     color: "#3fb950",
   },
   {
@@ -85,101 +95,148 @@ export const roadmapPhases = [
   },
   {
     phase: "Phase 4",
-    title: "Chat UI & History Navigation",
+    title: "Vite Dev Server Integration",
     duration: "Week 3",
     status: "planned",
     tasks: [
-      "Add two-panel layout: My Jarvis App iframe (left) + Chat/History panel (right)",
-      "Add three navigation buttons: Chat | History | Plus (new conversation)",
-      "Convert Kanban board view to History list (single column of conversation cards)",
-      "Clicking a History card switches to Chat view showing that conversation",
-      "Plus button creates new conversation, moves current to history",
-      "Jarvis chat always works on main branch (Direct Mode, no worktrees)",
-    ],
-    deliverable: "Two-panel layout with Chat/History navigation and iframe preview",
-    dependencies: ["Phase 3"],
-    keyComponents: ["PreviewIframe", "ChatView", "HistoryList", "NavigationButtons"],
-    keyInsight: "VK chat IS the Jarvis chat. Kanban board becomes History list. Same data, different views.",
-    uiLayout: `
-┌─────────────────────────────────────────────────────────────┐
-│  [Chat] [History] [+]                                       │
-├──────────────────────────┬──────────────────────────────────┤
-│                          │                                  │
-│   My Jarvis App          │   Chat View (default)            │
-│   (iframe)               │   - Current Jarvis conversation  │
-│                          │   - Always on main branch        │
-│                          │                                  │
-│                          │   OR                             │
-│                          │                                  │
-│                          │   History View                   │
-│                          │   - Single column list of cards  │
-│                          │   - Click card → switch to Chat  │
-│                          │                                  │
-└──────────────────────────┴──────────────────────────────────┘`,
-    color: "#f0883e",
-  },
-  {
-    phase: "Phase 5",
-    title: "Vite Dev Server Integration",
-    duration: "Week 4",
-    status: "planned",
-    tasks: [
       "Add Vite dev server to Fly machine startup script",
-      "Configure fly.toml to expose port 3000 (Vite) AND port 3100 (VK agent)",
-      "Set up My Jarvis App template on persistent volume (/app/)",
-      "Create iframe component that loads user's Vite URL (user123.fly.dev:3000)",
+      "Configure path-based routing in VK Rust backend: /api/* → VK agent, /vite-ws → Vite HMR",
+      "Configure Vite with hmr.path='/vite-ws' and hmr.clientPort=443",
+      "Clone my-jarvis-app as template to persistent volume (/app/)",
+      "Create iframe component that loads user's Vite URL",
       "Test: Agent writes file → Vite HMR → iframe updates in <100ms",
       "Handle machine wake: ensure both processes start together",
+      "Directory layout: /volume/agent/ (VK workspace) + /volume/app/ (Vite project)",
     ],
     deliverable: "Vite dev server running alongside VK agent, HMR working in iframe",
-    dependencies: ["Phase 4"],
-    keyFiles: ["fly.toml", "start.sh", "app/vite.config.ts"],
-    keyInsight: "Two WebSockets: VK WebSocket for chat/agent, Vite WebSocket for HMR. Both independent.",
-    codeExample: `# fly.toml
-[[services]]
-  internal_port = 3100  # VK Agent
-  protocol = "tcp"
-  [[services.ports]]
-    handlers = ["tls", "http"]
-    port = 443
-
-[[services]]
-  internal_port = 3000  # Vite Dev Server
-  protocol = "tcp"
-  [[services.ports]]
-    handlers = ["tls", "http"]
-    port = 3000`,
+    dependencies: ["Phase 3"],
+    keyFiles: ["fly.toml", "start.sh", "app/vite.config.ts", "crates/server/src/routes/mod.rs"],
+    keyInsight: "Single port 443, two WebSocket paths. VK agent at /api/*, Vite HMR at /vite-ws. No dedicated IPv4 needed = $0 extra cost.",
+    architectureDecision: {
+      decision: "Path-based routing on single port (443)",
+      rationale: "Dedicated IPv4 costs $2/month per user. At 100 users = $200/month. Path routing avoids this entirely.",
+      implementation: "Rust backend routes by path prefix. /api/* goes to VK (unchanged). /vite-ws goes to Vite dev server.",
+      viteConfig: "server.hmr.path = '/vite-ws', server.hmr.clientPort = 443",
+    },
+    volumeLayout: {
+      agent: "/volume/agent/ - VK workspace, git repos, session data",
+      app: "/volume/app/ - My Jarvis App clone, Vite serves this",
+    },
     color: "#f59e0b",
   },
   {
-    phase: "Phase 6",
+    phase: "Phase 5",
     title: "Agent → App Write Flow",
-    duration: "Week 5",
+    duration: "Week 4",
     status: "planned",
     tasks: [
-      "Define conventions: Jarvis writes to /app/src/ for UI updates",
-      "Create standard component templates Jarvis knows how to update",
-      "Implement 'show research results' → agent writes to /app/src/pages/research.tsx",
-      "Implement 'create ticket view' → agent writes to /app/src/pages/tickets/[id].tsx",
-      "Test full flow: user request → agent processes → writes file → user sees in iframe",
-      "Add error boundary in My Jarvis App for graceful failure handling",
+      "Clone my-jarvis-app into /volume/app/ on Fly machine (the user's personal dashboard)",
+      "Configure Jarvis (via CLAUDE.md in my-jarvis-agent-vk) to know about /app/ directory",
+      "Test: Jarvis writes a file to /app/src/ → Vite HMR triggers → iframe updates",
+      "Verify full flow: user sends message → agent processes → writes file → user sees result in iframe",
+      "Add error boundary in My Jarvis App for graceful failure if agent writes bad code",
     ],
-    deliverable: "Complete flow from user request to visible UI update in My Jarvis App",
-    dependencies: ["Phase 5"],
-    keyInsight: "Jarvis controls CODE, not browser. Edit file → Vite reloads → browser reflects instantly.",
-    innovation: "The app IS the conversation output. Each user's app becomes unique over time.",
-    conventions: [
-      "/app/src/pages/ - Jarvis creates pages here",
-      "/app/src/components/ - Reusable components",
-      "/app/src/data/ - JSON data files for dynamic content",
-      "/app/src/lib/ - Utilities and helpers",
-    ],
+    deliverable: "Agent can write to My Jarvis App and user sees updates instantly via HMR",
+    dependencies: ["Phase 4"],
+    keyInsight: "Jarvis controls CODE, not browser. Edit file → Vite reloads → browser reflects instantly. What Jarvis writes and how is defined in CLAUDE.md, not hardcoded templates.",
+    appSetup: {
+      source: "Clone from my-jarvis-app repo",
+      location: "/volume/app/",
+      instructions: "CLAUDE.md in my-jarvis-agent-vk tells Jarvis how to update the app",
+    },
     color: "#3ecf8e",
   },
   {
+    phase: "Phase 6",
+    title: "Terminal Integration",
+    duration: "Week 5",
+    status: "planned",
+    tasks: [
+      "Add terminal server (Node.js) to Fly machine startup script",
+      "Copy terminal-handler-http.ts from my-jarvis-desktop (ws + node-pty)",
+      "Configure path routing: /terminal → Node terminal server on port 3001",
+      "Add TerminalComponent.tsx using @xterm/xterm and @xterm/addon-fit",
+      "Create terminal tab/panel in UI alongside Chat and Preview",
+      "Test: User opens terminal → runs 'claude' → interactive Claude Code session",
+      "Handle terminal resize events (xterm sends resize to node-pty)",
+      "Add heartbeat mechanism to clean up zombie terminal sessions",
+    ],
+    deliverable: "Interactive terminal in browser - users can run Claude Code directly",
+    dependencies: ["Phase 5"],
+    keyComponents: ["TerminalComponent", "TerminalHandler", "start.sh"],
+    keyInsight: "Node.js terminal sidecar for interactive Claude Code. Single port 443, THREE WebSocket paths: /api/* (VK), /vite-ws (HMR), /terminal (PTY shell).",
+    terminalArchitecture: {
+      backendStack: "Node.js with ws + node-pty packages",
+      frontendStack: "React with @xterm/xterm + @xterm/addon-fit",
+      wsPath: "/terminal",
+      port: 3001,
+      source: "Copied from my-jarvis-desktop/lib/terminal/terminal-handler-http.ts",
+    },
+    threeWebSocketPaths: {
+      api: "/api/* → VK Agent (Rust, :3100) - chat, commands",
+      vite: "/vite-ws → Vite HMR (Node, :5173) - hot reload",
+      terminal: "/terminal → Terminal server (Node, :3001) - PTY shell",
+    },
+    color: "#f0883e",
+  },
+  {
     phase: "Phase 7",
-    title: "Production Hardening",
+    title: "Chat UI Customization",
     duration: "Week 6",
+    status: "planned",
+    tasks: [
+      "Redesign chat bubbles: user messages in green bubbles (like my-jarvis-web)",
+      "Agent responses: voice message style with play button + short text summary",
+      "Add typing indicators and smooth animations",
+      "Match my-jarvis-web visual style - dark theme, clean typography",
+      "Remove any remaining terminal/code-like appearance from chat",
+      "Test on mobile viewport sizes",
+    ],
+    deliverable: "Chat looks like my-jarvis-web - polished, not terminal-like",
+    dependencies: ["Phase 6"],
+    keyInsight: "User experience matters. Chat should feel like talking to Jarvis, not using a dev tool.",
+    color: "#ec4899",
+  },
+  {
+    phase: "Phase 8",
+    title: "Voice Message Integration",
+    duration: "Week 7",
+    status: "planned",
+    tasks: [
+      "Research: How does Jarvis generate voice in VK context? MCP tool or Bash command?",
+      "Implement voice generation - likely uses existing jarvis_voice.sh script via Bash",
+      "Store generated audio files on persistent volume or cloud storage",
+      "Add play button UI for voice messages in chat",
+      "Handle audio playback in browser (not auto-play, user clicks to play)",
+      "Test full flow: user message → Jarvis processes → voice response appears with play button",
+    ],
+    deliverable: "Jarvis can respond with voice messages that users can play",
+    dependencies: ["Phase 7"],
+    keyInsight: "Voice is NOT automatic like before. Jarvis explicitly generates voice via tool call when appropriate.",
+    openQuestion: "Where to store audio files? Volume? Supabase storage? CDN?",
+    color: "#8b5cf6",
+  },
+  {
+    phase: "Phase 9",
+    title: "Disable Worktrees (Direct Mode)",
+    duration: "Week 8",
+    status: "planned",
+    tasks: [
+      "Identify VK code that creates worktrees for each task",
+      "Add config flag or modify code: Jarvis sessions work on main branch only",
+      "Remove worktree creation logic for Jarvis chat sessions",
+      "Keep worktree capability for future agent-dispatched tasks (TBD)",
+      "Test: Jarvis writes directly to /app/ on main branch",
+    ],
+    deliverable: "Jarvis chat works on main branch, no worktrees created",
+    dependencies: ["Phase 8"],
+    keyInsight: "Jarvis is the main conversation - always on main. Agents might use branches later.",
+    color: "#f59e0b",
+  },
+  {
+    phase: "Phase 10",
+    title: "Production Hardening",
+    duration: "Week 9",
     status: "planned",
     tasks: [
       "Implement HMR error handling (don't crash on bad code)",
@@ -190,31 +247,31 @@ export const roadmapPhases = [
       "Add health checks for both VK agent and Vite server",
     ],
     deliverable: "Rock-solid preview that handles errors gracefully",
-    dependencies: ["Phase 6"],
+    dependencies: ["Phase 9"],
     keyInsight: "Dev server is NOT production server. This is intentional - HMR only works in dev mode.",
     color: "#f85149",
   },
   {
-    phase: "Phase 8",
-    title: "Deploy & Polish",
-    duration: "Week 7-8",
+    phase: "Phase 11",
+    title: "Deploy & Scale",
+    duration: "Week 10-11",
     status: "planned",
     tasks: [
       "Deploy to production Fly.io with auto-stop/wake",
-      "Verify two-port configuration works in production",
+      "Verify port configuration works in production",
       "Load testing: verify isolation with 50+ concurrent users",
       "Implement workspace cleanup automation",
       "Set up monitoring: Vite process health, HMR latency metrics",
-      "Create admin dashboard for user management",
+      "Admin Panel already exists - verify it works for new VK-based backend",
     ],
     deliverable: "Production-ready system supporting 100+ users",
-    dependencies: ["Phase 7"],
-    costNote: "~$2-5/user/month for Fly machine (much cheaper than E2B's $22/user/month)",
+    dependencies: ["Phase 10"],
+    costNote: "~$2-5/user/month for Fly machine. Plus $2/mo if dedicated IPv4 needed.",
     goal: "100 paying users at $10-20/month within 3 months of launch",
     color: "#6e7681",
   },
   {
-    phase: "Phase 9",
+    phase: "Phase 12",
     title: "Future: Advanced Features",
     duration: "As needed",
     status: "planned",
@@ -224,9 +281,10 @@ export const roadmapPhases = [
       "Git backup of user's My Jarvis App code",
       "Export/share My Jarvis App as standalone",
       "Multi-device sync for My Jarvis App state",
+      "Agent orchestration from chat (dispatch background agents)",
     ],
     deliverable: "Advanced personalization and sharing features",
-    dependencies: ["Phase 8"],
+    dependencies: ["Phase 11"],
     keyInsight: "Each user's My Jarvis App evolves uniquely based on their needs.",
     color: "#8b949e",
   },
@@ -258,6 +316,24 @@ export const architectureDecisions = {
     "Browser connects to both independently",
     "No mixing concerns - clean separation",
   ],
+  userExperience: [
+    "User doesn't know about VK - it's invisible infrastructure",
+    "User sees: Chat panel + History + My Jarvis App iframe",
+    "No settings, no project selector, no VK branding",
+    "Feels like talking to Jarvis, not using a dev tool",
+  ],
+  dataStorage: [
+    "VK SQLite stays on Fly volume (per-user) - sessions, tasks, workspaces",
+    "Supabase only for multi-tenant: auth, user_instances table",
+    "My Jarvis App code on same volume (/app/)",
+    "Complete isolation between users",
+  ],
+  userProvisioning: [
+    "MANUAL via Admin Panel - not automated",
+    "Admin creates Fly machine, adds to user_instances table",
+    "User receives credentials and can log in",
+    "Automation can be added later if needed",
+  ],
 };
 
 // The flow diagram data
@@ -268,4 +344,27 @@ export const flowSteps = [
   { step: 4, actor: "Vite", action: "Detects file change via filesystem watch", target: "HMR System" },
   { step: 5, actor: "Vite", action: "Pushes HMR update through WebSocket", target: "Browser iframe" },
   { step: 6, actor: "Browser", action: "Hot reloads component (<100ms)", target: "User sees result" },
+];
+
+// Open questions to resolve
+export const openQuestions = [
+  {
+    question: "Two-port strategy: dedicated IPv4 ($2/mo) or path routing through port 443?",
+    phase: "Phase 4",
+    options: [
+      "Dedicated IPv4: Clean separation, two external ports (443 + 3000)",
+      "Path routing: Single port, route /vite/* to Vite server internally",
+    ],
+    recommendation: "Need to research if path routing works with Vite HMR WebSocket",
+  },
+  {
+    question: "Where to store voice audio files?",
+    phase: "Phase 8",
+    options: [
+      "Persistent volume on Fly (simple, local)",
+      "Supabase storage (shared, accessible)",
+      "CDN like Cloudflare R2 (scalable, fast)",
+    ],
+    recommendation: "Start with persistent volume, migrate if needed",
+  },
 ];
