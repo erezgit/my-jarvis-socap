@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.65rem;
+    --background: #ffffff;
+    --foreground: #1a1a1a;
+    --card: #ffffff;
+    --card-foreground: #1a1a1a;
+    --popover: #ffffff;
+    --popover-foreground: #1a1a1a;
+    --primary: #7c3aed;
+    --primary-foreground: #f5f3ff;
+    --secondary: #f5f5f5;
+    --secondary-foreground: #1a1a1a;
+    --muted: #f5f5f5;
+    --muted-foreground: #6b7280;
+    --accent: #f5f5f5;
+    --accent-foreground: #1a1a1a;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #e5e5e5;
+    --input: #e5e5e5;
+    --ring: #7c3aed;
+  }
+
+  .dark {
+    --background: #0d0d0d;
+    --foreground: #e6edf3;
+    --card: #1a1a1a;
+    --card-foreground: #e6edf3;
+    --popover: #252525;
+    --popover-foreground: #e6edf3;
+    --primary: #58a6ff;
+    --primary-foreground: #ffffff;
+    --secondary: #333333;
+    --secondary-foreground: #e6edf3;
+    --muted: #333333;
+    --muted-foreground: #8b949e;
+    --accent: #333333;
+    --accent-foreground: #e6edf3;
+    --destructive: #f85149;
+    --destructive-foreground: #ffffff;
+    --border: #333333;
+    --input: #333333;
+    --ring: #58a6ff;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-[#333];
+  }
+  body {
+    @apply bg-[#0d0d0d] text-[#e6edf3] antialiased;
+  }
+}
+
+/* Mobile menu animations */
+@layer utilities {
+  .slide-in {
+    animation: slideIn 0.2s ease-out;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Component Styles - Jarvis KB Dashboard */
+
+.file-tag {
+  display: inline-block;
+  background: #252525;
+  color: #8b949e;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.sync-status {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.sync-status.ahead {
+  background: #3b3b00;
+  color: #fbbf24;
+}
+
+.sync-status.synced {
+  background: #1a3b1a;
+  color: #3fb950;
+}
+
+.priority-status {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.priority-status.active {
+  background: #1a3b5c;
+  color: #58a6ff;
+}
+
+.priority-status.paused {
+  background: #333;
+  color: #6e7681;
+}
+
+.step {
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step::before {
+  font-size: 14px;
+}
+
+.step.done {
+  color: #3fb950;
+}
+
+.step.done::before {
+  content: "✓";
+}
+
+.step.pending {
+  color: #6e7681;
+}
+
+.step.pending::before {
+  content: "○";
+}
+
+.finding {
+  background: #1e1e1e;
+  border-left: 3px solid #58a6ff;
+  padding: 12px 16px;
+  margin: 8px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.finding.success {
+  border-left-color: #3fb950;
+}
+
+.finding.warning {
+  border-left-color: #d29922;
+}
+
+.finding.error {
+  border-left-color: #f85149;
+}
+
+.finding-title {
+  color: #58a6ff;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.finding.success .finding-title {
+  color: #3fb950;
+}
+
+.code-block {
+  background: #161b22;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: monospace;
+  font-size: 13px;
+  color: #c9d1d9;
+  overflow-x: auto;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.tag.active {
+  background: #1a3b5c;
+  color: #58a6ff;
+}
+
+.tag.review {
+  background: #3b3b00;
+  color: #d29922;
+}
+
+.tag.done {
+  background: #1a3b1a;
+  color: #3fb950;
+}

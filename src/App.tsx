@@ -1,0 +1,45 @@
+import { Routes, Route } from 'react-router-dom'
+import { MobileNavProvider } from './contexts/mobile-nav'
+import { Sidebar } from './components/sidebar'
+import { MobileHeader } from './components/mobile-header'
+
+// Pages
+import Dashboard from './pages/Dashboard'
+import AgentOrchestration from './pages/AgentOrchestration'
+import JarvisOnVK from './pages/JarvisOnVK'
+import Roadmap from './pages/Roadmap'
+import ClaudeMD from './pages/ClaudeMD'
+import Skills from './pages/Skills'
+import VoiceHistory from './pages/VoiceHistory'
+import Architecture from './pages/Architecture'
+import Product from './pages/Product'
+
+function App() {
+  return (
+    <MobileNavProvider>
+      <div className="flex h-screen flex-col md:flex-row">
+        {/* Mobile Header - only visible on mobile */}
+        <MobileHeader />
+
+        {/* Sidebar - hidden on mobile, visible on md+ */}
+        <Sidebar />
+
+        <main className="flex-1 overflow-auto">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/agent-orchestration" element={<AgentOrchestration />} />
+            <Route path="/jarvis-on-vk" element={<JarvisOnVK />} />
+            <Route path="/roadmap" element={<Roadmap />} />
+            <Route path="/claudemd" element={<ClaudeMD />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/voice-history" element={<VoiceHistory />} />
+            <Route path="/architecture" element={<Architecture />} />
+            <Route path="/product" element={<Product />} />
+          </Routes>
+        </main>
+      </div>
+    </MobileNavProvider>
+  )
+}
+
+export default App
