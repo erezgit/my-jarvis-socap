@@ -8,7 +8,7 @@ export const roadmapPhases = [
     phase: "Phase 0",
     title: "Local Development Setup",
     duration: "Day 1-2",
-    status: "current",
+    status: "completed",
     tasks: [
       "Clone VK repository, understand codebase structure",
       "Set up local dev environment (Rust, Node, SQLite)",
@@ -20,13 +20,13 @@ export const roadmapPhases = [
     dependencies: [],
     keyFiles: ["crates/local-deployment/src/container.rs", "crates/services/src/services/workspace_manager.rs"],
     keyInsight: "Understand VK's architecture before modifying. Local iteration is faster than deploying broken code.",
-    color: "#6e7681",
+    color: "#3fb950",
   },
   {
     phase: "Phase 1",
     title: "Fork & Deploy Base",
     duration: "Day 3-5",
-    status: "next",
+    status: "current",
     tasks: [
       "Create two new GitHub repos: my-jarvis-web-vk (React) and my-jarvis-agent-vk (Rust)",
       "Extract VK frontend/ into my-jarvis-web-vk as standalone Vite app",
