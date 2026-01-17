@@ -1,7 +1,5 @@
 'use client';
 
-import { DocsPreviewUpdateCard } from '@/components/agent-orchestration/DocsPreviewUpdateCard';
-import { DocsConsolidationCard } from '@/components/agent-orchestration/DocsConsolidationCard';
 import { DocsPhaseRestructureCard } from '@/components/agent-orchestration/DocsPhaseRestructureCard';
 
 export default function AgentOrchestrationPage() {
@@ -28,8 +26,6 @@ export default function AgentOrchestrationPage() {
           {/* Task Rows */}
           <div className="divide-y divide-[#333]">
             <DocsPhaseRestructureCard />
-            <DocsConsolidationCard />
-            <DocsPreviewUpdateCard />
           </div>
         </div>
 
