@@ -1,3 +1,5 @@
+import { AgentPhase1Card } from '../components/agent-orchestration/AgentPhase1Card';
+
 export default function AgentOrchestrationPage() {
   return (
     <div className="min-h-screen bg-[#121212] p-6">
@@ -5,16 +7,20 @@ export default function AgentOrchestrationPage() {
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-white mb-1">Orchestration Dashboard</h1>
-          <p className="text-gray-400 text-sm">My Jarvis on VK - Ready for Phase 1 Implementation</p>
+          <p className="text-gray-400 text-sm">My Jarvis on VK - Phase 1 Implementation</p>
         </div>
-        {/* Empty State */}
-        <div className="bg-[#1a1a1a] border border-[#333] rounded-lg p-12 text-center">
-          <div className="text-4xl mb-4">✅</div>
-          <h2 className="text-xl font-semibold text-white mb-2">Architecture Docs Complete</h2>
-          <p className="text-gray-400 mb-4">Phases 2-6 architecture documents are done.</p>
-          <div className="text-sm text-gray-500">
-            Next: Dispatch Phase 1 agent to fork & deploy VK
+        {/* Agent Table */}
+        <div className="bg-[#1a1a1a] border border-[#333] rounded-lg overflow-hidden">
+          {/* Table Header */}
+          <div className="grid grid-cols-[70px_100px_180px_1fr_1fr] gap-3 px-4 py-2 bg-[#222] text-xs text-gray-500 font-medium">
+            <div>Status</div>
+            <div>Agent</div>
+            <div>Task</div>
+            <div>Progress</div>
+            <div>Current Status</div>
           </div>
+          {/* Agent Rows */}
+          <AgentPhase1Card />
         </div>
         {/* Legend */}
         <div className="mt-4 flex gap-6">
