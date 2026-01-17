@@ -1,9 +1,7 @@
 'use client';
 
-import { AgentPhase2Card } from '@/components/agent-orchestration/AgentPhase2Card';
-import { AgentPhase3Card } from '@/components/agent-orchestration/AgentPhase3Card';
-import { AgentPhase4Card } from '@/components/agent-orchestration/AgentPhase4Card';
-import { AgentPhase5Card } from '@/components/agent-orchestration/AgentPhase5Card';
+// Agent Orchestration Dashboard - currently no active agents
+// Last updated: Jan 17, 2026
 
 export default function AgentOrchestrationPage() {
   return (
@@ -12,26 +10,29 @@ export default function AgentOrchestrationPage() {
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-white mb-1">Orchestration Dashboard</h1>
-          <p className="text-gray-400 text-sm">My Jarvis on VK - Phase 2-5 Architecture Docs</p>
+          <p className="text-gray-400 text-sm">My Jarvis on VK - Agent Monitoring</p>
         </div>
 
-        {/* Agent Table */}
-        <div className="bg-[#1a1a1a] border border-[#333] rounded-lg overflow-hidden">
-          {/* Table Header */}
-          <div className="grid grid-cols-[70px_100px_180px_1fr_1fr] gap-3 px-4 py-2 bg-[#252525] border-b border-[#333] text-xs text-gray-400 font-medium uppercase tracking-wide">
-            <div>Status</div>
-            <div>Agent</div>
-            <div>Task</div>
-            <div>Progress</div>
-            <div>Current Status</div>
+        {/* No Active Agents */}
+        <div className="bg-[#1a1a1a] border border-[#333] rounded-lg p-8 text-center">
+          <div className="text-gray-500 mb-4">
+            <svg className="w-12 h-12 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <p className="text-lg font-medium text-gray-400">No Active Agents</p>
+            <p className="text-sm text-gray-600 mt-2">
+              Agent cards will appear here when tasks are dispatched.
+            </p>
           </div>
 
-          {/* Agent Cards */}
-          <div className="divide-y divide-[#333]">
-            <AgentPhase2Card />
-            <AgentPhase3Card />
-            <AgentPhase4Card />
-            <AgentPhase5Card />
+          {/* Current Status */}
+          <div className="mt-6 pt-6 border-t border-[#333]">
+            <p className="text-sm text-gray-500">
+              <span className="font-medium text-[#58a6ff]">Phase 1: Fork & Deploy</span> is in progress.
+            </p>
+            <p className="text-xs text-gray-600 mt-1">
+              Working directly - no agents dispatched for this phase.
+            </p>
           </div>
         </div>
 
