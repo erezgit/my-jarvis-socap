@@ -145,7 +145,9 @@ export default function ClaudeMdPage() {
       </div>
       {/* Right Panel - Component Content */}
       <div className="flex-1 overflow-hidden">
-        {renderComponent()}
+        <Suspense fallback={<DocLoader />}>
+          {renderComponent()}
+        </Suspense>
       </div>
       {/* Mobile Sheet for Document Selection */}
       <MobileSheet open={fileListOpen} onClose={closeFileList} title="Select Document">
