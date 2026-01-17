@@ -20,14 +20,35 @@ interface LogEntry {
 const logEntries: LogEntry[] = [
   {
     date: "January 17, 2026",
+    title: "Fixed missing Suspense wrappers across all pages",
+    description: "Discovered and fixed a critical bug where lazy-loaded components were not wrapped in Suspense boundaries, causing pages to render blank/black. Fixed in ClaudeMD.tsx, Product.tsx, and Roadmap.tsx. Also removed conflicting index.ts file in jarvis-vk folder that was causing module resolution issues.",
+    filesChanged: [
+      "src/pages/ClaudeMD.tsx",
+      "src/pages/Product.tsx",
+      "src/pages/Roadmap.tsx",
+      "src/components/docs/architecture/jarvis-vk/index.ts (deleted)",
+    ],
+    type: "bugfix",
+  },
+  {
+    date: "January 17, 2026",
+    title: "Fixed TaskFormDialog race condition",
+    description: "Fixed Create button staying disabled due to race condition. The loading guard was missing reposLoading from useProjectRepos, causing form to initialize before repos data loaded. Added reposLoading to the loading check on line 397.",
+    filesChanged: [
+      "my-jarvis-web-vk/src/components/dialogs/tasks/TaskFormDialog.tsx",
+    ],
+    type: "bugfix",
+  },
+  {
+    date: "January 17, 2026",
     title: "Documentation structure created",
     description: "Created the Jarvis VK Architecture documentation with four main sections: System Overview, My Jarvis Web VK Architecture, My Jarvis Agent VK Architecture, and Implementation Log.",
     filesChanged: [
-      "components/docs/architecture/jarvis-vk/system-overview-tab.tsx",
-      "components/docs/architecture/jarvis-vk/web-architecture-tab.tsx",
-      "components/docs/architecture/jarvis-vk/agent-architecture-tab.tsx",
-      "components/docs/architecture/jarvis-vk/implementation-log-tab.tsx",
-      "app/jarvis-vk/page.tsx",
+      "src/components/docs/architecture/jarvis-vk/system-overview-tab.tsx",
+      "src/components/docs/architecture/jarvis-vk/web-architecture-tab.tsx",
+      "src/components/docs/architecture/jarvis-vk/agent-architecture-tab.tsx",
+      "src/components/docs/architecture/jarvis-vk/implementation-log-tab.tsx",
+      "src/pages/JarvisVK.tsx",
     ],
     type: "docs",
   },
