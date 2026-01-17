@@ -59,20 +59,37 @@ export const roadmapPhases = [
   },
   {
     phase: "Phase 3",
-    title: "Two-Panel Chat UI",
+    title: "Chat UI & History Navigation",
     duration: "Week 2",
     status: "current",
     tasks: [
-      "Replace kanban layout with two-panel: My Jarvis App iframe (left) + Chat (right)",
-      "Create chat panel with three modes: Chat, History, Agents",
-      "Build My Jarvis App panel as iframe container (NOT file tree)",
-      "Add agent status bar (always visible at bottom of chat)",
-      "Implement VK → Jarvis concept mapping: Task→Conversation, Workspace→Agent Context",
+      "Add two-panel layout: My Jarvis App iframe (left) + Chat/History panel (right)",
+      "Add three navigation buttons: Chat | History | Plus (new conversation)",
+      "Convert Kanban board view to History list (single column of conversation cards)",
+      "Clicking a History card switches to Chat view showing that conversation",
+      "Plus button creates new conversation, moves current to history",
+      "Jarvis chat always works on main branch (Direct Mode, no worktrees)",
     ],
-    deliverable: "New UI layout with chat-centric interface and iframe preview",
+    deliverable: "Two-panel layout with Chat/History navigation and iframe preview",
     dependencies: ["Phase 2"],
-    keyComponents: ["ChatPanel", "ConversationHistory", "AgentStatusBar", "PreviewIframe"],
-    keyInsight: "The iframe IS the My Jarvis App. No file tree needed anymore.",
+    keyComponents: ["PreviewIframe", "ChatView", "HistoryList", "NavigationButtons"],
+    keyInsight: "VK chat IS the Jarvis chat. Kanban board becomes History list. Same data, different views.",
+    uiLayout: `
+┌─────────────────────────────────────────────────────────────┐
+│  [Chat] [History] [+]                                       │
+├──────────────────────────┬──────────────────────────────────┤
+│                          │                                  │
+│   My Jarvis App          │   Chat View (default)            │
+│   (iframe)               │   - Current Jarvis conversation  │
+│                          │   - Always on main branch        │
+│                          │                                  │
+│                          │   OR                             │
+│                          │                                  │
+│                          │   History View                   │
+│                          │   - Single column list of cards  │
+│                          │   - Click card → switch to Chat  │
+│                          │                                  │
+└──────────────────────────┴──────────────────────────────────┘`,
     color: "#a78bfa",
   },
   {

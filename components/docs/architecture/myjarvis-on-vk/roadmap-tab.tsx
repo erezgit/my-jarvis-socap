@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle, Circle } from "lucide-react";
+import { useState } from "react";
+import { CheckCircle, Circle, ChevronDown, ChevronRight } from "lucide-react";
 import { roadmapPhases } from "./data/roadmap-data";
 
 // Type for the phase data
@@ -21,6 +22,7 @@ interface RoadmapPhase {
   costNote?: string;
   executors?: string[];
   goal?: string;
+  uiLayout?: string;
   color: string;
 }
 
@@ -42,7 +44,33 @@ const taskStatus: Record<string, boolean> = {
   // All other phases default to false
 };
 
+// Status badge colors
+const statusColors: Record<string, { bg: string; text: string }> = {
+  completed: { bg: "bg-[#3fb950]/20", text: "text-[#3fb950]" },
+  current: { bg: "bg-[#a78bfa]/20", text: "text-[#a78bfa]" },
+  next: { bg: "bg-[#f0883e]/20", text: "text-[#f0883e]" },
+  planned: { bg: "bg-[#6e7681]/20", text: "text-[#6e7681]" },
+};
+
 export default function RoadmapTab() {
+  // Track which phases are expanded - current phase starts expanded
+  const [expandedPhases, setExpandedPhases] = useState<Set<string>>(() => {
+    const currentPhase = (roadmapPhases as RoadmapPhase[]).find(p => p.status === "current");
+    return new Set(currentPhase ? [currentPhase.phase] : []);
+  });
+
+  const togglePhase = (phase: string) => {
+    setExpandedPhases(prev => {
+      const next = new Set(prev);
+      if (next.has(phase)) {
+        next.delete(phase);
+      } else {
+        next.add(phase);
+      }
+      return next;
+    });
+  };
+
   return (
     <div className="space-y-6">
       {/* Clean Title */}
@@ -52,45 +80,126 @@ export default function RoadmapTab() {
       </div>
 
       {/* Phase List */}
-      <div className="space-y-4">
-        {(roadmapPhases as RoadmapPhase[]).map((phase) => (
-          <div key={phase.phase} className="space-y-2">
-            {/* Phase Header */}
-            <div
-              className="flex items-center gap-3 px-4 py-2 rounded-lg"
-              style={{ backgroundColor: `${phase.color}15` }}
-            >
-              <span className="text-sm font-bold" style={{ color: phase.color }}>
-                {phase.phase}
-              </span>
-              <span className="text-sm text-[#e6edf3] font-medium">{phase.title}</span>
-              <span className="text-xs text-[#6e7681] ml-auto">{phase.duration}</span>
-            </div>
+      <div className="space-y-2">
+        {(roadmapPhases as RoadmapPhase[]).map((phase) => {
+          const isExpanded = expandedPhases.has(phase.phase);
+          const statusStyle = statusColors[phase.status || "planned"];
 
-            {/* Task List */}
-            <div className="space-y-1">
-              {phase.tasks.map((task, i) => {
-                const isDone = taskStatus[task] || false;
-                return (
-                  <div
-                    key={i}
-                    className="flex items-start gap-3 px-4 py-2 rounded-lg ml-4"
-                    style={{ backgroundColor: `${phase.color}08` }}
-                  >
-                    {isDone ? (
-                      <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
-                    ) : (
-                      <Circle className="w-4 h-4 text-[#6e7681] flex-shrink-0 mt-0.5" />
-                    )}
-                    <span className={`text-sm ${isDone ? 'text-[#6e7681] line-through' : 'text-[#e6edf3]'}`}>
-                      {task}
-                    </span>
+          return (
+            <div key={phase.phase} className="rounded-lg overflow-hidden border border-[#333]">
+              {/* Phase Header - Clickable */}
+              <button
+                onClick={() => togglePhase(phase.phase)}
+                className="w-full flex items-center gap-3 px-4 py-3 bg-[#1e1e1e] hover:bg-[#252525] transition-colors"
+              >
+                {/* Expand/Collapse Icon */}
+                {isExpanded ? (
+                  <ChevronDown className="w-4 h-4 text-[#6e7681]" />
+                ) : (
+                  <ChevronRight className="w-4 h-4 text-[#6e7681]" />
+                )}
+
+                {/* Phase Number */}
+                <span className="text-sm font-bold" style={{ color: phase.color }}>
+                  {phase.phase}
+                </span>
+
+                {/* Phase Title */}
+                <span className="text-sm text-[#e6edf3] font-medium">{phase.title}</span>
+
+                {/* Status Badge */}
+                {phase.status && (
+                  <span className={`text-xs px-2 py-0.5 rounded ${statusStyle.bg} ${statusStyle.text}`}>
+                    {phase.status}
+                  </span>
+                )}
+
+                {/* Duration */}
+                <span className="text-xs text-[#6e7681] ml-auto">{phase.duration}</span>
+              </button>
+
+              {/* Expanded Content */}
+              {isExpanded && (
+                <div className="px-4 py-4 bg-[#161616] border-t border-[#333] space-y-4">
+                  {/* Key Insight */}
+                  {phase.keyInsight && (
+                    <div className="bg-[#252525] rounded-lg p-3">
+                      <div className="text-xs text-[#6e7681] mb-1">Key Insight</div>
+                      <div className="text-sm text-[#e6edf3]">{phase.keyInsight}</div>
+                    </div>
+                  )}
+
+                  {/* UI Layout (if present) */}
+                  {phase.uiLayout && (
+                    <div className="bg-[#0d1117] rounded-lg p-3 overflow-x-auto">
+                      <div className="text-xs text-[#6e7681] mb-2">UI Layout</div>
+                      <pre className="text-xs text-[#8b949e] font-mono whitespace-pre">{phase.uiLayout}</pre>
+                    </div>
+                  )}
+
+                  {/* Task List */}
+                  <div className="space-y-1">
+                    <div className="text-xs text-[#6e7681] mb-2">Tasks</div>
+                    {phase.tasks.map((task, i) => {
+                      const isDone = taskStatus[task] || false;
+                      return (
+                        <div
+                          key={i}
+                          className="flex items-start gap-3 px-3 py-2 rounded-lg bg-[#1e1e1e]"
+                        >
+                          {isDone ? (
+                            <CheckCircle className="w-4 h-4 text-[#3fb950] flex-shrink-0 mt-0.5" />
+                          ) : (
+                            <Circle className="w-4 h-4 text-[#6e7681] flex-shrink-0 mt-0.5" />
+                          )}
+                          <span className={`text-sm ${isDone ? 'text-[#6e7681] line-through' : 'text-[#e6edf3]'}`}>
+                            {task}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
-                );
-              })}
+
+                  {/* Deliverable */}
+                  <div className="bg-[#252525] rounded-lg p-3">
+                    <div className="text-xs text-[#6e7681] mb-1">Deliverable</div>
+                    <div className="text-sm text-[#e6edf3]">{phase.deliverable}</div>
+                  </div>
+
+                  {/* Key Components/Files */}
+                  {(phase.keyComponents || phase.keyFiles) && (
+                    <div className="flex gap-4">
+                      {phase.keyComponents && (
+                        <div className="flex-1 bg-[#252525] rounded-lg p-3">
+                          <div className="text-xs text-[#6e7681] mb-2">Key Components</div>
+                          <div className="flex flex-wrap gap-1">
+                            {phase.keyComponents.map((c, i) => (
+                              <span key={i} className="text-xs bg-[#1e1e1e] text-[#8b949e] px-2 py-1 rounded font-mono">
+                                {c}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {phase.keyFiles && (
+                        <div className="flex-1 bg-[#252525] rounded-lg p-3">
+                          <div className="text-xs text-[#6e7681] mb-2">Key Files</div>
+                          <div className="flex flex-wrap gap-1">
+                            {phase.keyFiles.map((f, i) => (
+                              <span key={i} className="text-xs bg-[#1e1e1e] text-[#8b949e] px-2 py-1 rounded font-mono">
+                                {f}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

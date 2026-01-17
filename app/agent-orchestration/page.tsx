@@ -1,7 +1,5 @@
 'use client';
 
-import { DocsPhaseRestructureCard } from '@/components/agent-orchestration/DocsPhaseRestructureCard';
-
 export default function AgentOrchestrationPage() {
   return (
     <div className="min-h-screen bg-[#121212] p-6">
@@ -23,9 +21,11 @@ export default function AgentOrchestrationPage() {
             <div>Current Status</div>
           </div>
 
-          {/* Task Rows */}
+          {/* Task Rows - Empty */}
           <div className="divide-y divide-[#333]">
-            <DocsPhaseRestructureCard />
+            <div className="px-4 py-8 text-center text-gray-500 text-sm">
+              No active agents
+            </div>
           </div>
         </div>
 
