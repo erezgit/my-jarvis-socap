@@ -26,7 +26,7 @@ export const roadmapPhases = [
     phase: "Phase 1",
     title: "Fork & Deploy Base",
     duration: "Day 3-5",
-    status: "current",
+    status: "completed",
     tasks: [
       "Create two new GitHub repos: my-jarvis-web-vk (React) and my-jarvis-agent-vk (Rust)",
       "Extract VK frontend/ into my-jarvis-web-vk as standalone Vite app",
@@ -57,7 +57,7 @@ export const roadmapPhases = [
     phase: "Phase 2",
     title: "Add Auth & User Setup",
     duration: "Week 1",
-    status: "planned",
+    status: "completed",
     tasks: [
       "Copy login/signup pages from my-jarvis-web into VK frontend",
       "Add Supabase client (lib/supabase.ts) - adapt for Vite env vars",
@@ -78,7 +78,7 @@ export const roadmapPhases = [
     phase: "Phase 3",
     title: "Direct React-to-Fly Connection",
     duration: "Week 2",
-    status: "planned",
+    status: "completed",
     tasks: [
       "Modify VK API client to use dynamic fly_app_url instead of static env var",
       "Update WebSocket connection to use fly_app_url directly",
@@ -97,7 +97,7 @@ export const roadmapPhases = [
     phase: "Phase 4",
     title: "Vite Dev Server Integration",
     duration: "Week 3",
-    status: "planned",
+    status: "current",
     tasks: [
       "Add Vite dev server to Fly machine startup script",
       "Configure path-based routing in VK Rust backend: /api/* → VK agent, /vite-ws → Vite HMR",
@@ -128,7 +128,7 @@ export const roadmapPhases = [
     phase: "Phase 5",
     title: "Agent → App Write Flow",
     duration: "Week 4",
-    status: "planned",
+    status: "completed",
     tasks: [
       "Clone my-jarvis-app into /volume/app/ on Fly machine (the user's personal dashboard)",
       "Configure Jarvis (via CLAUDE.md in my-jarvis-agent-vk) to know about /app/ directory",
