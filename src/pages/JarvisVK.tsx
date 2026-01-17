@@ -1,35 +1,7 @@
-import { useState, lazy, Suspense } from "react";
-import { Server, Globe, Cpu, FileText } from "lucide-react";
+import { Server } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
-
-// Loading component for lazy-loaded docs
-function DocLoader() {
-  return (
-    <div className="flex items-center justify-center h-64">
-      <div className="text-[#6e7681]">Loading...</div>
-    </div>
-  );
-}
-
-// Lazy load document components - only loads when selected
-const SystemOverview = lazy(() => import("../components/docs/architecture/jarvis-vk/index"));
-
-// Types for document items (labels vs clickable docs)
-type LabelItem = { type: 'label'; title: string };
-type DocItem = { type?: 'doc'; id: string; title: string; icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; color: string };
-type DocumentItem = LabelItem | DocItem;
-
-// Document definitions - Jarvis VK Architecture
-const documents: DocumentItem[] = [
-  { type: 'label', title: 'Jarvis VK Architecture' },
-  { id: "jarvis-vk", title: "Architecture Overview", icon: Server, color: "#f0883e" },
-];
-
-// Component map
-const componentMap: Record<string, React.ComponentType> = {
-  "jarvis-vk": SystemOverview,
-};
+import JarvisVKArchitecture from "../components/docs/architecture/jarvis-vk/index";
 
 // Document list component - reused in sidebar and sheet
 function DocumentList({
@@ -39,68 +11,48 @@ function DocumentList({
   selectedDoc: string;
   onSelect: (id: string) => void;
 }) {
+  const isSelected = selectedDoc === "jarvis-vk";
+
   return (
     <div className="space-y-1 p-4">
-      {documents.map((item, index) => {
-        // Render label
-        if (item.type === 'label') {
-          return (
-            <div
-              key={`label-${index}`}
-              className="pt-4 pb-2 first:pt-0"
-            >
-              <span className="text-xs font-semibold text-[#6e7681] uppercase tracking-wider">
-                {item.title}
-              </span>
-            </div>
-          );
-        }
-
-        // Render document button
-        const doc = item as DocItem;
-        const Icon = doc.icon;
-        const isSelected = selectedDoc === doc.id;
-
-        return (
-          <button
-            key={doc.id}
-            onClick={() => onSelect(doc.id)}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all ${
-              isSelected
-                ? "bg-[#1e1e1e] border border-[#333]"
-                : "hover:bg-[#1e1e1e]/50"
-            }`}
-          >
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ backgroundColor: isSelected ? `${doc.color}20` : "transparent" }}
-            >
-              <Icon
-                className="w-4 h-4"
-                style={{ color: isSelected ? doc.color : "#6e7681" }}
-              />
-            </div>
-            <span
-              className={`text-sm ${
-                isSelected ? "text-[#e6edf3] font-medium" : "text-[#8b949e]"
-              }`}
-            >
-              {doc.title}
-            </span>
-          </button>
-        );
-      })}
+      <div className="pt-4 pb-2 first:pt-0">
+        <span className="text-xs font-semibold text-[#6e7681] uppercase tracking-wider">
+          Jarvis VK Architecture
+        </span>
+      </div>
+      <button
+        onClick={() => onSelect("jarvis-vk")}
+        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all ${
+          isSelected
+            ? "bg-[#1e1e1e] border border-[#333]"
+            : "hover:bg-[#1e1e1e]/50"
+        }`}
+      >
+        <div
+          className="w-8 h-8 rounded-lg flex items-center justify-center"
+          style={{ backgroundColor: isSelected ? "#f0883e20" : "transparent" }}
+        >
+          <Server
+            className="w-4 h-4"
+            style={{ color: isSelected ? "#f0883e" : "#6e7681" }}
+          />
+        </div>
+        <span
+          className={`text-sm ${
+            isSelected ? "text-[#e6edf3] font-medium" : "text-[#8b949e]"
+          }`}
+        >
+          Architecture Overview
+        </span>
+      </button>
     </div>
   );
 }
 
 export default function JarvisVKPage() {
-  const [selectedDoc, setSelectedDoc] = useState("jarvis-vk");
   const { fileListOpen, closeFileList } = useMobileNav();
-  const SelectedComponent = componentMap[selectedDoc];
 
   const handleSelectDoc = (id: string) => {
-    setSelectedDoc(id);
     closeFileList();
   };
 
@@ -120,19 +72,17 @@ export default function JarvisVKPage() {
         </div>
 
         {/* Document List */}
-        <DocumentList selectedDoc={selectedDoc} onSelect={setSelectedDoc} />
+        <DocumentList selectedDoc="jarvis-vk" onSelect={handleSelectDoc} />
       </div>
 
       {/* Right Content Area */}
       <div className="flex-1 overflow-y-auto bg-[#1a1a1a]">
-        <Suspense fallback={<DocLoader />}>
-          <SelectedComponent />
-        </Suspense>
+        <JarvisVKArchitecture />
       </div>
 
       {/* Mobile Sheet for Document Selection */}
       <MobileSheet open={fileListOpen} onClose={closeFileList} title="Select Document">
-        <DocumentList selectedDoc={selectedDoc} onSelect={handleSelectDoc} />
+        <DocumentList selectedDoc="jarvis-vk" onSelect={handleSelectDoc} />
       </MobileSheet>
     </div>
   );
