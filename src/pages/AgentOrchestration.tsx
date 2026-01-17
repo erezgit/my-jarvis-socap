@@ -1,4 +1,8 @@
 import { AgentPhase1Card } from '../components/agent-orchestration/AgentPhase1Card';
+import { AgentPhase2Card } from '../components/agent-orchestration/AgentPhase2Card';
+import { AgentPhase3Card } from '../components/agent-orchestration/AgentPhase3Card';
+import { AgentPhase4Card } from '../components/agent-orchestration/AgentPhase4Card';
+import { AgentPhase5Card } from '../components/agent-orchestration/AgentPhase5Card';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -7,7 +11,7 @@ export default function AgentOrchestrationPage() {
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-white mb-1">Orchestration Dashboard</h1>
-          <p className="text-gray-400 text-sm">My Jarvis on VK - Phase 1 Implementation</p>
+          <p className="text-gray-400 text-sm">My Jarvis on VK - Phases 1-5 Implementation</p>
         </div>
         {/* Agent Table */}
         <div className="bg-[#1a1a1a] border border-[#333] rounded-lg overflow-hidden">
@@ -21,6 +25,10 @@ export default function AgentOrchestrationPage() {
           </div>
           {/* Agent Rows */}
           <AgentPhase1Card />
+          <AgentPhase2Card />
+          <AgentPhase3Card />
+          <AgentPhase4Card />
+          <AgentPhase5Card />
         </div>
         {/* Legend */}
         <div className="mt-4 flex gap-6">
