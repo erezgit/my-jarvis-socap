@@ -4,13 +4,15 @@ import {
   Globe,
   Cpu,
   FileText,
+  GitBranch,
 } from "lucide-react";
 import SystemOverviewTab from "./system-overview-tab";
 import WebArchitectureTab from "./web-architecture-tab";
 import AgentArchitectureTab from "./agent-architecture-tab";
 import ImplementationLogTab from "./implementation-log-tab";
+import WorktreesTab from "./worktrees-tab";
 
-type ViewId = "system-overview" | "web-architecture" | "agent-architecture" | "implementation-log";
+type ViewId = "system-overview" | "web-architecture" | "agent-architecture" | "worktrees" | "implementation-log";
 
 export default function JarvisVKArchitecture() {
   const [activeView, setActiveView] = useState<ViewId>("system-overview");
@@ -19,6 +21,7 @@ export default function JarvisVKArchitecture() {
     { id: "system-overview" as ViewId, label: "System Overview", icon: Server },
     { id: "web-architecture" as ViewId, label: "Web Architecture", icon: Globe },
     { id: "agent-architecture" as ViewId, label: "Agent Architecture", icon: Cpu },
+    { id: "worktrees" as ViewId, label: "Worktrees", icon: GitBranch },
     { id: "implementation-log" as ViewId, label: "Implementation Log", icon: FileText },
   ];
 
@@ -27,6 +30,7 @@ export default function JarvisVKArchitecture() {
       case "system-overview": return <SystemOverviewTab />;
       case "web-architecture": return <WebArchitectureTab />;
       case "agent-architecture": return <AgentArchitectureTab />;
+      case "worktrees": return <WorktreesTab />;
       case "implementation-log": return <ImplementationLogTab />;
       default: return <SystemOverviewTab />;
     }
