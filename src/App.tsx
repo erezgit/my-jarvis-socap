@@ -14,6 +14,7 @@ import Skills from './pages/Skills'
 import VoiceHistory from './pages/VoiceHistory'
 import Architecture from './pages/Architecture'
 import Product from './pages/Product'
+import Marketing from './pages/Marketing'
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
             <Route path="/voice-history" element={<VoiceHistory />} />
             <Route path="/architecture" element={<Architecture />} />
             <Route path="/product" element={<Product />} />
+            <Route path="/marketing" element={<Marketing />} />
           </Routes>
         </main>
       </div>
