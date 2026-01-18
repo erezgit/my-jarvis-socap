@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Circle, GitFork, Cloud, Server, Globe, ExternalLink, FolderGit2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Circle, GitFork, Cloud, Server, Globe, ExternalLink, FolderGit2, AlertTriangle, FileCode, Clock } from "lucide-react";
 
 // Phase metadata
 const phaseInfo = {
@@ -6,10 +6,117 @@ const phaseInfo = {
   title: "Fork & Deploy Base",
   status: "In Progress",
   statusColor: "#f0883e",
-  updatedDate: "January 17, 2026",
-  updatedTime: "18:55",
-  keyInsight: "Both deployed! Need CORS/WebSocket config for frontend→backend connection.",
+  updatedDate: "January 18, 2026",
+  updatedTime: "11:45",
+  keyInsight: "ROOT CAUSE FOUND: Worktrees on ephemeral /var/tmp, not persistent /data volume.",
 };
+
+// Implementation Log - Jan 17-18, 2026 debugging sessions
+interface LogEntry {
+  timestamp: string;
+  action: string;
+  status: "done" | "error" | "fix";
+  details?: string;
+  files?: string[];
+  commands?: string[];
+}
+
+const implementationLog: LogEntry[] = [
+  // ============ JAN 18, 2026 SESSION ============
+  {
+    timestamp: "Jan 18 - Session Start",
+    action: "Investigating Production WebSocket Failures",
+    status: "done",
+    details: "User reported chat not working - stuck on 'loading history' when starting new tasks.",
+  },
+  {
+    timestamp: "Jan 18 - Error 7",
+    action: "WebSocket Connecting to localhost",
+    status: "error",
+    details: "Console showed WebSocket trying to connect to ws://127.0.0.1:3100 instead of Fly.io backend.",
+  },
+  {
+    timestamp: "Jan 18 - Fix 7",
+    action: "Fixed Vercel Environment Variable",
+    status: "fix",
+    details: "VITE_API_BASE_URL in Vercel had trailing newline character. Removed and re-added correctly.",
+  },
+  {
+    timestamp: "Jan 18 - Error 8",
+    action: "Worktree Metadata Directory Missing",
+    status: "error",
+    details: "Failed to read worktree metadata at /data/agent/react-test/.git/worktrees",
+  },
+  {
+    timestamp: "Jan 18 - Error 9",
+    action: "Orphaned Branches Error",
+    status: "error",
+    details: "fatal: a branch named 'vk/XXXX-hi' already exists. Branches persisted but worktrees kept disappearing.",
+  },
+  {
+    timestamp: "Jan 18 - ROOT CAUSE",
+    action: "Worktrees on Ephemeral Storage",
+    status: "error",
+    details: "get_vibe_kanban_temp_dir() returns /var/tmp on Linux. That's EPHEMERAL container storage, NOT the persistent /data volume. Worktrees → wiped on restart → branches remain → orphaned branches.",
+    files: [
+      "path.rs:116 → returns /var/tmp on Linux",
+      "worktree_manager.rs:525 → uses get_vibe_kanban_temp_dir().join('worktrees')",
+    ],
+  },
+  {
+    timestamp: "Jan 18 - Why Local Works",
+    action: "macOS vs Linux Temp Directories",
+    status: "done",
+    details: "On macOS, temp_dir() returns /var/folders/... which IS persistent. On Linux in Docker/Fly, /var/tmp is ephemeral.",
+  },
+  {
+    timestamp: "Jan 18 - Proposed Fix",
+    action: "Add VK_TEMP_DIR Environment Variable",
+    status: "done",
+    details: "Same pattern as VK_DATA_DIR. Check env var first, set VK_TEMP_DIR=/data/worktrees in fly.toml.",
+    files: [
+      "path.rs → check VK_TEMP_DIR env var",
+      "fly.toml → VK_TEMP_DIR=/data/worktrees",
+    ],
+  },
+  // ============ JAN 17, 2026 SESSION ============
+  {
+    timestamp: "Jan 17 - Step 1",
+    action: "CORS & WebSocket Configuration",
+    status: "done",
+    details: "Connected React frontend to Rust backend with cross-origin support",
+  },
+  {
+    timestamp: "Jan 17 - Fix 1",
+    action: "Fixed ApiProvider.tsx",
+    status: "fix",
+    details: "Simplified to use VITE_API_BASE_URL env var instead of profile.fly_app_url",
+  },
+  {
+    timestamp: "Jan 17 - Fix 2",
+    action: "Fixed CORS Configuration",
+    status: "fix",
+    details: "Changed from AllowHeaders::any() to explicit headers list",
+  },
+  {
+    timestamp: "Jan 17 - Error 5",
+    action: "Git Ownership Error",
+    status: "error",
+    details: "repository path '/data/agent/react-test' is not owned by current user",
+  },
+  {
+    timestamp: "Jan 17 - Fix 5",
+    action: "Added git safe.directory",
+    status: "fix",
+    details: "Added git config --global --add safe.directory '*' to start.sh",
+  },
+  {
+    timestamp: "Jan 17 - Fix 6",
+    action: "Added VK_DATA_DIR Environment Variable",
+    status: "fix",
+    details: "Database was on ephemeral storage. Modified asset_dir() to check VK_DATA_DIR first, set to /data/agent in fly.toml",
+  },
+];
 
 // Repositories
 const repositories = {
@@ -387,7 +494,7 @@ export default function Phase1ForkDeployTab() {
           Deliverable - IN PROGRESS
         </h2>
         <p className="text-sm text-[#e6edf3] mb-4">
-          Both deployments live. Need to configure CORS/WebSocket so frontend can connect to backend.
+          Both deployments live. Root cause found: worktrees on ephemeral storage.
         </p>
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div className="bg-[#252525] rounded-lg p-3">
@@ -410,11 +517,54 @@ export default function Phase1ForkDeployTab() {
           </div>
         </div>
         <div className="mt-4 bg-[#252525] rounded-lg p-3">
-          <div className="text-xs text-[#f0883e] font-medium mb-1">Remaining:</div>
+          <div className="text-xs text-[#f0883e] font-medium mb-1">Next Step:</div>
           <ul className="text-xs text-[#8b949e] space-y-1">
-            <li>• Configure CORS and WebSocket connection</li>
-            <li>• Verify frontend can connect to backend</li>
+            <li>• Add VK_TEMP_DIR env var support to path.rs</li>
+            <li>• Set VK_TEMP_DIR=/data/worktrees in fly.toml</li>
+            <li>• Redeploy and test</li>
           </ul>
+        </div>
+      </section>
+
+      {/* Implementation Log */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <Clock className="w-5 h-5 text-[#f59e0b]" />
+          Implementation Log (Jan 17-18, 2026)
+        </h2>
+        <div className="space-y-3">
+          {implementationLog.map((entry, i) => {
+            const statusColors = {
+              done: { bg: "bg-[#3fb950]/10", border: "border-[#3fb950]/30", icon: <CheckCircle2 className="w-4 h-4 text-[#3fb950]" /> },
+              error: { bg: "bg-[#f85149]/10", border: "border-[#f85149]/30", icon: <AlertTriangle className="w-4 h-4 text-[#f85149]" /> },
+              fix: { bg: "bg-[#58a6ff]/10", border: "border-[#58a6ff]/30", icon: <FileCode className="w-4 h-4 text-[#58a6ff]" /> },
+            };
+            const style = statusColors[entry.status];
+
+            return (
+              <div key={i} className={`${style.bg} border ${style.border} rounded-lg p-4`}>
+                <div className="flex items-start gap-3">
+                  {style.icon}
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-sm font-medium text-[#e6edf3]">{entry.action}</span>
+                      <span className="text-xs text-[#6e7681]">{entry.timestamp}</span>
+                    </div>
+                    {entry.details && (
+                      <p className="text-sm text-[#8b949e] mb-2">{entry.details}</p>
+                    )}
+                    {entry.files && (
+                      <div className="space-y-1">
+                        {entry.files.map((f, j) => (
+                          <div key={j} className="text-xs text-[#6e7681] font-mono">• {f}</div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
