@@ -14,6 +14,106 @@ interface LogEntry {
 
 // Full implementation log for Phase 1
 const implementationLog: LogEntry[] = [
+  // ============ JAN 18, 2026 SESSION ============
+  {
+    timestamp: "Jan 18, 2026 - Session Start",
+    action: "Investigating Production WebSocket Failures",
+    status: "done",
+    details: "User reported chat not working - stuck on 'loading history' when starting new tasks in Vibe Kanban.",
+  },
+  {
+    timestamp: "Jan 18 - Error 7",
+    action: "WebSocket Connecting to localhost",
+    status: "error",
+    details: "Console showed WebSocket trying to connect to ws://127.0.0.1:3100 instead of Fly.io backend. Worked locally, failed in production.",
+  },
+  {
+    timestamp: "Jan 18 - Fix 7",
+    action: "Fixed Vercel Environment Variable",
+    status: "fix",
+    details: "VITE_API_BASE_URL in Vercel had trailing newline character. Removed and re-added correctly.",
+    commands: [
+      "vercel env rm VITE_API_BASE_URL production",
+      "vercel env add VITE_API_BASE_URL production (enter value, Ctrl+D)",
+      "vercel --prod",
+    ],
+  },
+  {
+    timestamp: "Jan 18 - Error 8",
+    action: "Worktree Metadata Directory Missing",
+    status: "error",
+    details: "Failed to read worktree metadata directory at /data/agent/react-test/.git/worktrees: No such file or directory",
+  },
+  {
+    timestamp: "Jan 18 - Temp Fix",
+    action: "Created worktrees directory manually",
+    status: "fix",
+    details: "SSH'd into Fly machine and created missing directory. Issue kept recurring.",
+    commands: [
+      "fly ssh console -a my-jarvis-agent-vk",
+      "mkdir -p /data/agent/react-test/.git/worktrees",
+    ],
+  },
+  {
+    timestamp: "Jan 18 - Error 9",
+    action: "Orphaned Branches Error",
+    status: "error",
+    details: "fatal: a branch named 'vk/XXXX-hi' already exists. Branches persisted but worktrees kept disappearing.",
+  },
+  {
+    timestamp: "Jan 18 - Temp Fix",
+    action: "Deleted orphaned branches manually",
+    status: "fix",
+    details: "Kept reappearing after each deploy or machine restart.",
+    commands: [
+      "fly ssh console -a my-jarvis-agent-vk",
+      "cd /data/agent/react-test && git branch -D vk/XXXX-hi",
+    ],
+  },
+  {
+    timestamp: "Jan 18 - ROOT CAUSE DISCOVERY",
+    action: "Found Ephemeral vs Persistent Storage Bug",
+    status: "done",
+    details: "User asked 'Why does it work locally but not in production?' Leading to deep investigation of how my-jarvis-agent solved this.",
+  },
+  {
+    timestamp: "Jan 18 - Root Cause Analysis",
+    action: "Worktrees on Ephemeral Storage",
+    status: "error",
+    details: "get_vibe_kanban_temp_dir() in path.rs returns /var/tmp/vibe-kanban on Linux. /var/tmp is EPHEMERAL container filesystem, NOT the persistent /data volume. Worktrees created in ephemeral storage → wiped on restart → branches remain → orphaned branches.",
+    files: [
+      "my-jarvis-agent-vk/crates/utils/src/path.rs:116 → returns /var/tmp on Linux",
+      "my-jarvis-agent-vk/crates/services/src/services/worktree_manager.rs:525 → uses get_vibe_kanban_temp_dir().join('worktrees')",
+    ],
+  },
+  {
+    timestamp: "Jan 18 - Why Local Works",
+    action: "macOS vs Linux Temp Directories",
+    status: "done",
+    details: "On macOS, std::env::temp_dir() returns /var/folders/... which IS persistent user storage. On Linux in Docker/Fly, /var/tmp is ephemeral container filesystem. Local development never sees this bug.",
+  },
+  {
+    timestamp: "Jan 18 - Reference Pattern",
+    action: "Studied my-jarvis-agent Architecture",
+    status: "done",
+    details: "In my-jarvis-agent, everything runs from /home/node which IS the mounted volume. WORKSPACE_DIR=/home/node. No temp directory issues because workspace IS the persistent volume.",
+    files: [
+      "my-jarvis-agent/fly.toml → mounts /home/node as workspace_data volume",
+      "my-jarvis-agent/Dockerfile → WORKSPACE_DIR=/home/node",
+      "my-jarvis-agent/docker-entrypoint.sh → Runs in /home/node",
+    ],
+  },
+  {
+    timestamp: "Jan 18 - Proposed Fix",
+    action: "Add VK_TEMP_DIR Environment Variable",
+    status: "done",
+    details: "Same pattern as VK_DATA_DIR fix. Modify get_vibe_kanban_temp_dir() to check VK_TEMP_DIR env var first. Set VK_TEMP_DIR=/data/worktrees in fly.toml. Worktrees will persist on volume.",
+    files: [
+      "my-jarvis-agent-vk/crates/utils/src/path.rs → check VK_TEMP_DIR env var",
+      "my-jarvis-agent-vk/fly.toml → VK_TEMP_DIR=/data/worktrees",
+    ],
+  },
+  // ============ JAN 17, 2026 SESSION ============
   {
     timestamp: "Jan 17, 2026 - Session Start",
     action: "Resumed from context compaction",
@@ -177,9 +277,9 @@ const currentStatus = {
     testRepo: "/data/agent/react-test",
   },
   blocking: {
-    issue: "Create button still disabled - needs user re-test after database persistence fix",
-    suspectedCause: "Unknown - may be working now with database fix",
-    nextStep: "User to refresh frontend and try creating a task",
+    issue: "Worktrees stored on ephemeral /var/tmp instead of persistent /data volume",
+    suspectedCause: "get_vibe_kanban_temp_dir() in path.rs hardcodes /var/tmp on Linux",
+    nextStep: "Add VK_TEMP_DIR env var support to path.rs, set VK_TEMP_DIR=/data/worktrees in fly.toml",
   },
 };
 
@@ -201,7 +301,7 @@ export default function Phase1ImplementationLog() {
           <h1 className="text-2xl font-bold text-[#e6edf3]">Phase 1: Implementation Log</h1>
         </div>
         <p className="text-[#8b949e]">Fork & Deploy VK Base - Detailed session log</p>
-        <p className="text-xs text-[#6e7681] mt-2">January 17, 2026</p>
+        <p className="text-xs text-[#6e7681] mt-2">January 17-18, 2026</p>
       </div>
 
       {/* Current Status */}
