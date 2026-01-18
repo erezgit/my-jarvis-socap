@@ -1,5 +1,6 @@
 'use client';
 
+import { AgentPhase4Card } from '@/components/agent-orchestration/AgentPhase4Card';
 import { AgentPhase6TerminalCard } from '@/components/agent-orchestration/AgentPhase6TerminalCard';
 
 // Agent Orchestration Dashboard
@@ -27,6 +28,7 @@ export default function AgentOrchestrationPage() {
           </div>
 
           {/* Agent Rows */}
+          <AgentPhase4Card />
           <AgentPhase6TerminalCard />
         </div>
 

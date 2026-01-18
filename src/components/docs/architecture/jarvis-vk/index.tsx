@@ -55,13 +55,6 @@ export default function JarvisVKArchitecture() {
           </div>
         </div>
 
-        {/* Core Philosophy Banner */}
-        <div className="bg-[#f0883e]/10 rounded-xl p-4 text-center">
-          <p className="text-lg text-[#f0883e] italic font-medium">
-            &quot;Distributed architecture: Vercel frontend + Fly.io backend with SQLite persistence&quot;
-          </p>
-        </div>
-
         {/* View Selector */}
         <div className="flex gap-2 bg-[#1a1a1a] p-1 rounded-lg w-fit flex-wrap">
           {views.map((view) => {

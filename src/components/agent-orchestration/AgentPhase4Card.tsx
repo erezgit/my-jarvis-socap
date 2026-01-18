@@ -14,34 +14,25 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'done';
-const agentName = 'Phase4';
-const task = 'Vite Dev Server';
+const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const agentName = 'Phase4-2';
+const task = 'Vite Dev Server (retry)';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '✓', text: 'Single port routing' },
-  { icon: '✓', text: 'Vite HMR path config' },
-  { icon: '✓', text: 'Rust path router' },
-  { icon: '✓', text: 'WebSocket proxy' },
-  { icon: '✓', text: 'Code compiles' },
+  { icon: '○', text: 'Clone my-jarvis-app' },
+  { icon: '○', text: 'Configure Vite HMR' },
+  { icon: '○', text: 'Update start.sh' },
+  { icon: '○', text: 'Test Vite runs' },
+  { icon: '○', text: 'Commit & deploy' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'DONE. Phase 4 infrastructure complete: fly.toml, start.sh, Dockerfile, vite_proxy.rs WebSocket proxy, routes/mod.rs path routing. Code compiles successfully. Ready for deployment testing.';
+const currentStatus = 'Waiting for dispatch. Previous agent (Jan 17) never committed work.';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [
-  { time: '18:45', text: 'Agent started - reading phase doc' },
-  { time: '18:46', text: 'Updated fly.toml for single port 443' },
-  { time: '18:47', text: 'Created start.sh with Vite launcher' },
-  { time: '18:48', text: 'Updated Dockerfile with Node.js 22' },
-  { time: '18:49', text: 'Added Cargo deps (hyper, tokio-tungstenite)' },
-  { time: '18:50', text: 'Created vite_proxy.rs with WS proxy' },
-  { time: '18:51', text: 'Updated routes/mod.rs with path routing' },
-  { time: '19:10', text: 'Fixed Utf8Bytes type conversion' },
-  { time: '19:12', text: 'Fixed WebSocket split for bidirectional proxy' },
-  { time: '19:15', text: 'cargo check SUCCESS - code compiles!' },
+  { time: 'Jan 19', text: 'Reset for retry - previous work was lost (not committed)' },
 ];
 // ======================================
 
