@@ -6,22 +6,22 @@ import { ArrowRight, CheckCircle2, Circle, Terminal, Server, Globe, HardDrive, C
 const phaseInfo = {
   phase: "Phase 6",
   title: "Terminal Integration",
-  status: "planned",
-  statusColor: "#f0883e",
+  status: "deployed",
+  statusColor: "#3fb950",
   duration: "Week 5",
   keyInsight: "Node.js terminal sidecar for interactive Claude Code. Single port 443, THREE WebSocket paths: /api/* (VK), /vite-ws (HMR), /terminal (PTY shell).",
 };
 
 // Tasks with completion status
 const tasks = [
-  { text: "Add terminal server (Node.js) to Fly machine startup script", done: false },
-  { text: "Copy terminal-handler-http.ts from my-jarvis-desktop (ws + node-pty)", done: false },
-  { text: "Configure path routing: /terminal → Node terminal server on port 3001", done: false },
-  { text: "Add TerminalComponent.tsx using @xterm/xterm and @xterm/addon-fit", done: false },
-  { text: "Create terminal tab/panel in UI alongside Chat and Preview", done: false },
+  { text: "Add terminal server (Node.js) to Fly machine startup script", done: true },
+  { text: "Create terminal-server/index.js with ws + node-pty (adapted from desktop)", done: true },
+  { text: "Configure path routing: /terminal → Node terminal server on port 3001", done: true },
+  { text: "Add Terminal.tsx page using @xterm/xterm and @xterm/addon-fit", done: true },
+  { text: "Add Terminal button in Navbar (next to Settings) linking to /terminal", done: true },
   { text: "Test: User opens terminal → runs 'claude' → interactive Claude Code session", done: false },
-  { text: "Handle terminal resize events (xterm sends resize to node-pty)", done: false },
-  { text: "Add heartbeat mechanism to clean up zombie terminal sessions", done: false },
+  { text: "Handle terminal resize events (xterm sends resize to node-pty)", done: true },
+  { text: "Add heartbeat mechanism to clean up zombie terminal sessions", done: true },
 ];
 
 // Architecture flow - 3 WebSocket paths
@@ -40,10 +40,10 @@ const volumeLayout = [
 
 // Key files to create/modify
 const keyFiles = [
-  { path: "/volume/terminal-server/index.ts", purpose: "Node.js terminal server entry point" },
-  { path: "/volume/terminal-server/terminal-handler.ts", purpose: "WebSocket + node-pty handler (copied from my-jarvis-desktop)" },
-  { path: "start.sh", purpose: "Updated to launch 3 processes: VK + Vite + Terminal" },
-  { path: "TerminalComponent.tsx", purpose: "React xterm.js component for browser" },
+  { path: "terminal-server/index.js", purpose: "Node.js terminal server with ws + node-pty (✓ created)" },
+  { path: "crates/server/src/routes/terminal_proxy.rs", purpose: "Rust WebSocket proxy for /terminal path (✓ created)" },
+  { path: "start.sh", purpose: "Updated to launch VK + Terminal server (✓ modified)" },
+  { path: "src/pages/Terminal.tsx", purpose: "React xterm.js page with reconnect button (✓ created)" },
 ];
 
 // Terminal server code example
