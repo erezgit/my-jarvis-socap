@@ -22,6 +22,19 @@ interface LogEntry {
 }
 
 const implementationLog: LogEntry[] = [
+  // ============ JAN 18, 2026 SESSION (continued) ============
+  {
+    timestamp: "Jan 18 - Fix 10",
+    action: "Fixed All WebSocket Hooks to Use buildWsUrl()",
+    status: "fix",
+    details: "Root cause: useLogStream.ts and streamJsonPatchEntries.ts were using window.location.host (Vercel) instead of VITE_API_BASE_URL (Fly.io). Vercel rewrites only work for HTTP, not WebSocket. Now all hooks use buildWsUrl() from config.",
+    files: [
+      "FIXED: my-jarvis-web-vk/src/hooks/useLogStream.ts → import { buildWsUrl } from config",
+      "FIXED: my-jarvis-web-vk/src/utils/streamJsonPatchEntries.ts → use buildWsUrl() instead of url.replace()",
+      "ALREADY OK: useJsonPatchWsStream.ts already used buildWsUrl()",
+      "COMMIT: 6af4781 - pushed to main, Vercel auto-deploying",
+    ],
+  },
   // ============ JAN 18, 2026 SESSION ============
   {
     timestamp: "Jan 18 - Session Start",
@@ -162,7 +175,7 @@ const tasks = [
   { text: "Create /admin-vk page in my-jarvis-web (copy from /admin, adapt for VK backend)", done: false },
   { text: "Admin-VK provisioning: Create Fly app, volume, machine with my-jarvis-agent-vk image", done: false },
   { text: "Deploy my-jarvis-agent-vk to Fly.io (single test instance via Admin-VK)", done: true },
-  { text: "Configure CORS and WebSocket connection between Vercel → Fly", done: false },
+  { text: "Configure CORS and WebSocket connection between Vercel → Fly", done: true },
   { text: "Verify: React on Vercel can connect to Rust on Fly.io", done: false },
 ];
 

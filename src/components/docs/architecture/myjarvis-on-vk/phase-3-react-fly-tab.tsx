@@ -6,9 +6,9 @@ const phaseInfo = {
   title: "Direct React-to-Fly Connection",
   status: "Complete",
   statusColor: "#3fb950",
-  updatedDate: "January 17, 2026",
-  updatedTime: "20:57",
-  keyInsight: "VK already has API client - just make baseUrl dynamic from auth state.",
+  updatedDate: "January 18, 2026",
+  updatedTime: "11:30",
+  keyInsight: "All WebSocket hooks now use buildWsUrl() with VITE_API_BASE_URL for Fly.io connection.",
 };
 
 // Key components to create/modify
@@ -187,13 +187,22 @@ const existingPatterns = [
     hook: "useJsonPatchWsStream",
     purpose: "Generic JSON patch streaming over WebSocket",
     location: "hooks/useJsonPatchWsStream.ts",
-    pattern: "Converts HTTP endpoint to WS, handles reconnection with exponential backoff",
+    pattern: "Uses buildWsUrl() from config for Fly.io connection",
+    status: "✅ Fixed",
   },
   {
     hook: "useLogStream",
     purpose: "Real-time log streaming from execution processes",
     location: "hooks/useLogStream.ts",
-    pattern: "Uses window.location.host for dynamic URL construction",
+    pattern: "Uses buildWsUrl() from config for Fly.io connection",
+    status: "✅ Fixed (Jan 18)",
+  },
+  {
+    hook: "streamJsonPatchEntries",
+    purpose: "Utility for JSON patch streaming (used by useConversationHistory)",
+    location: "utils/streamJsonPatchEntries.ts",
+    pattern: "Uses buildWsUrl() from config for Fly.io connection",
+    status: "✅ Fixed (Jan 18)",
   },
 ];
 
@@ -297,7 +306,10 @@ export default function Phase3ReactFlyTab() {
             <div key={pattern.hook} className="bg-[#252525] rounded-lg p-4">
               <div className="flex items-start justify-between">
                 <div>
-                  <code className="text-sm text-[#58a6ff] font-mono">{pattern.hook}</code>
+                  <div className="flex items-center gap-2">
+                    <code className="text-sm text-[#58a6ff] font-mono">{pattern.hook}</code>
+                    <span className="text-xs text-[#3fb950]">{pattern.status}</span>
+                  </div>
                   <p className="text-xs text-[#e6edf3] mt-1">{pattern.purpose}</p>
                   <p className="text-xs text-[#6e7681] mt-1">{pattern.pattern}</p>
                 </div>
@@ -308,10 +320,10 @@ export default function Phase3ReactFlyTab() {
             </div>
           ))}
         </div>
-        <div className="mt-4 bg-[#a78bfa]/10 rounded-lg p-3">
-          <p className="text-xs text-[#a78bfa]">
-            <strong>Key insight:</strong> VK uses <code>window.location.host</code> for WebSocket URLs.
-            We replace this with the dynamic <code>fly_app_url</code> from auth context.
+        <div className="mt-4 bg-[#3fb950]/10 rounded-lg p-3">
+          <p className="text-xs text-[#3fb950]">
+            <strong>All WebSocket hooks fixed!</strong> All hooks now use <code>buildWsUrl()</code> from <code>lib/config.ts</code>
+            which reads <code>VITE_API_BASE_URL</code> to connect directly to Fly.io backend instead of Vercel.
           </p>
         </div>
       </section>
