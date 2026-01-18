@@ -73,10 +73,23 @@ const implementationLog: LogEntry[] = [
     timestamp: "Jan 18 - Proposed Fix",
     action: "Add VK_TEMP_DIR Environment Variable",
     status: "done",
-    details: "Same pattern as VK_DATA_DIR. Check env var first, set VK_TEMP_DIR=/data/worktrees in fly.toml.",
+    details: "Same pattern as VK_DATA_DIR. Modify get_vibe_kanban_temp_dir() to check VK_TEMP_DIR env var first. Set VK_TEMP_DIR=/data/worktrees in fly.toml.",
     files: [
-      "path.rs → check VK_TEMP_DIR env var",
-      "fly.toml → VK_TEMP_DIR=/data/worktrees",
+      "FILE TO EDIT: my-jarvis-agent-vk/crates/utils/src/path.rs",
+      "FUNCTION: get_vibe_kanban_temp_dir() at line ~104-121",
+      "CHANGE: Add env::var('VK_TEMP_DIR') check before hardcoded /var/tmp",
+      "THEN: my-jarvis-agent-vk/fly.toml → add VK_TEMP_DIR = '/data/worktrees' in [env]",
+      "DEPLOY: fly deploy --now from my-jarvis-agent-vk directory",
+    ],
+  },
+  {
+    timestamp: "Jan 18 - Reference: VK_DATA_DIR Pattern",
+    action: "How VK_DATA_DIR was implemented (copy this pattern)",
+    status: "done",
+    details: "In asset_dir() function, we added: if let Ok(dir) = env::var('VK_DATA_DIR') { return PathBuf::from(dir); } at the start. Do the same for get_vibe_kanban_temp_dir() with VK_TEMP_DIR.",
+    files: [
+      "PATTERN: Check env var first, fall back to default if not set",
+      "CODE: if let Ok(dir) = std::env::var('VK_TEMP_DIR') { return std::path::PathBuf::from(dir); }",
     ],
   },
   // ============ JAN 17, 2026 SESSION ============
