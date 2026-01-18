@@ -28,7 +28,7 @@ const steps = [
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Phase 6 complete! Backend + frontend done. Terminal button in sidebar, /terminal page with xterm.js.';
+const currentStatus = 'Phase 6 DEPLOYED! Backend + frontend + fly deploy complete. Terminal at /terminal, Claude CLI installed.';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [
@@ -50,6 +50,16 @@ const log: Array<{time: string, text: string}> = [
   { time: '00:16', text: 'Added Terminal icon to sidebar (next to Settings)' },
   { time: '00:17', text: 'Created /terminal page with xterm.js' },
   { time: '00:18', text: 'Added @xterm/xterm and @xterm/addon-fit deps' },
+  { time: '00:19', text: 'Pushed my-jarvis-app to GitHub' },
+  { time: '00:20', text: 'Pushed my-jarvis-agent-vk to GitHub' },
+  { time: '00:21', text: 'npm install completed' },
+  { time: '00:22', text: 'fly deploy started - building Docker image' },
+  { time: '00:35', text: 'Rust compilation completed (13m 23s)' },
+  { time: '00:36', text: 'Claude Code CLI installed in container' },
+  { time: '00:37', text: 'terminal-server npm install completed' },
+  { time: '00:38', text: 'Image pushed to registry (259 MB)' },
+  { time: '00:39', text: 'Machine 89605ef6de3d18 updated and healthy' },
+  { time: '00:40', text: 'DEPLOYED: https://my-jarvis-agent-vk.fly.dev/' },
 ];
 // ======================================
 
