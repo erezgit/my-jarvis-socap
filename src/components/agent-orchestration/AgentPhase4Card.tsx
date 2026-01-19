@@ -14,25 +14,36 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'working';
 const agentName = 'Phase4-2';
 const task = 'Vite Dev Server (retry)';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Clone my-jarvis-app' },
-  { icon: '○', text: 'Configure Vite HMR' },
-  { icon: '○', text: 'Update start.sh' },
-  { icon: '○', text: 'Test Vite runs' },
-  { icon: '○', text: 'Commit & deploy' },
+  { icon: '✓', text: 'Clone my-jarvis-app' },
+  { icon: '✓', text: 'Configure Vite HMR' },
+  { icon: '✓', text: 'Update start.sh' },
+  { icon: '✓', text: 'Test Vite runs' },
+  { icon: '→', text: 'Commit & deploy' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting for dispatch. Previous agent (Jan 17) never committed work.';
+const currentStatus = 'Vite is running! VK API at /api/*, Vite at /. Committing changes.';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [
   { time: 'Jan 19', text: 'Reset for retry - previous work was lost (not committed)' },
+  { time: '10:50', text: 'Agent started - reading Phase 4 requirements' },
+  { time: '10:51', text: 'Found vite_proxy.rs already implemented - good!' },
+  { time: '10:52', text: 'Git clone failed - repo is private' },
+  { time: '10:53', text: 'Created tarball and uploaded via sftp' },
+  { time: '10:54', text: 'Extracted to /data/app/ - files in place!' },
+  { time: '10:55', text: 'Updated vite.config.ts with HMR settings' },
+  { time: '10:56', text: 'Updated start.sh to launch Vite' },
+  { time: '10:56', text: 'Enabled VITE_PORT in fly.toml' },
+  { time: '11:02', text: 'Fixed file permissions with chown' },
+  { time: '11:03', text: 'Restarted machine - Vite running on port 5173!' },
+  { time: '11:04', text: 'Verified: VK (3100), Vite (5173), Terminal (3001) all running' },
 ];
 // ======================================
 

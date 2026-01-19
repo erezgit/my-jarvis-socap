@@ -2,6 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
+// Check if running on Fly.io (VK deployment)
+const isFlydeploy = process.env.FLY_APP_NAME !== undefined
+
 export default defineConfig({
   plugins: [react()],
   resolve: {
@@ -12,6 +15,12 @@ export default defineConfig({
     },
   },
   server: {
-    port: 3200,
+    port: isFlydeploy ? 5173 : 3200,
+    host: '0.0.0.0', // Allow external connections
+    hmr: isFlydeploy ? {
+      // On Fly.io: HMR goes through /vite-ws path via Rust proxy
+      path: '/vite-ws',
+      clientPort: 443,
+    } : undefined,
   },
 })
