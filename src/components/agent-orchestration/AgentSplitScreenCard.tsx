@@ -14,24 +14,32 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
+const status: 'idle' | 'working' | 'done' | 'error' = 'done';
 const agentName = 'Builder';
 const task = 'Split-Screen Layout (v2)';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '○', text: 'Create JarvisLayout component' },
-  { icon: '○', text: 'Add iframe for My Jarvis App' },
-  { icon: '○', text: 'Implement Allotment split panes' },
-  { icon: '○', text: 'Add drag overlay fix for iframe' },
-  { icon: '○', text: 'Test and commit to main' },
+  { icon: '✓', text: 'Create JarvisLayout component' },
+  { icon: '✓', text: 'Add iframe for My Jarvis App' },
+  { icon: '✓', text: 'Implement Allotment split panes' },
+  { icon: '✓', text: 'Add drag overlay fix for iframe' },
+  { icon: '✓', text: 'Test and commit to main' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Waiting for agent to start...';
+const currentStatus = 'Complete! Committed to vibe-kanban main branch. Test at localhost:3400.';
 
 // Full log for expanded view
-const log: Array<{time: string, text: string}> = [];
+const log: Array<{time: string, text: string}> = [
+  { time: '10:45:01', text: 'Agent started, reading codebase structure' },
+  { time: '10:45:05', text: 'Allotment already installed in package.json' },
+  { time: '10:45:15', text: 'Created JarvisLayout.tsx with Allotment split' },
+  { time: '10:45:25', text: 'Added iframe for localhost:3200 in left pane' },
+  { time: '10:45:30', text: 'Added drag overlay to prevent mouse capture' },
+  { time: '10:45:35', text: 'Wrapped App in main.tsx with JarvisLayout' },
+  { time: '10:45:45', text: 'Committed to main: e94c3512' },
+];
 // ======================================
 
 export function AgentSplitScreenCard() {
