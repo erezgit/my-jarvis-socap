@@ -14,7 +14,7 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'working';
+const status: 'idle' | 'working' | 'done' | 'error' = 'done';
 const agentName = 'Phase4-2';
 const task = 'Vite Dev Server (retry)';
 
@@ -24,11 +24,11 @@ const steps = [
   { icon: '✓', text: 'Configure Vite HMR' },
   { icon: '✓', text: 'Update start.sh' },
   { icon: '✓', text: 'Test Vite runs' },
-  { icon: '→', text: 'Commit & deploy' },
+  { icon: '✓', text: 'Commit & deploy' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Vite is running! VK API at /api/*, Vite at /. Committing changes.';
+const currentStatus = 'DONE! Vite dev server running on Fly. Visit https://my-jarvis-agent-vk.fly.dev/';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [
@@ -44,6 +44,7 @@ const log: Array<{time: string, text: string}> = [
   { time: '11:02', text: 'Fixed file permissions with chown' },
   { time: '11:03', text: 'Restarted machine - Vite running on port 5173!' },
   { time: '11:04', text: 'Verified: VK (3100), Vite (5173), Terminal (3001) all running' },
+  { time: '11:05', text: 'Committed to both repos and pushed!' },
 ];
 // ======================================
 
