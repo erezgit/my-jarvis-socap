@@ -61,11 +61,11 @@ const panelVisibility = [
   { panel: "Jarvis Navbar", vkDefault: false, jarvisChat: true, jarvisHistory: true },
 ];
 
-// Jarvis Navbar spec
+// Jarvis Navbar spec - Order: Plus (left), History (middle), Chat (right)
 const jarvisNavbarButtons = [
-  { icon: "MessageSquare", label: "Chat", action: "Show Main Panel only, hide Sidebar", color: "#58a6ff" },
-  { icon: "History", label: "History", action: "Show Sidebar only, hide Main Panel", color: "#a78bfa" },
   { icon: "Plus", label: "New", action: "Create new workspace, switch to Chat view", color: "#3fb950" },
+  { icon: "History", label: "History", action: "Show Sidebar only, hide Main Panel", color: "#a78bfa" },
+  { icon: "MessageSquare", label: "Chat", action: "Show Main Panel only, hide Sidebar", color: "#58a6ff" },
 ];
 
 // Layout Store changes needed
@@ -258,14 +258,14 @@ export default function VkNewDesignMigrationTab() {
               <div className="flex items-center justify-between px-3 py-2 border-b border-[#333] bg-[#252525]">
                 <span className="text-xs text-[#e6edf3]">My Jarvis</span>
                 <div className="flex gap-2">
-                  <div className="w-6 h-6 rounded bg-[#58a6ff]/20 flex items-center justify-center">
-                    <MessageSquare className="w-3 h-3 text-[#58a6ff]" />
+                  <div className="w-6 h-6 rounded bg-[#333] flex items-center justify-center">
+                    <Plus className="w-3 h-3 text-[#6e7681]" />
                   </div>
                   <div className="w-6 h-6 rounded bg-[#333] flex items-center justify-center">
                     <History className="w-3 h-3 text-[#6e7681]" />
                   </div>
-                  <div className="w-6 h-6 rounded bg-[#333] flex items-center justify-center">
-                    <Plus className="w-3 h-3 text-[#6e7681]" />
+                  <div className="w-6 h-6 rounded bg-[#58a6ff]/20 flex items-center justify-center">
+                    <MessageSquare className="w-3 h-3 text-[#58a6ff]" />
                   </div>
                 </div>
               </div>
@@ -291,13 +291,13 @@ export default function VkNewDesignMigrationTab() {
                 <span className="text-xs text-[#e6edf3]">My Jarvis</span>
                 <div className="flex gap-2">
                   <div className="w-6 h-6 rounded bg-[#333] flex items-center justify-center">
-                    <MessageSquare className="w-3 h-3 text-[#6e7681]" />
+                    <Plus className="w-3 h-3 text-[#6e7681]" />
                   </div>
                   <div className="w-6 h-6 rounded bg-[#a78bfa]/20 flex items-center justify-center">
                     <History className="w-3 h-3 text-[#a78bfa]" />
                   </div>
                   <div className="w-6 h-6 rounded bg-[#333] flex items-center justify-center">
-                    <Plus className="w-3 h-3 text-[#6e7681]" />
+                    <MessageSquare className="w-3 h-3 text-[#6e7681]" />
                   </div>
                 </div>
               </div>
