@@ -14,21 +14,21 @@ const statusColors = {
 };
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'done' | 'error' = 'done';
+const status: 'idle' | 'working' | 'done' | 'error' = 'idle';
 const agentName = 'Builder';
-const task = 'Split-Screen Layout';
+const task = 'Split-Screen Layout (v2)';
 
 // Progress steps: Use ✓ for done, → for current, ○ for pending
 const steps = [
-  { icon: '✓', text: 'Create JarvisLayout' },
-  { icon: '✓', text: 'Add iframe + App sibling' },
-  { icon: '✓', text: 'Implement Allotment split' },
-  { icon: '✓', text: 'Add drag overlay fix' },
-  { icon: '✓', text: 'Test and commit' },
+  { icon: '○', text: 'Create JarvisLayout component' },
+  { icon: '○', text: 'Add iframe for My Jarvis App' },
+  { icon: '○', text: 'Implement Allotment split panes' },
+  { icon: '○', text: 'Add drag overlay fix for iframe' },
+  { icon: '○', text: 'Test and commit to main' },
 ];
 
 // Current status paragraph - what's happening right now
-const currentStatus = 'Done! Split-screen layout committed. VK at localhost:3400 shows My Jarvis App (iframe) left + VK right with drag-to-resize.';
+const currentStatus = 'Waiting for agent to start...';
 
 // Full log for expanded view
 const log: Array<{time: string, text: string}> = [];
