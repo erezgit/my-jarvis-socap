@@ -1,8 +1,4 @@
-import { AgentPhase1Card } from '../components/agent-orchestration/AgentPhase1Card';
-import { AgentPhase2Card } from '../components/agent-orchestration/AgentPhase2Card';
-import { AgentPhase3Card } from '../components/agent-orchestration/AgentPhase3Card';
-import { AgentPhase4Card } from '../components/agent-orchestration/AgentPhase4Card';
-import { AgentPhase5Card } from '../components/agent-orchestration/AgentPhase5Card';
+import { AgentSplitScreenCard } from '../components/agent-orchestration/AgentSplitScreenCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -24,11 +20,7 @@ export default function AgentOrchestrationPage() {
             <div>Current Status</div>
           </div>
           {/* Agent Rows */}
-          <AgentPhase1Card />
-          <AgentPhase2Card />
-          <AgentPhase3Card />
-          <AgentPhase4Card />
-          <AgentPhase5Card />
+          <AgentSplitScreenCard />
         </div>
         {/* Legend */}
         <div className="mt-4 flex gap-6">
