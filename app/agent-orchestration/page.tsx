@@ -1,10 +1,9 @@
 'use client';
 
-import { AgentPhase4Card } from '@/components/agent-orchestration/AgentPhase4Card';
-import { AgentPhase6TerminalCard } from '@/components/agent-orchestration/AgentPhase6TerminalCard';
+import { AgentSplitScreenCard } from '@/components/agent-orchestration/AgentSplitScreenCard';
 
 // Agent Orchestration Dashboard
-// Last updated: Jan 18, 2026
+// Last updated: Jan 19, 2026
 
 export default function AgentOrchestrationPage() {
   return (
@@ -28,8 +27,7 @@ export default function AgentOrchestrationPage() {
           </div>
 
           {/* Agent Rows */}
-          <AgentPhase4Card />
-          <AgentPhase6TerminalCard />
+          <AgentSplitScreenCard />
         </div>
 
         {/* Legend */}
