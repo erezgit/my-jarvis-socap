@@ -18,9 +18,12 @@ export default defineConfig({
     port: isFlydeploy ? 5173 : 3200,
     host: '0.0.0.0', // Allow external connections
     hmr: isFlydeploy ? {
-      // On Fly.io: HMR goes through /vite-ws path via Rust proxy
-      path: '/vite-ws',
-      clientPort: 443,
+      // On Fly.io: HMR uses separate port for WebSocket server
+      // Rust proxy connects to this port directly
+      host: '127.0.0.1',
+      port: 24678,  // Dedicated HMR port (internal only)
+      clientPort: 443,  // Client still uses port 443 (external)
+      path: '/vite-ws',  // Client path (Rust proxy intercepts this)
     } : undefined,
   },
 })
