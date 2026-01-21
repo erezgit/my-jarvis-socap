@@ -342,7 +342,7 @@ export default function Phase3ReactFlyTab() {
               ) : (
                 <Circle className="w-5 h-5 text-[#6e7681] flex-shrink-0 mt-0.5" />
               )}
-              <span className={`text-sm ${task.done ? 'text-[#6e7681] line-through' : 'text-[#e6edf3]'}`}>
+              <span className="text-sm text-[#e6edf3]">
                 {task.text}
               </span>
             </div>

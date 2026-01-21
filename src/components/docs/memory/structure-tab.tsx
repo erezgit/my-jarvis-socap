@@ -5,6 +5,20 @@ import { Zap, Calendar, CheckCircle2, GitBranch, Layers, Server } from "lucide-r
 const architectureDecisions = [
   {
     date: "Jan 21, 2026",
+    title: "Jarvis skill 5-step session start",
+    rationale: "Session start was inconsistent. Need clear procedure: read memory, read system overview, find current phase, recommend next steps, discuss.",
+    outcome: "SKILL.md updated with 5 steps. Jarvis now reads Memory → System Overview → Roadmap → Current Phase → Recommends next action.",
+    color: "#ec4899"
+  },
+  {
+    date: "Jan 21, 2026",
+    title: "Roadmap phases reordered (8/9 swap)",
+    rationale: "Phase 8 file was 'Direct Mode Agent Dispatch' but roadmap had 'Voice Message Integration'. Files and roadmap must match.",
+    outcome: "Phase 8 = Direct Mode Agent Dispatch (completed), Phase 9 = Voice Message Integration (planned).",
+    color: "#a78bfa"
+  },
+  {
+    date: "Jan 21, 2026",
     title: "Memory lives in React, not markdown",
     rationale: "Structured React components > flat text. Three layers: Narrative (story), Structure (decisions), Reference (facts). VK database has session history - no need to duplicate.",
     outcome: "Created Memory page with architecture diagram and three tabs. Deleted memory skill folder. Updated CLAUDE.md with Update Memory procedure.",
@@ -231,7 +245,7 @@ export default function StructureTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 21, 2026 - Session 19 (Memory tabs renamed to match layers)
+        Last updated: January 21, 2026 - Session 20 (Jarvis skill 5-step procedure, roadmap 8/9 reorder)
       </div>
     </div>
   );

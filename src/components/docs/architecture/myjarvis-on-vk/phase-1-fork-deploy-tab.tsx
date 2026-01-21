@@ -4,11 +4,11 @@ import { ArrowRight, CheckCircle2, Circle, GitFork, Cloud, Server, Globe, Extern
 const phaseInfo = {
   phase: "Phase 1",
   title: "Fork & Deploy Base",
-  status: "In Progress",
-  statusColor: "#f0883e",
-  updatedDate: "January 18, 2026",
-  updatedTime: "11:45",
-  keyInsight: "ROOT CAUSE FOUND: Worktrees on ephemeral /var/tmp, not persistent /data volume.",
+  status: "completed",
+  statusColor: "#3fb950",
+  updatedDate: "January 21, 2026",
+  updatedTime: "02:00",
+  keyInsight: "Split VK into my-jarvis-web-vk (Vercel) + my-jarvis-agent-vk (Fly.io). All WebSocket issues resolved.",
 };
 
 // Implementation Log - Jan 17-18, 2026 debugging sessions
@@ -394,7 +394,7 @@ export default function Phase1ForkDeployTab() {
               ) : (
                 <Circle className="w-5 h-5 text-[#6e7681] flex-shrink-0 mt-0.5" />
               )}
-              <span className={`text-sm ${task.done ? 'text-[#6e7681] line-through' : 'text-[#e6edf3]'}`}>
+              <span className="text-sm text-[#e6edf3]">
                 {task.text}
               </span>
             </div>

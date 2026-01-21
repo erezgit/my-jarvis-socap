@@ -126,25 +126,42 @@ export default function NarrativeTab() {
 
         <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#a78bfa]">Phase 7:</span>
-            <span className="text-sm text-[#e6edf3]">Chat UI Customization</span>
+            <span className="text-lg font-bold text-[#a78bfa]">Phase 9:</span>
+            <span className="text-sm text-[#e6edf3]">Persistent Volume & Claude Code Setup</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            We're making Jarvis mode feel native. The big UX fix: History should show sessions, not workspaces.
-            In Jarvis mode there's ONE workspace with MANY sessions - each session is a conversation thread.
+            Every Fly.io deploy requires re-running `claude login`. Root cause identified: Alpine's adduser -S creates
+            users without home directories, and we mount /data but don't set ENV HOME=/data. Claude stores auth at ~/.claude.json
+            which gets lost on every deploy. The fix is simple: add ENV HOME=/data to Dockerfile.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Skip_worktree working - agents dispatch cleanly</span>
+              <span className="text-[#8b949e]">Implementation roadmap reorganized (Phase 9 created, Voice→Phase 10)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Memory system migrated to React components</span>
+              <span className="text-[#8b949e]">Roadmap task statuses synced across all documents</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">Strikethrough styling removed from completed tasks</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">Phase 9 architecture document created (phase-9-persistent-volume-tab.tsx)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">Root cause documented: OLD my-jarvis-agent had ENV HOME=/home/node, NEW uses Alpine without home</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#f0883e]">○</span>
-              <span className="text-[#e6edf3]">History = Sessions UX (current priority)</span>
+              <span className="text-[#e6edf3]">NEXT: Add ENV HOME=/data to Dockerfile and deploy</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#f0883e]">○</span>
+              <span className="text-[#e6edf3]">Test: Deploy update → claude login persists → no re-auth needed</span>
             </div>
           </div>
         </div>
@@ -152,7 +169,7 @@ export default function NarrativeTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 21, 2026 - Session 19 (Memory tabs renamed to match layers)
+        Last updated: January 21, 2026 - Phase 9 is next: persistent volume fix for Claude Code auth
       </div>
     </div>
   );

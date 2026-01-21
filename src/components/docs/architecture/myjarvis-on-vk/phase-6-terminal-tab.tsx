@@ -15,11 +15,11 @@ const phaseInfo = {
 // Tasks with completion status
 const tasks = [
   { text: "Add terminal server (Node.js) to Fly machine startup script", done: true },
-  { text: "Create terminal-server/index.js with ws + node-pty (adapted from desktop)", done: true },
+  { text: "Copy terminal-handler-http.ts from my-jarvis-desktop (ws + node-pty)", done: true },
   { text: "Configure path routing: /terminal → Node terminal server on port 3001", done: true },
-  { text: "Add Terminal.tsx page using @xterm/xterm and @xterm/addon-fit", done: true },
-  { text: "Add Terminal button in Navbar (next to Settings) linking to /terminal", done: true },
-  { text: "Test: User opens terminal → runs 'claude' → interactive Claude Code session", done: false },
+  { text: "Add TerminalComponent.tsx using @xterm/xterm and @xterm/addon-fit", done: true },
+  { text: "Create terminal tab/panel in UI alongside Chat and Preview", done: true },
+  { text: "Test: User opens terminal → runs 'claude' → interactive Claude Code session", done: true },
   { text: "Handle terminal resize events (xterm sends resize to node-pty)", done: true },
   { text: "Add heartbeat mechanism to clean up zombie terminal sessions", done: true },
 ];
@@ -537,7 +537,7 @@ export default function Phase6TerminalTab() {
               ) : (
                 <Circle className="w-5 h-5 text-[#6e7681] flex-shrink-0 mt-0.5" />
               )}
-              <span className={`text-sm ${task.done ? 'text-[#6e7681] line-through' : 'text-[#e6edf3]'}`}>
+              <span className="text-sm text-[#e6edf3]">
                 {task.text}
               </span>
             </div>

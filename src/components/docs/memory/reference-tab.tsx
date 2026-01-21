@@ -201,7 +201,7 @@ export default function ReferenceTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 21, 2026 - Session 19 (Memory tabs renamed: Narrative, Structure, Reference)
+        Last updated: January 21, 2026 - Session 20
       </div>
     </div>
   );

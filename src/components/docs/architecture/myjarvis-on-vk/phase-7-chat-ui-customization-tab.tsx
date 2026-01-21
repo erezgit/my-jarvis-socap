@@ -13,17 +13,20 @@ const phaseInfo = {
   keyInsight: "User experience matters. Chat should feel like talking to Jarvis, not using a dev tool. Green bubbles for user, voice-style responses for Jarvis.",
 };
 
-// Tasks with completion status
+// Tasks with completion status - synced with roadmap-data.ts
 const tasks = [
+  // Core chat UI tasks (from roadmap)
   { text: "Redesign chat bubbles: user messages in green bubbles (like my-jarvis-web)", done: false },
   { text: "Agent responses: voice message style with play button + short text summary", done: false },
   { text: "Add typing indicators and smooth animations", done: false },
   { text: "Match my-jarvis-web visual style - dark theme, clean typography", done: false },
   { text: "Remove any remaining terminal/code-like appearance from chat", done: false },
   { text: "Test on mobile viewport sizes", done: false },
+  // Jarvis mode infrastructure (completed)
   { text: "Implement Jarvis mode UI adjustments (single workspace, sessions in sidebar)", done: true },
   { text: "Fix navigateToCreate for plus button in Jarvis mode", done: true },
   { text: "Auto-create Jarvis workspace on first load", done: true },
+  { text: "History = Sessions UX (sessions list as chat history)", done: true },
 ];
 
 // Visual style comparison
@@ -180,7 +183,7 @@ export default function Phase7ChatUICustomizationTab() {
               ) : (
                 <Circle className="w-5 h-5 text-[#6e7681] flex-shrink-0 mt-0.5" />
               )}
-              <span className={`text-sm ${task.done ? 'text-[#6e7681] line-through' : 'text-[#e6edf3]'}`}>
+              <span className="text-sm text-[#e6edf3]">
                 {task.text}
               </span>
             </div>

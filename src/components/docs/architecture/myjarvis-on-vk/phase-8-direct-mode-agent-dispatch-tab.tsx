@@ -7,22 +7,22 @@ import { ArrowRight, CheckCircle2, Circle, GitBranch, Server, Zap, Code, Databas
 const phaseInfo = {
   phase: "Phase 8",
   title: "Direct Mode Agent Dispatch",
-  status: "in-progress",
-  statusColor: "#f59e0b", // orange/amber
+  status: "completed",
+  statusColor: "#3fb950",
   updatedDate: "January 21, 2026",
-  updatedTime: "01:50",
-  keyInsight: "All agents on Fly.io should share /data/app directly. No worktrees = simpler architecture, faster startup, shared context.",
+  updatedTime: "02:00",
+  keyInsight: "All agents on Fly.io share /data/app directly. v47 deployed with skip_worktree support. No worktrees = simpler architecture, faster startup, shared context.",
 };
 
 // Tasks with completion status
 const tasks = [
   { text: "Research MCP start_workspace_session flow", done: true },
   { text: "Create architecture document for skip_worktree agent dispatch", done: true },
-  { text: "Add skip_worktree parameter to StartWorkspaceSessionRequest in MCP", done: false },
-  { text: "Add main_working_dir parameter (default /data/app)", done: false },
-  { text: "Update start_workspace_session to pass parameters through", done: false },
-  { text: "Regenerate TypeScript types (pnpm run generate-types)", done: false },
-  { text: "Deploy to Fly.io and test", done: false },
+  { text: "Add skip_worktree parameter to StartWorkspaceSessionRequest in MCP", done: true },
+  { text: "Add main_working_dir parameter (default /data/app)", done: true },
+  { text: "Update start_workspace_session to pass parameters through", done: true },
+  { text: "Regenerate TypeScript types (pnpm run generate-types)", done: true },
+  { text: "Deploy to Fly.io and test (v47 deployed Jan 21)", done: true },
   { text: "Auto-detect Jarvis mode and default skip_worktree=true", done: false },
 ];
 
@@ -212,7 +212,7 @@ export default function Phase8DirectModeAgentDispatchTab() {
               ) : (
                 <Circle className="w-5 h-5 text-[#6e7681] flex-shrink-0 mt-0.5" />
               )}
-              <span className={`text-sm ${task.done ? 'text-[#6e7681] line-through' : 'text-[#e6edf3]'}`}>
+              <span className="text-sm text-[#e6edf3]">
                 {task.text}
               </span>
             </div>

@@ -37,6 +37,7 @@ const Phase5AgentWriteTab = lazy(() => import("../components/docs/architecture/m
 const Phase6TerminalTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-6-terminal-tab"));
 const Phase7ChatUITab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-7-chat-ui-customization-tab"));
 const Phase8DirectModeTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-8-direct-mode-agent-dispatch-tab"));
+const Phase9PersistentVolumeTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-9-persistent-volume-tab"));
 const DeploymentProcessTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/deployment-process-tab"));
 const WorktreeArchitectureTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/worktree-architecture-tab"));
 const VkNewDesignMigrationTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/vk-new-design-migration"));
@@ -71,6 +72,7 @@ const documents: DocumentItem[] = [
   { id: "phase-6-terminal", title: "Phase 6: Terminal Integration", icon: Terminal, color: "#f0883e" },
   { id: "phase-7-chat-ui", title: "Phase 7: Chat UI Customization", icon: Palette, color: "#ec4899" },
   { id: "phase-8-direct-mode", title: "Phase 8: Direct Mode Agent Dispatch", icon: Zap, color: "#f59e0b" },
+  { id: "phase-9-persistent-volume", title: "Phase 9: Persistent Volume Setup", icon: Database, color: "#f85149" },
   { id: "deployment-process", title: "Deployment Process", icon: Rocket, color: "#3fb950" },
   { id: "vk-new-design-migration", title: "VK New Design Migration", icon: Palette, color: "#a78bfa" },
   { id: "ui-architecture", title: "UI Architecture", icon: Monitor, color: "#6e7681" },
@@ -100,6 +102,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "phase-6-terminal": Phase6TerminalTab,
   "phase-7-chat-ui": Phase7ChatUITab,
   "phase-8-direct-mode": Phase8DirectModeTab,
+  "phase-9-persistent-volume": Phase9PersistentVolumeTab,
   "deployment-process": DeploymentProcessTab,
   "vk-new-design-migration": VkNewDesignMigrationTab,
   "ui-architecture": UiArchitectureTab,
