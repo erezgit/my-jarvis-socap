@@ -5,6 +5,7 @@ import { MobileHeader } from './components/mobile-header'
 
 // Pages
 import Dashboard from './pages/Dashboard'
+import Memory from './pages/Memory'
 import AgentOrchestration from './pages/AgentOrchestration'
 import JarvisOnVK from './pages/JarvisOnVK'
 import JarvisVK from './pages/JarvisVK'
@@ -29,6 +30,7 @@ function App() {
         <main className="flex-1 overflow-auto">
           <Routes>
             <Route path="/" element={<Dashboard />} />
+            <Route path="/memory" element={<Memory />} />
             <Route path="/agent-orchestration" element={<AgentOrchestration />} />
             <Route path="/jarvis-on-vk" element={<JarvisOnVK />} />
             <Route path="/jarvis-vk" element={<JarvisVK />} />

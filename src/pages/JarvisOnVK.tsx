@@ -14,6 +14,7 @@ import {
   Terminal,
   Bug,
   Palette,
+  Rocket,
 } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
@@ -34,7 +35,10 @@ const Phase3ReactFlyTab = lazy(() => import("../components/docs/architecture/myj
 const Phase4ViteServerTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-4-vite-server-tab"));
 const Phase5AgentWriteTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-5-agent-write-tab"));
 const Phase6TerminalTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-6-terminal-tab"));
-const Phase7WorktreeDebugTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-7-worktree-debug-tab"));
+const Phase7ChatUITab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-7-chat-ui-customization-tab"));
+const Phase8DirectModeTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/phase-8-direct-mode-agent-dispatch-tab"));
+const DeploymentProcessTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/deployment-process-tab"));
+const WorktreeArchitectureTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/worktree-architecture-tab"));
 const VkNewDesignMigrationTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/vk-new-design-migration"));
 const UiArchitectureTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/ui-architecture-tab"));
 const ReactPreviewTab = lazy(() => import("../components/docs/architecture/myjarvis-on-vk/react-preview-tab"));
@@ -65,13 +69,16 @@ const documents: DocumentItem[] = [
   { id: "phase-4-vite-server", title: "Phase 4: Vite Dev Server", icon: RefreshCw, color: "#f59e0b" },
   { id: "phase-5-agent-write", title: "Phase 5: Agent Write Flow", icon: GitBranch, color: "#3ecf8e" },
   { id: "phase-6-terminal", title: "Phase 6: Terminal Integration", icon: Terminal, color: "#f0883e" },
-  { id: "phase-7-worktree-debug", title: "Phase 7: Worktree Debug", icon: Bug, color: "#ef4444" },
+  { id: "phase-7-chat-ui", title: "Phase 7: Chat UI Customization", icon: Palette, color: "#ec4899" },
+  { id: "phase-8-direct-mode", title: "Phase 8: Direct Mode Agent Dispatch", icon: Zap, color: "#f59e0b" },
+  { id: "deployment-process", title: "Deployment Process", icon: Rocket, color: "#3fb950" },
   { id: "vk-new-design-migration", title: "VK New Design Migration", icon: Palette, color: "#a78bfa" },
   { id: "ui-architecture", title: "UI Architecture", icon: Monitor, color: "#6e7681" },
   { id: "react-preview", title: "React Preview", icon: Zap, color: "#6e7681" },
   { id: "auth-backend", title: "Auth & Backend", icon: Shield, color: "#6e7681" },
   // Research section - reference docs for later phases
   { type: 'label', title: 'Research' },
+  { id: "worktree-architecture", title: "Worktree Architecture", icon: Bug, color: "#58a6ff" },
   { id: "live-reload-production", title: "Live Reload (Prod)", icon: RefreshCw, color: "#f0883e" },
   { id: "orchestration-patterns", title: "Orchestration Patterns", icon: Workflow, color: "#a78bfa" },
   { id: "claude-code-hooks", title: "Claude Code Hooks", icon: Anchor, color: "#f59e0b" },
@@ -91,12 +98,15 @@ const componentMap: Record<string, React.ComponentType> = {
   "phase-4-vite-server": Phase4ViteServerTab,
   "phase-5-agent-write": Phase5AgentWriteTab,
   "phase-6-terminal": Phase6TerminalTab,
-  "phase-7-worktree-debug": Phase7WorktreeDebugTab,
+  "phase-7-chat-ui": Phase7ChatUITab,
+  "phase-8-direct-mode": Phase8DirectModeTab,
+  "deployment-process": DeploymentProcessTab,
   "vk-new-design-migration": VkNewDesignMigrationTab,
   "ui-architecture": UiArchitectureTab,
   "react-preview": ReactPreviewTab,
   "auth-backend": AuthBackendTab,
   // Research docs
+  "worktree-architecture": WorktreeArchitectureTab,
   "live-reload-production": LiveReloadProduction,
   "orchestration-patterns": OrchestrationPatterns,
   "claude-code-hooks": ClaudeCodeHooks,

@@ -1,13 +1,14 @@
 import React from 'react';
 
-export default function Phase7WorktreeDebugTab() {
+export default function WorktreeArchitectureTab() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="bg-red-900/30 border border-red-700/50 rounded-lg p-6">
-        <h2 className="text-2xl font-bold text-red-400 mb-2">Phase 7: Worktree Architecture Debug</h2>
+      <div className="bg-blue-900/30 border border-blue-700/50 rounded-lg p-6">
+        <h2 className="text-2xl font-bold text-blue-400 mb-2">Worktree Architecture Research</h2>
         <p className="text-gray-300">
-          Deep analysis of why VK worktrees fail on Fly.io but work locally. Created Jan 18, 2026.
+          Deep analysis of VK worktree architecture and how it works on Fly.io. Created Jan 18, 2026.
+          This research informed our understanding of skip_worktree and Jarvis mode implementation.
         </p>
       </div>
 

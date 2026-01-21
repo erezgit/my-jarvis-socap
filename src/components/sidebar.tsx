@@ -1,8 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap, Server, Megaphone } from "lucide-react";
+import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap, Server, Megaphone, Brain } from "lucide-react";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/memory", icon: Brain, label: "Memory" },
   { href: "/agent-orchestration", icon: Network, label: "Agent Orchestration" },
   { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK Implementation" },
   { href: "/jarvis-vk", icon: Server, label: "Jarvis VK Architecture" },

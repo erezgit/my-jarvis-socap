@@ -1,0 +1,406 @@
+"use client";
+
+import React from "react";
+import {
+  Rocket,
+  GitBranch,
+  Clock,
+  CheckCircle2,
+  AlertTriangle,
+  Server,
+  Layers,
+  ArrowRight,
+  Terminal,
+  RefreshCw,
+  Zap,
+  Package,
+  FileCode,
+  Settings
+} from "lucide-react";
+
+// Document metadata
+const docInfo = {
+  title: "Deployment Process",
+  status: "active",
+  statusColor: "#3fb950",
+  updatedDate: "January 21, 2026",
+  keyInsight: "Deploy my-jarvis-agent-vk to Fly.io with cargo-chef caching. First build ~15min, subsequent builds ~2-4min.",
+};
+
+// Deployment methods
+const deploymentMethods = [
+  {
+    name: "Manual Deploy (Recommended)",
+    command: "cd my-jarvis-agent-vk && fly deploy --remote-only",
+    time: "First: ~15-20min, Cached: ~2-4min",
+    status: "primary",
+    description: "Builds on Fly.io's remote builders. Uses cargo-chef for dependency caching.",
+  },
+  {
+    name: "GitHub Auto-Deploy",
+    command: "git push origin main (triggers webhook)",
+    time: "Same as manual",
+    status: "configured",
+    description: "Auto-deploy on push enabled in Fly.io dashboard. Requires dockerfile specified in fly.toml.",
+  },
+];
+
+// Build stages (cargo-chef)
+const buildStages = [
+  {
+    stage: "1. Chef",
+    description: "Install cargo-chef tool",
+    cached: true,
+    time: "~30s (cached)",
+  },
+  {
+    stage: "2. Planner",
+    description: "Analyze dependencies, create recipe.json",
+    cached: false,
+    time: "~30s",
+  },
+  {
+    stage: "3. Builder (deps)",
+    description: "Compile ALL dependencies (this is what gets cached!)",
+    cached: true,
+    time: "~12min (cached after first build)",
+  },
+  {
+    stage: "4. Builder (app)",
+    description: "Compile our Rust code only",
+    cached: false,
+    time: "~2-3min",
+  },
+  {
+    stage: "5. Runtime",
+    description: "Copy binary, install Claude Code CLI, setup terminal server",
+    cached: true,
+    time: "~30s (mostly cached)",
+  },
+];
+
+// Key files
+const keyFiles = [
+  {
+    file: "Dockerfile",
+    purpose: "Multi-stage build with cargo-chef caching",
+    location: "my-jarvis-agent-vk/Dockerfile",
+  },
+  {
+    file: "fly.toml",
+    purpose: "Fly.io configuration (app name, region, env vars, mounts)",
+    location: "my-jarvis-agent-vk/fly.toml",
+  },
+  {
+    file: "start.sh",
+    purpose: "Startup script (runs VK server, Vite, terminal server)",
+    location: "my-jarvis-agent-vk/start.sh",
+  },
+];
+
+// Environment variables
+const envVars = [
+  { name: "HOST", value: "0.0.0.0", description: "Server bind address" },
+  { name: "PORT", value: "3100", description: "Main server port" },
+  { name: "VK_DATA_DIR", value: "/data/agent", description: "VK workspace (SQLite, session data)" },
+  { name: "VK_TEMP_DIR", value: "/data/worktrees", description: "Git worktrees location" },
+  { name: "VITE_PORT", value: "5173", description: "Vite dev server port" },
+  { name: "TERMINAL_PORT", value: "3001", description: "Terminal server port" },
+];
+
+// Volume layout
+const volumeLayout = [
+  { path: "/data/agent/", description: "VK workspace - git repos, session data, SQLite database" },
+  { path: "/data/app/", description: "My Jarvis App clone - Vite serves this in Jarvis mode" },
+  { path: "/data/worktrees/", description: "Git worktrees for non-Jarvis sessions" },
+];
+
+// Useful commands
+const usefulCommands = [
+  {
+    name: "Check releases",
+    command: "fly releases -a my-jarvis-agent-vk",
+    description: "See deployment history and versions",
+  },
+  {
+    name: "View logs",
+    command: "fly logs -a my-jarvis-agent-vk",
+    description: "Stream live logs from the app",
+  },
+  {
+    name: "SSH into machine",
+    command: "fly ssh console -a my-jarvis-agent-vk",
+    description: "Interactive shell on the Fly.io machine",
+  },
+  {
+    name: "Check machine status",
+    command: "fly machine list -a my-jarvis-agent-vk",
+    description: "See machine state, region, volume",
+  },
+  {
+    name: "Restart app",
+    command: "fly apps restart my-jarvis-agent-vk",
+    description: "Restart without redeploying",
+  },
+];
+
+// Troubleshooting
+const troubleshooting = [
+  {
+    problem: "Auto-deploy not triggering",
+    solution: "Check fly.toml has [build] dockerfile = \"Dockerfile\". Verify GitHub webhook in Fly.io dashboard.",
+  },
+  {
+    problem: "Build takes too long",
+    solution: "First build with cargo-chef is slow (~15min). Subsequent builds use cached dependencies (~2-4min).",
+  },
+  {
+    problem: "App not listening warning",
+    solution: "start.sh needs time to initialize. Check fly logs - if health checks pass, it's working.",
+  },
+  {
+    problem: "Volume data lost",
+    solution: "Volumes persist across deploys. If recreating machine, ensure volume is attached.",
+  },
+];
+
+export default function DeploymentProcessTab() {
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <section
+        className="rounded-xl p-6 border"
+        style={{ backgroundColor: `${docInfo.statusColor}10`, borderColor: `${docInfo.statusColor}30` }}
+      >
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-3">
+            <Rocket className="w-6 h-6" style={{ color: docInfo.statusColor }} />
+            <span className="text-xl font-semibold text-[#e6edf3]">{docInfo.title}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span
+              className="text-xs px-3 py-1 rounded-full font-medium"
+              style={{ backgroundColor: `${docInfo.statusColor}20`, color: docInfo.statusColor }}
+            >
+              {docInfo.status}
+            </span>
+            <span className="text-sm text-[#6e7681]">{docInfo.updatedDate}</span>
+          </div>
+        </div>
+        <p className="text-sm text-[#8b949e]">{docInfo.keyInsight}</p>
+      </section>
+
+      {/* Deployment Methods */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <Rocket className="w-5 h-5 text-[#3fb950]" />
+          Deployment Methods
+        </h2>
+        <div className="space-y-4">
+          {deploymentMethods.map((method) => (
+            <div key={method.name} className="bg-[#252525] rounded-lg p-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-[#e6edf3]">{method.name}</span>
+                <span className={`text-xs px-2 py-0.5 rounded ${
+                  method.status === 'primary' ? 'bg-[#3fb950]/20 text-[#3fb950]' : 'bg-[#58a6ff]/20 text-[#58a6ff]'
+                }`}>
+                  {method.status}
+                </span>
+              </div>
+              <code className="text-xs text-[#f59e0b] bg-[#333] px-2 py-1 rounded block mb-2 font-mono">
+                {method.command}
+              </code>
+              <div className="flex items-center gap-2 mb-2">
+                <Clock className="w-3 h-3 text-[#6e7681]" />
+                <span className="text-xs text-[#6e7681]">{method.time}</span>
+              </div>
+              <p className="text-xs text-[#8b949e]">{method.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Build Stages (cargo-chef) */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <Layers className="w-5 h-5 text-[#f59e0b]" />
+          Build Stages (cargo-chef)
+        </h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          The Dockerfile uses cargo-chef to separate dependency compilation from app compilation.
+          Dependencies are cached, so only code changes trigger recompilation.
+        </p>
+        <div className="space-y-2">
+          {buildStages.map((stage) => (
+            <div key={stage.stage} className="bg-[#252525] rounded-lg p-3 flex items-center gap-4">
+              <div className="w-24 flex-shrink-0">
+                <span className="text-sm font-medium text-[#e6edf3]">{stage.stage}</span>
+              </div>
+              <div className="flex-1">
+                <span className="text-sm text-[#8b949e]">{stage.description}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                {stage.cached ? (
+                  <span className="text-xs px-2 py-0.5 rounded bg-[#3fb950]/20 text-[#3fb950]">cached</span>
+                ) : (
+                  <span className="text-xs px-2 py-0.5 rounded bg-[#6e7681]/20 text-[#6e7681]">runs each time</span>
+                )}
+                <span className="text-xs text-[#6e7681] w-32 text-right">{stage.time}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
+          <div className="flex items-start gap-2">
+            <Zap className="w-4 h-4 text-[#3fb950] mt-0.5" />
+            <div>
+              <span className="text-sm font-medium text-[#3fb950]">Why this matters:</span>
+              <p className="text-xs text-[#8b949e] mt-1">
+                First build compiles ~500 dependencies (~12min). After that, only stages 2 and 4 run for code changes (~2-4min total).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Key Files */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <FileCode className="w-5 h-5 text-[#58a6ff]" />
+          Key Files
+        </h2>
+        <div className="space-y-2">
+          {keyFiles.map((file) => (
+            <div key={file.file} className="bg-[#252525] rounded-lg p-3 flex items-center justify-between">
+              <div>
+                <code className="text-sm text-[#e6edf3] font-mono">{file.file}</code>
+                <p className="text-xs text-[#8b949e] mt-1">{file.purpose}</p>
+              </div>
+              <code className="text-xs text-[#6e7681]">{file.location}</code>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Environment Variables */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <Settings className="w-5 h-5 text-[#a78bfa]" />
+          Environment Variables
+        </h2>
+        <div className="bg-[#252525] rounded-lg overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-[#333]">
+              <tr>
+                <th className="text-left px-4 py-2 text-[#8b949e] font-medium">Variable</th>
+                <th className="text-left px-4 py-2 text-[#8b949e] font-medium">Value</th>
+                <th className="text-left px-4 py-2 text-[#8b949e] font-medium">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {envVars.map((env) => (
+                <tr key={env.name} className="border-t border-[#333]">
+                  <td className="px-4 py-2 font-mono text-[#f59e0b]">{env.name}</td>
+                  <td className="px-4 py-2 font-mono text-[#e6edf3]">{env.value}</td>
+                  <td className="px-4 py-2 text-[#8b949e]">{env.description}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Volume Layout */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <Server className="w-5 h-5 text-[#3ecf8e]" />
+          Volume Layout (/data)
+        </h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Persistent volume mounted at /data. Data survives restarts and deploys.
+        </p>
+        <div className="space-y-2">
+          {volumeLayout.map((vol) => (
+            <div key={vol.path} className="bg-[#252525] rounded-lg p-3 flex items-center gap-4">
+              <code className="text-sm text-[#3fb950] font-mono w-40">{vol.path}</code>
+              <span className="text-sm text-[#8b949e]">{vol.description}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Useful Commands */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <Terminal className="w-5 h-5 text-[#f0883e]" />
+          Useful Commands
+        </h2>
+        <div className="space-y-3">
+          {usefulCommands.map((cmd) => (
+            <div key={cmd.name} className="bg-[#252525] rounded-lg p-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-[#e6edf3]">{cmd.name}</span>
+              </div>
+              <code className="text-xs text-[#f59e0b] bg-[#333] px-2 py-1 rounded block mb-2 font-mono">
+                {cmd.command}
+              </code>
+              <p className="text-xs text-[#8b949e]">{cmd.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Troubleshooting */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <AlertTriangle className="w-5 h-5 text-[#f59e0b]" />
+          Troubleshooting
+        </h2>
+        <div className="space-y-3">
+          {troubleshooting.map((item) => (
+            <div key={item.problem} className="bg-[#252525] rounded-lg p-4">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="w-4 h-4 text-[#f59e0b] mt-0.5 flex-shrink-0" />
+                <div>
+                  <span className="text-sm font-medium text-[#e6edf3]">{item.problem}</span>
+                  <p className="text-xs text-[#8b949e] mt-1">{item.solution}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Quick Reference */}
+      <section className="bg-[#58a6ff]/10 rounded-xl p-6 border border-[#58a6ff]/30">
+        <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Quick Reference</h2>
+        <div className="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <span className="text-[#8b949e]">App Name:</span>
+            <span className="text-[#e6edf3] ml-2 font-mono">my-jarvis-agent-vk</span>
+          </div>
+          <div>
+            <span className="text-[#8b949e]">Region:</span>
+            <span className="text-[#e6edf3] ml-2">sjc (San Jose)</span>
+          </div>
+          <div>
+            <span className="text-[#8b949e]">URL:</span>
+            <span className="text-[#58a6ff] ml-2">https://my-jarvis-agent-vk.fly.dev</span>
+          </div>
+          <div>
+            <span className="text-[#8b949e]">Volume:</span>
+            <span className="text-[#e6edf3] ml-2 font-mono">vk_data</span>
+          </div>
+          <div>
+            <span className="text-[#8b949e]">Machine:</span>
+            <span className="text-[#e6edf3] ml-2">shared-cpu-1x, 2GB RAM</span>
+          </div>
+          <div>
+            <span className="text-[#8b949e]">GitHub:</span>
+            <span className="text-[#e6edf3] ml-2 font-mono">erezgit/my-jarvis-agent-vk</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

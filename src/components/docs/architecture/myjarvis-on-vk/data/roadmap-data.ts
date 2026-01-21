@@ -97,7 +97,7 @@ export const roadmapPhases = [
     phase: "Phase 4",
     title: "Vite Dev Server Integration",
     duration: "Week 3",
-    status: "current",
+    status: "completed",
     tasks: [
       "Add Vite dev server to Fly machine startup script",
       "Configure path-based routing in VK Rust backend: /api/* → VK agent, /vite-ws → Vite HMR",
@@ -150,7 +150,7 @@ export const roadmapPhases = [
     phase: "Phase 6",
     title: "Terminal Integration",
     duration: "Week 5",
-    status: "planned",
+    status: "completed",
     tasks: [
       "Add terminal server (Node.js) to Fly machine startup script",
       "Copy terminal-handler-http.ts from my-jarvis-desktop (ws + node-pty)",
@@ -183,7 +183,7 @@ export const roadmapPhases = [
     phase: "Phase 7",
     title: "Chat UI Customization",
     duration: "Week 6",
-    status: "planned",
+    status: "current",
     tasks: [
       "Redesign chat bubbles: user messages in green bubbles (like my-jarvis-web)",
       "Agent responses: voice message style with play button + short text summary",
