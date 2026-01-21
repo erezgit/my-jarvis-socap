@@ -54,27 +54,27 @@ export function AgentGridCard({
   const speed = statusSpeeds[status];
 
   return (
-    <div className="bg-[#1e1e1e] rounded-xl p-5 cursor-pointer hover:bg-[#222] transition-all duration-200 h-72 flex flex-col items-center">
-      {/* Centered Orb - slightly bigger than sidebar */}
-      <div className="w-10 h-10 mt-2">
-        <Orb
-          {...preset}
-          size={0.45}
-          animationSpeedBase={speed}
-        />
+    <div className="bg-[#1e1e1e] rounded-xl p-5 cursor-pointer hover:bg-[#222] transition-all duration-200 h-[calc(50vh-60px)] flex flex-col">
+      {/* Orb and Name - left aligned */}
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8">
+          <Orb
+            {...preset}
+            size={0.38}
+            animationSpeedBase={speed}
+          />
+        </div>
+        <h3 className="text-white font-semibold text-base">{name}</h3>
       </div>
-
-      {/* Name */}
-      <h3 className="text-white font-semibold text-base mt-3">{name}</h3>
 
       {/* Status Text */}
       {statusText && (
-        <p className="text-gray-400 text-xs mt-2 text-center px-2 line-clamp-2">{statusText}</p>
+        <p className="text-gray-400 text-xs mt-4 leading-relaxed">{statusText}</p>
       )}
 
       {/* Steps */}
       {steps.length > 0 && (
-        <div className="mt-3 space-y-1 w-full px-2">
+        <div className="mt-4 space-y-1.5 flex-1">
           {steps.map((step, i) => (
             <div key={i} className="flex items-center gap-2 text-xs">
               <span className={step.done ? 'text-green-400' : 'text-gray-600'}>

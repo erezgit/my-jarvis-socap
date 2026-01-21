@@ -2,12 +2,12 @@
 
 import { AgentGridCard } from '../components/mission-control/AgentGridCard';
 
-// Demo data with status text and steps
+// Demo data with longer status text and steps
 const agents = [
   {
     name: 'Atlas',
     status: 'working' as const,
-    statusText: 'Researching Claude Code hooks API for pre-tool validation',
+    statusText: 'Researching the Claude Code hooks API to understand how PreToolUse and PostToolUse callbacks work. Looking into validation patterns for blocking dangerous operations before they execute.',
     steps: [
       { done: true, text: 'Read hooks documentation' },
       { done: true, text: 'Found PreToolUse pattern' },
@@ -19,77 +19,77 @@ const agents = [
   {
     name: 'Nova',
     status: 'working' as const,
-    statusText: 'Building the Mission Control grid view with living orbs',
+    statusText: 'Building the Mission Control grid view with living orbs that reflect agent state. Each orb uses the react-ai-orb library with custom presets for different statuses.',
     steps: [
-      { done: true, text: 'Create AgentGridCard' },
-      { done: true, text: 'Add Orb component' },
-      { done: true, text: 'Style the layout' },
-      { done: false, text: 'Add interactions' },
+      { done: true, text: 'Create AgentGridCard component' },
+      { done: true, text: 'Integrate Orb with presets' },
+      { done: true, text: 'Style the grid layout' },
+      { done: false, text: 'Add click interactions' },
       { done: false, text: 'Connect to VK API' },
     ],
   },
   {
     name: 'Echo',
     status: 'idle' as const,
-    statusText: 'Ready for QA tasks',
+    statusText: 'Ready and waiting for QA tasks. Can run test suites, validate implementations, check for regressions, and verify that features work as expected across different scenarios.',
     steps: [
-      { done: false, text: 'Awaiting assignment' },
-      { done: false, text: '-' },
-      { done: false, text: '-' },
-      { done: false, text: '-' },
-      { done: false, text: '-' },
+      { done: false, text: 'Awaiting task assignment' },
+      { done: false, text: 'Will run test suite' },
+      { done: false, text: 'Check for regressions' },
+      { done: false, text: 'Validate edge cases' },
+      { done: false, text: 'Report findings' },
     ],
   },
   {
     name: 'Bolt',
     status: 'idle' as const,
-    statusText: 'Deployment pipeline ready',
+    statusText: 'Deployment pipeline ready. Can handle Fly.io deployments, Docker builds, environment configuration, and production releases. Waiting for deployment tasks.',
     steps: [
-      { done: false, text: 'Awaiting assignment' },
-      { done: false, text: '-' },
-      { done: false, text: '-' },
-      { done: false, text: '-' },
-      { done: false, text: '-' },
+      { done: false, text: 'Awaiting deployment task' },
+      { done: false, text: 'Build Docker image' },
+      { done: false, text: 'Push to registry' },
+      { done: false, text: 'Deploy to Fly.io' },
+      { done: false, text: 'Verify health checks' },
     ],
   },
   {
     name: 'Luna',
     status: 'error' as const,
-    statusText: 'Stuck on memory migration - missing schema',
+    statusText: 'Stuck on memory migration task. The old memory format used flat markdown files but the new format needs structured React components. Schema is unclear - need clarification on how to map narrative vs reference content.',
     steps: [
       { done: true, text: 'Read old memory format' },
       { done: true, text: 'Parse markdown files' },
-      { done: false, text: 'Convert to React' },
-      { done: false, text: 'Blocked: schema unclear' },
+      { done: false, text: 'Convert to React components' },
+      { done: false, text: 'BLOCKED: schema unclear' },
       { done: false, text: 'Waiting for clarification' },
     ],
   },
   {
     name: 'Frost',
     status: 'idle' as const,
-    statusText: 'UI/UX improvements queued',
+    statusText: 'UI/UX specialist ready for design tasks. Can improve layouts, add animations, refine color schemes, and ensure consistent styling across the application.',
     steps: [
-      { done: false, text: 'Awaiting assignment' },
-      { done: false, text: '-' },
-      { done: false, text: '-' },
-      { done: false, text: '-' },
-      { done: false, text: '-' },
+      { done: false, text: 'Awaiting design task' },
+      { done: false, text: 'Review current UI' },
+      { done: false, text: 'Propose improvements' },
+      { done: false, text: 'Implement changes' },
+      { done: false, text: 'Get feedback' },
     ],
   },
 ];
 
 export default function MissionControl() {
   return (
-    <div className="min-h-screen bg-[#121212] p-8">
-      <div className="max-w-5xl mx-auto">
+    <div className="h-screen bg-[#121212] p-6 overflow-hidden">
+      <div className="h-full flex flex-col">
         {/* Header */}
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-white mb-2">Mission Control</h1>
-          <p className="text-gray-500">Your AI workforce at a glance</p>
+        <div className="mb-5">
+          <h1 className="text-2xl font-bold text-white mb-1">Mission Control</h1>
+          <p className="text-gray-500 text-sm">Your AI workforce at a glance</p>
         </div>
 
-        {/* 3x2 Grid */}
-        <div className="grid grid-cols-3 gap-5">
+        {/* 3x2 Grid - fills remaining space */}
+        <div className="flex-1 grid grid-cols-3 grid-rows-2 gap-4">
           {agents.map((agent) => (
             <AgentGridCard
               key={agent.name}
