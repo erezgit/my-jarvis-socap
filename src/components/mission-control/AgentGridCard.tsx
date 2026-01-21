@@ -56,7 +56,7 @@ export function AgentGridCard({
   const speed = statusSpeeds[status];
 
   return (
-    <div className="bg-[#1e1e1e] rounded-xl p-5 cursor-pointer hover:bg-[#222] transition-all duration-200 h-[calc(45vh-50px)] flex flex-col">
+    <div className="bg-[#1e1e1e] rounded-xl p-5 cursor-pointer hover:bg-[#222] transition-all duration-200 h-full flex flex-col">
       {/* Orb and Name - left aligned */}
       <div className="flex items-center gap-3">
         <div className="w-6 h-6">
