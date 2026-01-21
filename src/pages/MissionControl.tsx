@@ -2,11 +2,12 @@
 
 import { AgentGridCard } from '../components/mission-control/AgentGridCard';
 
-// Demo data with longer status text and steps
+// Demo data with task labels (3 words, action verb first)
 const agents = [
   {
     name: 'Atlas',
     status: 'working' as const,
+    taskLabel: 'Researching hooks API',
     statusText: 'Researching the Claude Code hooks API to understand how PreToolUse and PostToolUse callbacks work. Looking into validation patterns for blocking dangerous operations before they execute.',
     steps: [
       { done: true, text: 'Read hooks documentation' },
@@ -19,6 +20,7 @@ const agents = [
   {
     name: 'Nova',
     status: 'working' as const,
+    taskLabel: 'Building grid view',
     statusText: 'Building the Mission Control grid view with living orbs that reflect agent state. Each orb uses the react-ai-orb library with custom presets for different statuses.',
     steps: [
       { done: true, text: 'Create AgentGridCard component' },
@@ -31,6 +33,7 @@ const agents = [
   {
     name: 'Echo',
     status: 'idle' as const,
+    taskLabel: 'Awaiting QA tasks',
     statusText: 'Ready and waiting for QA tasks. Can run test suites, validate implementations, check for regressions, and verify that features work as expected across different scenarios.',
     steps: [
       { done: false, text: 'Awaiting task assignment' },
@@ -43,6 +46,7 @@ const agents = [
   {
     name: 'Bolt',
     status: 'idle' as const,
+    taskLabel: 'Waiting for deploy',
     statusText: 'Deployment pipeline ready. Can handle Fly.io deployments, Docker builds, environment configuration, and production releases. Waiting for deployment tasks.',
     steps: [
       { done: false, text: 'Awaiting deployment task' },
@@ -55,6 +59,7 @@ const agents = [
   {
     name: 'Luna',
     status: 'error' as const,
+    taskLabel: 'Blocked on schema',
     statusText: 'Stuck on memory migration task. The old memory format used flat markdown files but the new format needs structured React components. Schema is unclear - need clarification on how to map narrative vs reference content.',
     steps: [
       { done: true, text: 'Read old memory format' },
@@ -67,6 +72,7 @@ const agents = [
   {
     name: 'Frost',
     status: 'idle' as const,
+    taskLabel: 'Ready for design',
     statusText: 'UI/UX specialist ready for design tasks. Can improve layouts, add animations, refine color schemes, and ensure consistent styling across the application.',
     steps: [
       { done: false, text: 'Awaiting design task' },
@@ -95,6 +101,7 @@ export default function MissionControl() {
               key={agent.name}
               name={agent.name}
               status={agent.status}
+              taskLabel={agent.taskLabel}
               statusText={agent.statusText}
               steps={agent.steps}
             />

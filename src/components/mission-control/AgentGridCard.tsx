@@ -40,6 +40,7 @@ interface Step {
 interface AgentGridCardProps {
   name: string;
   status: AgentStatus;
+  taskLabel?: string; // 3 words, starts with action verb
   statusText?: string;
   steps?: Step[];
 }
@@ -47,6 +48,7 @@ interface AgentGridCardProps {
 export function AgentGridCard({
   name,
   status = 'idle',
+  taskLabel = '',
   statusText = '',
   steps = [],
 }: AgentGridCardProps) {
@@ -54,7 +56,7 @@ export function AgentGridCard({
   const speed = statusSpeeds[status];
 
   return (
-    <div className="bg-[#1e1e1e] rounded-xl p-5 cursor-pointer hover:bg-[#222] transition-all duration-200 h-[calc(50vh-60px)] flex flex-col">
+    <div className="bg-[#1e1e1e] rounded-xl p-5 cursor-pointer hover:bg-[#222] transition-all duration-200 h-[calc(45vh-50px)] flex flex-col">
       {/* Orb and Name - left aligned */}
       <div className="flex items-center gap-3">
         <div className="w-6 h-6">
@@ -64,7 +66,10 @@ export function AgentGridCard({
             animationSpeedBase={speed}
           />
         </div>
-        <h3 className="text-white font-semibold text-base">{name}</h3>
+        <div>
+          <h3 className="text-white font-semibold text-base">{name}</h3>
+          {taskLabel && <p className="text-gray-500 text-xs">{taskLabel}</p>}
+        </div>
       </div>
 
       {/* Status Text */}
