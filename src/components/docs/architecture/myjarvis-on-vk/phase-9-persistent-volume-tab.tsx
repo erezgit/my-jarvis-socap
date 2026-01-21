@@ -21,8 +21,9 @@ const tasks = [
   { text: "Document the fix: ENV HOME=/data in Dockerfile", done: true },
   { text: "Add ENV HOME=/data to Dockerfile", done: false },
   { text: "Create .claude directory structure on persistent volume", done: false },
-  { text: "Add Claude config initialization to startup script", done: false },
+  { text: "Add Claude config initialization to startup script (simple approach first)", done: false },
   { text: "Test: Deploy update → claude login persists → no re-auth needed", done: false },
+  { text: "Verify: Claude Code doesn't overwrite .claude.json (if it does, add patch script)", done: false },
 ];
 
 // Architecture comparison
@@ -112,14 +113,16 @@ USER appuser`,
 
 // Startup script addition
 const startupScriptFix = `# Add to start.sh - Claude config initialization
+# Ensure .claude directory exists
+mkdir -p "$HOME/.claude"
+
 # Create .claude.json if it doesn't exist
+# NOTE: Start simple - create config once. If Claude Code overwrites it,
+# we'll add a patch script like the old my-jarvis-agent had.
 if [ ! -f "$HOME/.claude.json" ]; then
   echo '{"projects":{"/data/app":{"allowedTools":["Bash","Read","Write","Edit","Glob","Grep","TodoRead","TodoWrite","WebFetch","WebSearch","Task","mcp__vibe_kanban__*"]}}}' > "$HOME/.claude.json"
   echo "Created initial Claude config at $HOME/.claude.json"
-fi
-
-# Ensure .claude directory exists
-mkdir -p "$HOME/.claude"`;
+fi`;
 
 // Verification steps
 const verificationSteps = [
@@ -350,6 +353,20 @@ export default function Phase9PersistentVolumeTab() {
           Claude Code authentication and configuration persist across Fly.io deployments.
           Users authenticate once with <code className="bg-[#333] px-1 rounded">claude login</code> and never need to re-authenticate
           unless their token expires naturally.
+        </p>
+      </section>
+
+      {/* Future Consideration */}
+      <section className="bg-[#6e7681]/10 rounded-xl p-6 border border-[#6e7681]/30">
+        <h2 className="text-lg font-semibold text-[#6e7681] mb-2">Future Consideration (If Needed)</h2>
+        <p className="text-sm text-[#8b949e] mb-3">
+          The OLD my-jarvis-agent had a <code className="bg-[#333] px-1 rounded">patch-claude-config.sh</code> background script
+          that waited for Claude Code to initialize, then merged the projects config. This was needed because Claude Code
+          would overwrite <code className="bg-[#333] px-1 rounded">.claude.json</code> on startup.
+        </p>
+        <p className="text-sm text-[#e6edf3]">
+          <strong>Our approach:</strong> Start simple - create config once in startup script. If testing reveals that
+          Claude Code overwrites it, we'll add a similar patch script. No need to over-engineer until we confirm the problem exists.
         </p>
       </section>
     </div>

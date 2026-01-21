@@ -1,5 +1,6 @@
 import { AgentSplitScreenCard } from '../components/agent-orchestration/AgentSplitScreenCard';
 import { AgentJarvisModeCard } from '../components/agent-orchestration/AgentJarvisModeCard';
+import { AgentClaudeCodeResearchCard } from '../components/agent-orchestration/AgentClaudeCodeResearchCard';
 
 export default function AgentOrchestrationPage() {
   return (
@@ -21,6 +22,7 @@ export default function AgentOrchestrationPage() {
             <div>Current Status</div>
           </div>
           {/* Agent Rows */}
+          <AgentClaudeCodeResearchCard />
           <AgentJarvisModeCard />
           <AgentSplitScreenCard />
         </div>
