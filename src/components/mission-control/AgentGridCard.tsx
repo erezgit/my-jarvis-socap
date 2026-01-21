@@ -1,23 +1,50 @@
 'use client';
 
-import { useState } from 'react';
+import { Orb } from 'react-ai-orb';
+
+// Custom color presets for each agent
+const createColorPreset = (primary: string, secondary: string, accent: string) => ({
+  colorStops: [
+    { color: primary, position: 0 },
+    { color: secondary, position: 0.5 },
+    { color: accent, position: 1 },
+  ],
+  glowColor: primary,
+  coreColor: secondary,
+  pulseColor: accent,
+});
+
+// Agent color presets - living, animated orbs
+export const agentPresets = {
+  blue: createColorPreset('#3b82f6', '#1d4ed8', '#60a5fa'),
+  green: createColorPreset('#22c55e', '#16a34a', '#4ade80'),
+  purple: createColorPreset('#a855f7', '#7c3aed', '#c084fc'),
+  orange: createColorPreset('#f97316', '#ea580c', '#fb923c'),
+  pink: createColorPreset('#ec4899', '#db2777', '#f472b6'),
+  cyan: createColorPreset('#06b6d4', '#0891b2', '#22d3ee'),
+};
+
+export type AgentColor = keyof typeof agentPresets;
 
 interface AgentGridCardProps {
   name: string;
-  orbColor: string;
+  color: AgentColor;
   status: 'idle' | 'working' | 'done' | 'error';
   task?: string;
-  progress?: number;
+  currentAction?: string;
 }
 
 export function AgentGridCard({
   name,
-  orbColor,
+  color,
   status = 'idle',
   task = 'Awaiting assignment',
-  progress = 0
+  currentAction,
 }: AgentGridCardProps) {
-  const [expanded, setExpanded] = useState(false);
+  const preset = agentPresets[color];
+
+  // Animation speed based on status
+  const speed = status === 'working' ? 0.6 : status === 'idle' ? 0.15 : 0.3;
 
   const statusText = {
     idle: 'Idle',
@@ -27,68 +54,34 @@ export function AgentGridCard({
   };
 
   return (
-    <div
-      className="bg-[#252525] rounded-xl p-5 cursor-pointer hover:bg-[#2a2a2a] transition-all duration-200 border border-[#333] hover:border-[#444]"
-      onClick={() => setExpanded(!expanded)}
-    >
-      {/* Header with Orb and Name */}
-      <div className="flex items-center gap-4 mb-4">
-        {/* Animated Orb */}
-        <div className="relative">
-          <div
-            className={`w-10 h-10 rounded-full ${status === 'working' ? 'animate-pulse' : ''}`}
-            style={{
-              backgroundColor: orbColor,
-              boxShadow: `0 0 20px ${orbColor}40, 0 0 40px ${orbColor}20`
-            }}
+    <div className="bg-[#1e1e1e] rounded-xl p-6 cursor-pointer hover:bg-[#222] transition-all duration-200 h-64 flex flex-col">
+      {/* Centered Orb */}
+      <div className="flex-1 flex items-center justify-center">
+        <div className="w-20 h-20">
+          <Orb
+            {...preset}
+            size={0.9}
+            animationSpeedBase={speed}
           />
-          {/* Inner glow */}
-          <div
-            className="absolute inset-2 rounded-full opacity-60"
-            style={{
-              background: `radial-gradient(circle, white 0%, transparent 70%)`
-            }}
-          />
-        </div>
-
-        {/* Name and Status */}
-        <div className="flex-1">
-          <h3 className="text-white font-semibold text-lg">{name}</h3>
-          <span className={`text-xs font-medium ${
-            status === 'idle' ? 'text-gray-500' :
-            status === 'working' ? 'text-green-400' :
-            status === 'done' ? 'text-blue-400' :
-            'text-red-400'
-          }`}>
-            {statusText[status]}
-          </span>
         </div>
       </div>
 
-      {/* Task Description */}
-      <p className="text-gray-400 text-sm mb-4 line-clamp-2">{task}</p>
-
-      {/* Progress Bar */}
-      {status === 'working' && (
-        <div className="h-1 bg-[#1a1a1a] rounded-full overflow-hidden">
-          <div
-            className="h-full rounded-full transition-all duration-500"
-            style={{
-              width: `${progress}%`,
-              backgroundColor: orbColor
-            }}
-          />
-        </div>
-      )}
-
-      {/* Expanded View */}
-      {expanded && (
-        <div className="mt-4 pt-4 border-t border-[#333]">
-          <div className="text-xs text-gray-500">
-            Click to dispatch or view details
-          </div>
-        </div>
-      )}
+      {/* Bottom Content */}
+      <div className="text-center mt-4">
+        <h3 className="text-white font-semibold text-lg mb-1">{name}</h3>
+        <span className={`text-xs font-medium ${
+          status === 'idle' ? 'text-gray-500' :
+          status === 'working' ? 'text-green-400' :
+          status === 'done' ? 'text-blue-400' :
+          'text-red-400'
+        }`}>
+          {statusText[status]}
+        </span>
+        <p className="text-gray-500 text-sm mt-2 line-clamp-1">{task}</p>
+        {currentAction && status === 'working' && (
+          <p className="text-gray-400 text-xs mt-1 line-clamp-1">{currentAction}</p>
+        )}
+      </div>
     </div>
   );
 }

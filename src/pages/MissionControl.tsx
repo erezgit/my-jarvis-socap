@@ -1,51 +1,59 @@
 'use client';
 
-import { AgentGridCard } from '../components/mission-control/AgentGridCard';
+import { AgentGridCard, AgentColor } from '../components/mission-control/AgentGridCard';
 
-// Define the 6 agents with their unique orb colors
-const agents = [
+// Demo data - 6 agents with different statuses to show how it looks
+const agents: Array<{
+  name: string;
+  color: AgentColor;
+  status: 'idle' | 'working' | 'done' | 'error';
+  task: string;
+  currentAction?: string;
+}> = [
   {
     name: 'Atlas',
-    orbColor: '#3b82f6', // Blue
-    status: 'idle' as const,
-    task: 'Research & Analysis',
+    color: 'blue',
+    status: 'working',
+    task: 'Researching Claude Code hooks API',
+    currentAction: 'Reading documentation...',
   },
   {
     name: 'Nova',
-    orbColor: '#22c55e', // Green
-    status: 'idle' as const,
-    task: 'Code Implementation',
+    color: 'green',
+    status: 'working',
+    task: 'Building Mission Control grid',
+    currentAction: 'Writing AgentGridCard.tsx',
   },
   {
     name: 'Echo',
-    orbColor: '#a855f7', // Purple
-    status: 'idle' as const,
-    task: 'Testing & QA',
+    color: 'purple',
+    status: 'done',
+    task: 'Fixed WebSocket proxy headers',
   },
   {
     name: 'Bolt',
-    orbColor: '#f97316', // Orange
-    status: 'idle' as const,
-    task: 'DevOps & Deployment',
+    color: 'orange',
+    status: 'idle',
+    task: 'Awaiting deployment task',
   },
   {
     name: 'Luna',
-    orbColor: '#ec4899', // Pink
-    status: 'idle' as const,
-    task: 'Documentation',
+    color: 'pink',
+    status: 'idle',
+    task: 'Ready for documentation',
   },
   {
     name: 'Frost',
-    orbColor: '#06b6d4', // Cyan
-    status: 'idle' as const,
-    task: 'UI/UX Design',
+    color: 'cyan',
+    status: 'error',
+    task: 'Memory migration failed',
   },
 ];
 
 export default function MissionControl() {
   return (
     <div className="min-h-screen bg-[#121212] p-8">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold text-white mb-2">Mission Control</h1>
@@ -53,22 +61,17 @@ export default function MissionControl() {
         </div>
 
         {/* 3x2 Grid */}
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-5">
           {agents.map((agent) => (
             <AgentGridCard
               key={agent.name}
               name={agent.name}
-              orbColor={agent.orbColor}
+              color={agent.color}
               status={agent.status}
               task={agent.task}
-              progress={0}
+              currentAction={agent.currentAction}
             />
           ))}
-        </div>
-
-        {/* Footer */}
-        <div className="mt-8 text-center text-gray-600 text-sm">
-          Click any agent card to dispatch or view details
         </div>
       </div>
     </div>
