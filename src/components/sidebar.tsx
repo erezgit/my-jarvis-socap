@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap, Server, Megaphone, Brain, Sparkles, Grid3X3 } from "lucide-react";
+import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Volume2, Zap, Server, Megaphone, Brain, Sparkles, Grid3X3 } from "lucide-react";
 import { Orb, oceanDepthsPreset, galaxyPreset, emeraldPreset, goldenGlowPreset } from "react-ai-orb";
 
 // Jarvis state for the sidebar orb - LIVE CANVAS: edit this to change orb state
@@ -16,8 +16,8 @@ const stateConfigs: Record<JarvisState, { preset: typeof oceanDepthsPreset; spee
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/mission-control", icon: Grid3X3, label: "Mission Control" },
   { href: "/memory", icon: Brain, label: "Memory" },
-  { href: "/agent-orchestration", icon: Network, label: "Agent Orchestration" },
   { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK Implementation" },
   { href: "/jarvis-vk", icon: Server, label: "Jarvis VK Architecture" },
   { href: "/roadmap", icon: Map, label: "Roadmap" },
@@ -28,7 +28,6 @@ const navItems = [
   { href: "/product", icon: Package, label: "Product" },
   { href: "/marketing", icon: Megaphone, label: "Marketing" },
   { href: "/expression", icon: Sparkles, label: "Expression" },
-  { href: "/mission-control", icon: Grid3X3, label: "Mission Control" },
   { href: "/users", icon: Users, label: "Users" },
 ];
 
