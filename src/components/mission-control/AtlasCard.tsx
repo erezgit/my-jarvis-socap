@@ -1,15 +1,15 @@
 import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'error' | 'shutdown' = 'working';
+const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
 const taskLabel = 'Mission Control Test';
-const statusText = 'All steps complete. Committing to main...';
+const statusText = 'Test complete! Mission Control works.';
 
 const steps = [
   { done: true, text: 'Read this card file' },
   { done: true, text: 'Update status to show progress' },
   { done: true, text: 'Mark steps as done' },
-  { done: false, text: 'Commit changes to main' },
+  { done: true, text: 'Commit changes to main' },
 ];
 // ======================================
 
