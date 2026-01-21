@@ -46,6 +46,7 @@ interface AgentGridCardProps {
   statusText?: string;
   steps?: Step[];
   voiceAudioPath?: string; // Path to audio file for voice summary
+  voiceIsNew?: boolean; // True = green button (unplayed), False = gray (played)
 }
 
 export function AgentGridCard({
@@ -55,6 +56,7 @@ export function AgentGridCard({
   statusText = '',
   steps = [],
   voiceAudioPath = '',
+  voiceIsNew = false,
 }: AgentGridCardProps) {
   // Shutdown state shows skeleton placeholder
   if (status === 'shutdown') {
@@ -132,7 +134,7 @@ export function AgentGridCard({
 
       {/* Voice Player - shown at bottom of card */}
       <div className="mt-4 pt-3 border-t border-[#2a2a2a]">
-        <VoicePlayer audioPath={voiceAudioPath} />
+        <VoicePlayer audioPath={voiceAudioPath} isNew={voiceIsNew} />
       </div>
     </div>
   );

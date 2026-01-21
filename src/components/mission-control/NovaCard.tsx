@@ -4,7 +4,8 @@ import { AgentGridCard } from './AgentGridCard';
 const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
 const taskLabel = 'Add Voice Player to Cards';
 const statusText = 'Voice player added to agent cards. Green button = audio ready, gray = no audio.';
-const voiceAudioPath = '/Users/erezfern/Workspace/jarvis/.claude/skills/voice/output/jarvis_20260122_012355_Voice_player_implementation_co.mp3'; // Path to audio file when voice summary is ready
+const voiceAudioPath = '/voice-output/jarvis_20260122_012355_Voice_player_implementation_co.mp3'; // Path to audio file when voice summary is ready
+const voiceIsNew = true; // Set to true when audio is attached, user plays it then it turns gray
 
 const steps: { done: boolean; text: string }[] = [
   { done: true, text: 'Create VoicePlayer component for mission-control' },
@@ -24,6 +25,7 @@ export function NovaCard() {
       statusText={statusText}
       steps={steps}
       voiceAudioPath={voiceAudioPath}
+      voiceIsNew={voiceIsNew}
     />
   );
 }

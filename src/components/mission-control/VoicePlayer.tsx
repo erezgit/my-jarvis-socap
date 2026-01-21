@@ -3,24 +3,32 @@ import { Play, Pause } from 'lucide-react';
 
 interface VoicePlayerProps {
   audioPath?: string;
+  isNew?: boolean; // Green when true (unplayed), gray when false (played)
   className?: string;
 }
 
 /**
  * Voice player component for agent cards.
- * - Green play button when audio is ready (audioPath provided)
- * - Gray button when no audio
+ * - Green play button when isNew=true (new unplayed audio)
+ * - Gray button when isNew=false or no audio
+ *
+ * Agent sets isNew=true when attaching audio.
+ * After user plays, button turns gray (isNew state managed by parent via HMR).
  */
 const VoicePlayer = memo(function VoicePlayer({
   audioPath,
+  isNew = false,
   className = '',
 }: VoicePlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [hasBeenPlayed, setHasBeenPlayed] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const hasAudio = Boolean(audioPath);
+  // Show green only if: has audio AND isNew AND hasn't been played this session
+  const showGreen = hasAudio && isNew && !hasBeenPlayed;
 
   // Use requestAnimationFrame for smooth progress updates
   useEffect(() => {
@@ -83,14 +91,16 @@ const VoicePlayer = memo(function VoicePlayer({
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      {/* Play/Pause button - green when audio ready, gray when not */}
+      {/* Play/Pause button - green when new unplayed audio, gray otherwise */}
       <button
         onClick={handlePlayPause}
         disabled={!hasAudio}
         className={`flex items-center justify-center w-8 h-8 rounded-full transition-colors ${
-          hasAudio
+          showGreen
             ? 'bg-green-600 hover:bg-green-500 text-white'
-            : 'bg-[#2a2a2a] text-gray-500 cursor-not-allowed'
+            : hasAudio
+              ? 'bg-[#3a3a3a] hover:bg-[#4a4a4a] text-gray-300'
+              : 'bg-[#2a2a2a] text-gray-500 cursor-not-allowed'
         }`}
       >
         {isPlaying ? (
@@ -135,7 +145,10 @@ const VoicePlayer = memo(function VoicePlayer({
           ref={audioRef}
           src={audioPath}
           onEnded={() => setIsPlaying(false)}
-          onPlay={() => setIsPlaying(true)}
+          onPlay={() => {
+            setIsPlaying(true);
+            setHasBeenPlayed(true); // Mark as played - button turns gray
+          }}
           onPause={() => setIsPlaying(false)}
           onLoadedMetadata={handleLoadedMetadata}
           preload="auto"
