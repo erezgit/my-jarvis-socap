@@ -68,20 +68,20 @@ export function AgentGridCard({
         </div>
         <div>
           <h3 className="text-white font-semibold text-base">{name}</h3>
-          {taskLabel && <p className="text-gray-500 text-xs">{taskLabel}</p>}
+          {taskLabel && <p className="text-gray-500 text-sm">{taskLabel}</p>}
         </div>
       </div>
 
       {/* Status Text */}
       {statusText && (
-        <p className="text-gray-400 text-xs mt-4 leading-relaxed">{statusText}</p>
+        <p className="text-gray-400 text-sm mt-4 leading-relaxed">{statusText}</p>
       )}
 
       {/* Steps */}
       {steps.length > 0 && (
         <div className="mt-4 space-y-1.5 flex-1">
           {steps.map((step, i) => (
-            <div key={i} className="flex items-center gap-2 text-xs">
+            <div key={i} className="flex items-center gap-2 text-sm">
               <span className={step.done ? 'text-green-400' : 'text-gray-600'}>
                 {step.done ? '✓' : '○'}
               </span>
