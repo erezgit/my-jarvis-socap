@@ -1,87 +1,92 @@
 'use client';
 
-import { Orb } from 'react-ai-orb';
+import { Orb, oceanDepthsPreset, emeraldPreset } from 'react-ai-orb';
 
-// Custom color presets for each agent
-const createColorPreset = (primary: string, secondary: string, accent: string) => ({
+// Red/error preset
+const errorPreset = {
   colorStops: [
-    { color: primary, position: 0 },
-    { color: secondary, position: 0.5 },
-    { color: accent, position: 1 },
+    { color: '#ef4444', position: 0 },
+    { color: '#dc2626', position: 0.5 },
+    { color: '#f87171', position: 1 },
   ],
-  glowColor: primary,
-  coreColor: secondary,
-  pulseColor: accent,
-});
-
-// Agent color presets - living, animated orbs
-export const agentPresets = {
-  blue: createColorPreset('#3b82f6', '#1d4ed8', '#60a5fa'),
-  green: createColorPreset('#22c55e', '#16a34a', '#4ade80'),
-  purple: createColorPreset('#a855f7', '#7c3aed', '#c084fc'),
-  orange: createColorPreset('#f97316', '#ea580c', '#fb923c'),
-  pink: createColorPreset('#ec4899', '#db2777', '#f472b6'),
-  cyan: createColorPreset('#06b6d4', '#0891b2', '#22d3ee'),
+  glowColor: '#ef4444',
+  coreColor: '#dc2626',
+  pulseColor: '#f87171',
 };
 
-export type AgentColor = keyof typeof agentPresets;
+// Status determines orb color:
+// idle = blue (oceanDepthsPreset)
+// working = green (emeraldPreset)
+// error/stuck = red (errorPreset)
+type AgentStatus = 'idle' | 'working' | 'error';
+
+const statusPresets = {
+  idle: oceanDepthsPreset,
+  working: emeraldPreset,
+  error: errorPreset,
+};
+
+const statusSpeeds = {
+  idle: 0.15,
+  working: 0.5,
+  error: 0.3,
+};
+
+interface Step {
+  done: boolean;
+  text: string;
+}
 
 interface AgentGridCardProps {
   name: string;
-  color: AgentColor;
-  status: 'idle' | 'working' | 'done' | 'error';
-  task?: string;
-  currentAction?: string;
+  status: AgentStatus;
+  statusText?: string;
+  steps?: Step[];
 }
 
 export function AgentGridCard({
   name,
-  color,
   status = 'idle',
-  task = 'Awaiting assignment',
-  currentAction,
+  statusText = '',
+  steps = [],
 }: AgentGridCardProps) {
-  const preset = agentPresets[color];
-
-  // Animation speed based on status
-  const speed = status === 'working' ? 0.6 : status === 'idle' ? 0.15 : 0.3;
-
-  const statusText = {
-    idle: 'Idle',
-    working: 'Working',
-    done: 'Done',
-    error: 'Error'
-  };
+  const preset = statusPresets[status];
+  const speed = statusSpeeds[status];
 
   return (
-    <div className="bg-[#1e1e1e] rounded-xl p-6 cursor-pointer hover:bg-[#222] transition-all duration-200 h-64 flex flex-col">
-      {/* Centered Orb */}
-      <div className="flex-1 flex items-center justify-center">
-        <div className="w-20 h-20">
-          <Orb
-            {...preset}
-            size={0.9}
-            animationSpeedBase={speed}
-          />
-        </div>
+    <div className="bg-[#1e1e1e] rounded-xl p-5 cursor-pointer hover:bg-[#222] transition-all duration-200 h-72 flex flex-col items-center">
+      {/* Centered Orb - slightly bigger than sidebar */}
+      <div className="w-10 h-10 mt-2">
+        <Orb
+          {...preset}
+          size={0.45}
+          animationSpeedBase={speed}
+        />
       </div>
 
-      {/* Bottom Content */}
-      <div className="text-center mt-4">
-        <h3 className="text-white font-semibold text-lg mb-1">{name}</h3>
-        <span className={`text-xs font-medium ${
-          status === 'idle' ? 'text-gray-500' :
-          status === 'working' ? 'text-green-400' :
-          status === 'done' ? 'text-blue-400' :
-          'text-red-400'
-        }`}>
-          {statusText[status]}
-        </span>
-        <p className="text-gray-500 text-sm mt-2 line-clamp-1">{task}</p>
-        {currentAction && status === 'working' && (
-          <p className="text-gray-400 text-xs mt-1 line-clamp-1">{currentAction}</p>
-        )}
-      </div>
+      {/* Name */}
+      <h3 className="text-white font-semibold text-base mt-3">{name}</h3>
+
+      {/* Status Text */}
+      {statusText && (
+        <p className="text-gray-400 text-xs mt-2 text-center px-2 line-clamp-2">{statusText}</p>
+      )}
+
+      {/* Steps */}
+      {steps.length > 0 && (
+        <div className="mt-3 space-y-1 w-full px-2">
+          {steps.map((step, i) => (
+            <div key={i} className="flex items-center gap-2 text-xs">
+              <span className={step.done ? 'text-green-400' : 'text-gray-600'}>
+                {step.done ? '✓' : '○'}
+              </span>
+              <span className={step.done ? 'text-gray-400' : 'text-gray-500'}>
+                {step.text}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

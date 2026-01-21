@@ -1,52 +1,80 @@
 'use client';
 
-import { AgentGridCard, AgentColor } from '../components/mission-control/AgentGridCard';
+import { AgentGridCard } from '../components/mission-control/AgentGridCard';
 
-// Demo data - 6 agents with different statuses to show how it looks
-const agents: Array<{
-  name: string;
-  color: AgentColor;
-  status: 'idle' | 'working' | 'done' | 'error';
-  task: string;
-  currentAction?: string;
-}> = [
+// Demo data with status text and steps
+const agents = [
   {
     name: 'Atlas',
-    color: 'blue',
-    status: 'working',
-    task: 'Researching Claude Code hooks API',
-    currentAction: 'Reading documentation...',
+    status: 'working' as const,
+    statusText: 'Researching Claude Code hooks API for pre-tool validation',
+    steps: [
+      { done: true, text: 'Read hooks documentation' },
+      { done: true, text: 'Found PreToolUse pattern' },
+      { done: false, text: 'Write example hook' },
+      { done: false, text: 'Test with Edit tool' },
+      { done: false, text: 'Document findings' },
+    ],
   },
   {
     name: 'Nova',
-    color: 'green',
-    status: 'working',
-    task: 'Building Mission Control grid',
-    currentAction: 'Writing AgentGridCard.tsx',
+    status: 'working' as const,
+    statusText: 'Building the Mission Control grid view with living orbs',
+    steps: [
+      { done: true, text: 'Create AgentGridCard' },
+      { done: true, text: 'Add Orb component' },
+      { done: true, text: 'Style the layout' },
+      { done: false, text: 'Add interactions' },
+      { done: false, text: 'Connect to VK API' },
+    ],
   },
   {
     name: 'Echo',
-    color: 'purple',
-    status: 'done',
-    task: 'Fixed WebSocket proxy headers',
+    status: 'idle' as const,
+    statusText: 'Ready for QA tasks',
+    steps: [
+      { done: false, text: 'Awaiting assignment' },
+      { done: false, text: '-' },
+      { done: false, text: '-' },
+      { done: false, text: '-' },
+      { done: false, text: '-' },
+    ],
   },
   {
     name: 'Bolt',
-    color: 'orange',
-    status: 'idle',
-    task: 'Awaiting deployment task',
+    status: 'idle' as const,
+    statusText: 'Deployment pipeline ready',
+    steps: [
+      { done: false, text: 'Awaiting assignment' },
+      { done: false, text: '-' },
+      { done: false, text: '-' },
+      { done: false, text: '-' },
+      { done: false, text: '-' },
+    ],
   },
   {
     name: 'Luna',
-    color: 'pink',
-    status: 'idle',
-    task: 'Ready for documentation',
+    status: 'error' as const,
+    statusText: 'Stuck on memory migration - missing schema',
+    steps: [
+      { done: true, text: 'Read old memory format' },
+      { done: true, text: 'Parse markdown files' },
+      { done: false, text: 'Convert to React' },
+      { done: false, text: 'Blocked: schema unclear' },
+      { done: false, text: 'Waiting for clarification' },
+    ],
   },
   {
     name: 'Frost',
-    color: 'cyan',
-    status: 'error',
-    task: 'Memory migration failed',
+    status: 'idle' as const,
+    statusText: 'UI/UX improvements queued',
+    steps: [
+      { done: false, text: 'Awaiting assignment' },
+      { done: false, text: '-' },
+      { done: false, text: '-' },
+      { done: false, text: '-' },
+      { done: false, text: '-' },
+    ],
   },
 ];
 
@@ -66,10 +94,9 @@ export default function MissionControl() {
             <AgentGridCard
               key={agent.name}
               name={agent.name}
-              color={agent.color}
               status={agent.status}
-              task={agent.task}
-              currentAction={agent.currentAction}
+              statusText={agent.statusText}
+              steps={agent.steps}
             />
           ))}
         </div>
