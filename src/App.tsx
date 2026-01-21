@@ -17,35 +17,47 @@ import Architecture from './pages/Architecture'
 import Product from './pages/Product'
 import Marketing from './pages/Marketing'
 import Expression from './pages/Expression'
+import Zen from './pages/Zen'
 
 function App() {
   return (
     <MobileNavProvider>
-      <div className="flex h-screen flex-col md:flex-row">
-        {/* Mobile Header - only visible on mobile */}
-        <MobileHeader />
+      {/* JARVIS NAVIGATION: Set to true to show zen mode */}
+      {false ? <Zen /> : (
+      <Routes>
+        {/* Zen page - fullscreen, no layout */}
+        <Route path="/zen" element={<Zen />} />
 
-        {/* Sidebar - hidden on mobile, visible on md+ */}
-        <Sidebar />
+        {/* Main app with sidebar layout */}
+        <Route path="*" element={
+          <div className="flex h-screen flex-col md:flex-row">
+            {/* Mobile Header - only visible on mobile */}
+            <MobileHeader />
 
-        <main className="flex-1 overflow-auto">
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/memory" element={<Memory />} />
-            <Route path="/agent-orchestration" element={<AgentOrchestration />} />
-            <Route path="/jarvis-on-vk" element={<JarvisOnVK />} />
-            <Route path="/jarvis-vk" element={<JarvisVK />} />
-            <Route path="/roadmap" element={<Roadmap />} />
-            <Route path="/claudemd" element={<ClaudeMD />} />
-            <Route path="/skills" element={<Skills />} />
-            <Route path="/voice-history" element={<VoiceHistory />} />
-            <Route path="/architecture" element={<Architecture />} />
-            <Route path="/product" element={<Product />} />
-            <Route path="/marketing" element={<Marketing />} />
-            <Route path="/expression" element={<Expression />} />
-          </Routes>
-        </main>
-      </div>
+            {/* Sidebar - hidden on mobile, visible on md+ */}
+            <Sidebar />
+
+            <main className="flex-1 overflow-auto">
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/memory" element={<Memory />} />
+                <Route path="/agent-orchestration" element={<AgentOrchestration />} />
+                <Route path="/jarvis-on-vk" element={<JarvisOnVK />} />
+                <Route path="/jarvis-vk" element={<JarvisVK />} />
+                <Route path="/roadmap" element={<Roadmap />} />
+                <Route path="/claudemd" element={<ClaudeMD />} />
+                <Route path="/skills" element={<Skills />} />
+                <Route path="/voice-history" element={<VoiceHistory />} />
+                <Route path="/architecture" element={<Architecture />} />
+                <Route path="/product" element={<Product />} />
+                <Route path="/marketing" element={<Marketing />} />
+                <Route path="/expression" element={<Expression />} />
+              </Routes>
+            </main>
+          </div>
+        } />
+      </Routes>
+      )}
     </MobileNavProvider>
   )
 }

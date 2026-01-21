@@ -51,6 +51,12 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "Live Canvas Architecture - The Paradigm Shift",
+              story: "We fixed Vite HMR (WebSocket proxy needed Sec-WebSocket-Protocol: vite-hmr header). Then came the revelation: The HMR connection isn't just for dev convenience - it's a LIVE CONTROL CHANNEL. When Jarvis edits a file, it instantly appears in the browser. The file system IS the API. Code IS state. Jarvis demonstrated by controlling the orb through file edits, then took over the entire screen with a fullscreen zen video - all by editing App.tsx.",
+              outcome: "The app is Jarvis's canvas. File edits = instant UI control. No APIs needed.",
+              date: "Jan 21, 2026"
+            },
+            {
               challenge: "Building from scratch vs. forking",
               story: "In January 2026, we faced a choice: build the agent orchestration system from scratch (months of work) or fork Vibe Kanban. We chose to fork VK - it had the hard problems solved: streaming, session management, agent lifecycle. This let us focus on what makes My Jarvis unique.",
               outcome: "my-jarvis-web-vk + my-jarvis-agent-vk deployed in days, not months",
@@ -124,44 +130,69 @@ export default function NarrativeTab() {
           <h2 className="text-lg font-semibold text-[#e6edf3]">Current Chapter</h2>
         </div>
 
-        <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4">
+        <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#a78bfa]">Phase 9:</span>
-            <span className="text-sm text-[#e6edf3]">Persistent Volume & Claude Code Setup</span>
+            <span className="text-lg font-bold text-[#a78bfa]">BREAKTHROUGH:</span>
+            <span className="text-sm text-[#e6edf3]">Live Canvas Architecture</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Every Fly.io deploy requires re-running `claude login`. Root cause identified: Alpine's adduser -S creates
-            users without home directories, and we mount /data but don't set ENV HOME=/data. Claude stores auth at ~/.claude.json
-            which gets lost on every deploy. The fix is simple: add ENV HOME=/data to Dockerfile.
+            Today we discovered a paradigm shift. The Vite HMR fix wasn't just debugging - it enabled a new way of
+            working. The app is not a service Jarvis calls through APIs. It's a canvas Jarvis paints on through
+            file edits. Navigation, orb control, fullscreen takeover - all done by editing code, not calling endpoints.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Implementation roadmap reorganized (Phase 9 created, Voice→Phase 10)</span>
+              <span className="text-[#8b949e]">Fixed Vite HMR WebSocket proxy (Sec-WebSocket-Protocol: vite-hmr header)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Roadmap task statuses synced across all documents</span>
+              <span className="text-[#8b949e]">Demonstrated live orb control: idle → thinking → listening → talking via file edits</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Strikethrough styling removed from completed tasks</span>
+              <span className="text-[#8b949e]">Created Zen.tsx - fullscreen nature video takeover</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Phase 9 architecture document created (phase-9-persistent-volume-tab.tsx)</span>
+              <span className="text-[#8b949e]">Sidebar orb: replaced J logo with live orb (sidebar.tsx:7)</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Root cause documented: OLD my-jarvis-agent had ENV HOME=/home/node, NEW uses Alpine without home</span>
+              <span className="text-[#58a6ff]">→</span>
+              <span className="text-[#e6edf3]">New mental model: I am the developer with live commit access to a running app</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-lg font-bold text-[#f0883e]">NEXT:</span>
+            <span className="text-sm text-[#e6edf3]">Mission Control - Agent Grid View</span>
+          </div>
+          <p className="text-sm text-[#8b949e] mb-3">
+            The orchestration dashboard becomes the command center. User talks only to Jarvis. Jarvis dispatches
+            pre-configured agents instantly. Agents report back with voice. One screen, one conversation, six workers.
+          </p>
+          <div className="space-y-2 text-sm">
+            <div className="flex items-center gap-2">
+              <span className="text-[#6e7681]">○</span>
+              <span className="text-[#8b949e]">Grid view: 3 agents per row, 6 total (2 rows)</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#f0883e]">○</span>
-              <span className="text-[#e6edf3]">NEXT: Add ENV HOME=/data to Dockerfile and deploy</span>
+              <span className="text-[#6e7681]">○</span>
+              <span className="text-[#8b949e]">Agent cards: status, task, progress, current status</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#f0883e]">○</span>
-              <span className="text-[#e6edf3]">Test: Deploy update → claude login persists → no re-auth needed</span>
+              <span className="text-[#6e7681]">○</span>
+              <span className="text-[#8b949e]">Pre-configured "full-time" agents: ready to dispatch instantly, no setup</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#6e7681]">○</span>
+              <span className="text-[#8b949e]">Voice play button: agent generates voice file, button lights up, click to hear</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#6e7681]">○</span>
+              <span className="text-[#8b949e]">Click to expand: modal for detailed view</span>
             </div>
           </div>
         </div>
@@ -169,7 +200,7 @@ export default function NarrativeTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 21, 2026 - Phase 9 is next: persistent volume fix for Claude Code auth
+        Last updated: January 21, 2026 - BREAKTHROUGH: Live Canvas Architecture discovered
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { lazy, Suspense } from "react";
-import { FileCode, Target, MessageSquare, GitBranch, FileText } from "lucide-react";
+import { FileCode, Target, MessageSquare, GitBranch, FileText, Sparkles } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
 // Loading component for lazy-loaded docs
@@ -12,12 +12,13 @@ function DocLoader() {
   );
 }
 // Lazy load document components - only loads when selected
+const JarvisClaudeMDComponent = lazy(() => import("../components/claudemd/jarvis-claudemd"));
 const UseCasesComponent = lazy(() => import("../components/claudemd/use-cases"));
 const ConversationFlowComponent = lazy(() => import("../components/claudemd/conversation-flow"));
 const AnalysisComponent = lazy(() => import("../components/claudemd/analysis"));
 const V96AnalysisComponent = lazy(() => import("../components/claudemd/v96-analysis"));
 const V10AnalysisComponent = lazy(() => import("../components/claudemd/v10-analysis"));
-type DocId = "use-cases" | "conversation-flow" | "analysis" | "v96" | "v10";
+type DocId = "jarvis-claudemd" | "use-cases" | "conversation-flow" | "analysis" | "v96" | "v10";
 interface DocItem {
   id: DocId;
   title: string;
@@ -26,6 +27,13 @@ interface DocItem {
   iconColor: string;
 }
 const docs: DocItem[] = [
+  {
+    id: "jarvis-claudemd",
+    title: "Jarvis CLAUDE.md",
+    subtitle: "Our Full Technical Manual",
+    icon: Sparkles,
+    iconColor: "text-[#f472b6]",
+  },
   {
     id: "use-cases",
     title: "Use Cases",
@@ -102,7 +110,7 @@ function DocList({
   );
 }
 export default function ClaudeMdPage() {
-  const [selectedDoc, setSelectedDoc] = useState<DocId>("use-cases");
+  const [selectedDoc, setSelectedDoc] = useState<DocId>("jarvis-claudemd");
   const { fileListOpen, closeFileList } = useMobileNav();
   const handleSelectDoc = (id: DocId) => {
     setSelectedDoc(id);
@@ -110,6 +118,8 @@ export default function ClaudeMdPage() {
   };
   const renderComponent = () => {
     switch (selectedDoc) {
+      case "jarvis-claudemd":
+        return <JarvisClaudeMDComponent />;
       case "use-cases":
         return <UseCasesComponent />;
       case "conversation-flow":

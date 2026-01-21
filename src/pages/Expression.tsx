@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { lazy, Suspense } from "react";
-import { Sparkles, Users, Brain, Palette, Play, Image, Video, Box } from "lucide-react";
+import { Sparkles, Users, Brain, Palette, Play } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
 
@@ -17,6 +17,7 @@ function DocLoader() {
 const OrchestraTab = lazy(() => import("../components/docs/expression/orchestra-tab"));
 const KnowledgeTab = lazy(() => import("../components/docs/expression/knowledge-tab"));
 const ModalitiesTab = lazy(() => import("../components/docs/expression/modalities-tab"));
+const PlaygroundTab = lazy(() => import("../components/docs/expression/playground-tab"));
 
 // Document definitions - Three dimensions of Jarvis expression
 const documents = [
@@ -41,6 +42,13 @@ const documents = [
     icon: Palette,
     color: "#a78bfa"
   },
+  {
+    id: "playground",
+    title: "Playground",
+    subtitle: "Test the Orb Live",
+    icon: Play,
+    color: "#58a6ff"
+  },
 ];
 
 // Component map
@@ -48,6 +56,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "orchestra": OrchestraTab,
   "knowledge": KnowledgeTab,
   "modalities": ModalitiesTab,
+  "playground": PlaygroundTab,
 };
 
 // Document list component - reused in sidebar and sheet

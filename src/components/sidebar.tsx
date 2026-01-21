@@ -1,5 +1,18 @@
 import { Link, useLocation } from "react-router-dom";
 import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap, Server, Megaphone, Brain, Sparkles } from "lucide-react";
+import { Orb, oceanDepthsPreset, galaxyPreset, emeraldPreset, goldenGlowPreset } from "react-ai-orb";
+
+// Jarvis state for the sidebar orb - LIVE CANVAS: edit this to change orb state
+type JarvisState = "idle" | "thinking" | "listening" | "talking";
+const JARVIS_STATE: JarvisState = "idle";
+
+// State configurations for the orb - Apple-inspired: subtle, understated
+const stateConfigs: Record<JarvisState, { preset: typeof oceanDepthsPreset; speed: number }> = {
+  idle: { preset: oceanDepthsPreset, speed: 0.15 },
+  thinking: { preset: galaxyPreset, speed: 0.8 },
+  listening: { preset: emeraldPreset, speed: 0.4 },
+  talking: { preset: goldenGlowPreset, speed: 0.6 },
+};
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
@@ -24,9 +37,13 @@ export function Sidebar() {
 
   return (
     <div className="hidden md:flex w-14 bg-[#1a1a1a] border-r border-[#333] flex-col items-center py-4 gap-2">
-      {/* Logo */}
-      <div className="w-9 h-9 rounded-lg bg-[#58a6ff] flex items-center justify-center text-white font-bold text-sm mb-4">
-        J
+      {/* Jarvis Orb - LIVE CANVAS: controlled by JARVIS_STATE variable */}
+      <div className="w-6 h-6 flex items-center justify-center mt-2 mb-4">
+        <Orb
+          {...stateConfigs[JARVIS_STATE].preset}
+          size={0.28}
+          animationSpeedBase={stateConfigs[JARVIS_STATE].speed}
+        />
       </div>
 
       {/* Nav Items */}
