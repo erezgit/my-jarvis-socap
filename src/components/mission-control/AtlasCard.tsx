@@ -4,6 +4,7 @@ import { AgentGridCard } from './AgentGridCard';
 const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
 const taskLabel = 'Mission Control Test';
 const statusText = 'Test complete! Mission Control works.';
+const voiceAudioPath = ''; // Path to audio file when voice summary is ready
 
 const steps = [
   { done: true, text: 'Read this card file' },
@@ -21,6 +22,7 @@ export function AtlasCard() {
       taskLabel={taskLabel}
       statusText={statusText}
       steps={steps}
+      voiceAudioPath={voiceAudioPath}
     />
   );
 }

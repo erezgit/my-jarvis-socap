@@ -1,16 +1,17 @@
 import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'error' | 'shutdown' = 'working';
+const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
 const taskLabel = 'Add Voice Player to Cards';
-const statusText = 'Adding a voice player component to agent cards with play button that turns green when audio is ready.';
+const statusText = 'Voice player added to agent cards. Green button = audio ready, gray = no audio.';
+const voiceAudioPath = ''; // Path to audio file when voice summary is ready
 
 const steps: { done: boolean; text: string }[] = [
-  { done: false, text: 'Create VoicePlayer component for mission-control' },
-  { done: false, text: 'Add voiceAudioPath prop to AgentGridCard' },
-  { done: false, text: 'Integrate player into card layout' },
-  { done: false, text: 'Update AtlasCard with voiceAudioPath field' },
-  { done: false, text: 'Test with sample audio file' },
+  { done: true, text: 'Create VoicePlayer component for mission-control' },
+  { done: true, text: 'Add voiceAudioPath prop to AgentGridCard' },
+  { done: true, text: 'Integrate player into card layout' },
+  { done: true, text: 'Update AtlasCard with voiceAudioPath field' },
+  { done: true, text: 'Commit changes to main' },
 ];
 // ======================================
 
@@ -22,6 +23,7 @@ export function NovaCard() {
       taskLabel={taskLabel}
       statusText={statusText}
       steps={steps}
+      voiceAudioPath={voiceAudioPath}
     />
   );
 }

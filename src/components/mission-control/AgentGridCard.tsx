@@ -1,6 +1,7 @@
 'use client';
 
 import { Orb, oceanDepthsPreset, emeraldPreset } from 'react-ai-orb';
+import { VoicePlayer } from './VoicePlayer';
 
 // Red/error preset
 const errorPreset = {
@@ -44,6 +45,7 @@ interface AgentGridCardProps {
   taskLabel?: string; // 3 words, starts with action verb
   statusText?: string;
   steps?: Step[];
+  voiceAudioPath?: string; // Path to audio file for voice summary
 }
 
 export function AgentGridCard({
@@ -52,6 +54,7 @@ export function AgentGridCard({
   taskLabel = '',
   statusText = '',
   steps = [],
+  voiceAudioPath = '',
 }: AgentGridCardProps) {
   // Shutdown state shows skeleton placeholder
   if (status === 'shutdown') {
@@ -126,6 +129,11 @@ export function AgentGridCard({
           ))}
         </div>
       )}
+
+      {/* Voice Player - shown at bottom of card */}
+      <div className="mt-4 pt-3 border-t border-[#2a2a2a]">
+        <VoicePlayer audioPath={voiceAudioPath} />
+      </div>
     </div>
   );
 }
