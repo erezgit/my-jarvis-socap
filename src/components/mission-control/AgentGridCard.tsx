@@ -57,10 +57,10 @@ export function AgentGridCard({
     <div className="bg-[#1e1e1e] rounded-xl p-5 cursor-pointer hover:bg-[#222] transition-all duration-200 h-[calc(50vh-60px)] flex flex-col">
       {/* Orb and Name - left aligned */}
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8">
+        <div className="w-6 h-6">
           <Orb
             {...preset}
-            size={0.38}
+            size={0.28}
             animationSpeedBase={speed}
           />
         </div>
