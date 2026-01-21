@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap, Server, Megaphone, Brain } from "lucide-react";
+import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap, Server, Megaphone, Brain, Sparkles } from "lucide-react";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
@@ -14,6 +14,7 @@ const navItems = [
   { href: "/architecture", icon: Box, label: "Architecture" },
   { href: "/product", icon: Package, label: "Product" },
   { href: "/marketing", icon: Megaphone, label: "Marketing" },
+  { href: "/expression", icon: Sparkles, label: "Expression" },
   { href: "/users", icon: Users, label: "Users" },
 ];
 
