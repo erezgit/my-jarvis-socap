@@ -18,7 +18,8 @@ const errorPreset = {
 // idle = blue (oceanDepthsPreset)
 // working = green (emeraldPreset)
 // error/stuck = red (errorPreset)
-type AgentStatus = 'idle' | 'working' | 'error';
+// shutdown = no orb, placeholder skeleton
+type AgentStatus = 'idle' | 'working' | 'error' | 'shutdown';
 
 const statusPresets = {
   idle: oceanDepthsPreset,
@@ -52,6 +53,39 @@ export function AgentGridCard({
   statusText = '',
   steps = [],
 }: AgentGridCardProps) {
+  // Shutdown state shows skeleton placeholder
+  if (status === 'shutdown') {
+    return (
+      <div className="bg-[#1a1a1a] rounded-xl p-5 h-full flex flex-col opacity-50">
+        {/* Skeleton header */}
+        <div className="flex items-center gap-3">
+          <div className="w-6 h-6 rounded-full bg-[#2a2a2a]" />
+          <div>
+            <div className="h-4 w-20 bg-[#2a2a2a] rounded" />
+            <div className="h-3 w-28 bg-[#252525] rounded mt-1" />
+          </div>
+        </div>
+
+        {/* Skeleton paragraph */}
+        <div className="mt-4 space-y-2">
+          <div className="h-3 w-full bg-[#252525] rounded" />
+          <div className="h-3 w-4/5 bg-[#252525] rounded" />
+          <div className="h-3 w-3/5 bg-[#252525] rounded" />
+        </div>
+
+        {/* Skeleton steps */}
+        <div className="mt-4 space-y-2 flex-1">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[#252525]" />
+              <div className="h-3 w-32 bg-[#252525] rounded" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   const preset = statusPresets[status];
   const speed = statusSpeeds[status];
 
