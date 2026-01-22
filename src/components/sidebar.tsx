@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Volume2, Zap, Server, Megaphone, Brain, Sparkles, Grid3X3 } from "lucide-react";
+import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Volume2, Zap, Server, Megaphone, Brain, Sparkles, Grid3X3, Search } from "lucide-react";
 import { Orb, oceanDepthsPreset, galaxyPreset, emeraldPreset, goldenGlowPreset } from "react-ai-orb";
 
 // Jarvis state for the sidebar orb - LIVE CANVAS: edit this to change orb state
@@ -28,6 +28,7 @@ const navItems = [
   { href: "/product", icon: Package, label: "Product" },
   { href: "/marketing", icon: Megaphone, label: "Marketing" },
   { href: "/expression", icon: Sparkles, label: "Expression" },
+  { href: "/research", icon: Search, label: "Research" },
   { href: "/users", icon: Users, label: "Users" },
 ];
 

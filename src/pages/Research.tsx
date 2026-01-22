@@ -1,0 +1,211 @@
+import { Search, FileText, Plus } from "lucide-react";
+import { useMobileNav } from "../contexts/mobile-nav";
+import { MobileSheet } from "../components/ui/mobile-sheet";
+import { useState } from "react";
+
+// Research entries - agents add new entries here
+// ====== AGENTS ADD RESEARCH ENTRIES HERE ======
+const researchEntries: {
+  id: string;
+  title: string;
+  date: string;
+  agent: string;
+  summary: string;
+  findings: string[];
+  codeRefs?: { file: string; lines: string; description: string }[];
+}[] = [
+  {
+    id: 'vk-session-workspace',
+    title: 'VK Session vs Workspace Architecture',
+    date: '2026-01-22',
+    agent: 'Atlas',
+    summary: 'Deep analysis of how VK structures Tasks, Workspaces, Sessions, and Worktrees. Discovered that the + button flow differs between Normal mode (creates git worktree) and Jarvis mode (skip_worktree: true to work on main).',
+    findings: [
+      'TASK: Top-level entity containing title/description. Created via tasksApi.createAndStart(). Has a project_id and status.',
+      'WORKSPACE: Container for git work. One Task can have multiple Workspaces (attempts). Has branch name, container_ref (file path), and is stored in DB as task_attempts.',
+      'SESSION: Chat conversation within a Workspace. Multiple sessions per workspace. Has executor (agent type). Sessions API: /api/sessions. Follow-ups go to specific session.',
+      'WORKTREE: Git feature for parallel branches. VK creates worktrees in temp dirs for isolation. The Workspace.branch field names the worktree branch.',
+      'The + button calls navigateToCreate() from WorkspaceContext.tsx. In Jarvis mode, it navigates to existing workspace with ?newSession=true instead of /workspaces/create.',
+      'skip_worktree mode: When isJarvisMode=true, CreateChatBoxContainer passes skip_worktree: true and main_working_dir: /data/app. This skips git worktree creation.',
+      'Jarvis Mode is set via VITE_JARVIS_MODE env var, NOT persisted in local storage. Check useLayoutStore.ts:61-66.',
+      'Session switching: useWorkspaceSessions hook manages which session is selected. Sessions are ordered by most recently used. startNewSession() enters new session mode.',
+      'Workspace creation flow: CreateChatBoxContainer → useCreateWorkspace → tasksApi.createAndStart() → backend creates Task + Workspace + Session → navigates to /workspaces/{id}.',
+    ],
+    codeRefs: [
+      { file: 'my-jarvis-web-vk/src/components/ui-new/views/JarvisNavbar.tsx', lines: '64-67', description: 'Plus button click handler calls navigateToCreate() then sets view to chat' },
+      { file: 'my-jarvis-web-vk/src/contexts/WorkspaceContext.tsx', lines: '145-158', description: 'navigateToCreate(): In Jarvis mode goes to existing workspace with ?newSession=true, otherwise /workspaces/create' },
+      { file: 'my-jarvis-web-vk/src/contexts/WorkspaceContext.tsx', lines: '110-118', description: 'Handles ?newSession=true by calling startNewSession() and clearing the URL param' },
+      { file: 'my-jarvis-web-vk/src/hooks/useWorkspaceSessions.ts', lines: '33-100', description: 'Session management hook with selection state, startNewSession(), and session loading' },
+      { file: 'my-jarvis-web-vk/src/components/ui-new/containers/CreateChatBoxContainer.tsx', lines: '168-170', description: 'skip_worktree and main_working_dir set when isJarvisMode is true' },
+      { file: 'my-jarvis-web-vk/src/stores/useLayoutStore.ts', lines: '61-66', description: 'isJarvisMode reads from VITE_JARVIS_MODE env var at startup, not persisted' },
+      { file: 'my-jarvis-web-vk/shared/types.ts', lines: '81-85', description: 'Workspace and Session type definitions from Rust backend' },
+      { file: 'my-jarvis-web-vk/src/hooks/useCreateWorkspace.ts', lines: '14-17', description: 'Mutation calls tasksApi.createAndStart then fetches workspaces to get new ID' },
+    ],
+  },
+];
+// =============================================
+
+// Document list component
+function DocumentList({
+  selectedDoc,
+  onSelect
+}: {
+  selectedDoc: string;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <div className="space-y-1 p-4">
+      <div className="pt-4 pb-2 first:pt-0">
+        <span className="text-xs font-semibold text-[#6e7681] uppercase tracking-wider">
+          Research Entries
+        </span>
+      </div>
+
+      {researchEntries.length === 0 ? (
+        <div className="px-3 py-4 text-sm text-[#6e7681] italic">
+          No research yet. Dispatch Atlas to investigate something.
+        </div>
+      ) : (
+        researchEntries.map((entry) => {
+          const isSelected = selectedDoc === entry.id;
+          return (
+            <button
+              key={entry.id}
+              onClick={() => onSelect(entry.id)}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all ${
+                isSelected
+                  ? "bg-[#1e1e1e] border border-[#333]"
+                  : "hover:bg-[#1e1e1e]/50"
+              }`}
+            >
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center"
+                style={{ backgroundColor: isSelected ? "#60a5fa20" : "transparent" }}
+              >
+                <FileText
+                  className="w-4 h-4"
+                  style={{ color: isSelected ? "#60a5fa" : "#6e7681" }}
+                />
+              </div>
+              <div className="flex-1 min-w-0">
+                <span
+                  className={`text-sm block truncate ${
+                    isSelected ? "text-[#e6edf3] font-medium" : "text-[#8b949e]"
+                  }`}
+                >
+                  {entry.title}
+                </span>
+                <span className="text-xs text-[#6e7681]">{entry.date} · {entry.agent}</span>
+              </div>
+            </button>
+          );
+        })
+      )}
+    </div>
+  );
+}
+
+// Research entry detail view
+function ResearchDetail({ entry }: { entry: typeof researchEntries[0] | null }) {
+  if (!entry) {
+    return (
+      <div className="h-full flex items-center justify-center text-[#6e7681]">
+        <div className="text-center">
+          <Search className="w-12 h-12 mx-auto mb-4 opacity-50" />
+          <p className="text-lg">No research selected</p>
+          <p className="text-sm mt-2">Select an entry from the sidebar or dispatch Atlas</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-6 max-w-4xl mx-auto">
+      {/* Header */}
+      <div className="mb-6">
+        <div className="flex items-center gap-2 text-sm text-[#6e7681] mb-2">
+          <span className="px-2 py-1 bg-[#60a5fa]/20 text-[#60a5fa] rounded">{entry.agent}</span>
+          <span>{entry.date}</span>
+        </div>
+        <h1 className="text-2xl font-bold text-[#e6edf3]">{entry.title}</h1>
+      </div>
+
+      {/* Summary */}
+      <div className="mb-6 p-4 bg-[#1e1e1e] rounded-lg border border-[#333]">
+        <h2 className="text-sm font-semibold text-[#6e7681] uppercase mb-2">Summary</h2>
+        <p className="text-[#e6edf3]">{entry.summary}</p>
+      </div>
+
+      {/* Findings */}
+      <div className="mb-6">
+        <h2 className="text-sm font-semibold text-[#6e7681] uppercase mb-3">Key Findings</h2>
+        <ul className="space-y-2">
+          {entry.findings.map((finding, i) => (
+            <li key={i} className="flex items-start gap-3 text-[#e6edf3]">
+              <span className="text-[#3fb950] mt-1">✓</span>
+              <span>{finding}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Code References */}
+      {entry.codeRefs && entry.codeRefs.length > 0 && (
+        <div>
+          <h2 className="text-sm font-semibold text-[#6e7681] uppercase mb-3">Code References</h2>
+          <div className="space-y-2">
+            {entry.codeRefs.map((ref, i) => (
+              <div key={i} className="p-3 bg-[#1e1e1e] rounded-lg border border-[#333] font-mono text-sm">
+                <div className="text-[#60a5fa]">{ref.file}:{ref.lines}</div>
+                <div className="text-[#8b949e] mt-1">{ref.description}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function ResearchPage() {
+  const { fileListOpen, closeFileList } = useMobileNav();
+  const [selectedDoc, setSelectedDoc] = useState<string>(researchEntries[0]?.id || "");
+
+  const handleSelectDoc = (id: string) => {
+    setSelectedDoc(id);
+    closeFileList();
+  };
+
+  const selectedEntry = researchEntries.find(e => e.id === selectedDoc) || null;
+
+  return (
+    <div className="h-full flex">
+      {/* Left Sidebar - hidden on mobile */}
+      <div className="hidden md:block w-64 flex-shrink-0 bg-[#161616] overflow-y-auto">
+        {/* Header */}
+        <div className="flex items-center gap-3 p-4 mb-2">
+          <div className="p-2 rounded-lg bg-[#60a5fa]/20 text-[#60a5fa]">
+            <Search className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="text-lg font-bold text-[#e6edf3]">Research</h1>
+            <p className="text-xs text-[#6e7681]">Agent investigations</p>
+          </div>
+        </div>
+
+        {/* Document List */}
+        <DocumentList selectedDoc={selectedDoc} onSelect={handleSelectDoc} />
+      </div>
+
+      {/* Right Content Area */}
+      <div className="flex-1 overflow-y-auto bg-[#121212]">
+        <ResearchDetail entry={selectedEntry} />
+      </div>
+
+      {/* Mobile Sheet for Document Selection */}
+      <MobileSheet open={fileListOpen} onClose={closeFileList} title="Research Entries">
+        <DocumentList selectedDoc={selectedDoc} onSelect={handleSelectDoc} />
+      </MobileSheet>
+    </div>
+  );
+}

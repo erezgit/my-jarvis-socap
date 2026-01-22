@@ -3,16 +3,16 @@ import { AgentGridCard } from './AgentGridCard';
 // ====== AGENT EDITS THIS SECTION ======
 const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
 const taskLabel = 'VK Session vs Workspace Analysis';
-const statusText = 'Analysis complete - documented session vs workspace architecture';
-const voiceAudioPath = '/voice-output/jarvis_20260122_114014_VK_session_workspace_analysis_.mp3';
-const voiceIsNew = true; // Set to true when audio is attached, user plays it then it turns gray
+const statusText = 'Research complete - 9 findings documented';
+const voiceAudioPath = '/voice-output/jarvis_20260122_115533_Research_complete_I_found_the.mp3';
+const voiceIsNew = true;
 
-const steps = [
-  { done: true, text: 'Analyze plus button behavior in my-jarvis-web-vk' },
-  { done: true, text: 'Trace session creation flow in agent-vk backend' },
-  { done: true, text: 'Compare workspace vs session in VK database schema' },
-  { done: true, text: 'Analyze skip-workspace mode for agent dispatch' },
-  { done: true, text: 'Document findings and generate voice summary' },
+const steps: { done: boolean; text: string }[] = [
+  { done: true, text: 'Find + button code in my-jarvis-web-vk' },
+  { done: true, text: 'Analyze session vs workspace vs worktree' },
+  { done: true, text: 'Investigate skip-workspace mode' },
+  { done: true, text: 'Trace agent dispatch flow' },
+  { done: true, text: 'Document findings in Research.tsx' },
 ];
 // ======================================
 

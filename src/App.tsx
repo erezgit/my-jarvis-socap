@@ -18,6 +18,7 @@ import Marketing from './pages/Marketing'
 import Expression from './pages/Expression'
 import Zen from './pages/Zen'
 import MissionControl from './pages/MissionControl'
+import Research from './pages/Research'
 
 function App() {
   return (
@@ -52,6 +53,7 @@ function App() {
                 <Route path="/marketing" element={<Marketing />} />
                 <Route path="/expression" element={<Expression />} />
                 <Route path="/mission-control" element={<MissionControl />} />
+                <Route path="/research" element={<Research />} />
               </Routes>
             </main>
           </div>
