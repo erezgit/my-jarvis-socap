@@ -99,25 +99,25 @@ const taskStatus: Record<string, boolean> = {
   "Remove any remaining terminal/code-like appearance from chat": false,
   "Test on mobile viewport sizes": false,
 
-  // Phase 8 - COMPLETE (7/8 - auto-detect pending but deployed)
-  "Research MCP start_workspace_session flow ✅": true,
-  "Create architecture document for skip_worktree agent dispatch ✅": true,
-  "Add skip_worktree parameter to StartWorkspaceSessionRequest in MCP ✅": true,
-  "Add main_working_dir parameter (default /data/app) ✅": true,
-  "Update start_workspace_session to pass parameters through ✅": true,
-  "Regenerate TypeScript types ✅": true,
-  "Deploy to Fly.io (v47 deployed Jan 21) ✅": true,
-  "Auto-detect Jarvis mode and default skip_worktree=true (pending)": false,
+  // Phase 8 - COMPLETE (8/8)
+  "Research MCP start_workspace_session flow": true,
+  "Create architecture document for skip_worktree agent dispatch": true,
+  "Add skip_worktree parameter to StartWorkspaceSessionRequest in MCP": true,
+  "Add main_working_dir parameter (default /data/app)": true,
+  "Update start_workspace_session to pass parameters through": true,
+  "Regenerate TypeScript types": true,
+  "Deploy to Fly.io (v47 deployed Jan 21)": true,
+  "Auto-detect Jarvis mode and default skip_worktree=true (useAttemptCreation.ts + CreateChatBoxContainer.tsx)": true,
 
-  // Phase 9 - CURRENT (research done, implementation pending)
+  // Phase 9 - COMPLETE (8/8)
   "Analyze OLD my-jarvis-agent persistence architecture": true,
   "Analyze NEW my-jarvis-agent-vk and identify gap": true,
   "Document root cause: Alpine adduser -S + missing ENV HOME": true,
   "Document the fix: ENV HOME=/data in Dockerfile": true,
-  "Add ENV HOME=/data to Dockerfile": false,
-  "Create .claude directory structure on persistent volume": false,
-  "Add Claude config initialization to startup script (patch-claude-config.sh)": false,
-  "Test: Deploy update → claude login persists → no re-auth needed": false,
+  "Add ENV HOME=/data to Dockerfile": true,
+  "Create .claude directory structure on persistent volume (mkdir in Dockerfile + start.sh)": true,
+  "Add Claude config initialization to startup script (start.sh creates .claude.json)": true,
+  "Test: Deploy update → claude login persists → no re-auth needed": true,
 
   // Phases 10-13: Not started
 };
