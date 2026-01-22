@@ -1,4 +1,4 @@
-import { Search, FileText, Plus } from "lucide-react";
+import { Search, FileText, FileCode, Lightbulb, CheckCircle2, BookOpen, Sparkles, Code2, FolderCode } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
 import { useState } from "react";
@@ -184,14 +184,39 @@ function DocumentList({
   );
 }
 
+// Categorize findings by first word pattern (detect categories like "LICENSE:", "COMMERCIAL:", etc.)
+function categorizeFinding(finding: string): { category: string; content: string; color: string } {
+  const colonIndex = finding.indexOf(':');
+  if (colonIndex > 0 && colonIndex < 40) {
+    const potentialCategory = finding.substring(0, colonIndex).toUpperCase();
+    // Skip if it looks like a file path or URL
+    if (!potentialCategory.includes('/') && !potentialCategory.includes('.')) {
+      const content = finding.substring(colonIndex + 1).trim();
+      // Assign colors based on category patterns
+      let color = '#8b949e';
+      if (potentialCategory.includes('LICENSE') || potentialCategory.includes('CONFIRMED')) color = '#3fb950';
+      else if (potentialCategory.includes('COMMERCIAL') || potentialCategory.includes('PERMITTED') || potentialCategory.includes('YES')) color = '#3fb950';
+      else if (potentialCategory.includes('WHAT') || potentialCategory.includes('TECH') || potentialCategory.includes('PROBLEM')) color = '#60a5fa';
+      else if (potentialCategory.includes('NO') || potentialCategory.includes('CRITICAL') || potentialCategory.includes('IMPORTANT')) color = '#f0883e';
+      else if (potentialCategory.includes('PATENT') || potentialCategory.includes('LEGAL')) color = '#a78bfa';
+      else if (potentialCategory.includes('ATTRIBUTION') || potentialCategory.includes('WHERE')) color = '#f472b6';
+      else if (potentialCategory.includes('RULE') || potentialCategory.includes('BOTH')) color = '#58a6ff';
+      else color = '#6e7681';
+
+      return { category: potentialCategory, content, color };
+    }
+  }
+  return { category: '', content: finding, color: '#8b949e' };
+}
+
 // Research entry detail view
 function ResearchDetail({ entry }: { entry: typeof researchEntries[0] | null }) {
   if (!entry) {
     return (
       <div className="h-full flex items-center justify-center text-[#6e7681]">
         <div className="text-center">
-          <Search className="w-12 h-12 mx-auto mb-4 opacity-50" />
-          <p className="text-lg">No research selected</p>
+          <Search className="w-16 h-16 mx-auto mb-4 opacity-30" />
+          <p className="text-xl font-semibold text-[#e6edf3]">No research selected</p>
           <p className="text-sm mt-2">Select an entry from the sidebar or dispatch Atlas</p>
         </div>
       </div>
@@ -199,49 +224,118 @@ function ResearchDetail({ entry }: { entry: typeof researchEntries[0] | null }) 
   }
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
-      {/* Header */}
-      <div className="mb-6">
-        <div className="flex items-center gap-2 text-sm text-[#6e7681] mb-2">
-          <span className="px-2 py-1 bg-[#60a5fa]/20 text-[#60a5fa] rounded">{entry.agent}</span>
-          <span>{entry.date}</span>
+    <div className="p-6 max-w-4xl mx-auto space-y-6">
+      {/* Header Section */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <div className="flex items-center gap-4 mb-4">
+          <div className="w-12 h-12 rounded-lg bg-[#60a5fa]/20 flex items-center justify-center">
+            <BookOpen className="w-6 h-6 text-[#60a5fa]" />
+          </div>
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-1">
+              <span className="px-2.5 py-1 bg-[#3fb950]/20 text-[#3fb950] rounded-md text-sm font-medium">
+                {entry.agent}
+              </span>
+              <span className="text-sm text-[#6e7681]">{entry.date}</span>
+            </div>
+            <h1 className="text-xl font-bold text-[#e6edf3]">{entry.title}</h1>
+          </div>
         </div>
-        <h1 className="text-2xl font-bold text-[#e6edf3]">{entry.title}</h1>
-      </div>
+      </section>
 
-      {/* Summary */}
-      <div className="mb-6 p-4 bg-[#1e1e1e] rounded-lg border border-[#333]">
-        <h2 className="text-sm font-semibold text-[#6e7681] uppercase mb-2">Summary</h2>
-        <p className="text-[#e6edf3]">{entry.summary}</p>
-      </div>
+      {/* Summary Section */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <div className="flex items-center gap-3 mb-4">
+          <Lightbulb className="w-5 h-5 text-[#f0883e]" />
+          <h2 className="text-lg font-semibold text-[#e6edf3]">Summary</h2>
+        </div>
+        <div className="bg-[#252525] rounded-lg p-4 border-l-4 border-[#f0883e]">
+          <p className="text-sm text-[#e6edf3] leading-relaxed">{entry.summary}</p>
+        </div>
+      </section>
 
-      {/* Findings */}
-      <div className="mb-6">
-        <h2 className="text-sm font-semibold text-[#6e7681] uppercase mb-3">Key Findings</h2>
-        <ul className="space-y-2">
-          {entry.findings.map((finding, i) => (
-            <li key={i} className="flex items-start gap-3 text-[#e6edf3]">
-              <span className="text-[#3fb950] mt-1">✓</span>
-              <span>{finding}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Key Findings Section */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <div className="flex items-center gap-3 mb-4">
+          <Sparkles className="w-5 h-5 text-[#3fb950]" />
+          <h2 className="text-lg font-semibold text-[#e6edf3]">Key Findings</h2>
+          <span className="ml-auto text-xs text-[#6e7681] bg-[#252525] px-2 py-1 rounded">
+            {entry.findings.length} findings
+          </span>
+        </div>
+        <div className="space-y-3">
+          {entry.findings.map((finding, i) => {
+            const { category, content, color } = categorizeFinding(finding);
+            return (
+              <div
+                key={i}
+                className="bg-[#252525] rounded-lg p-4 border-l-4"
+                style={{ borderColor: color }}
+              >
+                <div className="flex items-start gap-3">
+                  <div
+                    className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
+                    style={{ backgroundColor: `${color}20`, color }}
+                  >
+                    {i + 1}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    {category && (
+                      <span
+                        className="text-xs font-semibold uppercase mb-1 block"
+                        style={{ color }}
+                      >
+                        {category}
+                      </span>
+                    )}
+                    <p className="text-sm text-[#e6edf3] leading-relaxed">{content}</p>
+                  </div>
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color }} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
-      {/* Code References */}
+      {/* Code References Section */}
       {entry.codeRefs && entry.codeRefs.length > 0 && (
-        <div>
-          <h2 className="text-sm font-semibold text-[#6e7681] uppercase mb-3">Code References</h2>
-          <div className="space-y-2">
+        <section className="bg-[#1e1e1e] rounded-xl p-6">
+          <div className="flex items-center gap-3 mb-4">
+            <Code2 className="w-5 h-5 text-[#a78bfa]" />
+            <h2 className="text-lg font-semibold text-[#e6edf3]">Code References</h2>
+            <span className="ml-auto text-xs text-[#6e7681] bg-[#252525] px-2 py-1 rounded">
+              {entry.codeRefs.length} files
+            </span>
+          </div>
+          <div className="grid gap-3">
             {entry.codeRefs.map((ref, i) => (
-              <div key={i} className="p-3 bg-[#1e1e1e] rounded-lg border border-[#333] font-mono text-sm">
-                <div className="text-[#60a5fa]">{ref.file}:{ref.lines}</div>
-                <div className="text-[#8b949e] mt-1">{ref.description}</div>
+              <div
+                key={i}
+                className="bg-[#252525] rounded-lg p-4 border-l-4 border-[#a78bfa]"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-[#a78bfa]/20 flex items-center justify-center flex-shrink-0">
+                    <FolderCode className="w-4 h-4 text-[#a78bfa]" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-mono text-sm text-[#60a5fa] mb-1 break-all">
+                      {ref.file}
+                      <span className="text-[#f0883e]">:{ref.lines}</span>
+                    </div>
+                    <p className="text-sm text-[#8b949e]">{ref.description}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       )}
+
+      {/* Footer */}
+      <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
+        Research conducted by {entry.agent} agent • {entry.date}
+      </div>
     </div>
   );
 }

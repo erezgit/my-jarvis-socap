@@ -1,18 +1,18 @@
 import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'error' | 'shutdown' = 'working';
+const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
 const taskLabel = 'Research Page Visual Redesign';
-const statusText = 'Starting Research page redesign to match architecture styling...';
-const voiceAudioPath = '';
-const voiceIsNew = false;
+const statusText = 'Redesign complete - architecture-style sections with color-coded findings';
+const voiceAudioPath = '/voice-output/jarvis_20260122_214156_Research_page_redesign_complet.mp3';
+const voiceIsNew = true;
 
 const steps: { done: boolean; text: string }[] = [
-  { done: false, text: 'Study architecture-tab.tsx design patterns (sections, colors, grids)' },
-  { done: false, text: 'Redesign ResearchDetail component with visual sections' },
-  { done: false, text: 'Add colored cards/borders for findings like architecture pages' },
-  { done: false, text: 'Improve code references with better visual hierarchy' },
-  { done: false, text: 'Generate voice summary and commit' },
+  { done: true, text: 'Study architecture-tab.tsx design patterns (sections, colors, grids)' },
+  { done: true, text: 'Redesign ResearchDetail component with visual sections' },
+  { done: true, text: 'Add colored cards/borders for findings like architecture pages' },
+  { done: true, text: 'Improve code references with better visual hierarchy' },
+  { done: true, text: 'Generate voice summary and commit' },
 ];
 // ======================================
 
