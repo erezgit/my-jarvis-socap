@@ -67,6 +67,36 @@ const researchEntries: {
       { file: 'my-jarvis-web-vk/src/components/ui-new/containers/SessionChatBoxContainer.tsx', lines: '550-551', description: 'onNewSession prop maps to onStartNewSession from props (which is startNewSession)' },
     ],
   },
+  {
+    id: 'vk-overview-research',
+    title: 'Vibe Kanban Overview',
+    date: '2026-01-22',
+    agent: 'Atlas',
+    summary: 'High-level overview of what Vibe Kanban is, its architecture, tech stack, and how it orchestrates AI coding agents. VK is an open-source tool that enables developers to manage and orchestrate multiple AI coding agents (Claude Code, Gemini CLI, Codex, Cursor, etc.) from a single dashboard.',
+    findings: [
+      'WHAT IS VK: Vibe Kanban is an orchestration tool for AI coding agents. It enables switching between agents, running them in parallel/sequence, reviewing work, starting dev servers, and tracking task status.',
+      'PROBLEM IT SOLVES: As AI agents write more code, engineers spend more time planning/reviewing/orchestrating. VK centralizes this workflow instead of managing each agent separately.',
+      'TECH STACK - BACKEND: Rust with Axum web framework. SQLite database via sqlx. Uses tokio for async. The server binary is in crates/server.',
+      'TECH STACK - FRONTEND: React + TypeScript + Vite. Uses TailwindCSS, React Router, TanStack Query, Zustand for state. Located in frontend/ directory.',
+      'WORKSPACE STRUCTURE: crates/ contains Rust modules (server, db, executors, services, utils, deployment, remote, review). frontend/ has the React app. docs/ has documentation.',
+      'DATA MODEL: Projects contain Tasks. Tasks have Workspaces (attempts). Workspaces have Sessions (conversations). Sessions have ExecutionProcesses (agent runs). Each level has its own DB table.',
+      'SUPPORTED AGENTS: ClaudeCode, Amp, Gemini, Codex, Opencode, CursorAgent, QwenCode, Copilot, Droid. Each has its own executor implementation in crates/executors/src/executors/.',
+      'MCP INTEGRATION: VK exposes an MCP server (task_server.rs) that provides tools: list_projects, list_repos, list_tasks, create_task, get_task, update_task, delete_task, start_workspace_session. This allows agents to interact with VK.',
+      'API STRUCTURE: REST API under /api with routes for: projects, tasks, task_attempts, sessions, containers, execution_processes, tags, repos, filesystem, approvals, events.',
+      'GIT WORKTREES: VK creates isolated git worktrees for each workspace. This allows parallel work on different branches without conflicts. Worktrees are cleaned up after 72 hours of inactivity.',
+      'AGENT EXECUTION: ExecutionProcess tracks each agent run with status (running/completed/failed/killed), run_reason (setupscript/cleanupscript/codingagent/devserver), and logs.',
+      'SESSION FOLLOW-UPS: Sessions support follow-up messages via /api/sessions/{id}/follow-up. This enables multi-turn conversations with agents.',
+    ],
+    codeRefs: [
+      { file: 'vibe-kanban/Cargo.toml', lines: '1-13', description: 'Workspace definition showing all Rust crates: server, db, executors, services, utils, deployment, remote, review' },
+      { file: 'vibe-kanban/crates/server/src/main.rs', lines: '28-143', description: 'Main server startup: creates deployment, starts Axum server, handles graceful shutdown' },
+      { file: 'vibe-kanban/crates/server/src/routes/mod.rs', lines: '29-57', description: 'API router setup with all route modules: projects, tasks, sessions, containers, etc.' },
+      { file: 'vibe-kanban/crates/server/src/mcp/task_server.rs', lines: '1-200', description: 'MCP server implementation with tool definitions for project/task management' },
+      { file: 'vibe-kanban/crates/db/src/models/', lines: '-', description: 'Database models: workspace.rs, session.rs, task.rs, project.rs define the data structures' },
+      { file: 'vibe-kanban/crates/executors/src/executors/mod.rs', lines: '90-100', description: 'CodingAgent enum listing all supported agents: ClaudeCode, Amp, Gemini, Codex, etc.' },
+      { file: 'vibe-kanban/frontend/package.json', lines: '1-50', description: 'Frontend dependencies: React, Vite, TailwindCSS, TanStack Query, Zustand, React Router' },
+    ],
+  },
 ];
 // =============================================
 
