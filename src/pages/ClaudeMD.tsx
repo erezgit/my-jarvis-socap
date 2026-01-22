@@ -137,9 +137,9 @@ export default function ClaudeMdPage() {
   return (
     <div className="h-full flex">
       {/* Left Panel - Doc List - hidden on mobile */}
-      <div className="hidden md:flex w-72 border-r border-[#333] flex-col">
+      <div className="hidden md:flex w-72 bg-[#161616] flex-col">
         {/* Header */}
-        <div className="p-4 border-b border-[#333]">
+        <div className="p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-[#252525] text-[#58a6ff]">
               <FileCode className="w-5 h-5" />
@@ -154,7 +154,7 @@ export default function ClaudeMdPage() {
         <DocList selectedDoc={selectedDoc} onSelect={setSelectedDoc} />
       </div>
       {/* Right Panel - Component Content */}
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 overflow-hidden bg-[#121212]">
         <Suspense fallback={<DocLoader />}>
           {renderComponent()}
         </Suspense>

@@ -214,9 +214,9 @@ export default function SkillsPage() {
   return (
     <div className="flex h-full">
       {/* Left Panel - Skills List - hidden on mobile */}
-      <div className="hidden md:flex w-80 border-r border-[#333] flex-col">
+      <div className="hidden md:flex w-80 bg-[#161616] flex-col">
         {/* Sidebar Header */}
-        <div className="p-4 border-b border-[#333]">
+        <div className="p-4">
           <h1 className="text-xl font-semibold text-[#e0e0e0]">Skills</h1>
           <p className="text-sm text-[#6e7681] mt-1">Claude Code skill definitions</p>
         </div>
@@ -231,7 +231,7 @@ export default function SkillsPage() {
         </div>
       </div>
       {/* Right Panel - Skill Content */}
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 overflow-hidden bg-[#121212]">
         {selectedSkill ? (
           <div className="h-full overflow-y-auto p-4 md:p-8">
             <div className="max-w-4xl mx-auto">

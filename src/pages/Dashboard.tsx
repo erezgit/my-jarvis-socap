@@ -439,7 +439,7 @@ export default function Dashboard() {
     hour12: false
   });
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#121212]">
       {/* Header */}
       <div className="flex justify-between items-center px-5 py-4 border-b border-[#333]">
         <h1 className="text-lg font-bold text-[#e0e0e0]">Dashboard</h1>
@@ -452,27 +452,27 @@ export default function Dashboard() {
       <div className="p-3 md:p-5 min-h-0 md:h-[calc(100vh-65px)]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] md:h-full bg-[#333] rounded-lg overflow-hidden md:auto-rows-fr">
           {/* Block 1: Now */}
-          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
+          <div className="bg-[#121212] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <NowBlock />
           </div>
           {/* Block 2: Agents */}
-          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
+          <div className="bg-[#121212] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <AgentsBlock />
           </div>
           {/* Block 3: Session */}
-          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
+          <div className="bg-[#121212] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <SessionBlock />
           </div>
           {/* Block 4: Tickets */}
-          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
+          <div className="bg-[#121212] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <TicketsBlock />
           </div>
           {/* Block 5: Memory */}
-          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
+          <div className="bg-[#121212] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <MemoryBlock />
           </div>
           {/* Block 6: System */}
-          <div className="bg-[#0d0d0d] p-3 md:p-4 min-h-[200px] md:min-h-0">
+          <div className="bg-[#121212] p-3 md:p-4 min-h-[200px] md:min-h-0">
             <SystemBlock />
           </div>
         </div>

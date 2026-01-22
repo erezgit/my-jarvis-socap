@@ -81,9 +81,9 @@ export default function RoadmapPage() {
   return (
     <div className="h-full flex">
       {/* Left Sidebar - hidden on mobile */}
-      <div className="hidden md:block w-64 flex-shrink-0 bg-[#1a1a1a] border-r border-[#333] p-4 overflow-y-auto">
+      <div className="hidden md:block w-64 flex-shrink-0 bg-[#161616] p-4 overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#333]">
+        <div className="flex items-center gap-3 mb-6 pb-4">
           <div className="p-2 rounded-lg bg-[#58a6ff]/20 text-[#58a6ff]">
             <Map className="w-5 h-5" />
           </div>
@@ -96,7 +96,7 @@ export default function RoadmapPage() {
         <DocumentList selectedDoc={selectedDoc} onSelect={setSelectedDoc} />
       </div>
       {/* Right Content Area */}
-      <div className="flex-1 overflow-y-auto bg-[#1a1a1a]">
+      <div className="flex-1 overflow-y-auto bg-[#121212]">
         <Suspense fallback={<DocLoader />}>
           <SelectedComponent />
         </Suspense>

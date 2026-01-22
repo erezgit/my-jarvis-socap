@@ -92,9 +92,9 @@ export default function ProductPage() {
   return (
     <div className="h-full flex">
       {/* Left Sidebar - hidden on mobile */}
-      <div className="hidden md:block w-64 flex-shrink-0 bg-[#1a1a1a] border-r border-[#333] overflow-y-auto">
+      <div className="hidden md:block w-64 flex-shrink-0 bg-[#161616] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center gap-3 p-4 mb-2 border-b border-[#333]">
+        <div className="flex items-center gap-3 p-4 mb-2">
           <div className="p-2 rounded-lg bg-[#3fb950]/20 text-[#3fb950]">
             <Package className="w-5 h-5" />
           </div>
@@ -107,7 +107,7 @@ export default function ProductPage() {
         <DocumentList selectedDoc={selectedDoc} onSelect={setSelectedDoc} />
       </div>
       {/* Right Content Area */}
-      <div className="flex-1 overflow-y-auto bg-[#1a1a1a]">
+      <div className="flex-1 overflow-y-auto bg-[#121212]">
         <Suspense fallback={<DocLoader />}>
           <SelectedComponent />
         </Suspense>

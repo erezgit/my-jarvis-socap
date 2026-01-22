@@ -132,34 +132,42 @@ export default function NarrativeTab() {
 
         <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#a78bfa]">BREAKTHROUGH:</span>
-            <span className="text-sm text-[#e6edf3]">Live Canvas Architecture</span>
+            <span className="text-lg font-bold text-[#a78bfa]">COMPLETED:</span>
+            <span className="text-sm text-[#e6edf3]">Mission Control + UI Polish</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Today we discovered a paradigm shift. The Vite HMR fix wasn't just debugging - it enabled a new way of
-            working. The app is not a service Jarvis calls through APIs. It's a canvas Jarvis paints on through
-            file edits. Navigation, orb control, fullscreen takeover - all done by editing code, not calling endpoints.
+            Mission Control is now the command center. 3x2 grid of pre-configured agents (Atlas, Nova, Echo, Bolt, Luna, Frost).
+            Each agent has a voice player - green button when new audio ready, turns gray after playing.
+            Full agent dispatch workflow documented and tested.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Fixed Vite HMR WebSocket proxy (Sec-WebSocket-Protocol: vite-hmr header)</span>
+              <span className="text-[#8b949e]">Mission Control page: 3x2 grid of agent cards</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Demonstrated live orb control: idle → thinking → listening → talking via file edits</span>
+              <span className="text-[#8b949e]">Voice player component: green when new, gray after played</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Created Zen.tsx - fullscreen nature video takeover</span>
+              <span className="text-[#8b949e]">Agent dispatch workflow: edit card → commit → create VK task → dispatch</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Sidebar orb: replaced J logo with live orb (sidebar.tsx:7)</span>
+              <span className="text-[#8b949e]">Symlink for voice files: public/voice-output → .claude/skills/voice/output</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#58a6ff]">→</span>
-              <span className="text-[#e6edf3]">New mental model: I am the developer with live commit access to a running app</span>
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">Three-level color scheme: sidebar #1a1a1a → file list #161616 → detail #121212</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">Removed all border lines between panels for cleaner look</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">Removed header border lines under titles in file list panels</span>
             </div>
           </div>
         </div>
@@ -167,32 +175,24 @@ export default function NarrativeTab() {
         <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#f0883e]">NEXT:</span>
-            <span className="text-sm text-[#e6edf3]">Mission Control - Agent Grid View</span>
+            <span className="text-sm text-[#e6edf3]">Continue UI Polish + Agent Testing</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            The orchestration dashboard becomes the command center. User talks only to Jarvis. Jarvis dispatches
-            pre-configured agents instantly. Agents report back with voice. One screen, one conversation, six workers.
+            The core Mission Control is working. Continue polishing the UI and testing the full agent workflow
+            with real tasks. Make sure voice generation and playback works smoothly end-to-end.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Grid view: 3 agents per row, 6 total (2 rows)</span>
+              <span className="text-[#8b949e]">Test full agent workflow with real tasks</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Agent cards: status, task, progress, current status</span>
+              <span className="text-[#8b949e]">Refine agent card designs based on usage</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Pre-configured "full-time" agents: ready to dispatch instantly, no setup</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Voice play button: agent generates voice file, button lights up, click to hear</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Click to expand: modal for detailed view</span>
+              <span className="text-[#8b949e]">Add click-to-expand modal for detailed agent view</span>
             </div>
           </div>
         </div>
@@ -200,7 +200,7 @@ export default function NarrativeTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 21, 2026 - BREAKTHROUGH: Live Canvas Architecture discovered
+        Last updated: January 22, 2026 - Mission Control + UI Polish complete
       </div>
     </div>
   );

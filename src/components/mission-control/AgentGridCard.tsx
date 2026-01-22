@@ -133,7 +133,7 @@ export function AgentGridCard({
       )}
 
       {/* Voice Player - shown at bottom of card */}
-      <div className="mt-4 pt-3 border-t border-[#2a2a2a]">
+      <div className="mt-4">
         <VoicePlayer audioPath={voiceAudioPath} isNew={voiceIsNew} />
       </div>
     </div>

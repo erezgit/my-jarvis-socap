@@ -36,7 +36,7 @@ export function Sidebar() {
   const pathname = location.pathname;
 
   return (
-    <div className="hidden md:flex w-14 bg-[#1a1a1a] border-r border-[#333] flex-col items-center py-4 gap-2">
+    <div className="hidden md:flex w-14 bg-[#1a1a1a] flex-col items-center py-4 gap-2">
       {/* Jarvis Orb - LIVE CANVAS: controlled by JARVIS_STATE variable */}
       <div className="w-6 h-6 flex items-center justify-center mt-2 mb-4">
         <Orb
