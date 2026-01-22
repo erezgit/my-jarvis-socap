@@ -42,6 +42,31 @@ const researchEntries: {
       { file: 'my-jarvis-web-vk/src/hooks/useCreateWorkspace.ts', lines: '14-17', description: 'Mutation calls tasksApi.createAndStart then fetches workspaces to get new ID' },
     ],
   },
+  {
+    id: 'plus-button-vs-new-session',
+    title: 'Plus Button vs New Session Deep Dive',
+    date: '2026-01-22',
+    agent: 'Atlas',
+    summary: 'The + button and "New Session" in the session dropdown are IDENTICAL in behavior. Both call startNewSession() which only sets client-side UI state. No database write happens until the user sends their first message.',
+    findings: [
+      'BOTH PATHS ARE IDENTICAL: + button (via navigateToCreate → ?newSession=true → startNewSession()) and session dropdown "New Session" button (directly calls startNewSession()) converge to the same function.',
+      'startNewSession() is CLIENT-SIDE ONLY: It just sets selection state to { mode: "new" }. No API call, no database write. See useWorkspaceSessions.ts:86-88.',
+      'SESSION CREATION HAPPENS ON FIRST MESSAGE: When user sends a message in isNewSessionMode=true, useSessionSend calls useCreateSession mutation which: 1) Creates session via sessionsApi.create(), 2) Sends first message via sessionsApi.followUp(). See useCreateSession.ts:26-42.',
+      'DATABASE WRITES: sessionsApi.create() writes the Session row with workspace_id and executor. Then sessionsApi.followUp() creates the first execution process.',
+      'isNewSessionMode is a DERIVED VALUE: Computed from selection.mode === "new". When a session is created, onSelectSession is called which sets selection to { mode: "existing", sessionId }.',
+      'NO DIFFERENCE IN DATABASE CREATION: Both paths result in identical Session rows being created when the user sends their first message.',
+      'THE + BUTTON DOES ONE EXTRA THING IN JARVIS MODE: It navigates to the workspace URL with ?newSession=true param, which is then detected and calls startNewSession(). The session dropdown skips this navigation since you are already on the workspace.',
+    ],
+    codeRefs: [
+      { file: 'my-jarvis-web-vk/src/contexts/WorkspaceContext.tsx', lines: '145-158', description: 'navigateToCreate(): In Jarvis mode, navigates to workspace with ?newSession=true' },
+      { file: 'my-jarvis-web-vk/src/contexts/WorkspaceContext.tsx', lines: '109-118', description: 'useEffect detects ?newSession=true and calls startNewSession(), then clears URL param' },
+      { file: 'my-jarvis-web-vk/src/hooks/useWorkspaceSessions.ts', lines: '86-88', description: 'startNewSession() just sets selection to { mode: "new" } - no API call!' },
+      { file: 'my-jarvis-web-vk/src/hooks/useSessionSend.ts', lines: '58-79', description: 'When isNewSessionMode=true, send() calls createSession mutation instead of followUp' },
+      { file: 'my-jarvis-web-vk/src/hooks/useCreateSession.ts', lines: '19-51', description: 'Creates session via API, sends first message as follow-up, invalidates session cache' },
+      { file: 'my-jarvis-web-vk/src/components/ui-new/primitives/SessionChatBox.tsx', lines: '583-589', description: 'Session dropdown "New Session" menu item calls onNewSession which is startNewSession' },
+      { file: 'my-jarvis-web-vk/src/components/ui-new/containers/SessionChatBoxContainer.tsx', lines: '550-551', description: 'onNewSession prop maps to onStartNewSession from props (which is startNewSession)' },
+    ],
+  },
 ];
 // =============================================
 

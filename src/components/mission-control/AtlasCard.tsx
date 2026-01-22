@@ -2,17 +2,17 @@ import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
 const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
-const taskLabel = 'VK Session vs Workspace Analysis';
-const statusText = 'Research complete - 9 findings documented';
-const voiceAudioPath = '/voice-output/jarvis_20260122_115533_Research_complete_I_found_the.mp3';
+const taskLabel = 'Plus Button vs New Session';
+const statusText = 'Found answer: Both are IDENTICAL';
+const voiceAudioPath = '/voice-output/jarvis_20260122_120347_Research_complete_The_plus_bu.mp3';
 const voiceIsNew = true;
 
 const steps: { done: boolean; text: string }[] = [
-  { done: true, text: 'Find + button code in my-jarvis-web-vk' },
-  { done: true, text: 'Analyze session vs workspace vs worktree' },
-  { done: true, text: 'Investigate skip-workspace mode' },
-  { done: true, text: 'Trace agent dispatch flow' },
-  { done: true, text: 'Document findings in Research.tsx' },
+  { done: true, text: 'Trace + button click path (navigateToCreate)' },
+  { done: true, text: 'Trace session switcher new session path' },
+  { done: true, text: 'Compare what gets created in DB' },
+  { done: true, text: 'Document behavioral differences' },
+  { done: true, text: 'Add research entry' },
 ];
 // ======================================
 
