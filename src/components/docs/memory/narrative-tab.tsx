@@ -133,41 +133,37 @@ export default function NarrativeTab() {
         <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#a78bfa]">COMPLETED:</span>
-            <span className="text-sm text-[#e6edf3]">Mission Control + UI Polish</span>
+            <span className="text-sm text-[#e6edf3]">Phase 10 Setup + Roadmap Cleanup</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Mission Control is now the command center. 3x2 grid of pre-configured agents (Atlas, Nova, Echo, Bolt, Luna, Frost).
-            Each agent has a voice player - green button when new audio ready, turns gray after playing.
-            Full agent dispatch workflow documented and tested.
+            Dev environment infrastructure is ready. Created my-jarvis-web-vk-dev on Vercel and my-jarvis-agent-vk-dev on Fly.io.
+            Cleaned up roadmap - archived Phases 0-9 (completed), active phases now visible at top.
+            Atlas agent dispatched for Apache 2.0 licensing research before AG Grid purchase.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Mission Control page: 3x2 grid of agent cards</span>
+              <span className="text-[#8b949e]">Created my-jarvis-web-vk-dev.vercel.app</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Voice player component: green when new, gray after played</span>
+              <span className="text-[#8b949e]">Created my-jarvis-agent-vk-dev on Fly.io (cloned from existing image)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Agent dispatch workflow: edit card → commit → create VK task → dispatch</span>
+              <span className="text-[#8b949e]">Archived roadmap Phases 0-9 with collapsible section</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Symlink for voice files: public/voice-output → .claude/skills/voice/output</span>
+              <span className="text-[#8b949e]">Fixed roadmap task format - single source of truth with {`{text, done}`}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Three-level color scheme: sidebar #1a1a1a → file list #161616 → detail #121212</span>
+              <span className="text-[#8b949e]">Updated my-jarvis-lilah and my-jarvis-guy to 4 CPUs + 6GB memory</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Removed all border lines between panels for cleaner look</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Removed header border lines under titles in file list panels</span>
+              <span className="text-[#8b949e]">Atlas dispatched for Apache 2.0 + VK licensing research</span>
             </div>
           </div>
         </div>
@@ -175,32 +171,51 @@ export default function NarrativeTab() {
         <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#f0883e]">NEXT:</span>
-            <span className="text-sm text-[#e6edf3]">Continue UI Polish + Agent Testing</span>
+            <span className="text-sm text-[#e6edf3]">Multi-Agent Parallel Work</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            The core Mission Control is working. Continue polishing the UI and testing the full agent workflow
-            with real tasks. Make sure voice generation and playback works smoothly end-to-end.
+            Goal: Run 3 agents in parallel on different tasks. Phase 10 is blocked on AG Grid license purchase (human action).
+            Meanwhile, can dispatch agents for Voice Integration (Phase 11) and Chat UI (Phase 7).
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
-              <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Test full agent workflow with real tasks</span>
+              <span className="text-[#f0883e]">⏸</span>
+              <span className="text-[#8b949e]">Phase 10: Blocked on AG Grid license purchase ($160/year)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Refine agent card designs based on usage</span>
+              <span className="text-[#8b949e]">Nova: Voice Message Integration (Phase 11) - can start now</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Add click-to-expand modal for detailed agent view</span>
+              <span className="text-[#8b949e]">Luna: Chat UI Customization (Phase 7) - can start now</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">●</span>
+              <span className="text-[#8b949e]">Atlas: Running - Apache 2.0 licensing research</span>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Key Insight */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <div className="flex items-center gap-3 mb-4">
+          <Heart className="w-5 h-5 text-[#ec4899]" />
+          <h2 className="text-lg font-semibold text-[#e6edf3]">Today's Insight</h2>
+        </div>
+        <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
+          <p className="text-sm text-[#8b949e] italic">
+            "Use what we build, not 'eat our own dog food' - I don't eat dog food. The goal is to work FROM the deployed app,
+            not localhost. Dev/prod separation lets us experiment safely while using deployed version for real work."
+            <span className="text-[#6e7681] block mt-1">— Erez, January 22, 2026</span>
+          </p>
+        </div>
+      </section>
+
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 22, 2026 - Mission Control + UI Polish complete
+        Last updated: January 22, 2026 - Phase 10 setup, roadmap cleanup, multi-agent parallel work
       </div>
     </div>
   );
