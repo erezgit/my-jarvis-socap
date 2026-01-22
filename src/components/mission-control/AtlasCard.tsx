@@ -1,18 +1,19 @@
 import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
-const taskLabel = 'Vibe Kanban Research';
-const statusText = 'Research complete';
-const voiceAudioPath = '/voice-output/jarvis_20260122_125742_Daniel_Ive_completed_the_Vib.mp3';
-const voiceIsNew = true;
+const status: 'idle' | 'working' | 'error' | 'shutdown' = 'working';
+const taskLabel = 'Apache 2.0 & VK Licensing Research';
+const statusText = 'Starting research on Vibe Kanban licensing and Apache 2.0 usage rights';
+const voiceAudioPath = '';
+const voiceIsNew = false;
 
 const steps: { done: boolean; text: string }[] = [
-  { done: true, text: 'Explore VK codebase structure' },
-  { done: true, text: 'Identify tech stack' },
-  { done: true, text: 'Understand agent/workspace/session management' },
-  { done: true, text: 'Document key APIs' },
-  { done: true, text: 'Analyze MCP integration' },
+  { done: false, text: 'Research Apache 2.0 license terms and commercial use rights' },
+  { done: false, text: 'Find Vibe Kanban license file and verify Apache 2.0' },
+  { done: false, text: 'Search for examples of companies using Apache 2.0 projects commercially' },
+  { done: false, text: 'Research AG Grid licensing and compatibility' },
+  { done: false, text: 'Document any attribution requirements' },
+  { done: false, text: 'Create research entry in Research.tsx with findings' },
 ];
 // ======================================
 

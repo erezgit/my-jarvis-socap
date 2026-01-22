@@ -19,6 +19,7 @@ import Expression from './pages/Expression'
 import Zen from './pages/Zen'
 import MissionControl from './pages/MissionControl'
 import Research from './pages/Research'
+import ProcessEvolution from './pages/ProcessEvolution'
 
 function App() {
   return (
@@ -54,6 +55,7 @@ function App() {
                 <Route path="/expression" element={<Expression />} />
                 <Route path="/mission-control" element={<MissionControl />} />
                 <Route path="/research" element={<Research />} />
+                <Route path="/process-evolution" element={<ProcessEvolution />} />
               </Routes>
             </main>
           </div>
