@@ -1,18 +1,18 @@
 import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
-const taskLabel = 'Add Voice Player to Cards';
-const statusText = 'Voice player added to agent cards. Green button = audio ready, gray = no audio.';
-const voiceAudioPath = '/voice-output/jarvis_20260122_012355_Voice_player_implementation_co.mp3'; // Path to audio file when voice summary is ready
-const voiceIsNew = true; // Set to true when audio is attached, user plays it then it turns gray
+const status: 'idle' | 'working' | 'error' | 'shutdown' = 'working';
+const taskLabel = 'Research Page Visual Redesign';
+const statusText = 'Starting Research page redesign to match architecture styling...';
+const voiceAudioPath = '';
+const voiceIsNew = false;
 
 const steps: { done: boolean; text: string }[] = [
-  { done: true, text: 'Create VoicePlayer component for mission-control' },
-  { done: true, text: 'Add voiceAudioPath prop to AgentGridCard' },
-  { done: true, text: 'Integrate player into card layout' },
-  { done: true, text: 'Update AtlasCard with voiceAudioPath field' },
-  { done: true, text: 'Commit changes to main' },
+  { done: false, text: 'Study architecture-tab.tsx design patterns (sections, colors, grids)' },
+  { done: false, text: 'Redesign ResearchDetail component with visual sections' },
+  { done: false, text: 'Add colored cards/borders for findings like architecture pages' },
+  { done: false, text: 'Improve code references with better visual hierarchy' },
+  { done: false, text: 'Generate voice summary and commit' },
 ];
 // ======================================
 
