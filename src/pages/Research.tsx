@@ -15,6 +15,30 @@ const researchEntries: {
   codeRefs?: { file: string; lines: string; description: string }[];
 }[] = [
   {
+    id: 'apache-2-vk-licensing-research',
+    title: 'Apache 2.0 & Vibe Kanban Licensing Analysis',
+    date: '2026-01-22',
+    agent: 'Atlas',
+    summary: 'YES - You can absolutely use Vibe Kanban as the base for My Jarvis commercial product. VK is Apache 2.0 licensed, which explicitly allows commercial use, modification, and proprietary derivative works. AG Grid purchase ($160/year) has no licensing conflict.',
+    findings: [
+      'VIBE KANBAN LICENSE CONFIRMED: VK is Apache 2.0 licensed (verified at github.com/BloopAI/vibe-kanban/blob/main/LICENSE). Apache 2.0 is a permissive license that explicitly allows commercial use.',
+      'COMMERCIAL USE IS EXPLICITLY PERMITTED: "You can incorporate Apache-licensed code into proprietary software, modify it, and sell it" - this is the core grant of Apache 2.0.',
+      'DERIVATIVE WORKS CAN BE PROPRIETARY: Unlike copyleft licenses (GPL), Apache 2.0 does NOT require your modifications to be open-sourced. You can keep your "secret sauce" proprietary.',
+      'PATENT PROTECTION INCLUDED: Apache 2.0 grants patent rights from contributors, protecting you from patent litigation. "The user is granted a patent license from each contributor to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work."',
+      'REAL-WORLD PRECEDENT: Major companies use Apache 2.0 projects commercially: AWS uses OpenSearch (Apache 2.0 fork of Elasticsearch), Kubernetes is Apache 2.0 (used by every cloud provider), TensorFlow is Apache 2.0.',
+      'ATTRIBUTION REQUIREMENTS (what you MUST do): 1) Include copy of Apache 2.0 LICENSE file, 2) Preserve original copyright notices, 3) If VK has a NOTICE file, include it, 4) State any significant modifications you made.',
+      'WHERE TO PUT ATTRIBUTION: Either in a NOTICE/LICENSE file in your distribution, OR in documentation, OR in an "About" screen where third-party notices normally appear.',
+      'AG GRID COMPATIBILITY: No conflict. AG Grid Community is MIT (compatible with Apache 2.0). AG Grid Enterprise is commercial/EULA which is completely separate. You purchase a license for AG Grid, comply with Apache 2.0 for VK - they don\'t interact.',
+      'VK TERMS OF SERVICE: vibekanban.com/terms confirms VK is "free and open source" - you only pay for underlying AI services (Claude, etc.), not for VK itself.',
+      'BLOOP AI LIMITED OWNS THE SERVICE: Company registered in England/Wales (13362018). The IP belongs to them, but Apache 2.0 license grants you broad rights to use.',
+      'NO TRADEMARK RIGHTS: Apache 2.0 explicitly does NOT grant trademark rights. You cannot call your product "Vibe Kanban" or use their branding. My Jarvis naming is fine.',
+      'MODIFICATION DISCLOSURE: You must state significant changes made (not release source code, just describe changes). This is typically done in a NOTICE file or changelog.',
+      'APACHE 2.0 IS THE MOST POPULAR LICENSE: According to Mend.io research, 30% of open source projects use Apache 2.0. It\'s trusted by both developers and enterprises.',
+      'PATENT TERMINATION CLAUSE: If you sue anyone claiming the software infringes patents, your license terminates. This is a defensive measure - don\'t sue and you\'re fine.',
+      'NO KNOWN LEGAL ISSUES: No major lawsuits or legal problems found with Apache 2.0 in 2025-2026. It\'s a well-tested, mature license since 2004.',
+    ],
+  },
+  {
     id: 'vk-session-workspace',
     title: 'VK Session vs Workspace Architecture',
     date: '2026-01-22',
