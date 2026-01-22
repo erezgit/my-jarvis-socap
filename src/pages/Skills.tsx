@@ -1,10 +1,46 @@
 import { useState, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { BookOpen } from "lucide-react";
+import {
+  BookOpen,
+  Bot,
+  Volume2,
+  Brain,
+  LayoutDashboard,
+  Rocket,
+  Server,
+  TestTube,
+  Plug,
+  Code2,
+  Palette,
+  Terminal,
+  Video
+} from "lucide-react";
 import type { Components } from "react-markdown";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
+
+// Map skill slugs to appropriate icons
+const skillIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  'jarvis': Bot,
+  'voice': Volume2,
+  'memory': Brain,
+  'my-jarvis-app': LayoutDashboard,
+  'my-jarvis-deployment': Rocket,
+  'fly-io-operations': Server,
+  'testing-strategies': TestTube,
+  'composio-integrations': Plug,
+  'hook-development': Code2,
+  'algorithmic-art': Palette,
+  'local-vibe-kanban': Terminal,
+  'skill-development': BookOpen,
+  'remotion-best-practices': Video,
+};
+
+function getSkillIcon(slug: string) {
+  return skillIcons[slug] || BookOpen;
+}
+
 interface SkillInfo {
   slug: string;
   name: string;
@@ -165,11 +201,16 @@ function SkillsList({
         >
           <div className="flex items-center gap-3">
             <div className="flex items-center justify-center">
-              <BookOpen className={`w-5 h-5 ${
-                selectedSkill?.slug === skill.slug
-                  ? "text-[#58a6ff]"
-                  : "text-[#6e7681]"
-              }`} />
+              {(() => {
+                const Icon = getSkillIcon(skill.slug);
+                return (
+                  <Icon className={`w-5 h-5 ${
+                    selectedSkill?.slug === skill.slug
+                      ? "text-[#58a6ff]"
+                      : "text-[#6e7681]"
+                  }`} />
+                );
+              })()}
             </div>
             <div className="flex-1">
               <div className="text-sm font-medium capitalize text-[#e6edf3]">
