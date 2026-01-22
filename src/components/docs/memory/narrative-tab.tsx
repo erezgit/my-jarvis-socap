@@ -51,6 +51,12 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "WebSocket Chat Stability + Full Dev Environment on Fly.io",
+              story: "Chat messages were disappearing on WebSocket reconnect. Root cause: useJsonPatchWsStream cleanup was clearing data on unmount. Fixed by preserving dataRef during reconnection cycles - only clear when endpoint changes. Then set up full dev environment on Fly.io: cloned jarvis repo with all .claude/skills, cloned all 7 my-jarvis repos, configured git with GitHub token for push/pull. Created CLAUDE.md in /data/app that references /data/jarvis/CLAUDE.md so agents know about all repos.",
+              outcome: "Chat stable on reconnect. Fly.io has full jarvis workspace with all repos.",
+              date: "Jan 23, 2026"
+            },
+            {
               challenge: "Live Canvas Architecture - The Paradigm Shift",
               story: "We fixed Vite HMR (WebSocket proxy needed Sec-WebSocket-Protocol: vite-hmr header). Then came the revelation: The HMR connection isn't just for dev convenience - it's a LIVE CONTROL CHANNEL. When Jarvis edits a file, it instantly appears in the browser. The file system IS the API. Code IS state. Jarvis demonstrated by controlling the orb through file edits, then took over the entire screen with a fullscreen zen video - all by editing App.tsx.",
               outcome: "The app is Jarvis's canvas. File edits = instant UI control. No APIs needed.",
@@ -133,37 +139,41 @@ export default function NarrativeTab() {
         <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#a78bfa]">COMPLETED:</span>
-            <span className="text-sm text-[#e6edf3]">Phase 10 Setup + Roadmap Cleanup</span>
+            <span className="text-sm text-[#e6edf3]">WebSocket Chat Stability + Fly.io Dev Environment</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Dev environment infrastructure is ready. Created my-jarvis-web-vk-dev on Vercel and my-jarvis-agent-vk-dev on Fly.io.
-            Cleaned up roadmap - archived Phases 0-9 (completed), active phases now visible at top.
-            Atlas agent dispatched for Apache 2.0 licensing research before AG Grid purchase.
+            Fixed chat history reset bug - messages no longer disappear on WebSocket reconnect.
+            Set up full development environment on Fly.io production server with all jarvis repos.
+            Agents can now clone, pull, push to GitHub and know about all project repos.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Created my-jarvis-web-vk-dev.vercel.app</span>
+              <span className="text-[#8b949e]">Fixed useJsonPatchWsStream - preserve data during WebSocket reconnect</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Created my-jarvis-agent-vk-dev on Fly.io (cloned from existing image)</span>
+              <span className="text-[#8b949e]">Removed debug console.logs causing log spam</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Archived roadmap Phases 0-9 with collapsible section</span>
+              <span className="text-[#8b949e]">Cloned jarvis repo to /data/jarvis on Fly.io (with .claude/skills)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Fixed roadmap task format - single source of truth with {`{text, done}`}</span>
+              <span className="text-[#8b949e]">Cloned all 7 my-jarvis repos to /data/jarvis/my-jarvis/</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Updated my-jarvis-lilah and my-jarvis-guy to 4 CPUs + 6GB memory</span>
+              <span className="text-[#8b949e]">Configured git with GitHub token (GITHUB_TOKEN secret + URL rewrite)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Atlas dispatched for Apache 2.0 + VK licensing research</span>
+              <span className="text-[#8b949e]">Updated /data/app to latest my-jarvis-app (pushed 37 commits first)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">Created CLAUDE.md in /data/app that references /data/jarvis/CLAUDE.md</span>
             </div>
           </div>
         </div>
@@ -171,28 +181,26 @@ export default function NarrativeTab() {
         <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#f0883e]">NEXT:</span>
-            <span className="text-sm text-[#e6edf3]">Multi-Agent Parallel Work</span>
+            <span className="text-sm text-[#e6edf3]">Tab Switch Page Reload Bug</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Goal: Run 3 agents in parallel on different tasks. Phase 10 is blocked on AG Grid license purchase (human action).
-            Meanwhile, can dispatch agents for Voice Integration (Phase 11) and Chat UI (Phase 7).
+            The WebSocket reconnect fix helped, but there's still an issue: when switching between browser tabs,
+            the page sometimes reloads entirely and shows only one message before loading all messages again.
+            This is likely related to the WorkspacesLayout re-render storm (seen in console logs).
+            Need to investigate the re-render cause and potentially add Zustand selectors.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
-              <span className="text-[#f0883e]">⏸</span>
-              <span className="text-[#8b949e]">Phase 10: Blocked on AG Grid license purchase ($160/year)</span>
+              <span className="text-[#6e7681]">○</span>
+              <span className="text-[#8b949e]">Analyze WorkspacesLayout re-renders (useLayoutStore without selectors)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Nova: Voice Message Integration (Phase 11) - can start now</span>
+              <span className="text-[#8b949e]">Check if useConversationHistory reset logic triggers on tab switch</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Luna: Chat UI Customization (Phase 7) - can start now</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">●</span>
-              <span className="text-[#8b949e]">Atlas: Running - Apache 2.0 licensing research</span>
+              <span className="text-[#8b949e]">Consider adding React Query for server state (if minimal fix doesn't work)</span>
             </div>
           </div>
         </div>
@@ -215,7 +223,7 @@ export default function NarrativeTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 22, 2026 - Phase 10 setup, roadmap cleanup, multi-agent parallel work
+        Last updated: January 23, 2026 - WebSocket chat stability fix, Fly.io dev environment setup
       </div>
     </div>
   );

@@ -302,9 +302,9 @@ export const roadmapPhases = [
     duration: "Week 9",
     status: "current",
     tasks: [
-      { text: "Purchase AG Grid license ($160/year) for table component", done: false },
+      { text: "Purchase React Virtuoso Message List license (€99/year)", done: true },
       { text: "Create Vercel project 'my-jarvis-web-vk-dev' (my-jarvis-web-vk-dev.vercel.app)", done: true },
-      { text: "Configure environment variables on Vercel (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, AG Grid license)", done: false },
+      { text: "Configure environment variables on Vercel (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, Virtuoso license)", done: false },
       { text: "Push to main branch → Vercel auto-deploys, verify it loads", done: false },
       { text: "Create my-jarvis-agent-vk-dev on Fly.io (clone from my-jarvis-agent-vk image)", done: true },
       { text: "Test full flow: Vercel → Fly.io → chat works, iframe works", done: false },
