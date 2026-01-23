@@ -147,6 +147,38 @@ const researchEntries: {
       { file: 'jarvis/.mcp.json', lines: '2-9', description: 'Local .mcp.json shows correct vibe_kanban config structure with VK_API_BASE_URL env var' },
     ],
   },
+  {
+    id: 'mcp-architecture-comparison',
+    title: 'MCP Architecture Comparison: Filesystem Config vs Backend-Embedded',
+    date: '2026-01-23',
+    agent: 'Nova',
+    summary: 'CRITICAL FINDING: my-jarvis-agent and my-jarvis-agent-vk use FUNDAMENTALLY DIFFERENT MCP architectures. The original my-jarvis-agent uses Strategy B (Backend-Embedded) - MCP servers are created IN-PROCESS using @anthropic-ai/claude-agent-sdk createSdkMcpServer() and passed directly to the query() function. The VK-based my-jarvis-agent-vk uses Strategy A (Filesystem Config) - MCP servers are defined in JSON config files read by Claude Code CLI. The previous investigation correctly identified the filesystem approach for VK. Voice MCP was NEVER a separate file - it was always backend logic.',
+    findings: [
+      'STRATEGY A (Filesystem Config - used by my-jarvis-agent-vk): MCP servers defined in .claude.json or .mcp.json. Claude Code CLI reads these files at startup. Config specifies "command" and "args" for subprocess MCP servers, or "type":"http" for remote servers.',
+      'STRATEGY B (Backend-Embedded - used by my-jarvis-agent): MCP servers created in TypeScript using createSdkMcpServer() from @anthropic-ai/claude-agent-sdk. Servers passed directly to query() options as mcpServers object. No filesystem config needed.',
+      'MY-JARVIS-AGENT COMPOSIO IMPLEMENTATION: Uses createSdkMcpServer() in lib/claude-webui-server/services/composio-triggers.ts. The MCP server is a JavaScript object with tools defined using tool() function and zod schemas. Passed to query() at chat time.',
+      'MY-JARVIS-AGENT SUPABASE IMPLEMENTATION: Same pattern - createSdkMcpServer() in lib/claude-webui-server/services/supabase-triggers.ts. Both Composio and Supabase MCP servers are combined in mcpServers object passed to query() in chat.ts.',
+      'VOICE MCP WAS NEVER A FILE: Voice generation in my-jarvis-agent is NOT an MCP server at all. It is backend logic in voiceGenerator.ts called directly in the chat handler. The user was mistaken about "voice MCP in the user folder."',
+      'JARVIS-TOOLS MCP IN .CLAUDE.JSON: The .claude.json in my-jarvis-agent does reference a jarvis-mcp-server.js, but this is a DIFFERENT use case - it is for tools used BY Claude Code when running in the container, not for the web agent dispatch.',
+      'MY-JARVIS-AGENT-VK USES DIFFERENT ARCHITECTURE: VK is a Rust backend that spawns Claude Code CLI as subprocess. It cannot use the claude-agent-sdk approach because it is not a Node.js/TypeScript process calling query().',
+      'VK MCP CONFIG SOURCES: VK reads default_mcp.json (compiled into binary via include_str!) which defines vibe_kanban, context7, playwright, exa, and chrome_devtools. These are STDIO/HTTP MCP servers spawned as subprocesses.',
+      'VK START.SH CREATES .CLAUDE.JSON: The start.sh script creates ~/.claude.json with mcpServers.vibe_kanban config. But Claude Code can overwrite this file, losing the MCP config.',
+      'THE TWO APPROACHES ARE COMPLEMENTARY: Strategy A is for CLI-based agents (Claude Code spawned as subprocess). Strategy B is for SDK-based agents (direct API calls with claude-agent-sdk). VK spawns CLI, my-jarvis-agent uses SDK.',
+      'PREVIOUS INVESTIGATION WAS CORRECT FOR VK: Adding .mcp.json to /data/app IS the right solution for my-jarvis-agent-vk because VK runs Claude Code CLI, which reads filesystem configs.',
+      'FOR CUSTOM MCP SERVERS IN VK: Options are (1) Add to default_mcp.json and rebuild, (2) Add to .claude.json/.mcp.json in workspace, (3) Create HTTP MCP server and add URL to config.',
+      'KEY INSIGHT: The confusion arose because there are TWO different products (my-jarvis-agent vs my-jarvis-agent-vk) using TWO different approaches. The original my-jarvis-agent bypasses the CLI entirely.',
+    ],
+    codeRefs: [
+      { file: 'my-jarvis-agent/lib/claude-webui-server/services/composio-triggers.ts', lines: '1-10', description: 'Backend-embedded MCP: createSdkMcpServer() creates MCP server in-process' },
+      { file: 'my-jarvis-agent/lib/claude-webui-server/services/supabase-triggers.ts', lines: '1-10', description: 'Backend-embedded MCP: Same pattern for Supabase trigger storage' },
+      { file: 'my-jarvis-agent/lib/claude-webui-server/handlers/chat.ts', lines: '104-146', description: 'mcpServers object built with composio, composioTriggers, supabaseTriggers and passed to query()' },
+      { file: 'my-jarvis-agent/.claude.json', lines: '1-27', description: 'Filesystem config for jarvis-tools MCP server (different use case - for Claude Code in container)' },
+      { file: 'my-jarvis-agent-vk/crates/executors/default_mcp.json', lines: '1-72', description: 'VK default MCP servers: vibe_kanban, context7, playwright, exa, chrome_devtools' },
+      { file: 'my-jarvis-agent-vk/crates/executors/src/mcp_config.rs', lines: '14-17', description: 'VK loads default_mcp.json via include_str! and PRECONFIGURED_MCP_SERVERS LazyLock' },
+      { file: 'my-jarvis-agent-vk/start.sh', lines: '21-41', description: 'Creates ~/.claude.json with vibe_kanban MCP config on startup' },
+      { file: 'my-jarvis-agent-vk/crates/executors/src/executors/claude.rs', lines: '211-212', description: 'default_mcp_config_path returns ~/.claude.json - used for filesystem config' },
+    ],
+  },
 ];
 // =============================================
 
