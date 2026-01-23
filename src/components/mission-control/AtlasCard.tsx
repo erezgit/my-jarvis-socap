@@ -1,18 +1,18 @@
 import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
-const taskLabel = '🔬 Extract Process from Session History';
-const statusText = 'Complete - Process diagram added to CoIntelligence';
-const voiceAudioPath = '/voice-output/jarvis_20260123_111725_Research_complete_Ive_analyz.mp3';
-const voiceIsNew = true;
+const status: 'idle' | 'working' | 'error' | 'shutdown' = 'working';
+const taskLabel = '📋 Deployment & Admin-VK Research';
+const statusText = 'Starting research on deployment process and user provisioning';
+const voiceAudioPath = '';
+const voiceIsNew = false;
 
 const steps: { done: boolean; text: string }[] = [
-  { done: true, text: 'Query VK database for last 10 sessions' },
-  { done: true, text: 'Analyze conversation patterns and workflows' },
-  { done: true, text: 'Extract recurring process steps' },
-  { done: true, text: 'Create ReactFlow diagram in CoIntelligence page' },
-  { done: true, text: 'Generate voice summary' },
+  { done: false, text: 'Analyze my-jarvis-agent-vk deployment process (Dockerfile, start.sh, fly.toml)' },
+  { done: false, text: 'Review my-jarvis-web admin panel for user provisioning' },
+  { done: false, text: 'Document complete deployment checklist for new users' },
+  { done: false, text: 'Design admin-vk page structure for VK-based user creation' },
+  { done: false, text: 'Add deployment docs to JarvisOnVK implementation page' },
 ];
 // ======================================
 

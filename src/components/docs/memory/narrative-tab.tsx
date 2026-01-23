@@ -51,6 +51,12 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "MCP Agent Dispatch + Real-Time UI Updates",
+              story: "The critical question: can web Jarvis dispatch agents via MCP like local Jarvis? Fixed MCP config JSON in start.sh, appuser home directory in Dockerfile, and built both server and mcp_task_server binaries. Tested full workflow: Main Jarvis uses mcp__vibe_kanban__create_task and start_workspace_session to dispatch a sub-agent. Agent edits /data/app with skip_worktree=true. Vite HMR instantly updates the UI. User sees 'Mission Control 2' appear in real-time!",
+              outcome: "Complete agent orchestration loop working. Web Jarvis = Local Jarvis capability.",
+              date: "Jan 23, 2026"
+            },
+            {
               challenge: "Mission Control Redesign + Vite StrictPort Fix",
               story: "Redesigned Mission Control: changed from 3x2 grid to Task Queue (left column) + 2x2 agent grid. Task Queue shows upcoming work items. Agent cards now display tasks in darker boxes matching queue style. Also fixed Vite on Fly.io - it was starting on wrong port (5174 instead of 5173) because zombie processes held the port. Added strictPort:true to vite.config.ts and fuser -k to start.sh. Fixed permissions issue on /data/app volume.",
               outcome: "Mission Control has task visibility. Vite reliably runs on port 5173.",
@@ -145,41 +151,41 @@ export default function NarrativeTab() {
         <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#a78bfa]">COMPLETED:</span>
-            <span className="text-sm text-[#e6edf3]">WebSocket Chat Stability + Fly.io Dev Environment</span>
+            <span className="text-sm text-[#e6edf3]">🎉 Full MCP Agent Dispatch + Real-Time UI Updates!</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Fixed chat history reset bug - messages no longer disappear on WebSocket reconnect.
-            Set up full development environment on Fly.io production server with all jarvis repos.
-            Agents can now clone, pull, push to GitHub and know about all project repos.
+            Major milestone achieved! The complete end-to-end workflow is working:
+            Main Jarvis → MCP create_task → MCP start_workspace_session → Dispatched agent edits /data/app →
+            Vite HMR updates UI → User sees change in real-time. The web and agent orchestration are functional!
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Fixed useJsonPatchWsStream - preserve data during WebSocket reconnect</span>
+              <span className="text-[#8b949e]">Fixed MCP config JSON structure in start.sh</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Removed debug console.logs causing log spam</span>
+              <span className="text-[#8b949e]">Fixed appuser home directory in Dockerfile (ENV HOME=/data)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Cloned jarvis repo to /data/jarvis on Fly.io (with .claude/skills)</span>
+              <span className="text-[#8b949e]">Fixed Dockerfile to build both --bin server and --bin mcp_task_server</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Cloned all 7 my-jarvis repos to /data/jarvis/my-jarvis/</span>
+              <span className="text-[#8b949e]">All 9 MCP tools verified working (vibe_kanban tools)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Configured git with GitHub token (GITHUB_TOKEN secret + URL rewrite)</span>
+              <span className="text-[#8b949e]">skip_worktree=true working - agents work directly on /data/app</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Updated /data/app to latest my-jarvis-app (pushed 37 commits first)</span>
+              <span className="text-[#8b949e]">Vite HMR updates UI in real-time when agents edit files</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Created CLAUDE.md in /data/app that references /data/jarvis/CLAUDE.md</span>
+              <span className="text-[#8b949e]">Tested: Main Jarvis dispatched agent that changed Mission Control title</span>
             </div>
           </div>
         </div>
@@ -187,30 +193,25 @@ export default function NarrativeTab() {
         <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#f0883e]">NEXT:</span>
-            <span className="text-sm text-[#e6edf3]">Web Agent MCP Investigation</span>
+            <span className="text-sm text-[#e6edf3]">Mobile UI - Top Bar Settings</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Critical question: Why can't the web Jarvis (running on Fly.io) use VK MCP tools to dispatch agents?
-            Locally, Jarvis uses mcp__vibe_kanban__create_task and start_workspace_session to dispatch agents.
-            The Fly.io container has VK backend on port 3100 and .claude.json configured with MCP.
-            But the agent reported MCP tools weren't available in its session. Need to investigate MCP initialization.
+            Need to adapt the UI for mobile. Look at my-jarvis-web's top bar pattern and add a settings button.
+            The mobile top bar should have: chat button, history button, plus button, and settings button.
+            Settings can go on the left side or next to the plus button.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Verify .claude.json MCP config on Fly.io volume (/data/.claude.json or /data/app)</span>
+              <span className="text-[#8b949e]">Review my-jarvis-web mobile top bar implementation</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Check if VK MCP server starts inside the Fly container</span>
+              <span className="text-[#8b949e]">Add settings button to my-jarvis-web-vk mobile top bar</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Understand how Claude Code loads MCP tools at session start</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Test: Can web Jarvis dispatch sub-agents like local Jarvis does?</span>
+              <span className="text-[#8b949e]">Reorganize mobile navigation layout</span>
             </div>
           </div>
         </div>
@@ -224,17 +225,16 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "Human on the loop, not human in the loop. Jarvis orchestrates agents, I supervise. For that to work on the web,
-            Jarvis needs MCP tools to dispatch agents - just like local Jarvis does. The question: why can't web Jarvis
-            use VK MCP to dispatch sub-agents? That's the key to autonomous operation."
-            <span className="text-[#6e7681] block mt-1">— Erez, January 23, 2026</span>
+            "The web agent orchestration is WORKING. Main Jarvis can dispatch sub-agents via MCP, they edit /data/app,
+            and Vite HMR updates the UI in real-time. The complete loop is proven. Now we polish for mobile and users."
+            <span className="text-[#6e7681] block mt-1">— Session, January 23, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 23, 2026 - Mission Control redesign, Vite strictPort fix, MCP investigation queued
+        Last updated: January 23, 2026 - MCP agent dispatch working! Real-time UI updates via HMR verified.
       </div>
     </div>
   );
