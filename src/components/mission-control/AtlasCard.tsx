@@ -1,19 +1,19 @@
 import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
-const taskLabel = '📱 Mobile View & Top Bar Research';
-const statusText = 'Research complete - Phase 11 document created with implementation plan';
-const voiceAudioPath = '/voice-output/jarvis_20260123_032703_Phase_11_research_complete_I_.mp3';
-const voiceIsNew = true;
+const status: 'idle' | 'working' | 'error' | 'shutdown' = 'working';
+const taskLabel = '🔧 Fix Vite strictPort + Deploy to Fly.io';
+const statusText = 'Starting Vite port fix and deployment';
+const voiceAudioPath = '';
+const voiceIsNew = false;
 
 const steps: { done: boolean; text: string }[] = [
-  { done: true, text: 'Read my-jarvis-app skill and understand dispatch procedure' },
-  { done: true, text: 'Examine My Jarvis Web top bar implementation' },
-  { done: true, text: 'Examine current JarvisLayout.tsx in my-jarvis-web-vk' },
-  { done: true, text: 'Document current state of mobile view' },
-  { done: true, text: 'Create Phase 11 document with implementation plan' },
-  { done: true, text: 'Commit research to main' },
+  { done: false, text: 'Add strictPort: true to vite.config.ts on Fly volume' },
+  { done: false, text: 'Update start.sh to kill existing process on port 5173' },
+  { done: false, text: 'Commit changes to my-jarvis-agent-vk' },
+  { done: false, text: 'Deploy to Fly.io with fly deploy' },
+  { done: false, text: 'Verify Vite runs on correct port after restart' },
+  { done: false, text: 'Generate voice summary' },
 ];
 // ======================================
 
