@@ -23,8 +23,8 @@ const docInfo = {
   title: "Deployment Process",
   status: "active",
   statusColor: "#3fb950",
-  updatedDate: "January 21, 2026",
-  keyInsight: "Deploy my-jarvis-agent-vk to Fly.io with cargo-chef caching. First build ~15min, subsequent builds ~2-4min.",
+  updatedDate: "January 23, 2026",
+  keyInsight: "Deploy my-jarvis-agent-vk to Fly.io with cargo-chef caching. skip_worktree defaults to true - no repos needed for agent dispatch!",
 };
 
 // Deployment methods
@@ -144,6 +144,46 @@ const usefulCommands = [
   },
 ];
 
+// Post-deploy setup steps (CRITICAL - discovered Jan 23, 2026)
+const postDeploySteps = [
+  {
+    step: "1. Verify API Health",
+    command: "curl https://my-jarvis-agent-vk.fly.dev/api/health",
+    description: "Should return {\"success\":true,\"data\":\"OK\"}",
+    critical: false,
+  },
+  {
+    step: "2. Check MCP Config Merged",
+    command: "fly ssh console -a my-jarvis-agent-vk -C \"cat /data/.claude.json | head -50\"",
+    description: "Verify mcpServers.vibe_kanban exists in projects./data/app",
+    critical: true,
+  },
+  {
+    step: "3. Create VK Project (if needed)",
+    command: "curl -X POST https://my-jarvis-agent-vk.fly.dev/api/projects -H \"Content-Type: application/json\" -d '{\"name\": \"my-jarvis\"}'",
+    description: "Creates a project to hold tasks and repos",
+    critical: true,
+  },
+  {
+    step: "4. Add Repo (OPTIONAL - skip_worktree defaults to true)",
+    command: "curl -X POST https://my-jarvis-agent-vk.fly.dev/api/repos -H \"Content-Type: application/json\" -d '{\"project_id\": \"PROJECT_ID\", \"name\": \"my-jarvis-app\", \"path\": \"/data/app\"}'",
+    description: "Not required! skip_worktree defaults to true, so agents work directly on /data/app without repos.",
+    critical: false,
+  },
+  {
+    step: "5. Clone my-jarvis-app to /data/app",
+    command: "fly ssh console -a my-jarvis-agent-vk -C \"cd /data && git clone https://github.com/erezgit/my-jarvis-app.git app\"",
+    description: "The app code that Vite serves. Required for the iframe in my-jarvis-web-vk.",
+    critical: true,
+  },
+  {
+    step: "6. Test Agent Dispatch",
+    command: "Create task via MCP, then call start_workspace_session",
+    description: "Verify web agents can dispatch sub-agents via vibe_kanban MCP",
+    critical: false,
+  },
+];
+
 // Troubleshooting
 const troubleshooting = [
   {
@@ -161,6 +201,14 @@ const troubleshooting = [
   {
     problem: "Volume data lost",
     solution: "Volumes persist across deploys. If recreating machine, ensure volume is attached.",
+  },
+  {
+    problem: "MCP tools work but start_workspace_session fails",
+    solution: "Check skip_worktree is true (default). If using repos, ensure they're configured. Usually this means the project doesn't exist.",
+  },
+  {
+    problem: "MCP config missing after deploy",
+    solution: "start.sh should merge MCP config on every boot. Check jq is installed in Dockerfile. SSH in and check /data/.claude.json.",
   },
 ];
 
@@ -324,6 +372,34 @@ export default function DeploymentProcessTab() {
             <div key={vol.path} className="bg-[#252525] rounded-lg p-3 flex items-center gap-4">
               <code className="text-sm text-[#3fb950] font-mono w-40">{vol.path}</code>
               <span className="text-sm text-[#8b949e]">{vol.description}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Post-Deploy Setup (CRITICAL) */}
+      <section className="bg-[#f59e0b]/10 rounded-xl p-6 border border-[#f59e0b]/30">
+        <h2 className="text-lg font-semibold text-[#f59e0b] mb-4 flex items-center gap-2">
+          <AlertTriangle className="w-5 h-5" />
+          Post-Deploy Setup (REQUIRED!)
+        </h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          After deploying, complete these steps. skip_worktree defaults to true, so repos are optional.
+          Agents work directly on /data/app without creating git worktrees.
+        </p>
+        <div className="space-y-3">
+          {postDeploySteps.map((item) => (
+            <div key={item.step} className={`bg-[#252525] rounded-lg p-4 ${item.critical ? 'border border-[#f59e0b]/50' : ''}`}>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-[#e6edf3]">{item.step}</span>
+                {item.critical && (
+                  <span className="text-xs px-2 py-0.5 rounded bg-[#f59e0b]/20 text-[#f59e0b]">critical</span>
+                )}
+              </div>
+              <code className="text-xs text-[#f59e0b] bg-[#333] px-2 py-1 rounded block mb-2 font-mono whitespace-pre-wrap break-all">
+                {item.command}
+              </code>
+              <p className="text-xs text-[#8b949e]">{item.description}</p>
             </div>
           ))}
         </div>
