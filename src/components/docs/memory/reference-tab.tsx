@@ -56,13 +56,14 @@ export default function ReferenceTab() {
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <div className="flex items-center gap-3 mb-4">
           <Server className="w-5 h-5 text-[#f0883e]" />
-          <h2 className="text-lg font-semibold text-[#e6edf3]">Port Guide (CRITICAL)</h2>
+          <h2 className="text-lg font-semibold text-[#e6edf3]">Port Guide (CRITICAL - FIXED PORTS)</h2>
         </div>
 
         <div className="space-y-2">
           {[
             { port: "3100", what: "My Jarvis product (my-jarvis-web-vk)", worktrees: "NO - single workspace", color: "#f0883e" },
-            { port: "3101", what: "Local VK dev environment (original)", worktrees: "YES - VK creates temp worktrees", color: "#58a6ff" },
+            { port: "3101", what: "Local VK Frontend (original)", worktrees: "YES - VK creates temp worktrees", color: "#58a6ff" },
+            { port: "3102", what: "Local VK Backend (MCP connects here)", worktrees: "YES", color: "#58a6ff" },
             { port: "3200", what: "My Jarvis App (dashboard/knowledge)", worktrees: "N/A", color: "#a78bfa" },
           ].map((item, i) => (
             <div key={i} className="flex items-center gap-4 bg-[#252525] rounded p-3">
@@ -73,6 +74,15 @@ export default function ReferenceTab() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-4 p-3 bg-[#252525] rounded border border-[#f0883e]/30">
+          <div className="text-xs text-[#f0883e] font-medium mb-1">⚠️ VK Ports are FIXED via .dev-ports.json</div>
+          <div className="text-xs text-[#8b949e]">
+            VK dynamically assigns ports by default. We lock them to 3101/3102 in:<br/>
+            <span className="font-mono text-[#58a6ff]">my-jarvis/vibe-kanban/.dev-ports.json</span><br/>
+            MCP config expects port 3102. If VK uses different ports, MCP fails.
+          </div>
         </div>
       </section>
 
@@ -107,6 +117,18 @@ export default function ReferenceTab() {
               <div>list_projects, list_repos, list_tasks</div>
               <div>create_task, get_task, update_task, delete_task</div>
               <div>start_workspace_session - Dispatch agent</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-medium text-[#a78bfa] mb-2">Start Local VK</h3>
+            <div className="bg-[#161b22] rounded p-3 font-mono text-xs text-[#8b949e] space-y-1">
+              <div># Kill stale processes first</div>
+              <div>pkill -f "vibe-kanban"; lsof -ti :3101 | xargs kill -9; lsof -ti :3102 | xargs kill -9</div>
+              <div># Start VK</div>
+              <div>cd /Users/erezfern/Workspace/jarvis/my-jarvis/vibe-kanban && pnpm run dev</div>
+              <div># Verify ports</div>
+              <div>curl -s http://localhost:3101 && curl -s http://localhost:3102/api/health</div>
             </div>
           </div>
         </div>
@@ -189,6 +211,21 @@ export default function ReferenceTab() {
               cause: "Sessions exist per workspace - need workspace ID first",
               fix: "In Jarvis mode, there should be ONE workspace with MANY sessions"
             },
+            {
+              error: "MCP 500 Error / Failed to parse VK API response",
+              cause: "Version mismatch between local VK (0.0.148) and npm MCP (@latest = 0.0.160+)",
+              fix: "Pin MCP to same version as local VK in .mcp.json: vibe-kanban@0.0.148"
+            },
+            {
+              error: "VK using wrong ports (not 3101/3102)",
+              cause: "VK dynamically assigns ports, .dev-ports.json has old values",
+              fix: "Edit my-jarvis/vibe-kanban/.dev-ports.json to set frontend:3101, backend:3102"
+            },
+            {
+              error: "EPIPE errors in VK",
+              cause: "Broken pipe - connection/process closed unexpectedly",
+              fix: "Usually harmless. If blocking, restart VK or refresh browser"
+            },
           ].map((item, i) => (
             <div key={i} className="bg-[#252525] rounded-lg p-4 border-l-4 border-[#f85149]">
               <div className="text-sm font-medium text-[#f85149] mb-1">{item.error}</div>
@@ -201,7 +238,7 @@ export default function ReferenceTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 21, 2026 - Session 20
+        Last updated: January 23, 2026 - VK port fix, MCP version pinning
       </div>
     </div>
   );
