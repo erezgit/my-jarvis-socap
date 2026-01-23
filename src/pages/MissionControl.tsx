@@ -4,8 +4,7 @@ import { AtlasCard } from '../components/mission-control/AtlasCard';
 import { NovaCard } from '../components/mission-control/NovaCard';
 import { EchoCard } from '../components/mission-control/EchoCard';
 import { BoltCard } from '../components/mission-control/BoltCard';
-import { LunaCard } from '../components/mission-control/LunaCard';
-import { FrostCard } from '../components/mission-control/FrostCard';
+import { TaskQueue } from '../components/mission-control/TaskQueue';
 
 export default function MissionControl() {
   return (
@@ -17,14 +16,20 @@ export default function MissionControl() {
           <p className="text-gray-500 text-sm">Your AI workforce at a glance</p>
         </div>
 
-        {/* 3x2 Grid - fills remaining space */}
-        <div className="flex-1 grid grid-cols-3 grid-rows-2 gap-4">
-          <AtlasCard />
-          <NovaCard />
-          <EchoCard />
-          <BoltCard />
-          <LunaCard />
-          <FrostCard />
+        {/* Layout: Task Queue (left) + Agent Grid 2x2 (right) */}
+        <div className="flex-1 flex gap-4">
+          {/* Left Column - Task Queue */}
+          <div className="w-72 flex-shrink-0">
+            <TaskQueue />
+          </div>
+
+          {/* Right Columns - 2x2 Agent Grid */}
+          <div className="flex-1 grid grid-cols-2 grid-rows-2 gap-4">
+            <AtlasCard />
+            <NovaCard />
+            <EchoCard />
+            <BoltCard />
+          </div>
         </div>
       </div>
     </div>

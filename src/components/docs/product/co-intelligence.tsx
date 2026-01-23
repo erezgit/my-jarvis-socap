@@ -26,10 +26,12 @@ import {
   Brain,
   HandHelping,
   Calendar,
-  ListChecks
+  ListChecks,
+  GitBranch
 } from "lucide-react";
+import ProcessEvolutionDiagram from "../architecture/co-intelligence/ProcessEvolutionDiagram";
 
-type ViewId = "voice-first" | "no-buttons" | "methodology" | "personas" | "phases" | "next-actions";
+type ViewId = "voice-first" | "no-buttons" | "methodology" | "personas" | "phases" | "next-actions" | "process-flow";
 
 // Voice-First Philosophy Data
 const voiceFirstPrinciples = [
@@ -379,10 +381,11 @@ const nextActions = [
 ];
 
 export default function CoIntelligence() {
-  const [activeView, setActiveView] = useState<ViewId>("voice-first");
+  const [activeView, setActiveView] = useState<ViewId>("process-flow");
   const [selectedPersona, setSelectedPersona] = useState<string | null>(null);
 
   const views = [
+    { id: "process-flow" as ViewId, label: "Process Flow", icon: GitBranch },
     { id: "voice-first" as ViewId, label: "Voice-First", icon: Mic },
     { id: "no-buttons" as ViewId, label: "No-Buttons", icon: MousePointer },
     { id: "methodology" as ViewId, label: "Methodology", icon: Compass },
@@ -437,6 +440,11 @@ export default function CoIntelligence() {
             );
           })}
         </div>
+
+        {/* Process Flow View */}
+        {activeView === "process-flow" && (
+          <ProcessEvolutionDiagram />
+        )}
 
         {/* Voice-First View */}
         {activeView === "voice-first" && (
