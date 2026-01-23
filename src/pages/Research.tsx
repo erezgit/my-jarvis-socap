@@ -121,6 +121,32 @@ const researchEntries: {
       { file: 'vibe-kanban/frontend/package.json', lines: '1-50', description: 'Frontend dependencies: React, Vite, TailwindCSS, TanStack Query, Zustand, React Router' },
     ],
   },
+  {
+    id: 'web-agent-mcp-investigation',
+    title: 'Web Agent MCP Investigation - Why Web Jarvis Cannot Dispatch Sub-Agents',
+    date: '2026-01-23',
+    agent: 'Nova',
+    summary: 'ROOT CAUSE FOUND: Web Jarvis on Fly.io cannot dispatch sub-agents because the .mcp.json file is MISSING from /data/app/. Claude Code loads MCP server configs from two locations: ~/.claude.json (user-level) and .mcp.json (project-level). The Fly.io setup creates ~/.claude.json with MCP config in start.sh, BUT Claude Code overwrites this file with its own format, losing the mcpServers configuration. The solution is to add a persistent .mcp.json file to /data/app/ that defines the vibe_kanban MCP server.',
+    findings: [
+      'DISCOVERY 1: The .claude.json on Fly.io (/data/.claude.json since HOME=/data) exists but does NOT contain the mcpServers configuration. Claude Code has overwritten the initial config from start.sh with its own cached stats and feature flags.',
+      'DISCOVERY 2: start.sh attempts to create ~/.claude.json with MCP config (lines 21-41), but only IF the file does not exist. Since Claude Code creates/modifies this file on first run, the MCP config gets lost.',
+      'DISCOVERY 3: NO .mcp.json file exists in /data/app/ on Fly.io. This is the project-scoped MCP config file that Claude Code reads.',
+      'DISCOVERY 4: Local Jarvis works because: (1) ~/.claude.json has mcpServers.vibe_kanban at the root level, and (2) the jarvis repo has .mcp.json with vibe_kanban config pointing to localhost:3102.',
+      'DISCOVERY 5: Claude Code MCP config hierarchy has THREE scopes: Local (project-specific in ~/.claude.json), Project (shared in .mcp.json at repo root), User (global in ~/.claude.json). All three are read at session start.',
+      'DISCOVERY 6: The VK backend on Fly.io runs on port 3100 (see Dockerfile line 101: PORT=3100). The MCP server should connect to http://localhost:3100 inside the container.',
+      'DISCOVERY 7: vibe-kanban NPM package is installed globally in the container (Dockerfile line 80: npm install -g vibe-kanban). The MCP server command npx -y vibe-kanban --mcp should work.',
+      'DISCOVERY 8: The VK MCP server is NOT a background process. It is spawned by Claude Code on-demand when a session starts, based on the mcpServers config in either ~/.claude.json or .mcp.json.',
+      'ROOT CAUSE: Web agents cannot dispatch sub-agents because they have no MCP tools available. No MCP tools = no mcp__vibe_kanban__* functions.',
+      'SOLUTION: Add .mcp.json to /data/app/ on Fly.io with the vibe_kanban MCP server config pointing to http://localhost:3100. This can be done via: (1) fly sftp to upload the file, (2) add it to the my-jarvis-app repo and redeploy, or (3) create it in start.sh before Vite starts.',
+    ],
+    codeRefs: [
+      { file: 'my-jarvis-agent-vk/start.sh', lines: '21-41', description: 'Creates ~/.claude.json with MCP config only if file does not exist - but Claude Code overwrites it' },
+      { file: 'my-jarvis-agent-vk/Dockerfile', lines: '74', description: 'ENV HOME=/data - makes ~/.claude.json actually /data/.claude.json' },
+      { file: 'my-jarvis-agent-vk/Dockerfile', lines: '80', description: 'npm install -g vibe-kanban - installs VK MCP globally' },
+      { file: 'my-jarvis-agent-vk/Dockerfile', lines: '100-101', description: 'PORT=3100 - VK backend runs on this port' },
+      { file: 'jarvis/.mcp.json', lines: '2-9', description: 'Local .mcp.json shows correct vibe_kanban config structure with VK_API_BASE_URL env var' },
+    ],
+  },
 ];
 // =============================================
 
