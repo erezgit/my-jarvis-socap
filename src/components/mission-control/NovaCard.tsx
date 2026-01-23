@@ -1,18 +1,18 @@
 import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
-const taskLabel = 'Research Page Visual Redesign';
-const statusText = 'Redesign complete - architecture-style sections with color-coded findings';
-const voiceAudioPath = '/voice-output/jarvis_20260122_214156_Research_page_redesign_complet.mp3';
-const voiceIsNew = true;
+const status: 'idle' | 'working' | 'error' | 'shutdown' = 'working';
+const taskLabel = 'Web Agent MCP Investigation';
+const statusText = 'Starting investigation - why cant web Jarvis dispatch sub-agents?';
+const voiceAudioPath = '';
+const voiceIsNew = false;
 
 const steps: { done: boolean; text: string }[] = [
-  { done: true, text: 'Study architecture-tab.tsx design patterns (sections, colors, grids)' },
-  { done: true, text: 'Redesign ResearchDetail component with visual sections' },
-  { done: true, text: 'Add colored cards/borders for findings like architecture pages' },
-  { done: true, text: 'Improve code references with better visual hierarchy' },
-  { done: true, text: 'Generate voice summary and commit' },
+  { done: false, text: 'Verify .claude.json MCP config on Fly.io volume' },
+  { done: false, text: 'Check if VK MCP server starts inside Fly container' },
+  { done: false, text: 'Understand how Claude Code loads MCP tools at session start' },
+  { done: false, text: 'Test if web Jarvis can dispatch sub-agents like local Jarvis' },
+  { done: false, text: 'Document findings and recommend solution' },
 ];
 // ======================================
 
