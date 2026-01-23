@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { lazy, Suspense } from "react";
-import { Package, FileText, Target, Brain, Briefcase, Cpu, Map } from "lucide-react";
+import { Package, FileText, Target, Brain, Briefcase, Cpu, Map, GitBranch } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
 // Loading component for lazy-loaded docs
@@ -15,6 +15,7 @@ function DocLoader() {
 const ProjectOverview = lazy(() => import("../components/docs/product/project-overview"));
 const Methodology = lazy(() => import("../components/docs/product/methodology"));
 const CoIntelligence = lazy(() => import("../components/docs/product/co-intelligence"));
+const AgentJourneys = lazy(() => import("../components/docs/product/agent-journeys"));
 const UseCases = lazy(() => import("../components/docs/product/use-cases"));
 const QuantumMachine = lazy(() => import("../components/docs/product/quantum-machine"));
 const Roadmap = lazy(() => import("../components/docs/product/roadmap"));
@@ -23,6 +24,7 @@ const documents = [
   { id: "project-overview", title: "Project Overview", icon: FileText, color: "#58a6ff" },
   { id: "methodology", title: "Methodology", icon: Target, color: "#3fb950" },
   { id: "co-intelligence", title: "Co-Intelligence", icon: Brain, color: "#a78bfa" },
+  { id: "agent-journeys", title: "Agent Journeys", icon: GitBranch, color: "#58a6ff" },
   { id: "use-cases", title: "Use Cases", icon: Briefcase, color: "#f0883e" },
   { id: "quantum-machine", title: "Quantum Machine", icon: Cpu, color: "#f778ba" },
   { id: "roadmap", title: "Roadmap", icon: Map, color: "#58a6ff" },
@@ -32,6 +34,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "project-overview": ProjectOverview,
   "methodology": Methodology,
   "co-intelligence": CoIntelligence,
+  "agent-journeys": AgentJourneys,
   "use-cases": UseCases,
   "quantum-machine": QuantumMachine,
   "roadmap": Roadmap,
