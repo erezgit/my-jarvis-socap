@@ -8,7 +8,7 @@ import { TaskQueue } from '../components/mission-control/TaskQueue';
 
 export default function MissionControl() {
   return (
-    <div className="h-screen bg-[#121212] p-6 pt-5 overflow-hidden">
+    <div className="min-h-screen bg-[#121212] p-6 pt-5 overflow-y-auto">
       <div className="h-full flex flex-col">
         {/* Header */}
         <div className="mb-5">

@@ -51,6 +51,12 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "Mission Control Redesign + Vite StrictPort Fix",
+              story: "Redesigned Mission Control: changed from 3x2 grid to Task Queue (left column) + 2x2 agent grid. Task Queue shows upcoming work items. Agent cards now display tasks in darker boxes matching queue style. Also fixed Vite on Fly.io - it was starting on wrong port (5174 instead of 5173) because zombie processes held the port. Added strictPort:true to vite.config.ts and fuser -k to start.sh. Fixed permissions issue on /data/app volume.",
+              outcome: "Mission Control has task visibility. Vite reliably runs on port 5173.",
+              date: "Jan 23, 2026"
+            },
+            {
               challenge: "WebSocket Chat Stability + Full Dev Environment on Fly.io",
               story: "Chat messages were disappearing on WebSocket reconnect. Root cause: useJsonPatchWsStream cleanup was clearing data on unmount. Fixed by preserving dataRef during reconnection cycles - only clear when endpoint changes. Then set up full dev environment on Fly.io: cloned jarvis repo with all .claude/skills, cloned all 7 my-jarvis repos, configured git with GitHub token for push/pull. Created CLAUDE.md in /data/app that references /data/jarvis/CLAUDE.md so agents know about all repos.",
               outcome: "Chat stable on reconnect. Fly.io has full jarvis workspace with all repos.",
@@ -181,26 +187,30 @@ export default function NarrativeTab() {
         <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#f0883e]">NEXT:</span>
-            <span className="text-sm text-[#e6edf3]">Tab Switch Page Reload Bug</span>
+            <span className="text-sm text-[#e6edf3]">Web Agent MCP Investigation</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            The WebSocket reconnect fix helped, but there's still an issue: when switching between browser tabs,
-            the page sometimes reloads entirely and shows only one message before loading all messages again.
-            This is likely related to the WorkspacesLayout re-render storm (seen in console logs).
-            Need to investigate the re-render cause and potentially add Zustand selectors.
+            Critical question: Why can't the web Jarvis (running on Fly.io) use VK MCP tools to dispatch agents?
+            Locally, Jarvis uses mcp__vibe_kanban__create_task and start_workspace_session to dispatch agents.
+            The Fly.io container has VK backend on port 3100 and .claude.json configured with MCP.
+            But the agent reported MCP tools weren't available in its session. Need to investigate MCP initialization.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Analyze WorkspacesLayout re-renders (useLayoutStore without selectors)</span>
+              <span className="text-[#8b949e]">Verify .claude.json MCP config on Fly.io volume (/data/.claude.json or /data/app)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Check if useConversationHistory reset logic triggers on tab switch</span>
+              <span className="text-[#8b949e]">Check if VK MCP server starts inside the Fly container</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Consider adding React Query for server state (if minimal fix doesn't work)</span>
+              <span className="text-[#8b949e]">Understand how Claude Code loads MCP tools at session start</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#6e7681]">○</span>
+              <span className="text-[#8b949e]">Test: Can web Jarvis dispatch sub-agents like local Jarvis does?</span>
             </div>
           </div>
         </div>
@@ -214,16 +224,17 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "Use what we build, not 'eat our own dog food' - I don't eat dog food. The goal is to work FROM the deployed app,
-            not localhost. Dev/prod separation lets us experiment safely while using deployed version for real work."
-            <span className="text-[#6e7681] block mt-1">— Erez, January 22, 2026</span>
+            "Human on the loop, not human in the loop. Jarvis orchestrates agents, I supervise. For that to work on the web,
+            Jarvis needs MCP tools to dispatch agents - just like local Jarvis does. The question: why can't web Jarvis
+            use VK MCP to dispatch sub-agents? That's the key to autonomous operation."
+            <span className="text-[#6e7681] block mt-1">— Erez, January 23, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 23, 2026 - WebSocket chat stability fix, Fly.io dev environment setup
+        Last updated: January 23, 2026 - Mission Control redesign, Vite strictPort fix, MCP investigation queued
       </div>
     </div>
   );

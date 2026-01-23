@@ -20,41 +20,27 @@ const queuedTasks: QueuedTask[] = [
 
 export function TaskQueue() {
   return (
-    <div className="h-full flex flex-col bg-[#1a1a1a] rounded-xl border border-[#2a2a2a] overflow-hidden">
+    <div className="h-full flex flex-col bg-[#1a1a1a] rounded-xl overflow-hidden">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-[#2a2a2a]">
+      <div className="px-4 py-3">
         <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wide">
           Up Next
         </h2>
       </div>
 
       {/* Task List */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-2">
-        {queuedTasks.map((task, index) => (
+      <div className="flex-1 overflow-y-auto p-3 pt-0 space-y-2">
+        {queuedTasks.map((task) => (
           <div
             key={task.id}
-            className={`
-              flex items-center gap-3 px-3 py-2.5 rounded-lg
-              ${index === 0
-                ? 'bg-[#252525] border border-[#3a3a3a]'
-                : 'bg-[#1e1e1e] border border-transparent hover:border-[#333]'
-              }
-              transition-colors cursor-pointer
-            `}
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-[#252525] hover:bg-[#2a2a2a] transition-colors cursor-pointer"
           >
             {/* Icon */}
             <span className="text-lg flex-shrink-0">{task.icon}</span>
 
             {/* Content */}
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                {index === 0 && (
-                  <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">
-                    Next
-                  </span>
-                )}
-              </div>
-              <p className={`text-sm truncate ${index === 0 ? 'text-white font-medium' : 'text-gray-300'}`}>
+              <p className="text-sm text-gray-300 truncate">
                 {task.title}
               </p>
               {task.agent && (
@@ -70,13 +56,6 @@ export function TaskQueue() {
             </span>
           </div>
         ))}
-      </div>
-
-      {/* Footer */}
-      <div className="px-4 py-2 border-t border-[#2a2a2a] bg-[#161616]">
-        <p className="text-xs text-gray-600 text-center">
-          {queuedTasks.length} tasks queued
-        </p>
       </div>
     </div>
   );

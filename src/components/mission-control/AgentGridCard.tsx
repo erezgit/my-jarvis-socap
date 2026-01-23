@@ -94,10 +94,15 @@ export function AgentGridCard({
   const preset = statusPresets[status];
   const speed = statusSpeeds[status];
 
+  // Extract icon from taskLabel if it starts with emoji
+  const hasEmoji = taskLabel && /^\p{Emoji}/u.test(taskLabel);
+  const icon = hasEmoji ? taskLabel.split(' ')[0] : '📋';
+  const title = hasEmoji ? taskLabel.slice(taskLabel.indexOf(' ') + 1) : taskLabel;
+
   return (
-    <div className="bg-[#1e1e1e] rounded-xl p-5 cursor-pointer hover:bg-[#222] transition-all duration-200 h-full flex flex-col">
+    <div className="bg-[#1a1a1a] rounded-xl p-5 cursor-pointer hover:bg-[#1e1e1e] transition-all duration-200 h-full flex flex-col">
       {/* Orb and Name - left aligned */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 mb-4">
         <div className="w-6 h-6">
           <Orb
             {...preset}
@@ -105,20 +110,27 @@ export function AgentGridCard({
             animationSpeedBase={speed}
           />
         </div>
-        <div>
-          <h3 className="text-white font-semibold text-base">{name}</h3>
-          {taskLabel && <p className="text-gray-500 text-sm">{taskLabel}</p>}
-        </div>
+        <h3 className="text-white font-semibold text-base">{name}</h3>
       </div>
 
-      {/* Status Text */}
-      {statusText && (
-        <p className="text-gray-400 text-sm mt-4 leading-relaxed">{statusText}</p>
+      {/* Task Box - styled like queue items */}
+      {taskLabel && (
+        <div className="bg-[#252525] rounded-lg px-3 py-2.5 mb-3">
+          <div className="flex items-center gap-3">
+            <span className="text-lg flex-shrink-0">{icon}</span>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm text-white font-medium truncate">{title}</p>
+              {statusText && (
+                <p className="text-xs text-gray-500 mt-0.5 truncate">{statusText}</p>
+              )}
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Steps */}
       {steps.length > 0 && (
-        <div className="mt-4 space-y-1.5 flex-1">
+        <div className="space-y-1.5 flex-1">
           {steps.map((step, i) => (
             <div key={i} className="flex items-center gap-2 text-sm">
               <span className={step.done ? 'text-green-400' : 'text-gray-600'}>
