@@ -1,19 +1,19 @@
 import { AgentGridCard } from './AgentGridCard';
 
 // ====== AGENT EDITS THIS SECTION ======
-const status: 'idle' | 'working' | 'error' | 'shutdown' = 'working';
+const status: 'idle' | 'working' | 'error' | 'shutdown' = 'idle';
 const taskLabel = '🔧 Fix Vite strictPort + Deploy to Fly.io';
-const statusText = 'Starting Vite port fix and deployment';
-const voiceAudioPath = '';
-const voiceIsNew = false;
+const statusText = 'Complete - Vite running on port 5173';
+const voiceAudioPath = '/voice-output/jarvis_20260123_110452_Vite_port_fix_complete_I_adde.mp3';
+const voiceIsNew = true;
 
 const steps: { done: boolean; text: string }[] = [
-  { done: false, text: 'Add strictPort: true to vite.config.ts on Fly volume' },
-  { done: false, text: 'Update start.sh to kill existing process on port 5173' },
-  { done: false, text: 'Commit changes to my-jarvis-agent-vk' },
-  { done: false, text: 'Deploy to Fly.io with fly deploy' },
-  { done: false, text: 'Verify Vite runs on correct port after restart' },
-  { done: false, text: 'Generate voice summary' },
+  { done: true, text: 'Add strictPort: true to vite.config.ts on Fly volume' },
+  { done: true, text: 'Update start.sh to kill existing process on port 5173' },
+  { done: true, text: 'Commit changes to my-jarvis-agent-vk' },
+  { done: true, text: 'Deploy to Fly.io with fly deploy' },
+  { done: true, text: 'Verify Vite runs on correct port after restart' },
+  { done: true, text: 'Generate voice summary' },
 ];
 // ======================================
 
