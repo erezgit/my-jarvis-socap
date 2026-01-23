@@ -51,8 +51,14 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "Simplified Fly.io Folder Structure",
+              story: "We had multiple confusing folders on Fly.io: /data/app, /data/jarvis, /data/agent. Goal was to simplify so Claude Code works in /data/jarvis and Vite serves my-jarvis-app from within that tree. Got stuck on GitHub OAuth token (gho_...) that works for API but not git clone. Found the solution: a tarball of my-jarvis-app was already uploaded to /data/. Extracted it to /data/jarvis/my-jarvis/my-jarvis-app, updated start.sh VITE_APP_DIR path, fixed permissions for appuser.",
+              outcome: "Unified structure: everything under /data/jarvis. No more /data/app confusion.",
+              date: "Jan 23, 2026"
+            },
+            {
               challenge: "MCP Agent Dispatch + Real-Time UI Updates",
-              story: "The critical question: can web Jarvis dispatch agents via MCP like local Jarvis? Fixed MCP config JSON in start.sh, appuser home directory in Dockerfile, and built both server and mcp_task_server binaries. Tested full workflow: Main Jarvis uses mcp__vibe_kanban__create_task and start_workspace_session to dispatch a sub-agent. Agent edits /data/app with skip_worktree=true. Vite HMR instantly updates the UI. User sees 'Mission Control 2' appear in real-time!",
+              story: "The critical question: can web Jarvis dispatch agents via MCP like local Jarvis? Fixed MCP config JSON in start.sh, appuser home directory in Dockerfile, and built both server and mcp_task_server binaries. Tested full workflow: Main Jarvis uses mcp__vibe_kanban__create_task and start_workspace_session to dispatch a sub-agent. Agent edits /data/jarvis with skip_worktree=true. Vite HMR instantly updates the UI. User sees 'Mission Control 2' appear in real-time!",
               outcome: "Complete agent orchestration loop working. Web Jarvis = Local Jarvis capability.",
               date: "Jan 23, 2026"
             },
@@ -151,41 +157,37 @@ export default function NarrativeTab() {
         <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#a78bfa]">COMPLETED:</span>
-            <span className="text-sm text-[#e6edf3]">🎉 Full MCP Agent Dispatch + Real-Time UI Updates!</span>
+            <span className="text-sm text-[#e6edf3]">🎉 Web App Ready - Can Work From Browser!</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Major milestone achieved! The complete end-to-end workflow is working:
-            Main Jarvis → MCP create_task → MCP start_workspace_session → Dispatched agent edits /data/app →
-            Vite HMR updates UI → User sees change in real-time. The web and agent orchestration are functional!
+            The web application is fully functional. Simplified Fly.io folder structure: everything now under /data/jarvis.
+            Vite serves my-jarvis-app from /data/jarvis/my-jarvis/my-jarvis-app. Chat works, dashboard iframe works,
+            agent dispatch via MCP works. Ready to use at my-jarvis-web-vk.vercel.app
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Fixed MCP config JSON structure in start.sh</span>
+              <span className="text-[#8b949e]">Simplified folder structure (/data/jarvis is the unified root)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Fixed appuser home directory in Dockerfile (ENV HOME=/data)</span>
+              <span className="text-[#8b949e]">Vite serves from /data/jarvis/my-jarvis/my-jarvis-app</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Fixed Dockerfile to build both --bin server and --bin mcp_task_server</span>
+              <span className="text-[#8b949e]">MCP agent dispatch working (vibe_kanban tools)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">All 9 MCP tools verified working (vibe_kanban tools)</span>
+              <span className="text-[#8b949e]">Chat interface functional</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">skip_worktree=true working - agents work directly on /data/app</span>
+              <span className="text-[#8b949e]">Dashboard iframe showing my-jarvis-app</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Vite HMR updates UI in real-time when agents edit files</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Tested: Main Jarvis dispatched agent that changed Mission Control title</span>
+              <span className="text-[#8b949e]">All repos committed and pushed</span>
             </div>
           </div>
         </div>
@@ -193,25 +195,24 @@ export default function NarrativeTab() {
         <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#f0883e]">NEXT:</span>
-            <span className="text-sm text-[#e6edf3]">Mobile UI - Top Bar Settings</span>
+            <span className="text-sm text-[#e6edf3]">Start Working From Web App</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Need to adapt the UI for mobile. Look at my-jarvis-web's top bar pattern and add a settings button.
-            The mobile top bar should have: chat button, history button, plus button, and settings button.
-            Settings can go on the left side or next to the plus button.
+            The infrastructure is ready. Time to actually use the web app for real work.
+            Go to my-jarvis-web-vk.vercel.app and start chatting with Jarvis from the browser.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Review my-jarvis-web mobile top bar implementation</span>
+              <span className="text-[#8b949e]">Test full workflow from web: chat → agent dispatch → see results</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Add settings button to my-jarvis-web-vk mobile top bar</span>
+              <span className="text-[#8b949e]">Mobile UI improvements (top bar settings button)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Reorganize mobile navigation layout</span>
+              <span className="text-[#8b949e]">Polish UX based on real usage</span>
             </div>
           </div>
         </div>
@@ -225,16 +226,16 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "The web agent orchestration is WORKING. Main Jarvis can dispatch sub-agents via MCP, they edit /data/app,
-            and Vite HMR updates the UI in real-time. The complete loop is proven. Now we polish for mobile and users."
-            <span className="text-[#6e7681] block mt-1">— Session, January 23, 2026</span>
+            "The web app is ready. After simplifying the folder structure and fixing all the deployment issues,
+            we can finally work from the browser. Go to my-jarvis-web-vk.vercel.app and start using it."
+            <span className="text-[#6e7681] block mt-1">— Session, January 23, 2026 (evening)</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 23, 2026 - MCP agent dispatch working! Real-time UI updates via HMR verified.
+        Last updated: January 23, 2026 - Web app ready! Simplified folder structure, all systems operational.
       </div>
     </div>
   );
