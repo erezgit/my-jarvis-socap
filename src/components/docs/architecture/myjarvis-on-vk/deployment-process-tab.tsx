@@ -113,7 +113,26 @@ const volumeLayout = [
   { path: "/data/agent/", description: "VK workspace - git repos, session data, SQLite database" },
   { path: "/data/app/", description: "My Jarvis App clone - Vite serves this in Jarvis mode" },
   { path: "/data/worktrees/", description: "Git worktrees for non-Jarvis sessions" },
+  { path: "/data/.claude/", description: "Claude Code config directory (created by start.sh)" },
+  { path: "/data/.claude.json", description: "Claude Code settings with MCP config (merged on boot)" },
 ];
+
+// MCP Configuration (CRITICAL - discovered Jan 23, 2026)
+const mcpConfig = {
+  overview: "MCP config is auto-merged into ~/.claude.json on every boot by start.sh",
+  binaries: [
+    { name: "server", path: "/usr/local/bin/server", description: "Main VK backend (Rust)" },
+    { name: "mcp_task_server", path: "/usr/local/bin/mcp_task_server", description: "MCP server for Claude Code to call VK API" },
+  ],
+  keySettings: [
+    { setting: "bypassPermissionsModeAccepted", value: "true", description: "Agents skip permission dialogs" },
+    { setting: "mcpServers.vibe_kanban.command", value: "/usr/local/bin/mcp_task_server", description: "MCP binary path" },
+    { setting: "mcpServers.vibe_kanban.env.VIBE_BACKEND_URL", value: "http://localhost:3100", description: "VK API endpoint" },
+    { setting: "projects./data/app.allowedTools", value: "[Bash,Read,Write,Edit,...]", description: "Pre-approved tools for /data/app" },
+    { setting: "projects./data/app.hasTrustDialogAccepted", value: "true", description: "Skip trust dialog for this project" },
+  ],
+  homeDir: "/data (via ENV HOME=/data in Dockerfile)",
+};
 
 // Useful commands
 const usefulCommands = [
@@ -374,6 +393,66 @@ export default function DeploymentProcessTab() {
               <span className="text-sm text-[#8b949e]">{vol.description}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* MCP Configuration (CRITICAL) */}
+      <section className="bg-[#3fb950]/10 rounded-xl p-6 border border-[#3fb950]/30">
+        <h2 className="text-lg font-semibold text-[#3fb950] mb-4 flex items-center gap-2">
+          <Zap className="w-5 h-5" />
+          MCP Configuration (Auto-configured on Boot!)
+        </h2>
+        <p className="text-sm text-[#8b949e] mb-4">{mcpConfig.overview}</p>
+
+        {/* Binaries */}
+        <div className="mb-4">
+          <h3 className="text-sm font-medium text-[#e6edf3] mb-2">Built Binaries (Dockerfile stage 4)</h3>
+          <div className="space-y-2">
+            {mcpConfig.binaries.map((bin) => (
+              <div key={bin.name} className="bg-[#252525] rounded-lg p-3 flex items-center gap-4">
+                <code className="text-sm text-[#3fb950] font-mono w-40">{bin.name}</code>
+                <code className="text-xs text-[#6e7681]">{bin.path}</code>
+                <span className="text-xs text-[#8b949e]">{bin.description}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Key Settings */}
+        <div className="mb-4">
+          <h3 className="text-sm font-medium text-[#e6edf3] mb-2">MCP Config Settings (merged by start.sh)</h3>
+          <div className="bg-[#252525] rounded-lg overflow-hidden">
+            <table className="w-full text-xs">
+              <thead className="bg-[#333]">
+                <tr>
+                  <th className="text-left px-3 py-2 text-[#8b949e] font-medium">Setting</th>
+                  <th className="text-left px-3 py-2 text-[#8b949e] font-medium">Value</th>
+                  <th className="text-left px-3 py-2 text-[#8b949e] font-medium">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mcpConfig.keySettings.map((item) => (
+                  <tr key={item.setting} className="border-t border-[#333]">
+                    <td className="px-3 py-2 font-mono text-[#f59e0b]">{item.setting}</td>
+                    <td className="px-3 py-2 font-mono text-[#e6edf3]">{item.value}</td>
+                    <td className="px-3 py-2 text-[#8b949e]">{item.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Home Dir */}
+        <div className="bg-[#252525] rounded-lg p-3">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#3fb950]" />
+            <span className="text-sm text-[#e6edf3]">HOME directory:</span>
+            <code className="text-xs text-[#3fb950] font-mono">{mcpConfig.homeDir}</code>
+          </div>
+          <p className="text-xs text-[#8b949e] mt-1 ml-6">
+            Critical: HOME must be /data so Claude Code finds .claude.json on the persistent volume
+          </p>
         </div>
       </section>
 
