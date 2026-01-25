@@ -195,24 +195,29 @@ export default function NarrativeTab() {
         <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-lg font-bold text-[#f0883e]">NEXT:</span>
-            <span className="text-sm text-[#e6edf3]">Start Working From Web App</span>
+            <span className="text-sm text-[#e6edf3]">Create Second User on Fly.io</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            The infrastructure is ready. Time to actually use the web app for real work.
-            Go to my-jarvis-web-vk.vercel.app and start chatting with Jarvis from the browser.
+            Deploy a new My Jarvis instance for a second user. Follow the deployment process in
+            "Jarvis on VK Implementation" docs. Create a new Fly.io app, new user account,
+            new my-jarvis-agent-vk instance. User will provide details next session.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Test full workflow from web: chat → agent dispatch → see results</span>
+              <span className="text-[#8b949e]">Read Jarvis on VK Implementation deployment docs</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Mobile UI improvements (top bar settings button)</span>
+              <span className="text-[#8b949e]">Create new Fly.io app for second user</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Polish UX based on real usage</span>
+              <span className="text-[#8b949e]">Set up user account and configure instance</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#6e7681]">○</span>
+              <span className="text-[#8b949e]">Ask user for new user details when session starts</span>
             </div>
           </div>
         </div>
