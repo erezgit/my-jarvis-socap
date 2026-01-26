@@ -23,7 +23,7 @@ const docInfo = {
   title: "Deployment Process",
   status: "active",
   statusColor: "#3fb950",
-  updatedDate: "January 23, 2026",
+  updatedDate: "January 26, 2026",
   keyInsight: "Deploy my-jarvis-agent-vk to Fly.io with cargo-chef caching. skip_worktree defaults to true - no repos needed for agent dispatch!",
 };
 
@@ -248,6 +248,14 @@ const troubleshooting = [
   {
     problem: "API returns 'missing field repositories'",
     solution: "When creating VK project, include repositories field: {\"name\": \"my-jarvis\", \"repositories\": []}",
+  },
+  {
+    problem: "CORS error blocking requests from frontend",
+    solution: "CORS_ORIGINS env var may be outdated. Update with: fly machine update MACHINE_ID -a APP_NAME -e CORS_ORIGINS=\"https://my-jarvis-web-vk.vercel.app,https://my-jarvis-web-vk-dev.vercel.app,http://localhost:3100,http://localhost:3000\" --yes, then fly machine stop/start.",
+  },
+  {
+    problem: "Vite shows as zombie process [npm exec vite -] in ps output",
+    solution: "start.sh Vite process failed. Fix: 1) chown -R 1001:1001 /data/jarvis (fix permissions to appuser), 2) Manually start Vite: fly ssh console -a APP_NAME -C \"sh -c 'cd /data/jarvis/my-jarvis/my-jarvis-app && fuser -k 5173/tcp; npm exec vite -- --port 5173 --host 0.0.0.0 &'\". This will start a working Vite alongside the zombie.",
   },
 ];
 
