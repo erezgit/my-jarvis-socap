@@ -108,10 +108,11 @@ const envVars = [
   { name: "TERMINAL_PORT", value: "3001", description: "Terminal server port" },
 ];
 
-// Volume layout
+// Volume layout (Updated Jan 26, 2026 - matches start.sh VITE_APP_DIR)
 const volumeLayout = [
   { path: "/data/agent/", description: "VK workspace - git repos, session data, SQLite database" },
-  { path: "/data/app/", description: "My Jarvis App clone - Vite serves this in Jarvis mode" },
+  { path: "/data/jarvis/", description: "Main jarvis workspace - Claude Code works here" },
+  { path: "/data/jarvis/my-jarvis/my-jarvis-app/", description: "My Jarvis App - Vite serves this (VITE_APP_DIR in start.sh)" },
   { path: "/data/worktrees/", description: "Git worktrees for non-Jarvis sessions" },
   { path: "/data/.claude/", description: "Claude Code config directory (created by start.sh)" },
   { path: "/data/.claude.json", description: "Claude Code settings with MCP config (merged on boot)" },
@@ -163,48 +164,59 @@ const usefulCommands = [
   },
 ];
 
-// Post-deploy setup steps (CRITICAL - discovered Jan 23, 2026)
+// Post-deploy setup steps for NEW USER PROVISIONING (Updated Jan 26, 2026)
+// These steps are for setting up a brand new user instance from scratch
 const postDeploySteps = [
   {
-    step: "1. Verify API Health",
-    command: "curl https://my-jarvis-agent-vk.fly.dev/api/health",
+    step: "1. Clone my-jarvis-app to correct path",
+    command: "fly ssh console -a {APP_NAME} -C \"sh -c 'mkdir -p /data/jarvis/my-jarvis && cd /data/jarvis/my-jarvis && git clone https://erezgit:\\$GITHUB_TOKEN@github.com/erezgit/my-jarvis-app.git my-jarvis-app'\"",
+    description: "Clone to /data/jarvis/my-jarvis/my-jarvis-app (where start.sh expects it). Uses GITHUB_TOKEN env var for private repo auth.",
+    critical: true,
+  },
+  {
+    step: "2. Install npm dependencies",
+    command: "fly ssh console -a {APP_NAME} -C \"sh -c 'cd /data/jarvis/my-jarvis/my-jarvis-app && npm install'\"",
+    description: "Install node_modules BEFORE first restart. Otherwise Vite won't start until 2nd restart.",
+    critical: true,
+  },
+  {
+    step: "3. Restart machine",
+    command: "fly apps restart {APP_NAME}",
+    description: "Restart to run start.sh which starts VK server + Vite + terminal server. MCP config auto-merges.",
+    critical: true,
+  },
+  {
+    step: "4. Verify API Health",
+    command: "curl https://{APP_NAME}.fly.dev/api/health",
     description: "Should return {\"success\":true,\"data\":\"OK\"}",
     critical: false,
   },
   {
-    step: "2. Check MCP Config Merged",
-    command: "fly ssh console -a my-jarvis-agent-vk -C \"cat /data/.claude.json | head -50\"",
-    description: "Verify mcpServers.vibe_kanban exists in projects./data/app",
+    step: "5. Verify Vite is running",
+    command: "fly ssh console -a {APP_NAME} -C \"ps\" | grep vite",
+    description: "Should see node .../vite process running. If not, check /data/jarvis/my-jarvis/my-jarvis-app/node_modules exists.",
     critical: true,
   },
   {
-    step: "3. Create VK Project (if needed)",
-    command: "curl -X POST https://my-jarvis-agent-vk.fly.dev/api/projects -H \"Content-Type: application/json\" -d '{\"name\": \"my-jarvis\"}'",
-    description: "Creates a project to hold tasks and repos",
+    step: "6. Create VK Project",
+    command: "curl -X POST https://{APP_NAME}.fly.dev/api/projects -H \"Content-Type: application/json\" -d '{\"name\": \"my-jarvis\", \"repositories\": []}'",
+    description: "Creates a project to hold tasks. Note: repositories field is required even if empty.",
     critical: true,
   },
   {
-    step: "4. Add Repo (OPTIONAL - skip_worktree defaults to true)",
-    command: "curl -X POST https://my-jarvis-agent-vk.fly.dev/api/repos -H \"Content-Type: application/json\" -d '{\"project_id\": \"PROJECT_ID\", \"name\": \"my-jarvis-app\", \"path\": \"/data/app\"}'",
-    description: "Not required! skip_worktree defaults to true, so agents work directly on /data/app without repos.",
-    critical: false,
-  },
-  {
-    step: "5. Clone my-jarvis-app to /data/app",
-    command: "fly ssh console -a my-jarvis-agent-vk -C \"cd /data && git clone https://github.com/erezgit/my-jarvis-app.git app\"",
-    description: "The app code that Vite serves. Required for the iframe in my-jarvis-web-vk.",
-    critical: true,
-  },
-  {
-    step: "6. Test Agent Dispatch",
-    command: "Create task via MCP, then call start_workspace_session",
-    description: "Verify web agents can dispatch sub-agents via vibe_kanban MCP",
+    step: "7. Verify frontend loads",
+    command: "curl -s -o /dev/null -w \"%{http_code}\" https://{APP_NAME}.fly.dev/",
+    description: "Should return 200. This confirms Vite is serving the app.",
     critical: false,
   },
 ];
 
 // Troubleshooting
 const troubleshooting = [
+  {
+    problem: "Vite server unavailable (client error Connect)",
+    solution: "Vite not running. Check: 1) /data/jarvis/my-jarvis/my-jarvis-app exists, 2) node_modules installed, 3) run 'fly apps restart'. On first boot, npm install must complete before Vite can start.",
+  },
   {
     problem: "Auto-deploy not triggering",
     solution: "Check fly.toml has [build] dockerfile = \"Dockerfile\". Verify GitHub webhook in Fly.io dashboard.",
@@ -228,6 +240,14 @@ const troubleshooting = [
   {
     problem: "MCP config missing after deploy",
     solution: "start.sh should merge MCP config on every boot. Check jq is installed in Dockerfile. SSH in and check /data/.claude.json.",
+  },
+  {
+    problem: "Git clone fails with 'could not read Username'",
+    solution: "Private repo needs auth. Use: git clone https://erezgit:$GITHUB_TOKEN@github.com/... Ensure GITHUB_TOKEN env var is set on the machine.",
+  },
+  {
+    problem: "API returns 'missing field repositories'",
+    solution: "When creating VK project, include repositories field: {\"name\": \"my-jarvis\", \"repositories\": []}",
   },
 ];
 
