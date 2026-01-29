@@ -156,68 +156,60 @@ export default function NarrativeTab() {
 
         <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#a78bfa]">COMPLETED:</span>
-            <span className="text-sm text-[#e6edf3]">🎉 Web App Ready - Can Work From Browser!</span>
+            <span className="text-lg font-bold text-[#a78bfa]">ARCHIVED:</span>
+            <span className="text-sm text-[#e6edf3]">VK Experiment - Lessons Learned</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            The web application is fully functional. Simplified Fly.io folder structure: everything now under /data/jarvis.
-            Vite serves my-jarvis-app from /data/jarvis/my-jarvis/my-jarvis-app. Chat works, dashboard iframe works,
-            agent dispatch via MCP works. Ready to use at my-jarvis-web-vk.vercel.app
+            The VK experiment (my-jarvis-web-vk + my-jarvis-agent-vk) taught us valuable lessons but won't continue.
+            Rebuilding chat UI with WebSockets would take too long. Anthropic uses SSE, not WebSockets.
+            We already have a working product (my-jarvis-web + my-jarvis-agent) that users are using.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Simplified folder structure (/data/jarvis is the unified root)</span>
+              <span className="text-[#8b949e]">Learned: Vite + iframe pattern for live dashboard</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Vite serves from /data/jarvis/my-jarvis/my-jarvis-app</span>
+              <span className="text-[#8b949e]">Learned: Rust proxy for WebSocket and static files</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">MCP agent dispatch working (vibe_kanban tools)</span>
+              <span className="text-[#8b949e]">Decision: Port Vite integration to existing my-jarvis-agent</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Chat interface functional</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Dashboard iframe showing my-jarvis-app</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">All repos committed and pushed</span>
+              <span className="text-[#8b949e]">Decision: Upgrade from NDJSON to SSE for reconnection</span>
             </div>
           </div>
         </div>
 
         <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#f0883e]">NEXT:</span>
-            <span className="text-sm text-[#e6edf3]">Create Second User on Fly.io</span>
+            <span className="text-lg font-bold text-[#f0883e]">FOCUS:</span>
+            <span className="text-sm text-[#e6edf3]">Ticket 001 - Vite Integration</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Deploy a new My Jarvis instance for a second user. Follow the deployment process in
-            "Jarvis on VK Implementation" docs. Create a new Fly.io app, new user account,
-            new my-jarvis-agent-vk instance. User will provide details next session.
+            Bring my-jarvis-app into my-jarvis-web as an iframe. Add Vite dev server to my-jarvis-agent.
+            When Jarvis edits files, users see instant HMR updates. The app becomes Jarvis's canvas.
+            See: Architecture → Tickets → 001: Vite Integration
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Read Jarvis on VK Implementation deployment docs</span>
+              <span className="text-[#8b949e]">Phase 1: Backend - Add Vite proxy to my-jarvis-agent</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Create new Fly.io app for second user</span>
+              <span className="text-[#8b949e]">Phase 2: Frontend - Add app preview to my-jarvis-web</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Set up user account and configure instance</span>
+              <span className="text-[#8b949e]">Phase 3: Integration & Testing</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Ask user for new user details when session starts</span>
+              <span className="text-[#8b949e]">Phase 4: Polish & Documentation</span>
             </div>
           </div>
         </div>

@@ -1,0 +1,7 @@
+{
+  "agent": "researcher",
+  "status": "done",
+  "task": "Deep research: iframe security best practices, CSP, postMessage, sandbox attributes for embedding dev servers (2025-2026)",
+  "result": "Comprehensive 10-section research report created covering: same-origin policy, postMessage security (never use wildcard), React iframe patterns, CSP headers (frame-src/frame-ancestors), sandbox attribute with new credentialless feature, common attacks (XSS, clickjacking, session hijacking), Vite dev server embedding security, additional headers (Permissions-Policy, referrer-policy), complete security checklist, and CORS considerations. Includes PCI DSS 4.0 compliance requirements and 75+ authoritative sources.",
+  "lastUpdated": "2026-01-30T14:00:00Z"
+}

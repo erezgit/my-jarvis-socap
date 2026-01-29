@@ -1,0 +1,223 @@
+"use client";
+
+import { TestTube, CheckCircle2, Circle, AlertTriangle } from "lucide-react";
+
+interface TestCase {
+  name: string;
+  steps: string[];
+  expected: string;
+  status: "passed" | "failed" | "pending";
+}
+
+const testCases: TestCase[] = [
+  {
+    name: "Vite server starts on Fly.io",
+    steps: [
+      "SSH into Fly.io machine",
+      "Check process list for Vite",
+      "Curl localhost:5173",
+    ],
+    expected: "Vite dev server responds with 200 OK",
+    status: "pending",
+  },
+  {
+    name: "Proxy routes WebSocket correctly",
+    steps: [
+      "Open browser DevTools → Network → WS",
+      "Navigate to app preview",
+      "Check for vite-hmr WebSocket connection",
+    ],
+    expected: "WebSocket connects to /vite-ws with vite-hmr protocol",
+    status: "pending",
+  },
+  {
+    name: "Static files load through proxy",
+    steps: [
+      "Navigate to app preview in browser",
+      "Check Network tab for JS/CSS requests",
+      "Verify requests go to /preview/* paths",
+    ],
+    expected: "All assets load successfully with 200 status",
+    status: "pending",
+  },
+  {
+    name: "HMR updates work",
+    steps: [
+      "Open app preview in browser",
+      "Edit a React component file on the agent",
+      "Observe the iframe",
+    ],
+    expected: "Component updates in < 100ms without page refresh",
+    status: "pending",
+  },
+  {
+    name: "App preview toggle works",
+    steps: [
+      "Click 'App' toggle in preview panel",
+      "Verify iframe loads my-jarvis-app",
+      "Click 'File' toggle to return to file preview",
+    ],
+    expected: "Smooth transition between file and app views",
+    status: "pending",
+  },
+  {
+    name: "Works after machine wake",
+    steps: [
+      "Let Fly.io machine auto-stop (5 min idle)",
+      "Navigate to app in browser",
+      "Wait for machine wake",
+    ],
+    expected: "App preview loads within 10 seconds of wake",
+    status: "pending",
+  },
+  {
+    name: "Error boundary handles Vite errors",
+    steps: [
+      "Stop Vite server manually",
+      "Try to load app preview",
+    ],
+    expected: "Friendly error message, not broken iframe",
+    status: "pending",
+  },
+  {
+    name: "Mobile viewport works",
+    steps: [
+      "Open app preview on mobile device or responsive mode",
+      "Verify layout adapts",
+    ],
+    expected: "my-jarvis-app renders correctly at mobile widths",
+    status: "pending",
+  },
+];
+
+function getStatusIcon(status: TestCase["status"]) {
+  switch (status) {
+    case "passed":
+      return <CheckCircle2 className="w-4 h-4 text-[#3fb950]" />;
+    case "failed":
+      return <AlertTriangle className="w-4 h-4 text-[#f85149]" />;
+    default:
+      return <Circle className="w-4 h-4 text-[#6e7681]" />;
+  }
+}
+
+export default function TestingTab() {
+  const passedCount = testCases.filter((t) => t.status === "passed").length;
+  const totalCount = testCases.length;
+
+  return (
+    <div className="space-y-6">
+      {/* Test Summary */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-3">
+            <TestTube className="w-5 h-5 text-[#a78bfa]" />
+            <h2 className="text-lg font-semibold text-[#e6edf3]">Test Summary</h2>
+          </div>
+          <span className="text-sm text-[#6e7681]">
+            {passedCount} / {totalCount} passed
+          </span>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <div className="flex-1 h-2 bg-[#252525] rounded-full overflow-hidden">
+            <div
+              className="h-full bg-[#3fb950]"
+              style={{ width: `${(passedCount / totalCount) * 100}%` }}
+            />
+          </div>
+          <span className="text-sm text-[#6e7681]">
+            {Math.round((passedCount / totalCount) * 100)}%
+          </span>
+        </div>
+      </section>
+
+      {/* Test Cases */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Test Cases</h2>
+
+        <div className="space-y-4">
+          {testCases.map((test, i) => (
+            <div
+              key={i}
+              className={`bg-[#252525] rounded-lg p-4 border-l-4 ${
+                test.status === "passed"
+                  ? "border-[#3fb950]"
+                  : test.status === "failed"
+                  ? "border-[#f85149]"
+                  : "border-[#333]"
+              }`}
+            >
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  {getStatusIcon(test.status)}
+                  <span className="text-sm font-medium text-[#e6edf3]">{test.name}</span>
+                </div>
+                <span
+                  className={`text-xs px-2 py-0.5 rounded ${
+                    test.status === "passed"
+                      ? "bg-[#3fb950]/20 text-[#3fb950]"
+                      : test.status === "failed"
+                      ? "bg-[#f85149]/20 text-[#f85149]"
+                      : "bg-[#333] text-[#6e7681]"
+                  }`}
+                >
+                  {test.status}
+                </span>
+              </div>
+
+              <div className="mb-3">
+                <div className="text-xs text-[#6e7681] mb-1">Steps:</div>
+                <ol className="text-xs text-[#8b949e] list-decimal list-inside space-y-1">
+                  {test.steps.map((step, j) => (
+                    <li key={j}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+
+              <div>
+                <div className="text-xs text-[#6e7681] mb-1">Expected:</div>
+                <div className="text-xs text-[#8b949e]">{test.expected}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testing Commands */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Useful Commands</h2>
+
+        <div className="space-y-3">
+          {[
+            {
+              cmd: "fly ssh console -a my-jarvis-dev",
+              desc: "SSH into Fly.io machine",
+            },
+            {
+              cmd: "ps aux | grep vite",
+              desc: "Check if Vite is running",
+            },
+            {
+              cmd: "curl http://localhost:5173",
+              desc: "Test Vite server directly",
+            },
+            {
+              cmd: "curl http://localhost:10000/preview/",
+              desc: "Test proxy route",
+            },
+            {
+              cmd: "fly logs -a my-jarvis-dev",
+              desc: "View server logs",
+            },
+          ].map((item, i) => (
+            <div key={i} className="bg-[#252525] rounded-lg p-3">
+              <code className="text-sm text-[#58a6ff] font-mono">{item.cmd}</code>
+              <div className="text-xs text-[#6e7681] mt-1">{item.desc}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense } from "react";
-import { Box, Layers, Layout, Server, Cpu } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, GitBranch } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
 
@@ -17,19 +17,22 @@ const SystemOverview = lazy(() => import("../components/docs/architecture/system
 const Frontend = lazy(() => import("../components/docs/architecture/frontend/index"));
 const Backend = lazy(() => import("../components/docs/architecture/backend/index"));
 const Agent = lazy(() => import("../components/docs/architecture/agent/index"));
+const Ticket001ViteIntegration = lazy(() => import("../components/docs/architecture/tickets/001-vite-integration/index"));
 
 // Types for document items (labels vs clickable docs)
 type LabelItem = { type: 'label'; title: string };
 type DocItem = { type?: 'doc'; id: string; title: string; icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; color: string };
 type DocumentItem = LabelItem | DocItem;
 
-// Document definitions - Current System only
+// Document definitions - Current System + Tickets
 const documents: DocumentItem[] = [
   { type: 'label', title: 'Current System' },
   { id: "system-overview", title: "System Overview", icon: Layers, color: "#58a6ff" },
   { id: "frontend", title: "Frontend", icon: Layout, color: "#3fb950" },
   { id: "backend", title: "Backend", icon: Server, color: "#58a6ff" },
   { id: "agent", title: "Agent", icon: Cpu, color: "#f0883e" },
+  { type: 'label', title: 'Tickets' },
+  { id: "ticket-001", title: "001: Vite Integration", icon: GitBranch, color: "#a78bfa" },
 ];
 
 // Component map
@@ -38,6 +41,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "frontend": Frontend,
   "backend": Backend,
   "agent": Agent,
+  "ticket-001": Ticket001ViteIntegration,
 };
 
 // Document list component - reused in sidebar and sheet
