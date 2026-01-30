@@ -52,6 +52,30 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "Opus/Sonnet Auto-Switching (Ticket 003)",
+              story: "Researched Claude Agent SDK model switching - found Bug #8413: fallback_model only triggers on 529 (overloaded), NOT on 429 (rate limit). Built custom solution: per-user model state with in-memory Map, time-based reset (2.5 hours = half of Anthropic's 5-hour window), error detection via message string matching. When Opus quota exhausted, user gets Sonnet until reset.",
+              outcome: "Ticket 003 complete. Ready to deploy with next release. Roadmap updated with Kanban board.",
+              date: "Jan 30, 2026"
+            },
+            {
+              challenge: "Roadmap Page Simplification",
+              story: "Roadmap had sidebar with MVP/Current State/Future Vision navigation - too complex. Removed sidebar entirely, made single full-width page with two Kanban boards: MVP Features on top (Todo/In Progress/Done), Future Vision below. Added tag system for badges (orange 'Testing' tag). Progress circles show completion percentage.",
+              outcome: "Clean Kanban-style roadmap. Tags for status tracking. One page, no navigation.",
+              date: "Jan 30, 2026"
+            },
+            {
+              challenge: "Large PDF Reading Investigation",
+              story: "User reported Claude can't read large PDFs - says 'file too big'. Investigated: not a proxy issue (originally suspected). The problem is Claude Code CLI itself has built-in file size limits for its Read tool. The solution is behavioral: teach Claude in CLAUDE.md to check file size first, use PDF extraction skill for large files instead of trying to read directly.",
+              outcome: "Root cause identified: Claude Code internal limit. Fix is CLAUDE.md instructions, not code. Needs testing.",
+              date: "Jan 30, 2026"
+            },
+            {
+              challenge: "Voice Player Collapsed State Fix",
+              story: "Voice player boxes would auto-expand when new autoplay message arrived - user wanted collapsed state to persist. Found the line: setIsCollapsed(false) in autoplay useEffect. Removed it. Now collapsed state only changes on user click. Audio still plays in background when collapsed.",
+              outcome: "Voice boxes stay collapsed during autoplay. User controls UI state.",
+              date: "Jan 30, 2026"
+            },
+            {
               challenge: "HMR Blinking Investigation - CRITICAL FINDING",
               story: "Deep investigation into why my-jarvis-app blinks on Yaron but works on Erez dev. ELIMINATED my-jarvis-app as the cause: copied ENTIRE 34MB folder from Erez dev to Yaron - still doesn't work. Both machines now have IDENTICAL my-jarvis-app content. Key findings: (1) Adding basename to main.tsx breaks HMR but fixes routing. (2) Removing basename fixes HMR but causes redirect to login. (3) Erez dev Vite log shows 'hmr update' (works), Yaron shows 'page reload' (fails). (4) Agent versions differ: Erez 2.0.12, Yaron 2.0.16. The problem is NOT in my-jarvis-app - it must be in the agent code, proxy handling, or Fly.io machine configuration.",
               outcome: "my-jarvis-app ELIMINATED as cause. Next: investigate agent code differences (2.0.12 vs 2.0.16), proxy/routing handling, or machine setup differences.",
@@ -200,42 +224,36 @@ export default function NarrativeTab() {
         {/* CURRENT FOCUS - READ THIS */}
         <div className="bg-[#a78bfa]/20 border-2 border-[#a78bfa] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#a78bfa]">🎯 FOCUS: HMR Blinking Issue - Why Yaron fails but Erez works</span>
+            <span className="text-lg font-bold text-[#a78bfa]">🎯 FOCUS: MVP Features - Deploy & Test</span>
           </div>
           <p className="text-sm text-[#e6edf3] mb-3">
-            <strong>Problem:</strong> HMR works on Erez dev (2.0.12) but fails on Yaron app (2.0.16).
-            Same code, same Vite/React versions, same config. Vite chooses "page reload" on Yaron.
-            <br /><br />
-            <strong>What we know:</strong><br />
-            • Routing fixed (basename added) - no more login redirect<br />
-            • Both machines have identical terminal-handler and vite-proxy fixes<br />
-            • Vite log: Yaron shows "page reload", Erez shows nothing (HMR works)<br />
-            • Agent versions differ: 2.0.12 vs 2.0.16
+            <strong>Done:</strong> Opus/Sonnet auto-switching (Ticket 003) ready to deploy.<br />
+            <strong>Testing:</strong> Large PDF reading - needs CLAUDE.md behavioral fix tested.<br />
+            <strong>Up Next:</strong> Internal voice recording (replace Wispr Flow).
           </p>
           <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs text-[#8b949e]">
-            Next: Deep investigation - what runtime difference between agent versions causes HMR to fail?<br />
-            Check: vite-proxy-handler.ts paths, WebSocket upgrade handling, any other differences
+            MVP Roadmap: 1/8 done (12%). Kanban board at /roadmap.<br />
+            Next deploy includes Ticket 003 Opus/Sonnet fallback.
           </div>
         </div>
 
-        {/* Ticket 002 - In Progress */}
-        <div className="bg-[#f59e0b]/10 border border-[#f59e0b]/30 rounded-lg p-4 mb-4">
+        {/* Completed Tickets */}
+        <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-sm font-medium text-[#f59e0b]">🔧 TICKET 002 - App Store Templates (Phase 2 in progress)</span>
+            <span className="text-sm font-medium text-[#3fb950]">✅ TICKET 003 - Opus/Sonnet Fallback (DONE)</span>
           </div>
           <p className="text-xs text-[#8b949e]">
-            Another agent working on this. Integrating basic template with Create New User flow.
+            Per-user model state, auto-switch on 429 rate limit, 2.5hr reset timer.
+            Ready to deploy with next release.
           </p>
         </div>
 
-        {/* Previous Ticket */}
         <div className="bg-[#252525] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-sm font-medium text-[#3fb950]">✅ TICKET 001 - Vite Integration (85%)</span>
           </div>
           <p className="text-xs text-[#8b949e]">
-            Phases 1-3 complete. HMR working, settings in hamburger menu, FileTree hides in app preview.
-            Phase 4 (polish) deferred.
+            HMR working, settings in hamburger menu, FileTree hides in app preview.
           </p>
         </div>
 
@@ -285,17 +303,17 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "The dashboard now reflects the actual business - development progress, revenue tracking, system health,
-            roadmap, research findings, and positioning. We have real revenue: Dan Ariely $400, Quantum Machines pending.
-            Next challenge: making the web agent as smart as local Claude Code - automatic Opus/Sonnet switching."
-            <span className="text-[#6e7681] block mt-1">— Dashboard complete, Agent SDK next, January 30, 2026</span>
+            "Ticket 003 done - Opus/Sonnet auto-switching ready to deploy. Roadmap simplified to Kanban.
+            PDF issue is Claude Code's limit, not ours - fix is CLAUDE.md instructions. Voice player stays collapsed now.
+            Next: deploy Ticket 003, then tackle internal voice recording."
+            <span className="text-[#6e7681] block mt-1">— MVP progress: 1/8 done, January 30, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 30, 2026 - Dashboard redesigned (6 sections), voice player complete, revenue tracking live. Next: Opus/Sonnet auto-switching.
+        Last updated: January 30, 2026 - Ticket 003 complete, Roadmap Kanban, PDF investigation done, VoicePlayer fix. Next: deploy + voice recording.
       </div>
     </div>
   );
