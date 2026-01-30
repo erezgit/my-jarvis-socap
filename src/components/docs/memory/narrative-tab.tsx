@@ -51,6 +51,12 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "Deployment Process & Voice API Key",
+              story: "Voice generation broke with 401 errors. Root cause: Fly.io SECRETS override machine env vars. Manual fly commands bypass provisioning.ts which sets fresh keys from Vercel. Also fixed: agent version showing 'dev' instead of real version - Dockerfile now generates agent-version.ts from package.json. Key learning: admin panel Update should be the only way to update agents.",
+              outcome: "v2.0.12 deployed. Process clarity: provisioning.ts is source of truth for agent config.",
+              date: "Jan 30, 2026"
+            },
+            {
               challenge: "UX Polish - Settings & Panel Toggle",
               story: "Phase 3 of Vite integration needed UX polish: move settings from FileTree to ChatHeader, and hide FileTree when in app preview mode. Refactored UserMenu to composition pattern (children as trigger) for reuse with different buttons. The panel toggle was tricky - react-resizable-panels threw 'Panel data not found' errors when dynamically removing panels. Solution: key-based remounting on PanelGroup that forces React to rebuild when mode changes.",
               outcome: "Clean hamburger menu, seamless panel toggle. Ticket 001 at 85%.",
@@ -161,19 +167,31 @@ export default function NarrativeTab() {
         </div>
 
         {/* CURRENT TICKET - READ THIS */}
-        <div className="bg-[#3fb950]/20 border-2 border-[#3fb950] rounded-lg p-4 mb-4">
+        <div className="bg-[#f59e0b]/20 border-2 border-[#f59e0b] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#3fb950]">✅ TICKET 001 - Vite Integration (85%)</span>
+            <span className="text-lg font-bold text-[#f59e0b]">🔧 TICKET 002 - App Store Templates (Phase 2)</span>
           </div>
           <p className="text-sm text-[#e6edf3] mb-3">
-            Phases 1-3 complete! HMR working, settings moved to hamburger menu, FileTree hides in app preview mode.
-            Only Phase 4 (deferred polish) remains.
+            Phase 1 done: my-jarvis-app-store repo created, my-jarvis-app-basic template ready.
+            <br />
+            <strong>Phase 2 (current):</strong> Integrate with Create New User flow - add template to Docker, update setup-new-app.sh.
           </p>
           <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs text-[#8b949e]">
-            my-jarvis-app/src/components/docs/architecture/tickets/001-vite-integration/
+            my-jarvis-app/src/components/docs/architecture/tickets/002-app-store-templates/
           </div>
           <p className="text-xs text-[#6e7681] mt-2">
-            Next session: my-jarvis-app light mode + clean template for new users
+            Goal: New users get my-jarvis-app-basic deployed automatically during provisioning.
+          </p>
+        </div>
+
+        {/* Previous Ticket */}
+        <div className="bg-[#252525] rounded-lg p-4 mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-sm font-medium text-[#3fb950]">✅ TICKET 001 - Vite Integration (85%)</span>
+          </div>
+          <p className="text-xs text-[#8b949e]">
+            Phases 1-3 complete. HMR working, settings in hamburger menu, FileTree hides in app preview.
+            Phase 4 (polish) deferred.
           </p>
         </div>
 
@@ -223,17 +241,18 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "react-resizable-panels doesn't handle dynamic panel removal well - throws 'Panel data not found'
-            errors. The solution: use key-based remounting. Add a key to PanelGroup that changes when mode
-            changes, forcing React to rebuild the panel tree. Combine with CSS hiding for clean transitions."
-            <span className="text-[#6e7681] block mt-1">— FileTree toggle implementation, January 30, 2026</span>
+            "The folder /home/node/my-jarvis-app should be a container that holds different templates.
+            The path is hardcoded in docker-entrypoint.sh - that stays fixed. What changes is the CONTENTS.
+            New users get my-jarvis-app-basic. Later, Jarvis can swap templates by replacing the folder contents.
+            No code changes needed - just different files in the same location."
+            <span className="text-[#6e7681] block mt-1">— Template architecture, January 30, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 30, 2026 - Ticket 001 Phase 3 COMPLETE! Settings in hamburger, FileTree toggles. Next: light mode.
+        Last updated: January 30, 2026 - Ticket 002 Phase 2: Integrating basic template with Create New User flow.
       </div>
     </div>
   );
