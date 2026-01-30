@@ -34,7 +34,7 @@ interface Feature {
 // MVP Feature Checklist
 const mvpFeatures: Feature[] = [
   { id: "opus-sonnet", label: "Automatic Opus/Sonnet switching", icon: Cpu, status: "done", note: "Ticket 003" },
-  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "in_progress", note: "Proxy issue" },
+  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "todo", note: "Needs testing" },
   { id: "voice-recording", label: "Internal voice recording (replace Wispr Flow)", icon: Mic, status: "todo", note: "Up next" },
   { id: "auto-memory", label: "Auto memory system", icon: Database, status: "todo", note: "Need new approach" },
   { id: "claude-md", label: "Define general purpose CLAUDE.md and skills", icon: BookOpen, status: "todo" },
