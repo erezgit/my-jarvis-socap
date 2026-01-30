@@ -1,112 +1,241 @@
-import { useState } from "react";
-import { lazy, Suspense } from "react";
-import { Map, CheckCircle2, Rocket, Sparkles, Loader2 } from "lucide-react";
-import { useMobileNav } from "../contexts/mobile-nav";
-import { MobileSheet } from "../components/ui/mobile-sheet";
-// Loading component
-const DocLoader = () => (
-  <div className="flex items-center justify-center h-64">
-    <Loader2 className="w-8 h-8 text-[#6e7681] animate-spin" />
-  </div>
-);
-// Lazy load document components
-const Current = lazy(() => import("../components/docs/roadmap/current"));
-const Mvp = lazy(() => import("../components/docs/roadmap/mvp"));
-const Future = lazy(() => import("../components/docs/roadmap/future"));
-// Document definitions - MVP is the primary focus
-const documents = [
-  { id: "mvp", title: "MVP", icon: Rocket, color: "#58a6ff" },
-  { id: "current", title: "Current State", icon: CheckCircle2, color: "#3fb950" },
-  { id: "future", title: "Future Vision", icon: Sparkles, color: "#a78bfa" },
+"use client";
+
+import {
+  Rocket,
+  CheckCircle2,
+  Circle,
+  Clock,
+  Cpu,
+  Database,
+  Mic,
+  FileText,
+  BookOpen,
+  Users,
+  UserPlus,
+  Download,
+  Sparkles,
+  Bot,
+  Network,
+  Wrench,
+  Share2,
+  Puzzle,
+  Map,
+} from "lucide-react";
+
+type FeatureStatus = "todo" | "in_progress" | "done";
+
+interface Feature {
+  id: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  status: FeatureStatus;
+  note?: string;
+}
+
+// MVP Feature Checklist
+const mvpFeatures: Feature[] = [
+  { id: "opus-sonnet", label: "Automatic Opus/Sonnet switching", icon: Cpu, status: "done", note: "Ticket 003" },
+  { id: "auto-memory", label: "Auto memory system via Vibe Kanban", icon: Database, status: "todo" },
+  { id: "voice-recording", label: "Internal voice recording (replace Wispr Flow)", icon: Mic, status: "todo" },
+  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "todo" },
+  { id: "claude-md", label: "Define general purpose CLAUDE.md and skills", icon: BookOpen, status: "in_progress" },
+  { id: "user-skills", label: "Define general skills for users", icon: Users, status: "todo" },
+  { id: "onboarding", label: "Define new user onboarding", icon: UserPlus, status: "todo" },
+  { id: "file-download", label: "Download any file from Jarvis", icon: Download, status: "todo" },
 ];
-// Component map
-const componentMap: Record<string, React.ComponentType> = {
-  "current": Current,
-  "mvp": Mvp,
-  "future": Future,
-};
-// Document list component - reused in sidebar and sheet
-function DocumentList({
-  selectedDoc,
-  onSelect
+
+// Future Vision Features
+const futureFeatures: Feature[] = [
+  { id: "jarvis-in-jarvis", label: "My Jarvis App inside My Jarvis", icon: Bot, status: "todo" },
+  { id: "multi-agent", label: "Multi-agent orchestration", icon: Network, status: "todo" },
+  { id: "custom-tools", label: "Custom tool creation", icon: Wrench, status: "todo" },
+  { id: "team-collab", label: "Team collaboration features", icon: Share2, status: "todo" },
+  { id: "plugin-ecosystem", label: "Plugin ecosystem", icon: Puzzle, status: "todo" },
+];
+
+// Kanban Column Component
+function KanbanColumn({
+  title,
+  features,
+  color,
+  icon: Icon
 }: {
-  selectedDoc: string;
-  onSelect: (id: string) => void;
+  title: string;
+  features: Feature[];
+  color: string;
+  icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <div className="space-y-1">
-      {documents.map((doc) => {
-        const Icon = doc.icon;
-        const isSelected = selectedDoc === doc.id;
-        return (
-          <button
-            key={doc.id}
-            onClick={() => onSelect(doc.id)}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all ${
-              isSelected
-                ? "bg-[#1e1e1e] border border-[#333]"
-                : "hover:bg-[#1e1e1e]/50"
-            }`}
-          >
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ backgroundColor: isSelected ? `${doc.color}20` : "transparent" }}
-            >
-              <Icon
-                className="w-4 h-4"
-                style={{ color: isSelected ? doc.color : "#6e7681" }}
-              />
-            </div>
-            <span
-              className={`text-sm ${
-                isSelected ? "text-[#e6edf3] font-medium" : "text-[#8b949e]"
-              }`}
-            >
-              {doc.title}
-            </span>
-          </button>
-        );
-      })}
+    <div className="flex-1 min-w-0">
+      {/* Column Header */}
+      <div className="flex items-center gap-2 mb-4 pb-2 border-b border-[#333]">
+        <Icon className="w-4 h-4" style={{ color }} />
+        <span className="text-sm font-medium" style={{ color }}>{title}</span>
+        <span className="text-xs text-[#6e7681] bg-[#252525] px-2 py-0.5 rounded-full ml-auto">
+          {features.length}
+        </span>
+      </div>
+
+      {/* Cards */}
+      <div className="space-y-2">
+        {features.length === 0 ? (
+          <div className="text-xs text-[#6e7681] text-center py-4 bg-[#1a1a1a] rounded-lg border border-dashed border-[#333]">
+            No items
+          </div>
+        ) : (
+          features.map((feature) => {
+            const FeatureIcon = feature.icon;
+            return (
+              <div
+                key={feature.id}
+                className="bg-[#1e1e1e] rounded-lg p-3 border border-[#333] hover:border-[#444] transition-colors"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="p-1.5 rounded bg-[#252525] flex-shrink-0">
+                    <FeatureIcon className="w-3.5 h-3.5 text-[#8b949e]" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-[#e6edf3] leading-tight">{feature.label}</p>
+                    {feature.note && (
+                      <p className="text-xs text-[#6e7681] mt-1">{feature.note}</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
     </div>
   );
 }
-export default function RoadmapPage() {
-  const [selectedDoc, setSelectedDoc] = useState("mvp");
-  const { fileListOpen, closeFileList } = useMobileNav();
-  const SelectedComponent = componentMap[selectedDoc];
-  const handleSelectDoc = (id: string) => {
-    setSelectedDoc(id);
-    closeFileList();
-  };
+
+// Kanban Board Component
+function KanbanBoard({
+  title,
+  subtitle,
+  icon: HeaderIcon,
+  iconColor,
+  features,
+}: {
+  title: string;
+  subtitle: string;
+  icon: React.ComponentType<{ className?: string }>;
+  iconColor: string;
+  features: Feature[];
+}) {
+  const todoFeatures = features.filter(f => f.status === "todo");
+  const inProgressFeatures = features.filter(f => f.status === "in_progress");
+  const doneFeatures = features.filter(f => f.status === "done");
+
+  const totalFeatures = features.length;
+  const completedFeatures = doneFeatures.length;
+  const progressPercent = Math.round((completedFeatures / totalFeatures) * 100);
+
   return (
-    <div className="h-full flex">
-      {/* Left Sidebar - hidden on mobile */}
-      <div className="hidden md:block w-64 flex-shrink-0 bg-[#161616] p-4 overflow-y-auto">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-6 pb-4">
-          <div className="p-2 rounded-lg bg-[#58a6ff]/20 text-[#58a6ff]">
-            <Map className="w-5 h-5" />
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="p-3 rounded-lg" style={{ backgroundColor: `${iconColor}20`, color: iconColor }}>
+            <HeaderIcon className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-[#e6edf3]">Roadmap</h1>
-            <p className="text-xs text-[#6e7681]">Development phases</p>
+            <h2 className="text-xl font-bold text-[#e6edf3]">{title}</h2>
+            <p className="text-sm text-[#6e7681]">{subtitle}</p>
           </div>
         </div>
-        {/* Document List */}
-        <DocumentList selectedDoc={selectedDoc} onSelect={setSelectedDoc} />
-      </div>
-      {/* Right Content Area */}
-      <div className="flex-1 overflow-y-auto bg-[#121212]">
-        <Suspense fallback={<DocLoader />}>
-          <SelectedComponent />
-        </Suspense>
-      </div>
-      {/* Mobile Sheet for Document Selection */}
-      <MobileSheet open={fileListOpen} onClose={closeFileList} title="Select Document">
-        <div className="p-4">
-          <DocumentList selectedDoc={selectedDoc} onSelect={handleSelectDoc} />
+        <div className="flex items-center gap-3">
+          <div className="text-right">
+            <div className="text-lg font-bold text-[#e6edf3]">{progressPercent}%</div>
+            <div className="text-xs text-[#6e7681]">{completedFeatures}/{totalFeatures} done</div>
+          </div>
+          <div className="w-14 h-14 relative">
+            <svg className="w-14 h-14 transform -rotate-90">
+              <circle
+                cx="28"
+                cy="28"
+                r="24"
+                fill="none"
+                stroke="#252525"
+                strokeWidth="4"
+              />
+              <circle
+                cx="28"
+                cy="28"
+                r="24"
+                fill="none"
+                stroke={iconColor}
+                strokeWidth="4"
+                strokeDasharray={`${progressPercent * 1.51} 151`}
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
         </div>
-      </MobileSheet>
+      </div>
+
+      {/* Kanban Board */}
+      <div className="grid grid-cols-3 gap-6">
+        <KanbanColumn
+          title="Todo"
+          features={todoFeatures}
+          color="#6e7681"
+          icon={Circle}
+        />
+        <KanbanColumn
+          title="In Progress"
+          features={inProgressFeatures}
+          color="#f59e0b"
+          icon={Clock}
+        />
+        <KanbanColumn
+          title="Done"
+          features={doneFeatures}
+          color="#3fb950"
+          icon={CheckCircle2}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function RoadmapPage() {
+  return (
+    <div className="h-full overflow-y-auto bg-[#121212]">
+      <div className="max-w-6xl mx-auto p-8 space-y-12">
+        {/* Page Header */}
+        <div className="flex items-center gap-4 pb-6 border-b border-[#333]">
+          <div className="p-3 rounded-lg bg-[#58a6ff]/20 text-[#58a6ff]">
+            <Map className="w-6 h-6" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-bold text-[#e6edf3]">Roadmap</h1>
+            <p className="text-sm text-[#6e7681]">Development phases and feature tracking</p>
+          </div>
+        </div>
+
+        {/* MVP Board */}
+        <KanbanBoard
+          title="MVP Features"
+          subtitle="Transform from chat interface into intelligent assistant"
+          icon={Rocket}
+          iconColor="#58a6ff"
+          features={mvpFeatures}
+        />
+
+        {/* Divider */}
+        <div className="border-t border-[#333]" />
+
+        {/* Future Vision Board */}
+        <KanbanBoard
+          title="Future Vision"
+          subtitle="A self-improving AI assistant"
+          icon={Sparkles}
+          iconColor="#a78bfa"
+          features={futureFeatures}
+        />
+      </div>
     </div>
   );
 }
