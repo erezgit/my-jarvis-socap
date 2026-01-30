@@ -87,6 +87,8 @@ function skillsApiPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), skillsApiPlugin()],
+  // On Fly.io, serve from /preview/ path so assets load correctly through proxy
+  base: isFlydeploy ? '/preview/' : '/',
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
