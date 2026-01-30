@@ -192,24 +192,24 @@ export default function NarrativeTab() {
           <p className="text-sm text-[#8b949e] mb-3">
             Bring my-jarvis-app into my-jarvis-web as an iframe. Add Vite dev server to my-jarvis-agent.
             When Jarvis edits files, users see instant HMR updates. The app becomes Jarvis's canvas.
-            See: Architecture → Tickets → 001: Vite Integration
+            See: Architecture → Tickets → 001: Vite Integration → Research tab
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">Research: Analyzed VK vs Express, 20+ web searches, best practices documented</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#f59e0b]">→</span>
+              <span className="text-[#e6edf3]">NEXT: Review research, align solution approach, then implement</span>
+            </div>
+            <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Phase 1: Backend - Add Vite proxy to my-jarvis-agent</span>
+              <span className="text-[#8b949e]">Phase 1: Backend - Add Vite proxy to my-jarvis-agent (~3.5 hrs)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#6e7681]">○</span>
               <span className="text-[#8b949e]">Phase 2: Frontend - Add app preview to my-jarvis-web</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Phase 3: Integration & Testing</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Phase 4: Polish & Documentation</span>
             </div>
           </div>
         </div>
@@ -223,16 +223,17 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "The web app is ready. After simplifying the folder structure and fixing all the deployment issues,
-            we can finally work from the browser. Go to my-jarvis-web-vk.vercel.app and start using it."
-            <span className="text-[#6e7681] block mt-1">— Session, January 23, 2026 (evening)</span>
+            "Port VK's battle-tested separate process model to Express. The pattern is proven,
+            the code exists, and the effort is reasonable (~3.5 hours). Recommendation: separate
+            Vite process, path-based routing, 'vite-hmr' subprotocol for WebSocket."
+            <span className="text-[#6e7681] block mt-1">— Research findings, January 30, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 23, 2026 - Web app ready! Simplified folder structure, all systems operational.
+        Last updated: January 30, 2026 - Research complete for Ticket 001. Ready to implement Vite integration.
       </div>
     </div>
   );

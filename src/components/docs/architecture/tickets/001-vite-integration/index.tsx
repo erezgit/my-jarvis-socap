@@ -7,14 +7,16 @@ import {
   GitBranch,
   TestTube,
   ScrollText,
+  BookOpen,
 } from "lucide-react";
 import RoadmapTab from "./roadmap-tab";
 import ProductTab from "./product-tab";
 import ArchitectureTab from "./architecture-tab";
 import TestingTab from "./testing-tab";
 import LogTab from "./log-tab";
+import ResearchFindingsTab from "./research-findings-tab";
 
-type ViewId = "roadmap" | "product" | "architecture" | "testing" | "log";
+type ViewId = "roadmap" | "product" | "architecture" | "research" | "testing" | "log";
 
 export default function Ticket001ViteIntegration() {
   const [activeView, setActiveView] = useState<ViewId>("roadmap");
@@ -23,6 +25,7 @@ export default function Ticket001ViteIntegration() {
     { id: "roadmap" as ViewId, label: "Roadmap", icon: Map },
     { id: "product" as ViewId, label: "Product", icon: FileText },
     { id: "architecture" as ViewId, label: "Architecture", icon: GitBranch },
+    { id: "research" as ViewId, label: "Research", icon: BookOpen },
     { id: "testing" as ViewId, label: "Testing", icon: TestTube },
     { id: "log" as ViewId, label: "Log", icon: ScrollText },
   ];
@@ -32,6 +35,7 @@ export default function Ticket001ViteIntegration() {
       case "roadmap": return <RoadmapTab />;
       case "product": return <ProductTab />;
       case "architecture": return <ArchitectureTab />;
+      case "research": return <ResearchFindingsTab />;
       case "testing": return <TestingTab />;
       case "log": return <LogTab />;
       default: return <RoadmapTab />;
