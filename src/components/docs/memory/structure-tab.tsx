@@ -4,6 +4,13 @@ import { Zap, Calendar, CheckCircle2, GitBranch, Layers, Server } from "lucide-r
 
 const architectureDecisions = [
   {
+    date: "Jan 30, 2026",
+    title: "WebSocket Message Type Preservation",
+    rationale: "Vite HMR sends TEXT frames (JSON). Node.js ws library receives as Buffer. Sending Buffer = BINARY frame. Browser gets Blob, can't JSON.parse.",
+    outcome: "vite-proxy-handler.ts checks isBinary param, converts Buffer→string for text messages. Pattern: data.toString() for text, raw data for binary.",
+    color: "#f59e0b"
+  },
+  {
     date: "Jan 21, 2026",
     title: "Jarvis skill 5-step session start",
     rationale: "Session start was inconsistent. Need clear procedure: read memory, read system overview, find current phase, recommend next steps, discuss.",
@@ -245,7 +252,7 @@ export default function StructureTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 21, 2026 - Session 20 (Jarvis skill 5-step procedure, roadmap 8/9 reorder)
+        Last updated: January 30, 2026 - WebSocket message type preservation decision (HMR fix)
       </div>
     </div>
   );

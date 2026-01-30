@@ -40,7 +40,7 @@ const phases: Phase[] = [
       { text: "Create AppPreview component with iframe", done: true },
       { text: "Add app preview toggle/button to DesktopLayout", done: true },
       { text: "Handle loading states for iframe", done: true },
-      { text: "Test HMR updates in iframe", done: false },
+      { text: "Test HMR updates in iframe", done: true },
     ],
   },
   {
@@ -49,11 +49,11 @@ const phases: Phase[] = [
     status: "current",
     color: "#f0883e",
     tasks: [
-      { text: "Test full flow: Jarvis edits file → Vite HMR → iframe updates", done: false },
+      { text: "Test full flow: Jarvis edits file → Vite HMR → iframe updates", done: true },
+      { text: "Fix WebSocket message type (Buffer→string for TEXT frames)", done: true },
+      { text: "Move settings from FileTree to Chat component", done: false },
+      { text: "Hide FileTree when in app preview mode", done: false },
       { text: "Test on mobile viewport", done: false },
-      { text: "Test connection recovery (WebSocket reconnect)", done: false },
-      { text: "Deploy to Fly.io staging", done: false },
-      { text: "Update CLAUDE.md with my-jarvis-app paths for agents", done: false },
     ],
   },
   {
@@ -91,10 +91,10 @@ export default function RoadmapTab() {
           <div className="flex-1 h-2 bg-[#252525] rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-[#3fb950] to-[#58a6ff]"
-              style={{ width: "50%" }}
+              style={{ width: "70%" }}
             />
           </div>
-          <span className="text-sm text-[#6e7681]">50%</span>
+          <span className="text-sm text-[#6e7681]">70%</span>
         </div>
         <div className="grid grid-cols-4 gap-4 text-center">
           {phases.map((phase) => (

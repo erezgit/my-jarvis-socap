@@ -11,7 +11,20 @@ interface LogEntry {
 
 const logEntries: LogEntry[] = [
   {
-    date: "Jan 30, 2026",
+    date: "Jan 30, 2026 (PM)",
+    title: "HMR WebSocket WORKING! 🎉",
+    type: "progress",
+    details: [
+      "Root cause: WebSocket message type mismatch - Buffer sent as binary, browser got Blob",
+      "Fix: Check isBinary param, convert Buffer→string for text messages",
+      "Key file: vite-proxy-handler.ts lines 73-92",
+      "Pattern: viteWs.on('message', (data, isBinary) => isBinary ? send(data) : send(data.toString()))",
+      "Deployed to Fly.io - HMR now triggers instant iframe updates",
+      "NEXT: Move settings from FileTree to Chat, hide FileTree in app preview mode",
+    ],
+  },
+  {
+    date: "Jan 30, 2026 (AM)",
     title: "Ticket Created",
     type: "progress",
     details: [

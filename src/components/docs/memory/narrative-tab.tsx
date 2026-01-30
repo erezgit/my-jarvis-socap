@@ -184,32 +184,32 @@ export default function NarrativeTab() {
           </div>
         </div>
 
-        <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-4">
+        <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#f0883e]">FOCUS:</span>
-            <span className="text-sm text-[#e6edf3]">Ticket 001 - Vite Integration</span>
+            <span className="text-lg font-bold text-[#3fb950]">PROGRESS:</span>
+            <span className="text-sm text-[#e6edf3]">Ticket 001 - Vite Integration (70% Complete)</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            Bring my-jarvis-app into my-jarvis-web as an iframe. Add Vite dev server to my-jarvis-agent.
-            When Jarvis edits files, users see instant HMR updates. The app becomes Jarvis's canvas.
-            See: Architecture → Tickets → 001: Vite Integration → Research tab
+            HMR is WORKING! Agent edits my-jarvis-app → Vite HMR → iframe updates instantly.
+            Fixed WebSocket message type issue (Buffer→string for TEXT frames).
+            See: Architecture → Tickets → 001: Vite Integration → Testing tab for all fixes.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Research: Analyzed VK vs Express, 20+ web searches, best practices documented</span>
+              <span className="text-[#8b949e]">Phase 1: Backend - Vite proxy added to my-jarvis-agent</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">Phase 2: Frontend - App preview iframe working</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#3fb950]">✓</span>
+              <span className="text-[#8b949e]">HMR WebSocket fixed - all 4 issues resolved</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#f59e0b]">→</span>
-              <span className="text-[#e6edf3]">NEXT: Review research, align solution approach, then implement</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Phase 1: Backend - Add Vite proxy to my-jarvis-agent (~3.5 hrs)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#6e7681]">○</span>
-              <span className="text-[#8b949e]">Phase 2: Frontend - Add app preview to my-jarvis-web</span>
+              <span className="text-[#e6edf3]">NEXT: Move settings from FileTree to Chat, hide FileTree in app preview mode</span>
             </div>
           </div>
         </div>
@@ -223,17 +223,17 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "Port VK's battle-tested separate process model to Express. The pattern is proven,
-            the code exists, and the effort is reasonable (~3.5 hours). Recommendation: separate
-            Vite process, path-based routing, 'vite-hmr' subprotocol for WebSocket."
-            <span className="text-[#6e7681] block mt-1">— Research findings, January 30, 2026</span>
+            "WebSocket proxies must preserve message types. Node.js ws library receives all messages
+            as Buffer, but sending Buffer directly creates BINARY frames. Vite HMR sends TEXT (JSON).
+            Always check isBinary param and convert: data.toString() for text messages."
+            <span className="text-[#6e7681] block mt-1">— HMR debugging session, January 30, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 30, 2026 - Research complete for Ticket 001. Ready to implement Vite integration.
+        Last updated: January 30, 2026 - HMR WebSocket WORKING! Next: settings UI and FileTree toggle.
       </div>
     </div>
   );

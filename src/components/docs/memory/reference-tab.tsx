@@ -143,21 +143,22 @@ export default function ReferenceTab() {
 
         <div className="grid grid-cols-2 gap-4">
           <div className="bg-[#252525] rounded-lg p-4">
+            <h3 className="text-sm font-medium text-[#f472b6] mb-2">Vite HMR Integration (NEW)</h3>
+            <div className="space-y-1 text-xs text-[#8b949e] font-mono">
+              <div>vite-proxy-handler.ts - WebSocket + HTTP proxy</div>
+              <div>docker-entrypoint.sh - Starts Vite</div>
+              <div>AppPreview.tsx - iframe component</div>
+              <div>/preview/* routes, /vite-ws WebSocket</div>
+            </div>
+          </div>
+
+          <div className="bg-[#252525] rounded-lg p-4">
             <h3 className="text-sm font-medium text-[#f472b6] mb-2">Jarvis Mode (Frontend)</h3>
             <div className="space-y-1 text-xs text-[#8b949e] font-mono">
               <div>WorkspaceContext.tsx</div>
               <div>useAutoCreateJarvisWorkspace.ts</div>
               <div>WorkspacesLayout.tsx</div>
               <div>JarvisNavbar.tsx</div>
-            </div>
-          </div>
-
-          <div className="bg-[#252525] rounded-lg p-4">
-            <h3 className="text-sm font-medium text-[#f472b6] mb-2">Skip_Worktree (Backend)</h3>
-            <div className="space-y-1 text-xs text-[#8b949e] font-mono">
-              <div>container.rs - Main logic</div>
-              <div>tasks.rs - API endpoint</div>
-              <div>task_attempts.rs - Processing</div>
             </div>
           </div>
 
@@ -192,14 +193,19 @@ export default function ReferenceTab() {
         <div className="space-y-3">
           {[
             {
+              error: 'HMR "[object Blob]" JSON Parse Error',
+              cause: "WebSocket proxy sending Buffer (BINARY) instead of string (TEXT). Browser receives Blob, can't JSON.parse.",
+              fix: "In ws 'message' handler, check isBinary param: isBinary ? send(data) : send(data.toString())"
+            },
+            {
               error: '"At least one repository" Error',
               cause: "No repo linked to project, or skip_worktree not being sent",
               fix: "Ensure VITE_JARVIS_MODE=true → frontend sends skip_worktree: true"
             },
             {
-              error: "WebSocket vite-ws Errors",
-              cause: "Vite HMR trying to connect to production",
-              fix: "Non-blocking in local dev against Fly.io backend (normal)"
+              error: "WebSocket vite-ws Connection Failed",
+              cause: "Vite HMR path mismatch - base: '/preview/' means HMR is at /preview/vite-ws",
+              fix: "Connect proxy to ws://localhost:5173/preview/vite-ws, accept both /vite-ws and /preview/vite-ws paths"
             },
             {
               error: "Workspace Not Creating",
@@ -238,7 +244,7 @@ export default function ReferenceTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 23, 2026 - VK port fix, MCP version pinning
+        Last updated: January 30, 2026 - Added Vite HMR files, WebSocket message type troubleshooting
       </div>
     </div>
   );

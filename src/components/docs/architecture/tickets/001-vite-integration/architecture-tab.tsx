@@ -199,9 +199,26 @@ export default function ArchitectureTab() {
             <h3 className="text-sm font-medium text-[#a78bfa] mb-3">WebSocket Proxy (/vite-ws)</h3>
             <div className="text-xs text-[#8b949e] space-y-2">
               <div>1. Accept WebSocket upgrade with <code className="text-[#e6edf3]">Sec-WebSocket-Protocol: vite-hmr</code></div>
-              <div>2. Connect to <code className="text-[#e6edf3]">ws://localhost:5173/</code></div>
+              <div>2. Connect to <code className="text-[#e6edf3]">ws://localhost:5173/preview/vite-ws</code></div>
               <div>3. Bidirectional relay: client ↔ Vite</div>
-              <div>4. Handle close frames from either side</div>
+              <div>4. <span className="text-[#f59e0b]">CRITICAL:</span> Preserve message type - TEXT vs BINARY</div>
+              <div>5. Handle close frames from either side</div>
+            </div>
+          </div>
+
+          {/* Message Type Warning */}
+          <div className="bg-[#f59e0b]/10 border border-[#f59e0b] rounded-lg p-4">
+            <h3 className="text-sm font-medium text-[#f59e0b] mb-3">⚠️ WebSocket Message Type (Critical Fix)</h3>
+            <div className="text-xs text-[#8b949e] space-y-2">
+              <div><span className="text-[#f85149]">Problem:</span> Node.js ws library receives messages as Buffer. Sending Buffer directly = BINARY frame.</div>
+              <div><span className="text-[#f85149]">Symptom:</span> Browser gets Blob instead of string, JSON.parse fails with "[object Blob]" error.</div>
+              <div><span className="text-[#3fb950]">Solution:</span> Check <code className="text-[#e6edf3]">isBinary</code> param, convert Buffer→string for text messages.</div>
+              <div className="bg-[#161b22] rounded p-2 font-mono mt-2">
+                <div className="text-[#6e7681]">// vite-proxy-handler.ts</div>
+                <div>viteWs.on('message', (data, isBinary) =&gt; {'{'}</div>
+                <div className="pl-4">isBinary ? send(data) : send(data.toString())</div>
+                <div>{'}'});</div>
+              </div>
             </div>
           </div>
 
