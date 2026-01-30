@@ -34,10 +34,10 @@ interface Feature {
 // MVP Feature Checklist
 const mvpFeatures: Feature[] = [
   { id: "opus-sonnet", label: "Automatic Opus/Sonnet switching", icon: Cpu, status: "done", note: "Ticket 003" },
-  { id: "auto-memory", label: "Auto memory system via Vibe Kanban", icon: Database, status: "todo" },
-  { id: "voice-recording", label: "Internal voice recording (replace Wispr Flow)", icon: Mic, status: "todo" },
-  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "todo" },
-  { id: "claude-md", label: "Define general purpose CLAUDE.md and skills", icon: BookOpen, status: "in_progress" },
+  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "in_progress", note: "Proxy issue" },
+  { id: "voice-recording", label: "Internal voice recording (replace Wispr Flow)", icon: Mic, status: "todo", note: "Up next" },
+  { id: "auto-memory", label: "Auto memory system", icon: Database, status: "todo", note: "Need new approach" },
+  { id: "claude-md", label: "Define general purpose CLAUDE.md and skills", icon: BookOpen, status: "todo" },
   { id: "user-skills", label: "Define general skills for users", icon: Users, status: "todo" },
   { id: "onboarding", label: "Define new user onboarding", icon: UserPlus, status: "todo" },
   { id: "file-download", label: "Download any file from Jarvis", icon: Download, status: "todo" },
