@@ -97,6 +97,38 @@ export default function KnowledgeBase() {
           </div>
         </section>
 
+        {/* YouTube Videos */}
+        <section className="mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <Youtube className="w-4 h-4 text-[#ff0000]" />
+            <span className="text-xs font-semibold text-[#6e7681] uppercase tracking-wider">
+              YouTube Videos
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            {youtubeVideos.map((video) => (
+              <Link
+                key={video.href}
+                to={video.href}
+                className="flex items-center gap-4 px-4 py-4 rounded-lg transition-all hover:bg-[#1e1e1e] group"
+              >
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#ff0000]/20 flex-shrink-0">
+                  <Youtube className="w-5 h-5 text-[#ff0000]" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <span className="text-sm text-[#e6edf3] group-hover:text-white font-medium">
+                    {video.title}
+                  </span>
+                  <p className="text-xs text-[#6e7681] truncate">{video.description}</p>
+                  {video.guest && (
+                    <p className="text-xs text-[#8b949e] mt-0.5">{video.guest} | {video.date}</p>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* Archived */}
         <section>
           <div className="flex items-center gap-2 mb-4">
