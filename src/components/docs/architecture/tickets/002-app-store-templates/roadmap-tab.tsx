@@ -33,10 +33,12 @@ const phases: Phase[] = [
     status: "current",
     color: "#f59e0b",
     tasks: [
-      { text: "Add COPY step in Dockerfile: templates/my-jarvis-app-basic", done: false },
-      { text: "Update setup-new-app.sh to copy template to /home/node/my-jarvis-app", done: false },
-      { text: "Test provisioning flow creates user with basic app", done: false },
-      { text: "Verify Vite serves the basic app via iframe", done: false },
+      { text: "Add COPY step in Dockerfile: templates/my-jarvis-app-basic", done: true },
+      { text: "Update setup-new-app.sh to copy template to /home/node/my-jarvis-app", done: true },
+      { text: "Fix NODE_ENV=production issue (use npm install --include=dev for vite)", done: true },
+      { text: "Test provisioning flow creates user with basic app", done: true },
+      { text: "Verify Vite serves the basic app via iframe", done: true },
+      { text: "Fix HMR blink issue (still investigating - inline bg color didn't fully fix)", done: false },
     ],
   },
   {

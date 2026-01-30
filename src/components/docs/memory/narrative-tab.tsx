@@ -51,6 +51,12 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "Basic Template Provisioning + NODE_ENV Fix",
+              story: "Integrated my-jarvis-app-basic into Create New User flow. Template is baked into Docker at /app/templates/. setup-new-app.sh copies it to /home/node/my-jarvis-app. Hit a blocker: Vite wouldn't start - 'vite: not found'. Root cause: NODE_ENV=production on Fly.io causes npm install to skip devDependencies, and vite is a devDep. Fixed by using 'npm install --include=dev'. Also found HMR blink issue - app flashes white during hot reload. Tried inline background-color on body but still blinks. Needs more investigation.",
+              outcome: "v2.0.16 deployed. New users get basic template. HMR blink issue still open.",
+              date: "Jan 30, 2026"
+            },
+            {
               challenge: "Deployment Process & Voice API Key",
               story: "Voice generation broke with 401 errors. Root cause: Fly.io SECRETS override machine env vars. Manual fly commands bypass provisioning.ts which sets fresh keys from Vercel. Also fixed: agent version showing 'dev' instead of real version - Dockerfile now generates agent-version.ts from package.json. Key learning: admin panel Update should be the only way to update agents.",
               outcome: "v2.0.12 deployed. Process clarity: provisioning.ts is source of truth for agent config.",
@@ -241,11 +247,11 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "The folder /home/node/my-jarvis-app should be a container that holds different templates.
-            The path is hardcoded in docker-entrypoint.sh - that stays fixed. What changes is the CONTENTS.
-            New users get my-jarvis-app-basic. Later, Jarvis can swap templates by replacing the folder contents.
-            No code changes needed - just different files in the same location."
-            <span className="text-[#6e7681] block mt-1">— Template architecture, January 30, 2026</span>
+            "HMR blink issue: When Vite hot-reloads, the basic template app flashes white briefly.
+            The full my-jarvis-app (erez-dev) doesn't have this issue. Tried inline background-color on body tag
+            but it still blinks. Needs investigation - maybe related to how CSS is loaded or React Fast Refresh behavior.
+            Compare the two apps more carefully next session."
+            <span className="text-[#6e7681] block mt-1">— Open issue, January 30, 2026</span>
           </p>
         </div>
       </section>

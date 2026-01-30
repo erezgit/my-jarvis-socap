@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Volume2, Zap, Server, Megaphone, Brain, Sparkles, Grid3X3, Search, Rocket } from "lucide-react";
+import { LayoutDashboard, Box, Users, Settings, BookOpen, Map, FileCode, Brain } from "lucide-react";
 import { Orb, oceanDepthsPreset, galaxyPreset, emeraldPreset, goldenGlowPreset } from "react-ai-orb";
 
 // Jarvis state for the sidebar orb - LIVE CANVAS: edit this to change orb state
@@ -16,20 +16,11 @@ const stateConfigs: Record<JarvisState, { preset: typeof oceanDepthsPreset; spee
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/mission-control", icon: Grid3X3, label: "Mission Control" },
   { href: "/architecture", icon: Box, label: "Architecture" },
   { href: "/memory", icon: Brain, label: "Memory" },
-  { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK Implementation" },
-  { href: "/jarvis-vk", icon: Server, label: "Jarvis VK Architecture" },
   { href: "/roadmap", icon: Map, label: "Roadmap" },
   { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
-  { href: "/skills", icon: BookOpen, label: "Skills" },
-  { href: "/voice-history", icon: Volume2, label: "Voice History" },
-  { href: "/product", icon: Package, label: "Product" },
-  { href: "/marketing", icon: Megaphone, label: "Marketing" },
-  { href: "/expression", icon: Sparkles, label: "Expression" },
-  { href: "/research", icon: Search, label: "Research" },
-  { href: "/process-evolution", icon: Rocket, label: "Process Evolution" },
+  { href: "/knowledge-base", icon: BookOpen, label: "Knowledge Base" },
   { href: "/users", icon: Users, label: "Users" },
 ];
 

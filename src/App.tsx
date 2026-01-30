@@ -20,6 +20,7 @@ import Zen from './pages/Zen'
 import MissionControl from './pages/MissionControl'
 import Research from './pages/Research'
 import ProcessEvolution from './pages/ProcessEvolution'
+import KnowledgeBase from './pages/KnowledgeBase'
 
 function App() {
   return (
@@ -56,6 +57,8 @@ function App() {
                 <Route path="/mission-control" element={<MissionControl />} />
                 <Route path="/research" element={<Research />} />
                 <Route path="/process-evolution" element={<ProcessEvolution />} />
+                <Route path="/knowledge-base" element={<KnowledgeBase />} />
+                <Route path="/users" element={<div className="p-6"><h1 className="text-2xl font-bold text-[#e6edf3]">Users</h1><p className="text-[#8b949e] mt-2">User management coming soon.</p></div>} />
               </Routes>
             </main>
           </div>
