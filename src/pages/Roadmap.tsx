@@ -19,7 +19,6 @@ import {
   Wrench,
   Share2,
   Puzzle,
-  Map,
 } from "lucide-react";
 
 type FeatureStatus = "todo" | "in_progress" | "done";
@@ -204,17 +203,6 @@ export default function RoadmapPage() {
   return (
     <div className="h-full overflow-y-auto bg-[#121212]">
       <div className="max-w-6xl mx-auto p-8 space-y-12">
-        {/* Page Header */}
-        <div className="flex items-center gap-4 pb-6 border-b border-[#333]">
-          <div className="p-3 rounded-lg bg-[#58a6ff]/20 text-[#58a6ff]">
-            <Map className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold text-[#e6edf3]">Roadmap</h1>
-            <p className="text-sm text-[#6e7681]">Development phases and feature tracking</p>
-          </div>
-        </div>
-
         {/* MVP Board */}
         <KanbanBoard
           title="MVP Features"
