@@ -29,12 +29,13 @@ interface Feature {
   icon: React.ComponentType<{ className?: string }>;
   status: FeatureStatus;
   note?: string;
+  tag?: string;
 }
 
 // MVP Feature Checklist
 const mvpFeatures: Feature[] = [
   { id: "opus-sonnet", label: "Automatic Opus/Sonnet switching", icon: Cpu, status: "done", note: "Ticket 003" },
-  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "todo", note: "Needs testing" },
+  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "todo", tag: "testing" },
   { id: "voice-recording", label: "Internal voice recording (replace Wispr Flow)", icon: Mic, status: "todo", note: "Up next" },
   { id: "auto-memory", label: "Auto memory system", icon: Database, status: "todo", note: "Need new approach" },
   { id: "claude-md", label: "Define general purpose CLAUDE.md and skills", icon: BookOpen, status: "todo" },
@@ -94,7 +95,14 @@ function KanbanColumn({
                     <FeatureIcon className="w-3.5 h-3.5 text-[#8b949e]" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm text-[#e6edf3] leading-tight">{feature.label}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm text-[#e6edf3] leading-tight">{feature.label}</p>
+                      {feature.tag && (
+                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#f59e0b]/20 text-[#f59e0b] flex-shrink-0">
+                          {feature.tag}
+                        </span>
+                      )}
+                    </div>
                     {feature.note && (
                       <p className="text-xs text-[#6e7681] mt-1">{feature.note}</p>
                     )}
