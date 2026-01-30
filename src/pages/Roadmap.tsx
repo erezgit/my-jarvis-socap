@@ -202,7 +202,7 @@ function KanbanBoard({
 export default function RoadmapPage() {
   return (
     <div className="h-full overflow-y-auto bg-[#121212]">
-      <div className="max-w-6xl mx-auto px-8 pt-4 pb-8 space-y-12">
+      <div className="max-w-6xl mx-auto px-8 pt-6 pb-8 space-y-12">
         {/* MVP Board */}
         <KanbanBoard
           title="MVP Features"
