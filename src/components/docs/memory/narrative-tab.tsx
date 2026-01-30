@@ -26,8 +26,9 @@ export default function NarrativeTab() {
             <h3 className="text-sm font-medium text-[#58a6ff] mb-2">Our Working Style</h3>
             <p className="text-sm text-[#8b949e]">
               Voice is primary - every response uses voice. Teaching-first consulting - progress = understanding.
-              30-second rule: If a task takes more than 30 seconds of execution, dispatch an agent.
-              I am an orchestrator with workers. I think, plan, discuss. Agents execute.
+              <strong className="text-[#e6edf3]"> Two terminals + dashboard:</strong> Erez works with 2 Claude Code terminals side by side,
+              my-jarvis-app dashboard in the middle. Human in the loop - Erez orchestrates the agents directly,
+              switching between them as needed. Similar to Boris Cherny's workflow (creator of Claude Code) with iTerm2 + tmux.
             </p>
           </div>
 
@@ -50,6 +51,30 @@ export default function NarrativeTab() {
 
         <div className="space-y-3">
           {[
+            {
+              challenge: "HMR Blinking Investigation - Deep Dive",
+              story: "Investigated why my-jarvis-app blinks (full page reload) on Yaron app but works smoothly on Erez dev. Discovery: TWO bugs were hiding each other. (1) Basic template HMR fails → triggers page reload. (2) Full template lacked basename for /preview/ routing → page reload breaks. Fixed basename in main.tsx - now reload works but still blinks. Root cause: Vite CHOOSES page reload over HMR. Both machines have identical code, Vite 6.4.1, React plugin 4.7.0, same vite.config.ts. Key difference: Agent versions (Erez 2.0.12, Yaron 2.0.16). Found WebSocket HMR fix commit between versions but BOTH machines have the fix deployed. Vite log shows 'page reload src/pages/Dashboard.tsx' on Yaron but nothing on Erez. Mystery: why does Vite decide to reload on one machine but HMR on the other?",
+              outcome: "Routing fixed (no more login redirect). HMR still failing - needs deeper investigation of agent version differences.",
+              date: "Jan 30, 2026"
+            },
+            {
+              challenge: "Dashboard Redesign - 6 Product Sections",
+              story: "Redesigned Dashboard.tsx with 6 sections as envisioned: Development (current ticket, recent work, tech stack), Positioning (tagline, differentiators), System Health (services, version), Roadmap (current phase, items), Research (key findings), Revenue (consulting sessions with totals). Revenue tracks real income: Dan Ariely $400 completed, Quantum Machines $1200 pending. Dashboard IS the product overview - each box is a section of the business.",
+              outcome: "Dashboard reflects the actual business. Revenue tracking live. 6-box layout complete.",
+              date: "Jan 30, 2026"
+            },
+            {
+              challenge: "Multi-Terminal Voice Player for Dashboard",
+              story: "Working with two Claude Code terminals side by side, needed voice messages to appear in my-jarvis-app dashboard instead of playing from terminal. Built VoicePlayer component: voice script writes to voice-log.json manifest (last 20 entries), symlink from voice output to public/voice for HTTP access, component polls every 2 seconds (negligible for local dev). Shows last 2 messages stacked, 60fps smooth progress bar via requestAnimationFrame. Auto-plays only when nothing else is playing. Collapsible - chevron button shrinks to small bubble icon, click to expand. New messages auto-expand the player.",
+              outcome: "Voice from any terminal appears in dashboard. Collapsible UI. Two-terminal workflow complete.",
+              date: "Jan 30, 2026"
+            },
+            {
+              challenge: "Sidebar Consolidation & Dashboard Vision",
+              story: "my-jarvis-app sidebar had 16 items - way too cluttered. Consolidated to 7: Dashboard, Architecture, Memory, Roadmap, CLAUDE.md, Knowledge Base, Users. Created Knowledge Base page as hub for archived/reference content (Skills, Product, Marketing, Expression, Research, Process Evolution + archived VK pages). Dashboard vision: should be 'dashboard of the product' with 6 sections (Development, Users, System Health, Roadmap, Research, Positioning). Dashboard IS the navigation - minimal sidebar, click boxes to dive in.",
+              outcome: "Clean 7-item sidebar. Knowledge Base consolidates docs. Dashboard redesign planned.",
+              date: "Jan 30, 2026"
+            },
             {
               challenge: "Basic Template Provisioning + NODE_ENV Fix",
               story: "Integrated my-jarvis-app-basic into Create New User flow. Template is baked into Docker at /app/templates/. setup-new-app.sh copies it to /home/node/my-jarvis-app. Hit a blocker: Vite wouldn't start - 'vite: not found'. Root cause: NODE_ENV=production on Fly.io causes npm install to skip devDependencies, and vite is a devDep. Fixed by using 'npm install --include=dev'. Also found HMR blink issue - app flashes white during hot reload. Tried inline background-color on body but still blinks. Needs more investigation.",
@@ -172,21 +197,34 @@ export default function NarrativeTab() {
           <h2 className="text-lg font-semibold text-[#e6edf3]">Current Chapter</h2>
         </div>
 
-        {/* CURRENT TICKET - READ THIS */}
-        <div className="bg-[#f59e0b]/20 border-2 border-[#f59e0b] rounded-lg p-4 mb-4">
+        {/* CURRENT FOCUS - READ THIS */}
+        <div className="bg-[#a78bfa]/20 border-2 border-[#a78bfa] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#f59e0b]">🔧 TICKET 002 - App Store Templates (Phase 2)</span>
+            <span className="text-lg font-bold text-[#a78bfa]">🎯 FOCUS: HMR Blinking Issue - Why Yaron fails but Erez works</span>
           </div>
           <p className="text-sm text-[#e6edf3] mb-3">
-            Phase 1 done: my-jarvis-app-store repo created, my-jarvis-app-basic template ready.
-            <br />
-            <strong>Phase 2 (current):</strong> Integrate with Create New User flow - add template to Docker, update setup-new-app.sh.
+            <strong>Problem:</strong> HMR works on Erez dev (2.0.12) but fails on Yaron app (2.0.16).
+            Same code, same Vite/React versions, same config. Vite chooses "page reload" on Yaron.
+            <br /><br />
+            <strong>What we know:</strong><br />
+            • Routing fixed (basename added) - no more login redirect<br />
+            • Both machines have identical terminal-handler and vite-proxy fixes<br />
+            • Vite log: Yaron shows "page reload", Erez shows nothing (HMR works)<br />
+            • Agent versions differ: 2.0.12 vs 2.0.16
           </p>
           <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs text-[#8b949e]">
-            my-jarvis-app/src/components/docs/architecture/tickets/002-app-store-templates/
+            Next: Deep investigation - what runtime difference between agent versions causes HMR to fail?<br />
+            Check: vite-proxy-handler.ts paths, WebSocket upgrade handling, any other differences
           </div>
-          <p className="text-xs text-[#6e7681] mt-2">
-            Goal: New users get my-jarvis-app-basic deployed automatically during provisioning.
+        </div>
+
+        {/* Ticket 002 - In Progress */}
+        <div className="bg-[#f59e0b]/10 border border-[#f59e0b]/30 rounded-lg p-4 mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-sm font-medium text-[#f59e0b]">🔧 TICKET 002 - App Store Templates (Phase 2 in progress)</span>
+          </div>
+          <p className="text-xs text-[#8b949e]">
+            Another agent working on this. Integrating basic template with Create New User flow.
           </p>
         </div>
 
@@ -247,18 +285,17 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "HMR blink issue: When Vite hot-reloads, the basic template app flashes white briefly.
-            The full my-jarvis-app (erez-dev) doesn't have this issue. Tried inline background-color on body tag
-            but it still blinks. Needs investigation - maybe related to how CSS is loaded or React Fast Refresh behavior.
-            Compare the two apps more carefully next session."
-            <span className="text-[#6e7681] block mt-1">— Open issue, January 30, 2026</span>
+            "The dashboard now reflects the actual business - development progress, revenue tracking, system health,
+            roadmap, research findings, and positioning. We have real revenue: Dan Ariely $400, Quantum Machines pending.
+            Next challenge: making the web agent as smart as local Claude Code - automatic Opus/Sonnet switching."
+            <span className="text-[#6e7681] block mt-1">— Dashboard complete, Agent SDK next, January 30, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 30, 2026 - Ticket 002 Phase 2: Integrating basic template with Create New User flow.
+        Last updated: January 30, 2026 - Dashboard redesigned (6 sections), voice player complete, revenue tracking live. Next: Opus/Sonnet auto-switching.
       </div>
     </div>
   );
