@@ -52,9 +52,9 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
-              challenge: "HMR Blinking Investigation - Deep Dive",
-              story: "Investigated why my-jarvis-app blinks (full page reload) on Yaron app but works smoothly on Erez dev. Discovery: TWO bugs were hiding each other. (1) Basic template HMR fails → triggers page reload. (2) Full template lacked basename for /preview/ routing → page reload breaks. Fixed basename in main.tsx - now reload works but still blinks. Root cause: Vite CHOOSES page reload over HMR. Both machines have identical code, Vite 6.4.1, React plugin 4.7.0, same vite.config.ts. Key difference: Agent versions (Erez 2.0.12, Yaron 2.0.16). Found WebSocket HMR fix commit between versions but BOTH machines have the fix deployed. Vite log shows 'page reload src/pages/Dashboard.tsx' on Yaron but nothing on Erez. Mystery: why does Vite decide to reload on one machine but HMR on the other?",
-              outcome: "Routing fixed (no more login redirect). HMR still failing - needs deeper investigation of agent version differences.",
+              challenge: "HMR Blinking Investigation - CRITICAL FINDING",
+              story: "Deep investigation into why my-jarvis-app blinks on Yaron but works on Erez dev. ELIMINATED my-jarvis-app as the cause: copied ENTIRE 34MB folder from Erez dev to Yaron - still doesn't work. Both machines now have IDENTICAL my-jarvis-app content. Key findings: (1) Adding basename to main.tsx breaks HMR but fixes routing. (2) Removing basename fixes HMR but causes redirect to login. (3) Erez dev Vite log shows 'hmr update' (works), Yaron shows 'page reload' (fails). (4) Agent versions differ: Erez 2.0.12, Yaron 2.0.16. The problem is NOT in my-jarvis-app - it must be in the agent code, proxy handling, or Fly.io machine configuration.",
+              outcome: "my-jarvis-app ELIMINATED as cause. Next: investigate agent code differences (2.0.12 vs 2.0.16), proxy/routing handling, or machine setup differences.",
               date: "Jan 30, 2026"
             },
             {

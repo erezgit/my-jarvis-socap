@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import { MobileNavProvider } from './contexts/mobile-nav'
 import { Sidebar } from './components/sidebar'
 import { MobileHeader } from './components/mobile-header'
+import { VoicePlayer } from './components/VoicePlayer'
 
 // Pages
 import Dashboard from './pages/Dashboard'
@@ -25,6 +26,9 @@ import KnowledgeBase from './pages/KnowledgeBase'
 function App() {
   return (
     <MobileNavProvider>
+      {/* Floating voice player - bottom left */}
+      <VoicePlayer />
+
       {/* JARVIS NAVIGATION: Set to true to show zen mode */}
       {false ? <Zen /> : (
       <Routes>
