@@ -1,6 +1,13 @@
 "use client";
 
-import { TestTube, CheckCircle2, Circle, AlertTriangle } from "lucide-react";
+import { TestTube, CheckCircle2, Circle, AlertTriangle, Key, Globe } from "lucide-react";
+
+// Dev environment credentials for testing
+const devCredentials = {
+  url: "https://my-jarvis-web-dev.vercel.app/login",
+  email: "erezdev@myjarvis.io",
+  password: "e^v6BqRIXRn2",
+};
 
 interface TestCase {
   name: string;
@@ -129,6 +136,38 @@ export default function TestingTab() {
           <span className="text-sm text-[#6e7681]">
             {Math.round((passedCount / totalCount) * 100)}%
           </span>
+        </div>
+      </section>
+
+      {/* Dev Environment Credentials */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <div className="flex items-center gap-3 mb-4">
+          <Key className="w-5 h-5 text-[#f59e0b]" />
+          <h2 className="text-lg font-semibold text-[#e6edf3]">Dev Environment</h2>
+        </div>
+
+        <div className="bg-[#252525] rounded-lg p-4 space-y-3">
+          <div className="flex items-center gap-3">
+            <Globe className="w-4 h-4 text-[#58a6ff]" />
+            <a
+              href={devCredentials.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-[#58a6ff] hover:underline font-mono"
+            >
+              {devCredentials.url}
+            </a>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <div className="text-xs text-[#6e7681] mb-1">Email</div>
+              <code className="text-sm text-[#e6edf3] font-mono">{devCredentials.email}</code>
+            </div>
+            <div>
+              <div className="text-xs text-[#6e7681] mb-1">Password</div>
+              <code className="text-sm text-[#e6edf3] font-mono">{devCredentials.password}</code>
+            </div>
+          </div>
         </div>
       </section>
 
