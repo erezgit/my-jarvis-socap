@@ -16,9 +16,9 @@ const stateConfigs: Record<JarvisState, { preset: typeof oceanDepthsPreset; spee
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/roadmap", icon: Map, label: "Roadmap" },
   { href: "/architecture", icon: Box, label: "Architecture" },
   { href: "/memory", icon: Brain, label: "Memory" },
-  { href: "/roadmap", icon: Map, label: "Roadmap" },
   { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
   { href: "/knowledge-base", icon: BookOpen, label: "Knowledge Base" },
   { href: "/users", icon: Users, label: "Users" },

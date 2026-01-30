@@ -13,10 +13,10 @@ const DocLoader = () => (
 const Current = lazy(() => import("../components/docs/roadmap/current"));
 const Mvp = lazy(() => import("../components/docs/roadmap/mvp"));
 const Future = lazy(() => import("../components/docs/roadmap/future"));
-// Document definitions
+// Document definitions - MVP is the primary focus
 const documents = [
-  { id: "current", title: "Current State", icon: CheckCircle2, color: "#3fb950" },
   { id: "mvp", title: "MVP", icon: Rocket, color: "#58a6ff" },
+  { id: "current", title: "Current State", icon: CheckCircle2, color: "#3fb950" },
   { id: "future", title: "Future Vision", icon: Sparkles, color: "#a78bfa" },
 ];
 // Component map
@@ -71,7 +71,7 @@ function DocumentList({
   );
 }
 export default function RoadmapPage() {
-  const [selectedDoc, setSelectedDoc] = useState("current");
+  const [selectedDoc, setSelectedDoc] = useState("mvp");
   const { fileListOpen, closeFileList } = useMobileNav();
   const SelectedComponent = componentMap[selectedDoc];
   const handleSelectDoc = (id: string) => {
