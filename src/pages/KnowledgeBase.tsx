@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BookOpen, Package, Megaphone, Sparkles, Search, Rocket, Volume2, FolderArchive, Grid3X3, Zap, Server } from "lucide-react";
+import { BookOpen, Package, Megaphone, Sparkles, Search, Rocket, Volume2, FolderArchive, Grid3X3, Zap, Server, Youtube } from "lucide-react";
 
 interface KBItem {
   href: string;
@@ -23,6 +23,24 @@ const kbItems: KBItem[] = [
   { href: "/mission-control", icon: Grid3X3, label: "Mission Control", description: "Agent orchestration experiments", status: "archived", color: "#6e7681" },
   { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK", description: "VK implementation notes (archived)", status: "archived", color: "#6e7681" },
   { href: "/jarvis-vk", icon: Server, label: "Jarvis VK Architecture", description: "VK architecture docs (archived)", status: "archived", color: "#6e7681" },
+];
+
+interface YouTubeVideo {
+  href: string;
+  title: string;
+  description: string;
+  guest?: string;
+  date: string;
+}
+
+const youtubeVideos: YouTubeVideo[] = [
+  {
+    href: "/knowledge-base/youtube/open-code",
+    title: "Open Code: Interview with Dax",
+    description: "Open source AI coding agent - the Claude Code alternative that works with any model",
+    guest: "Dax Red (Anomaly)",
+    date: "January 2026"
+  },
 ];
 
 export default function KnowledgeBase() {

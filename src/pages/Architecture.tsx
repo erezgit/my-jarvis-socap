@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense } from "react";
-import { Box, Layers, Layout, Server, Cpu, GitBranch, Store, RefreshCw } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, GitBranch, Store, RefreshCw, Search } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
 
@@ -20,6 +20,7 @@ const Agent = lazy(() => import("../components/docs/architecture/agent/index"));
 const Ticket001ViteIntegration = lazy(() => import("../components/docs/architecture/tickets/001-vite-integration/index"));
 const Ticket002AppStoreTemplates = lazy(() => import("../components/docs/architecture/tickets/002-app-store-templates/index"));
 const Ticket003OpusSonnetFallback = lazy(() => import("../components/docs/architecture/tickets/003-opus-sonnet-fallback/index"));
+const Ticket004HmrInvestigation = lazy(() => import("../components/docs/architecture/tickets/004-hmr-investigation/index"));
 
 // Types for document items (labels vs clickable docs)
 type LabelItem = { type: 'label'; title: string };
@@ -37,6 +38,7 @@ const documents: DocumentItem[] = [
   { id: "ticket-001", title: "001: Vite Integration", icon: GitBranch, color: "#a78bfa" },
   { id: "ticket-002", title: "002: App Store & Templates", icon: Store, color: "#f59e0b" },
   { id: "ticket-003", title: "003: Opus/Sonnet Fallback", icon: RefreshCw, color: "#3fb950" },
+  { id: "ticket-004", title: "004: HMR Investigation", icon: Search, color: "#f59e0b" },
 ];
 
 // Component map
@@ -48,6 +50,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "ticket-001": Ticket001ViteIntegration,
   "ticket-002": Ticket002AppStoreTemplates,
   "ticket-003": Ticket003OpusSonnetFallback,
+  "ticket-004": Ticket004HmrInvestigation,
 };
 
 // Document list component - reused in sidebar and sheet
