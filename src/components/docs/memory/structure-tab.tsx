@@ -56,7 +56,7 @@ const architectureDecisions = [
     date: "Jan 17, 2026",
     title: "Fork VK Instead of Building from Scratch",
     rationale: "VK has the hard problems solved: streaming, session management, agent lifecycle. Building from scratch would take months.",
-    outcome: "my-jarvis-web-vk + my-jarvis-agent-vk forks deployed to Vercel + Fly.io",
+    outcome: "Learned VK patterns, now porting to my-jarvis-web + my-jarvis-agent",
     color: "#a78bfa"
   },
   {
@@ -78,12 +78,12 @@ const architectureDecisions = [
 const systemArchitecture = [
   {
     layer: "Frontend",
-    components: ["my-jarvis-web-vk (Vercel)", "React + TypeScript", "Jarvis Mode UI"],
+    components: ["my-jarvis-web (Vercel)", "Next.js + TypeScript", "Chat UI"],
     color: "#58a6ff"
   },
   {
     layer: "Backend",
-    components: ["my-jarvis-agent-vk (Fly.io)", "Rust + Axum", "Container orchestration"],
+    components: ["my-jarvis-agent (Fly.io)", "Express + Vite", "Backend + HMR"],
     color: "#3fb950"
   },
   {

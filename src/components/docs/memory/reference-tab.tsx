@@ -16,8 +16,8 @@ export default function ReferenceTab() {
           {[
             { label: "Main repo", path: "/Users/erezfern/Workspace/jarvis" },
             { label: "My Jarvis App", path: "/Users/erezfern/Workspace/jarvis/my-jarvis/my-jarvis-app" },
-            { label: "VK Web Fork", path: "/Users/erezfern/Workspace/jarvis/my-jarvis/my-jarvis-web-vk" },
-            { label: "VK Agent Fork", path: "/Users/erezfern/Workspace/jarvis/my-jarvis/my-jarvis-agent-vk" },
+            { label: "My Jarvis Web", path: "/Users/erezfern/Workspace/jarvis/my-jarvis/my-jarvis-web" },
+            { label: "My Jarvis Agent", path: "/Users/erezfern/Workspace/jarvis/my-jarvis/my-jarvis-agent" },
             { label: "VK Database", path: "/Users/erezfern/Workspace/jarvis/my-jarvis/vibe-kanban/dev_assets/db.sqlite" },
             { label: "Skills", path: "/Users/erezfern/Workspace/jarvis/.claude/skills/" },
           ].map((item, i) => (
@@ -38,11 +38,11 @@ export default function ReferenceTab() {
 
         <div className="space-y-2 font-mono text-xs">
           {[
-            { label: "Frontend (Vercel)", url: "https://my-jarvis-web-vk.vercel.app" },
-            { label: "Backend (Fly.io)", url: "https://my-jarvis-agent-vk.fly.dev" },
+            { label: "Frontend (Vercel)", url: "https://my-jarvis.vercel.app" },
+            { label: "Backend (Fly.io)", url: "https://my-jarvis-agent.fly.dev" },
             { label: "My Jarvis App", url: "http://localhost:3200" },
-            { label: "My Jarvis Web VK", url: "http://localhost:3100" },
-            { label: "Local VK (original)", url: "http://localhost:3101" },
+            { label: "My Jarvis Web", url: "http://localhost:3000" },
+            { label: "Local VK", url: "http://localhost:3101" },
           ].map((item, i) => (
             <div key={i} className="flex items-start gap-3 bg-[#252525] rounded p-2">
               <span className="text-[#3fb950] w-36 flex-shrink-0">{item.label}</span>
@@ -61,7 +61,7 @@ export default function ReferenceTab() {
 
         <div className="space-y-2">
           {[
-            { port: "3100", what: "My Jarvis product (my-jarvis-web-vk)", worktrees: "NO - single workspace", color: "#f0883e" },
+            { port: "3000", what: "my-jarvis-web (Next.js local dev)", worktrees: "N/A", color: "#f0883e" },
             { port: "3101", what: "Local VK Frontend (original)", worktrees: "YES - VK creates temp worktrees", color: "#58a6ff" },
             { port: "3102", what: "Local VK Backend (MCP connects here)", worktrees: "YES", color: "#58a6ff" },
             { port: "3200", what: "My Jarvis App (dashboard/knowledge)", worktrees: "N/A", color: "#a78bfa" },
@@ -97,10 +97,10 @@ export default function ReferenceTab() {
           <div>
             <h3 className="text-sm font-medium text-[#a78bfa] mb-2">Fly.io</h3>
             <div className="bg-[#161b22] rounded p-3 font-mono text-xs text-[#8b949e] space-y-1">
-              <div>fly ssh console -a my-jarvis-agent-vk</div>
-              <div>fly logs -a my-jarvis-agent-vk</div>
-              <div>fly secrets set KEY=value -a my-jarvis-agent-vk</div>
-              <div>fly deploy -a my-jarvis-agent-vk</div>
+              <div>fly ssh console -a my-jarvis-agent</div>
+              <div>fly logs -a my-jarvis-agent</div>
+              <div>fly secrets set KEY=value -a my-jarvis-agent</div>
+              <div>fly deploy -a my-jarvis-agent</div>
             </div>
           </div>
 

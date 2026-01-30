@@ -45,27 +45,28 @@ const phases: Phase[] = [
   },
   {
     phase: "Phase 3",
-    title: "Integration & Testing",
-    status: "current",
+    title: "Integration & UX Polish",
+    status: "completed",
     color: "#f0883e",
     tasks: [
       { text: "Test full flow: Jarvis edits file → Vite HMR → iframe updates", done: true },
       { text: "Fix WebSocket message type (Buffer→string for TEXT frames)", done: true },
-      { text: "Move settings from FileTree to Chat component", done: false },
-      { text: "Hide FileTree when in app preview mode", done: false },
-      { text: "Test on mobile viewport", done: false },
+      { text: "Refactor UserMenu to composition pattern (children as trigger)", done: true },
+      { text: "Move settings to hamburger menu in ChatHeader", done: true },
+      { text: "Remove UserMenu from FileTree panel", done: true },
+      { text: "Hide FileTree panel when in app preview mode (key-based remount)", done: true },
+      { text: "Hide AppPreview header in fullScreen mode", done: true },
     ],
   },
   {
     phase: "Phase 4",
-    title: "Polish & Documentation",
+    title: "Future Polish (Deferred)",
     status: "planned",
     color: "#a78bfa",
     tasks: [
       { text: "Add error boundary for iframe content", done: false },
       { text: "Add Vite server health check endpoint", done: false },
-      { text: "Update architecture docs in my-jarvis-app", done: false },
-      { text: "Create user guide for app preview feature", done: false },
+      { text: "Test on mobile viewport", done: false },
     ],
   },
 ];
@@ -91,10 +92,10 @@ export default function RoadmapTab() {
           <div className="flex-1 h-2 bg-[#252525] rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-[#3fb950] to-[#58a6ff]"
-              style={{ width: "70%" }}
+              style={{ width: "85%" }}
             />
           </div>
-          <span className="text-sm text-[#6e7681]">70%</span>
+          <span className="text-sm text-[#6e7681]">85%</span>
         </div>
         <div className="grid grid-cols-4 gap-4 text-center">
           {phases.map((phase) => (

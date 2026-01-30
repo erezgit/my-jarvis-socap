@@ -51,6 +51,12 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "UX Polish - Settings & Panel Toggle",
+              story: "Phase 3 of Vite integration needed UX polish: move settings from FileTree to ChatHeader, and hide FileTree when in app preview mode. Refactored UserMenu to composition pattern (children as trigger) for reuse with different buttons. The panel toggle was tricky - react-resizable-panels threw 'Panel data not found' errors when dynamically removing panels. Solution: key-based remounting on PanelGroup that forces React to rebuild when mode changes.",
+              outcome: "Clean hamburger menu, seamless panel toggle. Ticket 001 at 85%.",
+              date: "Jan 30, 2026"
+            },
+            {
               challenge: "Simplified Fly.io Folder Structure",
               story: "We had multiple confusing folders on Fly.io: /data/app, /data/jarvis, /data/agent. Goal was to simplify so Claude Code works in /data/jarvis and Vite serves my-jarvis-app from within that tree. Got stuck on GitHub OAuth token (gho_...) that works for API but not git clone. Found the solution: a tarball of my-jarvis-app was already uploaded to /data/. Extracted it to /data/jarvis/my-jarvis/my-jarvis-app, updated start.sh VITE_APP_DIR path, fixed permissions for appuser.",
               outcome: "Unified structure: everything under /data/jarvis. No more /data/app confusion.",
@@ -83,7 +89,7 @@ export default function NarrativeTab() {
             {
               challenge: "Building from scratch vs. forking",
               story: "In January 2026, we faced a choice: build the agent orchestration system from scratch (months of work) or fork Vibe Kanban. We chose to fork VK - it had the hard problems solved: streaming, session management, agent lifecycle. This let us focus on what makes My Jarvis unique.",
-              outcome: "my-jarvis-web-vk + my-jarvis-agent-vk deployed in days, not months",
+              outcome: "Learned VK patterns quickly, now porting best parts to main product",
               date: "Jan 17, 2026"
             },
             {
@@ -154,65 +160,59 @@ export default function NarrativeTab() {
           <h2 className="text-lg font-semibold text-[#e6edf3]">Current Chapter</h2>
         </div>
 
-        <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 mb-4">
+        {/* CURRENT TICKET - READ THIS */}
+        <div className="bg-[#3fb950]/20 border-2 border-[#3fb950] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#a78bfa]">ARCHIVED:</span>
-            <span className="text-sm text-[#e6edf3]">VK Experiment - Lessons Learned</span>
+            <span className="text-lg font-bold text-[#3fb950]">✅ TICKET 001 - Vite Integration (85%)</span>
+          </div>
+          <p className="text-sm text-[#e6edf3] mb-3">
+            Phases 1-3 complete! HMR working, settings moved to hamburger menu, FileTree hides in app preview mode.
+            Only Phase 4 (deferred polish) remains.
+          </p>
+          <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs text-[#8b949e]">
+            my-jarvis-app/src/components/docs/architecture/tickets/001-vite-integration/
+          </div>
+          <p className="text-xs text-[#6e7681] mt-2">
+            Next session: my-jarvis-app light mode + clean template for new users
+          </p>
+        </div>
+
+        {/* The Product We're Building */}
+        <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 mb-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-lg font-bold text-[#3fb950]">THE PRODUCT:</span>
+            <span className="text-sm text-[#e6edf3]">my-jarvis-web + my-jarvis-agent</span>
           </div>
           <p className="text-sm text-[#8b949e] mb-3">
-            The VK experiment (my-jarvis-web-vk + my-jarvis-agent-vk) taught us valuable lessons but won't continue.
-            Rebuilding chat UI with WebSockets would take too long. Anthropic uses SSE, not WebSockets.
-            We already have a working product (my-jarvis-web + my-jarvis-agent) that users are using.
+            We're adding Vite integration to the existing my-jarvis-agent (Express/Docker backend).
+            This lets Jarvis control a live React dashboard via file edits + HMR.
           </p>
           <div className="space-y-2 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Learned: Vite + iframe pattern for live dashboard</span>
+              <span className="text-[#8b949e]">my-jarvis-web = Next.js frontend (Vercel)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Learned: Rust proxy for WebSocket and static files</span>
+              <span className="text-[#8b949e]">my-jarvis-agent = Express backend + Vite dev server (Fly.io)</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Decision: Port Vite integration to existing my-jarvis-agent</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Decision: Upgrade from NDJSON to SSE for reconnection</span>
+              <span className="text-[#8b949e]">my-jarvis-app = React dashboard served via iframe</span>
             </div>
           </div>
         </div>
 
-        <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#3fb950]">PROGRESS:</span>
-            <span className="text-sm text-[#e6edf3]">Ticket 001 - Vite Integration (70% Complete)</span>
+        {/* VK Archived - Collapsed */}
+        <details className="bg-[#252525] rounded-lg p-4">
+          <summary className="text-sm font-medium text-[#6e7681] cursor-pointer">
+            📁 Archived: VK Experiment (click to expand)
+          </summary>
+          <div className="mt-3 text-sm text-[#6e7681]">
+            <p className="mb-2">The VK fork experiment taught us the Vite + iframe pattern but won't continue.</p>
+            <p>Key learnings ported to my-jarvis-agent: Vite proxy, WebSocket handling, HMR configuration.</p>
           </div>
-          <p className="text-sm text-[#8b949e] mb-3">
-            HMR is WORKING! Agent edits my-jarvis-app → Vite HMR → iframe updates instantly.
-            Fixed WebSocket message type issue (Buffer→string for TEXT frames).
-            See: Architecture → Tickets → 001: Vite Integration → Testing tab for all fixes.
-          </p>
-          <div className="space-y-2 text-sm">
-            <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Phase 1: Backend - Vite proxy added to my-jarvis-agent</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">Phase 2: Frontend - App preview iframe working</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#3fb950]">✓</span>
-              <span className="text-[#8b949e]">HMR WebSocket fixed - all 4 issues resolved</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[#f59e0b]">→</span>
-              <span className="text-[#e6edf3]">NEXT: Move settings from FileTree to Chat, hide FileTree in app preview mode</span>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
 
       {/* Key Insight */}
@@ -223,17 +223,17 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "WebSocket proxies must preserve message types. Node.js ws library receives all messages
-            as Buffer, but sending Buffer directly creates BINARY frames. Vite HMR sends TEXT (JSON).
-            Always check isBinary param and convert: data.toString() for text messages."
-            <span className="text-[#6e7681] block mt-1">— HMR debugging session, January 30, 2026</span>
+            "react-resizable-panels doesn't handle dynamic panel removal well - throws 'Panel data not found'
+            errors. The solution: use key-based remounting. Add a key to PanelGroup that changes when mode
+            changes, forcing React to rebuild the panel tree. Combine with CSS hiding for clean transitions."
+            <span className="text-[#6e7681] block mt-1">— FileTree toggle implementation, January 30, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 30, 2026 - HMR WebSocket WORKING! Next: settings UI and FileTree toggle.
+        Last updated: January 30, 2026 - Ticket 001 Phase 3 COMPLETE! Settings in hamburger, FileTree toggles. Next: light mode.
       </div>
     </div>
   );
