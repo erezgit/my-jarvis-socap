@@ -169,8 +169,8 @@ export function VoicePlayer() {
 
     attemptedAutoPlay.current.add(newest.timestamp)
 
-    // Expand when new message arrives
-    setIsCollapsed(false)
+    // Don't change collapsed state - user controls it via click only
+    // Audio still plays in background when collapsed
 
     playAudio(newest)
   }, [entries, isMuted, isAnyPlaying, lastAutoPlayed, playAudio])
