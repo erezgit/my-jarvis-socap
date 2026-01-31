@@ -1,6 +1,469 @@
 "use client";
 
-import { ArrowRight, ArrowDown, CheckCircle2, Circle, AlertTriangle, Zap, Database, Globe, Server, Smartphone } from "lucide-react";
+import { useCallback, useState } from "react";
+import {
+  ReactFlow,
+  Node,
+  Edge,
+  Background,
+  Controls,
+  MiniMap,
+  useNodesState,
+  useEdgesState,
+  MarkerType,
+  Position,
+} from "@xyflow/react";
+import "@xyflow/react/dist/style.css";
+import { ArrowRight, ArrowDown, CheckCircle2, Circle, AlertTriangle, Zap, Database, Globe, Server, Smartphone, Play, Pause, Moon, Sun } from "lucide-react";
+
+// Phase definitions for the lifecycle
+type Phase = 1 | 2 | 3 | 4;
+
+const phaseInfo: Record<Phase, { label: string; color: string; icon: typeof Play; description: string }> = {
+  1: { label: "User Active", color: "#3fb950", icon: Play, description: "HMR working, machine running" },
+  2: { label: "Going Inactive", color: "#f0883e", icon: Pause, description: "16 min no input, blocking WebSocket" },
+  3: { label: "Machine Stopped", color: "#8b949e", icon: Moon, description: "Saving $, UI cached in browser" },
+  4: { label: "User Returns", color: "#58a6ff", icon: Sun, description: "Chat wakes machine, HMR reconnects" },
+};
+
+// System Architecture Diagram Component
+function SystemArchitectureDiagram() {
+  const [activePhase, setActivePhase] = useState<Phase>(1);
+
+  // Node styling based on phase
+  const getNodeStyle = (isActive: boolean, color: string) => ({
+    background: isActive ? `${color}20` : "#161b22",
+    border: `2px solid ${isActive ? color : "#30363d"}`,
+    borderRadius: "8px",
+    padding: "12px",
+    color: "#e6edf3",
+    fontSize: "11px",
+    minWidth: "140px",
+  });
+
+  // Define nodes for the architecture
+  const initialNodes: Node[] = [
+    // Browser container (group)
+    {
+      id: "browser",
+      type: "group",
+      position: { x: 0, y: 0 },
+      style: {
+        width: 700,
+        height: 280,
+        background: "#0d111720",
+        border: "2px solid #30363d",
+        borderRadius: "12px",
+      },
+      data: { label: "" },
+    },
+    {
+      id: "browser-label",
+      position: { x: 10, y: 10 },
+      parentId: "browser",
+      extent: "parent" as const,
+      draggable: false,
+      style: { background: "transparent", border: "none", color: "#6e7681", fontSize: "10px", fontWeight: "bold" },
+      data: { label: "USER'S BROWSER" },
+    },
+    // my-jarvis-web
+    {
+      id: "web",
+      position: { x: 20, y: 50 },
+      parentId: "browser",
+      extent: "parent" as const,
+      style: getNodeStyle(activePhase === 1 || activePhase === 2 || activePhase === 4, "#58a6ff"),
+      data: { label: "my-jarvis-web\n(Vercel)" },
+      sourcePosition: Position.Right,
+      targetPosition: Position.Left,
+    },
+    // Activity Tracker
+    {
+      id: "tracker",
+      position: { x: 20, y: 140 },
+      parentId: "browser",
+      extent: "parent" as const,
+      style: getNodeStyle(activePhase === 2 || activePhase === 4, "#f0883e"),
+      data: { label: "Activity Tracker\n(useKeepAlive)" },
+      sourcePosition: Position.Right,
+      targetPosition: Position.Top,
+    },
+    // IFRAME container
+    {
+      id: "iframe",
+      type: "group",
+      position: { x: 200, y: 40 },
+      parentId: "browser",
+      extent: "parent" as const,
+      style: {
+        width: 480,
+        height: 220,
+        background: "#161b2240",
+        border: "2px dashed #58a6ff40",
+        borderRadius: "8px",
+      },
+      data: { label: "" },
+    },
+    {
+      id: "iframe-label",
+      position: { x: 10, y: 5 },
+      parentId: "iframe",
+      extent: "parent" as const,
+      draggable: false,
+      style: { background: "transparent", border: "none", color: "#58a6ff", fontSize: "9px" },
+      data: { label: "IFRAME: [user].fly.dev/preview/" },
+    },
+    // React App
+    {
+      id: "react-app",
+      position: { x: 20, y: 35 },
+      parentId: "iframe",
+      extent: "parent" as const,
+      style: getNodeStyle(true, "#3fb950"),
+      data: { label: "React App\n(rendered in memory)" },
+      sourcePosition: Position.Bottom,
+      targetPosition: Position.Top,
+    },
+    // Service Worker
+    {
+      id: "service-worker",
+      position: { x: 180, y: 35 },
+      parentId: "iframe",
+      extent: "parent" as const,
+      style: getNodeStyle(activePhase === 3, "#3fb950"),
+      data: { label: "Service Worker\n(caches assets)" },
+      sourcePosition: Position.Bottom,
+      targetPosition: Position.Top,
+    },
+    // WebSocket Blocker
+    {
+      id: "ws-blocker",
+      position: { x: 340, y: 35 },
+      parentId: "iframe",
+      extent: "parent" as const,
+      style: getNodeStyle(activePhase === 2 || activePhase === 3, "#a78bfa"),
+      data: { label: activePhase === 2 || activePhase === 3 ? "WS Blocker\n🚫 BLOCKING" : "WS Blocker\n✅ ALLOWING" },
+      sourcePosition: Position.Bottom,
+      targetPosition: Position.Top,
+    },
+    // Vite WebSocket
+    {
+      id: "vite-ws",
+      position: { x: 180, y: 140 },
+      parentId: "iframe",
+      extent: "parent" as const,
+      style: getNodeStyle(activePhase === 1 || activePhase === 4, activePhase === 1 || activePhase === 4 ? "#3fb950" : "#f85149"),
+      data: { label: activePhase === 1 || activePhase === 4 ? "Vite WebSocket\n✅ Connected" : "Vite WebSocket\n❌ Disconnected" },
+      sourcePosition: Position.Bottom,
+      targetPosition: Position.Top,
+    },
+    // Fly.io container
+    {
+      id: "flyio",
+      type: "group",
+      position: { x: 100, y: 340 },
+      style: {
+        width: 500,
+        height: 160,
+        background: activePhase === 3 ? "#f8514920" : "#3fb95020",
+        border: `2px solid ${activePhase === 3 ? "#f85149" : "#3fb950"}`,
+        borderRadius: "12px",
+      },
+      data: { label: "" },
+    },
+    {
+      id: "flyio-label",
+      position: { x: 10, y: 10 },
+      parentId: "flyio",
+      extent: "parent" as const,
+      draggable: false,
+      style: {
+        background: "transparent",
+        border: "none",
+        color: activePhase === 3 ? "#f85149" : "#3fb950",
+        fontSize: "10px",
+        fontWeight: "bold"
+      },
+      data: { label: activePhase === 3 ? "FLY.IO: STOPPED (saving $)" : "FLY.IO: RUNNING" },
+    },
+    // Express Backend
+    {
+      id: "express",
+      position: { x: 30, y: 50 },
+      parentId: "flyio",
+      extent: "parent" as const,
+      style: {
+        ...getNodeStyle(activePhase !== 3, "#58a6ff"),
+        opacity: activePhase === 3 ? 0.4 : 1,
+      },
+      data: { label: "Express Backend\n/api/* routes" },
+      sourcePosition: Position.Top,
+      targetPosition: Position.Bottom,
+    },
+    // Vite Server
+    {
+      id: "vite-server",
+      position: { x: 220, y: 50 },
+      parentId: "flyio",
+      extent: "parent" as const,
+      style: {
+        ...getNodeStyle(activePhase !== 3, "#a78bfa"),
+        opacity: activePhase === 3 ? 0.4 : 1,
+      },
+      data: { label: "Vite Dev Server\nport 5173 + HMR" },
+      sourcePosition: Position.Top,
+      targetPosition: Position.Bottom,
+    },
+    // Machine State indicator
+    {
+      id: "machine-state",
+      position: { x: 380, y: 60 },
+      parentId: "flyio",
+      extent: "parent" as const,
+      style: {
+        background: activePhase === 3 ? "#f8514930" : "#3fb95030",
+        border: `2px solid ${activePhase === 3 ? "#f85149" : "#3fb950"}`,
+        borderRadius: "50%",
+        width: "80px",
+        height: "80px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        color: activePhase === 3 ? "#f85149" : "#3fb950",
+        fontSize: "10px",
+        fontWeight: "bold",
+        textAlign: "center" as const,
+      },
+      data: { label: activePhase === 3 ? "STOPPED\n○" : "RUNNING\n◉" },
+    },
+  ];
+
+  // Define edges based on phase
+  const getEdges = (phase: Phase): Edge[] => {
+    const baseEdges: Edge[] = [
+      // Activity tracker to iframe
+      {
+        id: "tracker-iframe",
+        source: "tracker",
+        target: "ws-blocker",
+        animated: phase === 2 || phase === 4,
+        style: { stroke: phase === 2 || phase === 4 ? "#f0883e" : "#30363d" },
+        label: phase === 2 ? "postMessage: sleep" : phase === 4 ? "postMessage: wake" : "",
+        labelStyle: { fill: "#f0883e", fontSize: 9 },
+        labelBgStyle: { fill: "#0d1117" },
+      },
+      // React app to WebSocket
+      {
+        id: "app-ws",
+        source: "react-app",
+        target: "vite-ws",
+        animated: phase === 1 || phase === 4,
+        style: { stroke: phase === 1 || phase === 4 ? "#3fb950" : "#30363d" },
+      },
+      // WebSocket blocker to Vite WS
+      {
+        id: "blocker-ws",
+        source: "ws-blocker",
+        target: "vite-ws",
+        animated: phase === 2 || phase === 3,
+        style: { stroke: phase === 2 || phase === 3 ? "#f85149" : "#30363d" },
+        label: phase === 2 || phase === 3 ? "BLOCKED" : "",
+        labelStyle: { fill: "#f85149", fontSize: 9 },
+        labelBgStyle: { fill: "#0d1117" },
+      },
+    ];
+
+    // Add connection to Fly.io only when machine is running
+    if (phase !== 3) {
+      baseEdges.push({
+        id: "ws-flyio",
+        source: "vite-ws",
+        target: "vite-server",
+        animated: true,
+        style: { stroke: "#3fb950" },
+        markerEnd: { type: MarkerType.ArrowClosed, color: "#3fb950" },
+        label: "WebSocket",
+        labelStyle: { fill: "#3fb950", fontSize: 9 },
+        labelBgStyle: { fill: "#0d1117" },
+      });
+    }
+
+    return baseEdges;
+  };
+
+  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(getEdges(activePhase));
+
+  // Update edges when phase changes
+  const handlePhaseChange = (phase: Phase) => {
+    setActivePhase(phase);
+    setEdges(getEdges(phase));
+
+    // Update node styles
+    setNodes(nodes.map(node => {
+      if (node.id === "flyio-label") {
+        return {
+          ...node,
+          style: {
+            ...node.style,
+            color: phase === 3 ? "#f85149" : "#3fb950"
+          },
+          data: { label: phase === 3 ? "FLY.IO: STOPPED (saving $)" : "FLY.IO: RUNNING" },
+        };
+      }
+      if (node.id === "flyio") {
+        return {
+          ...node,
+          style: {
+            ...node.style,
+            background: phase === 3 ? "#f8514920" : "#3fb95020",
+            border: `2px solid ${phase === 3 ? "#f85149" : "#3fb950"}`,
+          },
+        };
+      }
+      if (node.id === "ws-blocker") {
+        return {
+          ...node,
+          style: getNodeStyle(phase === 2 || phase === 3, "#a78bfa"),
+          data: { label: phase === 2 || phase === 3 ? "WS Blocker\n🚫 BLOCKING" : "WS Blocker\n✅ ALLOWING" },
+        };
+      }
+      if (node.id === "vite-ws") {
+        return {
+          ...node,
+          style: getNodeStyle(phase === 1 || phase === 4, phase === 1 || phase === 4 ? "#3fb950" : "#f85149"),
+          data: { label: phase === 1 || phase === 4 ? "Vite WebSocket\n✅ Connected" : "Vite WebSocket\n❌ Disconnected" },
+        };
+      }
+      if (node.id === "machine-state") {
+        return {
+          ...node,
+          style: {
+            ...node.style,
+            background: phase === 3 ? "#f8514930" : "#3fb95030",
+            border: `2px solid ${phase === 3 ? "#f85149" : "#3fb950"}`,
+            color: phase === 3 ? "#f85149" : "#3fb950",
+          },
+          data: { label: phase === 3 ? "STOPPED\n○" : "RUNNING\n◉" },
+        };
+      }
+      if (node.id === "express" || node.id === "vite-server") {
+        return {
+          ...node,
+          style: {
+            ...node.style,
+            opacity: phase === 3 ? 0.4 : 1,
+          },
+        };
+      }
+      return node;
+    }));
+  };
+
+  return (
+    <section className="bg-[#0d1117] border-2 border-[#58a6ff] rounded-xl p-6">
+      <h2 className="text-lg font-semibold text-[#58a6ff] mb-2">Complete System Architecture</h2>
+      <p className="text-xs text-[#6e7681] mb-4">Interactive diagram: Click phases to see how components interact</p>
+
+      {/* Phase Selector */}
+      <div className="flex gap-2 mb-4 flex-wrap">
+        {([1, 2, 3, 4] as Phase[]).map((phase) => {
+          const info = phaseInfo[phase];
+          const Icon = info.icon;
+          return (
+            <button
+              key={phase}
+              onClick={() => handlePhaseChange(phase)}
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                activePhase === phase
+                  ? "ring-2 ring-offset-2 ring-offset-[#0d1117]"
+                  : "opacity-60 hover:opacity-100"
+              }`}
+              style={{
+                background: `${info.color}20`,
+                border: `2px solid ${info.color}`,
+                color: info.color,
+                boxShadow: activePhase === phase ? `0 0 0 2px #0d1117, 0 0 0 4px ${info.color}` : undefined,
+              }}
+            >
+              <Icon className="w-4 h-4" />
+              <span>Phase {phase}: {info.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Current Phase Description */}
+      <div
+        className="mb-4 p-3 rounded-lg text-sm"
+        style={{
+          background: `${phaseInfo[activePhase].color}15`,
+          border: `1px solid ${phaseInfo[activePhase].color}40`,
+          color: phaseInfo[activePhase].color,
+        }}
+      >
+        <strong>Phase {activePhase}:</strong> {phaseInfo[activePhase].description}
+      </div>
+
+      {/* React Flow Diagram */}
+      <div className="h-[520px] bg-[#0d1117] rounded-lg border border-[#30363d]">
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          fitView
+          fitViewOptions={{ padding: 0.2 }}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          elementsSelectable={false}
+          panOnDrag={true}
+          zoomOnScroll={true}
+          proOptions={{ hideAttribution: true }}
+        >
+          <Background color="#30363d" gap={20} />
+          <Controls showInteractive={false} />
+        </ReactFlow>
+      </div>
+
+      {/* Component Legend */}
+      <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-2 text-xs">
+        {[
+          { label: "Service Worker", color: "#3fb950", desc: "Caches assets" },
+          { label: "WS Blocker", color: "#a78bfa", desc: "Controls reconnects" },
+          { label: "Activity Tracker", color: "#f0883e", desc: "Detects inactivity" },
+          { label: "Vite WebSocket", color: "#58a6ff", desc: "HMR connection" },
+          { label: "Machine State", color: "#3fb950", desc: "Running/Stopped" },
+        ].map((item) => (
+          <div key={item.label} className="flex items-center gap-2 p-2 rounded bg-[#161b22]">
+            <div className="w-3 h-3 rounded" style={{ background: item.color }} />
+            <div>
+              <div className="font-medium text-[#e6edf3]">{item.label}</div>
+              <div className="text-[#6e7681]">{item.desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* The Formula */}
+      <div className="mt-4 bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
+        <h4 className="text-sm font-medium text-[#3fb950] mb-2">The Formula</h4>
+        <div className="font-mono text-sm text-center space-y-2">
+          <div className="text-[#e6edf3]">
+            <span className="text-[#a78bfa]">WebSocket Blocker</span> = Machine CAN stop
+          </div>
+          <div className="text-[#e6edf3]">
+            <span className="text-[#3fb950]">Service Worker</span> = UI available when machine IS stopped
+          </div>
+          <div className="text-[#e6edf3] border-t border-[#3fb950]/30 pt-2 mt-2">
+            <span className="text-[#a78bfa]">Blocker</span> + <span className="text-[#3fb950]">SW</span> =
+            <span className="text-[#58a6ff]"> Seamless UX</span> + <span className="text-[#f0883e]">Cost savings</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function WakeUpUXTab() {
   return (
@@ -104,261 +567,7 @@ export default function WakeUpUXTab() {
       </section>
 
       {/* Complete System Architecture Diagram */}
-      <section className="bg-[#0d1117] border-2 border-[#58a6ff] rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#58a6ff] mb-2">Complete System Architecture</h2>
-        <p className="text-xs text-[#6e7681] mb-6">Engineering diagram: How Service Worker + WebSocket Blocker work together</p>
-
-        {/* The Big Picture */}
-        <div className="bg-[#161b22] rounded-lg p-4 mb-6">
-          <h3 className="text-sm font-medium text-[#e6edf3] mb-4 text-center">System Components</h3>
-          <div className="font-mono text-xs">
-            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
-{`┌─────────────────────────────────────────────────────────────────────────────────┐
-│                              USER'S BROWSER                                      │
-│                                                                                  │
-│  ┌──────────────────────────────────────────────────────────────────────────┐   │
-│  │                        my-jarvis-web (Vercel)                             │   │
-│  │                                                                           │   │
-│  │   ┌─────────────────┐     ┌────────────────────────────────────────┐     │   │
-│  │   │ Activity        │     │              IFRAME                    │     │   │
-│  │   │ Tracker         │────▶│  src="https://[user].fly.dev/preview/" │     │   │
-│  │   │ (useKeepAlive)  │     │                                        │     │   │
-│  │   └─────────────────┘     │  ┌──────────────────────────────────┐  │     │   │
-│  │          │                │  │       my-jarvis-app               │  │     │   │
-│  │          │ inactive?      │  │  ┌─────────────┐ ┌─────────────┐  │  │     │   │
-│  │          ▼                │  │  │ React App   │ │ Service     │  │  │     │   │
-│  │   ┌─────────────────┐     │  │  │ (cached in  │ │ Worker      │  │  │     │   │
-│  │   │ postMessage:    │────▶│  │  │  memory)    │ │ (caches     │  │  │     │   │
-│  │   │ "sleep"/"wake"  │     │  │  └─────────────┘ │  assets)    │  │  │     │   │
-│  │   └─────────────────┘     │  │        │        └─────────────┘  │  │     │   │
-│  │                           │  │        │                          │  │     │   │
-│  └───────────────────────────│  │  ┌─────▼─────────────────────┐   │  │─────┘   │
-│                              │  │  │ WebSocket Blocker         │   │  │         │
-│                              │  │  │ (blocks Vite reconnects   │   │  │         │
-│                              │  │  │  when userActive=false)   │   │  │         │
-│                              │  │  └───────────────────────────┘   │  │         │
-│                              │  └──────────────────────────────────┘  │         │
-│                              └────────────────────────────────────────┘         │
-└─────────────────────────────────────────────────────────────────────────────────┘
-                                          │
-                                          │ HTTP / WebSocket
-                                          ▼
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                           FLY.IO: my-jarvis-agent                                │
-│                                                                                  │
-│   ┌────────────────────────────┐      ┌────────────────────────────────────┐    │
-│   │   Express Backend          │      │   Vite Dev Server (port 5173)      │    │
-│   │   - API routes (/api/*)    │      │   - Serves my-jarvis-app           │    │
-│   │   - Chat endpoint          │◀────▶│   - HMR WebSocket (/vite-ws)       │    │
-│   │   - Wakes machine!         │      │   - File watching                  │    │
-│   └────────────────────────────┘      └────────────────────────────────────┘    │
-│                                                                                  │
-│   Machine State: RUNNING ◉ ──(no connections for 5 min)──▶ STOPPED ○            │
-│                  STOPPED ○ ──(HTTP request received)──────▶ RUNNING ◉ (10-30s)  │
-└─────────────────────────────────────────────────────────────────────────────────┘`}
-            </pre>
-          </div>
-        </div>
-
-        {/* Phase-by-Phase Timeline */}
-        <h3 className="text-sm font-medium text-[#e6edf3] mb-4">Lifecycle: Phase-by-Phase</h3>
-
-        {/* Phase 1: Active */}
-        <div className="mb-4 border-l-4 border-[#3fb950] pl-4">
-          <h4 className="text-sm font-bold text-[#3fb950] mb-2">Phase 1: User Active</h4>
-          <div className="font-mono text-xs bg-[#161b22] rounded p-3">
-            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
-{`User ──mouse/keyboard──▶ Activity Tracker: userActive = true
-                                │
-                                ▼
-                         WebSocket Blocker: ALLOWS connections
-                                │
-                                ▼
-┌─────────────┐         ┌───────────────┐         ┌─────────────────┐
-│ React App   │◀───────▶│ Vite WebSocket│◀───────▶│ Fly.io Machine  │
-│ (renders)   │   HMR   │ (connected)   │   WS    │ (RUNNING)       │
-└─────────────┘         └───────────────┘         └─────────────────┘
-
-State: ✅ Machine ON | ✅ WebSocket ON | ✅ HMR working | ✅ Live updates`}
-            </pre>
-          </div>
-        </div>
-
-        {/* Phase 2: Going Inactive */}
-        <div className="mb-4 border-l-4 border-[#f0883e] pl-4">
-          <h4 className="text-sm font-bold text-[#f0883e] mb-2">Phase 2: User Goes Inactive (16 min no input)</h4>
-          <div className="font-mono text-xs bg-[#161b22] rounded p-3">
-            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
-{`Activity Tracker: 16 min no input
-        │
-        ▼
-userActive = false ──postMessage──▶ Iframe receives "sleep"
-                                          │
-                                          ▼
-                                   WebSocket Blocker: BLOCKS reconnects
-                                          │
-                                          ▼
-                                   Closes existing WebSocket
-                                          │
-                                          ▼
-                    Vite client tries to reconnect... ✖ BLOCKED
-                                          │
-                                          ▼
-                    No connections to Fly.io for 5 minutes
-                                          │
-                                          ▼
-                              ┌─────────────────────┐
-                              │ Fly.io auto-STOPS   │
-                              │ machine             │
-                              └─────────────────────┘
-
-State: 💰 Machine OFF (saving $) | ✖ WebSocket OFF | UI still rendered in browser`}
-            </pre>
-          </div>
-        </div>
-
-        {/* Phase 3: Asleep */}
-        <div className="mb-4 border-l-4 border-[#8b949e] pl-4">
-          <h4 className="text-sm font-bold text-[#8b949e] mb-2">Phase 3: Machine Stopped, User Away</h4>
-          <div className="font-mono text-xs bg-[#161b22] rounded p-3">
-            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
-{`┌────────────────────────────────────────────────────────────────────┐
-│                        BROWSER (still open)                         │
-│                                                                     │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │                         IFRAME                               │   │
-│  │                                                              │   │
-│  │   ┌──────────────────┐    ┌─────────────────────────────┐   │   │
-│  │   │ React App        │    │ Service Worker               │   │   │
-│  │   │ ✅ Still rendered│    │ ✅ Assets cached             │   │   │
-│  │   │ ✅ Can navigate  │    │ ✅ Ready to serve on refresh │   │   │
-│  │   │ ✅ UI visible    │    │                              │   │   │
-│  │   └──────────────────┘    └─────────────────────────────┘   │   │
-│  │                                                              │   │
-│  │   ┌──────────────────────────────────────────────────────┐  │   │
-│  │   │ WebSocket Blocker: BLOCKING (userActive=false)       │  │   │
-│  │   │ Vite reconnect attempts: ✖ ✖ ✖ (all blocked)        │  │   │
-│  │   └──────────────────────────────────────────────────────┘  │   │
-│  └─────────────────────────────────────────────────────────────┘   │
-└────────────────────────────────────────────────────────────────────┘
-
-                              ✖ NO CONNECTION ✖
-
-┌────────────────────────────────────────────────────────────────────┐
-│                     FLY.IO MACHINE: STOPPED                         │
-│                         (saving money)                              │
-└────────────────────────────────────────────────────────────────────┘
-
-Key insight: App is STILL VISIBLE because it's JavaScript running in browser.
-             No server needed for the UI to stay rendered.`}
-            </pre>
-          </div>
-        </div>
-
-        {/* Phase 4: Wake Up */}
-        <div className="mb-4 border-l-4 border-[#58a6ff] pl-4">
-          <h4 className="text-sm font-bold text-[#58a6ff] mb-2">Phase 4: User Returns</h4>
-          <div className="font-mono text-xs bg-[#161b22] rounded p-3">
-            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
-{`User moves mouse / clicks
-        │
-        ▼
-Activity Tracker: userActive = true ──postMessage──▶ "wake"
-                                                        │
-        ┌───────────────────────────────────────────────┘
-        ▼
-WebSocket Blocker: ALLOWS connections again
-        │
-        │ (but machine is still stopped, so WebSocket can't connect yet)
-        │
-        ▼
-User sends chat message / interacts with agent
-        │
-        ▼
-HTTP POST /api/chat ─────────────────────────────────▶ Fly.io
-                                                         │
-                              ┌───────────────────────────┘
-                              ▼
-                    ┌─────────────────────┐
-                    │ Fly.io auto-STARTS  │
-                    │ machine (10-30 sec) │
-                    └─────────────────────┘
-                              │
-                              ▼
-                    Chat response returns
-                              │
-        ┌─────────────────────┘
-        ▼
-Vite WebSocket reconnects ─────────────────────────────▶ HMR restored
-        │
-        ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                    BACK TO PHASE 1: FULLY OPERATIONAL               │
-└─────────────────────────────────────────────────────────────────────┘`}
-            </pre>
-          </div>
-        </div>
-
-        {/* Summary Table */}
-        <div className="mt-6 bg-[#161b22] rounded-lg p-4">
-          <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Component Responsibilities</h4>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead>
-                <tr className="text-left text-[#8b949e]">
-                  <th className="pb-2 pr-4">Component</th>
-                  <th className="pb-2 pr-4">Location</th>
-                  <th className="pb-2">Responsibility</th>
-                </tr>
-              </thead>
-              <tbody className="text-[#e6edf3]">
-                <tr className="border-t border-[#30363d]">
-                  <td className="py-2 pr-4 text-[#3fb950] font-medium">Service Worker</td>
-                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">my-jarvis-app-basic</td>
-                  <td className="py-2">Caches HTML/JS/CSS, serves on refresh when machine stopped</td>
-                </tr>
-                <tr className="border-t border-[#30363d]">
-                  <td className="py-2 pr-4 text-[#a78bfa] font-medium">WebSocket Blocker</td>
-                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">my-jarvis-app-basic</td>
-                  <td className="py-2">Blocks Vite reconnects when user inactive, allows machine to stop</td>
-                </tr>
-                <tr className="border-t border-[#30363d]">
-                  <td className="py-2 pr-4 text-[#f0883e] font-medium">Activity Tracker</td>
-                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">my-jarvis-web</td>
-                  <td className="py-2">Tracks mouse/keyboard, sends sleep/wake to iframe</td>
-                </tr>
-                <tr className="border-t border-[#30363d]">
-                  <td className="py-2 pr-4 text-[#58a6ff] font-medium">Fly.io auto-stop</td>
-                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">fly.toml</td>
-                  <td className="py-2">Stops machine after 5 min no connections</td>
-                </tr>
-                <tr className="border-t border-[#30363d]">
-                  <td className="py-2 pr-4 text-[#58a6ff] font-medium">Fly.io auto-start</td>
-                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">fly.toml</td>
-                  <td className="py-2">Starts machine when HTTP request received</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Key Equations */}
-        <div className="mt-4 bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
-          <h4 className="text-sm font-medium text-[#3fb950] mb-2">The Formula</h4>
-          <div className="font-mono text-sm text-center space-y-2">
-            <div className="text-[#e6edf3]">
-              <span className="text-[#a78bfa]">WebSocket Blocker</span> = Machine CAN stop
-            </div>
-            <div className="text-[#e6edf3]">
-              <span className="text-[#3fb950]">Service Worker</span> = UI available when machine IS stopped
-            </div>
-            <div className="text-[#e6edf3] border-t border-[#3fb950]/30 pt-2 mt-2">
-              <span className="text-[#a78bfa]">Blocker</span> + <span className="text-[#3fb950]">SW</span> =
-              <span className="text-[#58a6ff]"> Seamless UX</span> + <span className="text-[#f0883e]">Cost savings</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SystemArchitectureDiagram />
 
       {/* Detailed Flow */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
