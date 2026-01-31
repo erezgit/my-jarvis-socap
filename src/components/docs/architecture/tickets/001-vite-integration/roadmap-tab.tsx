@@ -55,15 +55,15 @@ const phases: Phase[] = [
   {
     phase: "Phase 4",
     title: "Fix HMR for New Users (Provisioning)",
-    status: "current",
-    color: "#f59e0b",
+    status: "completed",
+    color: "#3fb950",
     tasks: [
       { text: "Identified: HMR broken on yaronapp (newly provisioned)", done: true },
       { text: "Investigated: Compared erezdev vs yaronapp configs", done: true },
       { text: "Root cause found: WebSocket path mismatch", done: true },
-      { text: "Fix VITE_WS_URL to include /preview/vite-ws path", done: false },
-      { text: "Deploy fix and verify on yaronapp", done: false },
-      { text: "Verify new user provisioning creates working HMR", done: false },
+      { text: "Fix VITE_WS_URL to include /preview/vite-ws path", done: true },
+      { text: "Deploy v2.0.24 and verify on yaronapp", done: true },
+      { text: "Verify new user provisioning creates working HMR", done: true },
     ],
   },
 ];
@@ -86,52 +86,37 @@ export default function RoadmapTab() {
 
   return (
     <div className="space-y-6">
-      {/* Two Goals */}
-      <section className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Two Goals</h2>
+      {/* Two Goals - BOTH COMPLETE */}
+      <section className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#3fb950] mb-4">✅ Both Goals Complete</h2>
         <div className="space-y-3">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-[#3fb950] mt-0.5" />
             <div>
               <div className="text-sm font-medium text-[#e6edf3]">1. Vite Server with HMR</div>
-              <div className="text-xs text-[#6e7681]">Set up Vite dev server with hot reload so agent edits = instant UI updates</div>
+              <div className="text-xs text-[#6e7681]">Agent edits files → instant UI updates via HMR</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-[#f59e0b] mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] mt-0.5" />
             <div>
               <div className="text-sm font-medium text-[#e6edf3]">2. Create New App Flow</div>
-              <div className="text-xs text-[#6e7681]">When admin provisions a new user, Vite + HMR works on first load</div>
+              <div className="text-xs text-[#6e7681]">New users get working Vite + HMR on first load</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Current Blocker */}
-      <section className="bg-[#f85149]/20 border-2 border-[#f85149] rounded-xl p-4">
+      {/* Resolution Summary */}
+      <section className="bg-[#3fb950]/20 border-2 border-[#3fb950] rounded-xl p-4">
         <div className="flex items-center gap-2 mb-2">
-          <AlertTriangle className="w-5 h-5 text-[#f85149]" />
-          <span className="font-semibold text-[#f85149]">Current Blocker</span>
+          <CheckCircle2 className="w-5 h-5 text-[#3fb950]" />
+          <span className="font-semibold text-[#3fb950]">Resolved - v2.0.24</span>
         </div>
         <p className="text-sm text-[#e6edf3]">
-          HMR is broken on ALL machines (erezdev and yaronapp both updated to newer agent version).
-          Root cause identified: WebSocket path mismatch. Fix ready to implement.
+          Root cause was WebSocket path mismatch. Vite with base: '/preview/' listens at /preview/vite-ws,
+          but proxy was connecting to root. Fixed by adding path to VITE_WS_URL. Verified on yaronapp.
         </p>
-      </section>
-
-      {/* Next Steps */}
-      <section className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4">
-        <div className="flex items-center gap-2 mb-3">
-          <CheckCircle2 className="w-5 h-5 text-[#58a6ff]" />
-          <span className="font-semibold text-[#58a6ff]">Next Steps (New Chat)</span>
-        </div>
-        <ol className="text-sm text-[#e6edf3] space-y-2 list-decimal list-inside">
-          <li>Apply fix: Update VITE_WS_URL in vite-proxy-handler.ts to include /preview/vite-ws</li>
-          <li>Deploy new agent version to Fly.io</li>
-          <li>Delete yaronapp: Remove from Fly machine + Supabase database</li>
-          <li>Test: Provision new user via admin panel</li>
-          <li>Verify: New user has working HMR on first load</li>
-        </ol>
       </section>
 
       {/* Progress Overview */}

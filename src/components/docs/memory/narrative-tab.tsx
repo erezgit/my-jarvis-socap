@@ -222,48 +222,32 @@ export default function NarrativeTab() {
         </div>
 
         {/* CURRENT FOCUS - READ THIS */}
-        <div className="bg-[#f85149]/20 border-2 border-[#f85149] rounded-lg p-4 mb-4">
+        <div className="bg-[#3fb950]/20 border-2 border-[#3fb950] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#f85149]">🎯 CURRENT TICKET: 001 - Vite Integration & Create New App</span>
+            <span className="text-lg font-bold text-[#3fb950]">✅ TICKET 001 COMPLETE - Vite Integration & Create New App</span>
           </div>
           <p className="text-sm text-[#e6edf3] mb-3">
-            <strong>Status:</strong> HMR broken on ALL machines (erezdev and yaronapp).<br />
-            <strong>Root Cause Found:</strong> WebSocket path mismatch - proxy connects to wrong URL.<br />
-            <strong>Fix Ready:</strong> One-line change in vite-proxy-handler.ts
+            <strong>Status:</strong> RESOLVED in v2.0.24<br />
+            <strong>Root Cause:</strong> WebSocket path mismatch - Vite with base: '/preview/' listens at /preview/vite-ws<br />
+            <strong>Fix:</strong> Added /preview/vite-ws to VITE_WS_URL in vite-proxy-handler.ts
           </p>
           <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs text-[#8b949e]">
-            <strong className="text-[#f59e0b]">NEXT STEPS FOR NEW CHAT:</strong><br />
-            1. Apply fix: Update VITE_WS_URL to include /preview/vite-ws path<br />
-            2. Deploy new agent version to Fly.io<br />
-            3. Delete yaronapp (Fly machine + Supabase database)<br />
-            4. Provision new user via admin panel<br />
-            5. Verify: New user has working HMR on first load
+            <strong className="text-[#3fb950]">WHAT'S WORKING NOW:</strong><br />
+            ✓ New user provisioning via admin panel<br />
+            ✓ Vite serves my-jarvis-app in iframe<br />
+            ✓ HMR works - agent edits = instant UI updates<br />
+            ✓ Live canvas architecture is real
           </div>
         </div>
 
-        {/* The Fix */}
-        <div className="bg-[#252525] rounded-lg p-4 mb-4">
-          <div className="text-sm font-medium text-[#58a6ff] mb-2">The Fix (in my-jarvis-agent)</div>
-          <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs">
-            <div className="text-[#6e7681]">File: vite/vite-proxy-handler.ts, line 10</div>
-            <div className="text-[#f85149] mt-2">// BEFORE:</div>
-            <div className="text-[#8b949e]">const VITE_WS_URL = `ws://${'{'}VITE_HOST{'}'}:${'{'}VITE_PORT{'}'}`;</div>
-            <div className="text-[#3fb950] mt-2">// AFTER:</div>
-            <div className="text-[#e6edf3]">const VITE_WS_URL = `ws://${'{'}VITE_HOST{'}'}:${'{'}VITE_PORT{'}'}/preview/vite-ws`;</div>
-          </div>
-          <p className="text-xs text-[#6e7681] mt-2">
-            Because vite.config.ts has base: '/preview/', Vite moves its HMR WebSocket to /preview/vite-ws.
-          </p>
-        </div>
-
-        {/* Active Tickets */}
-        <div className="bg-[#f59e0b]/10 border border-[#f59e0b]/30 rounded-lg p-4 mb-4">
+        {/* Completed Tickets */}
+        <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-sm font-medium text-[#f59e0b]">🔄 TICKET 001 - Vite Integration & Create New App (IN PROGRESS)</span>
+            <span className="text-sm font-medium text-[#3fb950]">✅ TICKET 001 - Vite Integration & Create New App (COMPLETE)</span>
           </div>
           <p className="text-xs text-[#8b949e]">
-            Phases 1-3 done. Phase 4 current: Fix HMR for all machines.
-            Root cause found, fix ready to implement.
+            All 4 phases complete. HMR working for all users. v2.0.24 deployed.
+            The fix: Added /preview/vite-ws to VITE_WS_URL in vite-proxy-handler.ts.
           </p>
         </div>
 
@@ -273,7 +257,7 @@ export default function NarrativeTab() {
           </div>
           <p className="text-xs text-[#8b949e]">
             Per-user model state, auto-switch on 429 rate limit, 2.5hr reset timer.
-            Ready to deploy with next release.
+            Deployed in v2.0.24.
           </p>
         </div>
 
