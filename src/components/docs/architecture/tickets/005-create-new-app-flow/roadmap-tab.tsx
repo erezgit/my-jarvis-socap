@@ -327,36 +327,36 @@ export const Roadmap: React.FC = () => {
         </div>
 
         <div className="mt-4">
-          <h3 className="text-sm font-medium text-[#a78bfa] mb-2">Playwright Findings</h3>
+          <h3 className="text-sm font-medium text-[#a78bfa] mb-2">SSH Investigation</h3>
           <ul className="space-y-1">
-            {CURRENT_STATE.playwright_findings.map((item, i) => (
+            {CURRENT_STATE.ssh_investigation.map((item: string, i: number) => (
               <li key={i} className="text-gray-400 text-xs flex items-start gap-2">
                 <span className="text-[#a78bfa]">•</span>
-                {item}
+                <span className="whitespace-pre-wrap">{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
         <div className="mt-4">
-          <h3 className="text-sm font-medium text-[#f0883e] mb-2">Root Cause Hypothesis</h3>
+          <h3 className="text-sm font-medium text-[#f0883e] mb-2">Root Cause</h3>
           <ul className="space-y-1">
-            {CURRENT_STATE.root_cause_hypothesis.map((item, i) => (
+            {CURRENT_STATE.root_cause.map((item: string, i: number) => (
               <li key={i} className="text-gray-400 text-xs flex items-start gap-2">
                 <span className="text-[#f0883e]">⚡</span>
-                {item}
+                <span className="whitespace-pre-wrap">{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
         <div className="mt-4">
-          <h3 className="text-sm font-medium text-[#60a5fa] mb-2">Next Investigation</h3>
+          <h3 className="text-sm font-medium text-[#3fb950] mb-2">Proposed Fix</h3>
           <ul className="space-y-1">
-            {CURRENT_STATE.next_investigation.map((item, i) => (
+            {CURRENT_STATE.proposed_fix.map((item: string, i: number) => (
               <li key={i} className="text-gray-400 text-xs flex items-start gap-2">
-                <span className="text-gray-500">→</span>
-                {item}
+                <span className="text-[#3fb950]">→</span>
+                <span className="whitespace-pre-wrap">{item}</span>
               </li>
             ))}
           </ul>
