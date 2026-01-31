@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "react-router-dom";
 import {
   Rocket,
   CheckCircle2,
@@ -19,6 +20,10 @@ import {
   Wrench,
   Share2,
   Puzzle,
+  Target,
+  Server,
+  GraduationCap,
+  ArrowRight,
 } from "lucide-react";
 
 type FeatureStatus = "todo" | "in_progress" | "done";
@@ -207,10 +212,113 @@ function KanbanBoard({
   );
 }
 
+// Strategic Pillars
+const pillars = [
+  {
+    id: "mvp-ready",
+    title: "MVP Ready",
+    description: "Share with first users",
+    icon: Target,
+    color: "#58a6ff",
+    status: "In Progress",
+    items: ["Voice + App working", "Opus/Sonnet done", "Onboarding flow"],
+  },
+  {
+    id: "infrastructure",
+    title: "Infrastructure",
+    description: "Reliable & sustainable",
+    icon: Server,
+    color: "#f59e0b",
+    status: "Needs Work",
+    items: ["Token management", "WebSocket caching", "Crash recovery"],
+  },
+  {
+    id: "learning",
+    title: "Learning & Fun",
+    description: "Personal growth system",
+    icon: GraduationCap,
+    color: "#a78bfa",
+    status: "New",
+    href: "/learning",
+    items: ["YouTube analysis", "Jarvis-created lessons", "Learning paths"],
+  },
+];
+
 export default function RoadmapPage() {
   return (
     <div className="h-full overflow-y-auto bg-[#121212]">
-      <div className="max-w-6xl mx-auto px-8 pt-6 pb-8 space-y-12">
+      <div className="max-w-6xl mx-auto px-8 pt-6 pb-8 space-y-8">
+        {/* Goal Banner */}
+        <div className="text-center py-4">
+          <h1 className="text-2xl font-bold text-[#e6edf3] mb-1">Goal: My Jarvis for First Users</h1>
+          <p className="text-sm text-[#6e7681]">100 paying users at $10-20/month</p>
+        </div>
+
+        {/* Three Pillars */}
+        <div className="grid grid-cols-3 gap-4">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            const content = (
+              <div
+                className={`bg-[#1e1e1e] rounded-xl p-5 border border-[#333] h-full ${
+                  pillar.href ? "hover:border-[#444] transition-colors cursor-pointer" : ""
+                }`}
+              >
+                {/* Header */}
+                <div className="flex items-center gap-3 mb-3">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ backgroundColor: `${pillar.color}20` }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: pillar.color }} />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-semibold text-[#e6edf3]">{pillar.title}</h3>
+                      {pillar.href && (
+                        <ArrowRight className="w-4 h-4 text-[#6e7681]" />
+                      )}
+                    </div>
+                    <p className="text-xs text-[#6e7681]">{pillar.description}</p>
+                  </div>
+                </div>
+
+                {/* Status */}
+                <div
+                  className="text-xs font-medium px-2 py-1 rounded-full w-fit mb-3"
+                  style={{
+                    backgroundColor: `${pillar.color}20`,
+                    color: pillar.color,
+                  }}
+                >
+                  {pillar.status}
+                </div>
+
+                {/* Items */}
+                <ul className="space-y-1.5">
+                  {pillar.items.map((item, i) => (
+                    <li key={i} className="text-xs text-[#8b949e] flex items-center gap-2">
+                      <span className="w-1 h-1 rounded-full bg-[#6e7681]" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+
+            return pillar.href ? (
+              <Link key={pillar.id} to={pillar.href}>
+                {content}
+              </Link>
+            ) : (
+              <div key={pillar.id}>{content}</div>
+            );
+          })}
+        </div>
+
+        {/* Divider */}
+        <div className="border-t border-[#333]" />
+
         {/* MVP Board */}
         <KanbanBoard
           title="MVP Features"

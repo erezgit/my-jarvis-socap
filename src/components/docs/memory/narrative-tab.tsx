@@ -52,6 +52,12 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "WebSocket Blocker for Fly.io Auto-Stop",
+              story: "Goal: Allow Fly.io machines to auto-stop when user is inactive to save costs (~$22/mo per machine). Problem: Vite HMR WebSocket keeps connection alive indefinitely. Solution: Monkey-patch WebSocket constructor in my-jarvis-app-basic index.html - when sleep mode is active, return dummy WebSocket objects that never connect. useKeepAlive hook tracks activity, calls onSleep after max inactive cycles. SessionProvider sends 'jarvis-sleep' postMessage to iframe. Key fix: Vite switches to HTTP polling when WebSocket blocked, but doesn't reconnect when unblocked - solved by refreshing iframe on wake to reset Vite connection.",
+              outcome: "Machine stops after ~5.5 min inactivity (30 sec + 5 min Fly timeout). Testing HMR after wake.",
+              date: "Jan 31, 2026"
+            },
+            {
               challenge: "Architecture Docs Audit + Provisioning Consolidation",
               story: "Full 5-cycle audit of architecture documentation. Found 6 issues: server-tab missing Vite (only showed 2 services, not 3), storage-tab had wrong workspace paths, provision-tab step names didn't match code, deployment-tab missing machine specs (2 CPU, 4GB RAM, 6GB volume, ~$22/mo), system-overview had duplicate provisioning tab. Also discovered Step 9 (setup-new-app.sh) copies my-jarvis-app-basic but docs didn't show this - added detailed breakdown of what the script does.",
               outcome: "Consolidated provisioning to Backend only. Added Step 9 details showing template copy. Machine specs documented. All docs match code.",
@@ -236,19 +242,19 @@ export default function NarrativeTab() {
         {/* CURRENT FOCUS - READ THIS */}
         <div className="bg-[#f0883e]/20 border-2 border-[#f0883e] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#f0883e]">🔄 NEXT: Service Worker for Wake-Up UX</span>
+            <span className="text-lg font-bold text-[#f0883e]">🔄 TESTING: WebSocket Blocker for Auto-Stop</span>
           </div>
           <p className="text-sm text-[#e6edf3] mb-3">
-            <strong>Solution:</strong> Implement Service Worker App Shell pattern in my-jarvis-app-basic<br />
-            <strong>How it works:</strong> SW caches UI in browser → serves cached UI even when machine is asleep<br />
-            <strong>Research:</strong> 24+ web searches completed. vite-plugin-pwa is production-ready. Confidence: 8/10
+            <strong>What:</strong> Implemented WebSocket blocker to allow Fly.io machines to auto-stop<br />
+            <strong>Status:</strong> Machine stops correctly (~5.5 min). Testing HMR recovery after wake.<br />
+            <strong>Fix Applied:</strong> Iframe refresh on wake resets Vite connection (iframe src reload)
           </p>
           <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs text-[#8b949e]">
-            <strong className="text-[#f0883e]">IMPLEMENTATION LOCATION:</strong><br />
-            • <strong>my-jarvis-app-basic</strong> = PRIMARY template (all changes go here)<br />
-            • Template path: /app/templates/my-jarvis-app-basic/<br />
-            • New users get copy of this template during provisioning<br />
-            • See Ticket 001 → Wake-Up UX tab for full architecture
+            <strong className="text-[#f0883e]">FILES CHANGED:</strong><br />
+            • my-jarvis-web/hooks/useKeepAlive.ts - onSleep/onWake callbacks<br />
+            • my-jarvis-web/lib/desktop/SessionProvider.tsx - iframe refresh on wake<br />
+            • my-jarvis-agent/my-jarvis-app-basic/index.html - WebSocket blocker script<br />
+            • Test machine: my-jarvis-erezdev2
           </div>
         </div>
 
@@ -331,18 +337,19 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "Deep research on Wake-Up UX: 24+ web searches analyzing cloud IDEs (Replit, CodeSandbox, StackBlitz).
-            Solution: Service Worker App Shell pattern - caches UI in browser, serves instantly even when machine is asleep.
-            Key realization: The SW runs in the USER'S BROWSER, not the server. Changes only needed in my-jarvis-app-basic.
-            This template is now our primary focus. All future user features go here first."
-            <span className="text-[#6e7681] block mt-1">— January 31, 2026</span>
+            "WebSocket blocker works! Machines now auto-stop after ~5.5 min of inactivity.
+            Key debugging insight: When WebSocket is blocked, Vite switches to HTTP polling mode.
+            When we unblock, Vite doesn't automatically create a new WebSocket - it stays polling.
+            The fix: refresh the iframe on wake to force Vite to reinitialize from scratch.
+            Testing the full cycle: machine stops → user returns → HMR works."
+            <span className="text-[#6e7681] block mt-1">— January 31, 2026 (4:16 PM - test started)</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 31, 2026 - Wake-Up UX researched. Next: implement Service Worker in my-jarvis-app-basic template.
+        Last updated: January 31, 2026 4:20 PM - WebSocket blocker implemented. Testing HMR after wake.
       </div>
     </div>
   );

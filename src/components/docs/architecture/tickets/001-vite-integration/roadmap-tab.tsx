@@ -66,6 +66,20 @@ const phases: Phase[] = [
       { text: "Verify new user provisioning creates working HMR", done: true },
     ],
   },
+  {
+    phase: "Phase 5",
+    title: "Auto-Stop & Wake (WebSocket Blocker)",
+    status: "current",
+    color: "#f59e0b",
+    tasks: [
+      { text: "WebSocket blocker script in my-jarvis-app-basic index.html", done: true },
+      { text: "useKeepAlive hook with onSleep/onWake callbacks", done: true },
+      { text: "SessionProvider sleep/wake handling with postMessage", done: true },
+      { text: "Iframe refresh on wake to restore HMR connection", done: true },
+      { text: "Verified: Machine stops after inactivity (5.5 min total)", done: true },
+      { text: "Testing: HMR works after wake (in progress)", done: false },
+    ],
+  },
 ];
 
 function getStatusIcon(status: Phase["status"]) {
@@ -86,9 +100,9 @@ export default function RoadmapTab() {
 
   return (
     <div className="space-y-6">
-      {/* Two Goals - BOTH COMPLETE */}
-      <section className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#3fb950] mb-4">✅ Both Goals Complete</h2>
+      {/* Three Goals */}
+      <section className="bg-[#1e1e1e] border border-[#333] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Goals</h2>
         <div className="space-y-3">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-[#3fb950] mt-0.5" />
@@ -104,18 +118,26 @@ export default function RoadmapTab() {
               <div className="text-xs text-[#6e7681]">New users get working Vite + HMR on first load</div>
             </div>
           </div>
+          <div className="flex items-start gap-3">
+            <Clock className="w-5 h-5 text-[#f59e0b] mt-0.5" />
+            <div>
+              <div className="text-sm font-medium text-[#e6edf3]">3. Auto-Stop Cost Optimization</div>
+              <div className="text-xs text-[#6e7681]">Machines sleep when user inactive, wake on return with HMR intact</div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Resolution Summary */}
-      <section className="bg-[#3fb950]/20 border-2 border-[#3fb950] rounded-xl p-4">
+      {/* Current Status */}
+      <section className="bg-[#f59e0b]/20 border-2 border-[#f59e0b] rounded-xl p-4">
         <div className="flex items-center gap-2 mb-2">
-          <CheckCircle2 className="w-5 h-5 text-[#3fb950]" />
-          <span className="font-semibold text-[#3fb950]">Resolved - v2.0.24</span>
+          <Clock className="w-5 h-5 text-[#f59e0b]" />
+          <span className="font-semibold text-[#f59e0b]">Phase 5: Auto-Stop & Wake Testing</span>
         </div>
         <p className="text-sm text-[#e6edf3]">
-          Root cause was WebSocket path mismatch. Vite with base: '/preview/' listens at /preview/vite-ws,
-          but proxy was connecting to root. Fixed by adding path to VITE_WS_URL. Verified on yaronapp.
+          WebSocket blocker implemented and working - machines now stop after inactivity.
+          HMR after wake fixed via iframe refresh. Final testing: verify full cycle works
+          (machine stops → user returns → HMR works).
         </p>
       </section>
 
@@ -131,7 +153,7 @@ export default function RoadmapTab() {
           </div>
           <span className="text-sm text-[#6e7681]">{progress}%</span>
         </div>
-        <div className="grid grid-cols-4 gap-4 text-center">
+        <div className="grid grid-cols-5 gap-4 text-center">
           {phases.map((phase) => (
             <div key={phase.phase} className="text-xs">
               <div

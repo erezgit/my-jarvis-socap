@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Box, Users, Settings, BookOpen, Map, FileCode, Brain } from "lucide-react";
+import { LayoutDashboard, Box, Users, Settings, BookOpen, Map, FileCode, Brain, GraduationCap } from "lucide-react";
 import { Orb, oceanDepthsPreset, galaxyPreset, emeraldPreset, goldenGlowPreset } from "react-ai-orb";
 
 // Jarvis state for the sidebar orb - LIVE CANVAS: edit this to change orb state
@@ -17,6 +17,7 @@ const stateConfigs: Record<JarvisState, { preset: typeof oceanDepthsPreset; spee
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/roadmap", icon: Map, label: "Roadmap" },
+  { href: "/learning", icon: GraduationCap, label: "Learning" },
   { href: "/architecture", icon: Box, label: "Architecture" },
   { href: "/memory", icon: Brain, label: "Memory" },
   { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
