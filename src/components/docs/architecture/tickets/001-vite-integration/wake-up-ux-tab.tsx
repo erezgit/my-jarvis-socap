@@ -321,12 +321,10 @@ export default function WakeUpUXTab() {
         <div className="space-y-6">
           {/* Phase 1 */}
           <div>
-            <h3 className="text-sm font-medium text-[#3fb950] mb-3">Phase 1: Quick Wins (Day 1)</h3>
+            <h3 className="text-sm font-medium text-[#3fb950] mb-3">Phase 1: Quick Win</h3>
             <div className="space-y-2">
               {[
-                { task: "Enable Fly.io suspend mode in fly.toml", done: false },
-                { task: "Add skeleton UI to AppPreview while loading", done: false },
-                { task: "Improve error message: 'Waking up workspace...' instead of 'Failed'", done: false },
+                { task: "Improve error message: 'Waking up workspace...' with activity indicator", done: false },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
                   {item.done ? (
@@ -339,19 +337,21 @@ export default function WakeUpUXTab() {
                   </span>
                 </div>
               ))}
+              <div className="text-xs text-[#6e7681] bg-[#1a1a1a] rounded p-2 mt-2">
+                Use existing activity indicator (same as chat thinking state). Keep machine stop mode.
+              </div>
             </div>
           </div>
 
           {/* Phase 2 */}
           <div>
-            <h3 className="text-sm font-medium text-[#a78bfa] mb-3">Phase 2: Service Worker (Days 2-3)</h3>
+            <h3 className="text-sm font-medium text-[#a78bfa] mb-3">Phase 2: Service Worker</h3>
             <div className="space-y-2">
               {[
                 { task: "Create sw.js with cache-first strategy for app shell", done: false },
                 { task: "Register Service Worker in main.tsx", done: false },
-                { task: "Define cache manifest (which files to cache)", done: false },
-                { task: "Test: visit with machine running, then stop machine, reload", done: false },
-                { task: "Add cache versioning for updates", done: false },
+                { task: "Define cache manifest (HTML, CSS, JS, fonts)", done: false },
+                { task: "Test: visit with machine running, stop machine, reload - should show cached UI", done: false },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
                   {item.done ? (
@@ -364,18 +364,20 @@ export default function WakeUpUXTab() {
                   </span>
                 </div>
               ))}
+              <div className="text-xs text-[#6e7681] bg-[#1a1a1a] rounded p-2 mt-2">
+                <strong>Cache versioning:</strong> When deploying updates, change cache name (e.g., "app-v1" → "app-v2")
+                so browser knows to refresh. This is handled by vite-plugin-pwa automatically.
+              </div>
             </div>
           </div>
 
           {/* Phase 3 */}
           <div>
-            <h3 className="text-sm font-medium text-[#58a6ff] mb-3">Phase 3: Resilient Reconnection (Days 4-5)</h3>
+            <h3 className="text-sm font-medium text-[#58a6ff] mb-3">Phase 3: Polish (if needed)</h3>
             <div className="space-y-2">
               {[
-                { task: "Add exponential backoff to Vite HMR reconnection", done: false },
-                { task: "Show connection status indicator in UI", done: false },
-                { task: "Handle API calls during disconnect (queue or show loading)", done: false },
-                { task: "Test full flow: machine sleep → wake → seamless reconnect", done: false },
+                { task: "Test full flow: machine sleep → user interacts → machine wakes → works", done: false },
+                { task: "If API calls fail during sleep, show activity indicator until machine wakes", done: false },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
                   {item.done ? (
@@ -388,6 +390,11 @@ export default function WakeUpUXTab() {
                   </span>
                 </div>
               ))}
+              <div className="text-xs text-[#6e7681] bg-[#1a1a1a] rounded p-2 mt-2">
+                <strong>Simple approach:</strong> API calls just wait with loading spinner while machine wakes up.
+                No fancy queuing - the request will complete once the machine is running. Vite HMR reconnection
+                should work automatically (check if it does before adding custom logic).
+              </div>
             </div>
           </div>
         </div>
