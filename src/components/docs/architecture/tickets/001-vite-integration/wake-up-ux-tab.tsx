@@ -284,12 +284,6 @@ export default function WakeUpUXTab() {
               severity: "medium"
             },
             {
-              issue: "API Calls During Sleep",
-              desc: "If user tries to do something before machine wakes",
-              mitigation: "Show loading state, queue the request, execute when connection restored.",
-              severity: "medium"
-            },
-            {
               issue: "Storage Quota",
               desc: "Browser cache has limits",
               mitigation: "App shell is small (~500KB). Well within browser limits. Monitor with navigator.storage.estimate().",
@@ -373,11 +367,10 @@ export default function WakeUpUXTab() {
 
           {/* Phase 3 */}
           <div>
-            <h3 className="text-sm font-medium text-[#58a6ff] mb-3">Phase 3: Polish (if needed)</h3>
+            <h3 className="text-sm font-medium text-[#58a6ff] mb-3">Phase 3: Test</h3>
             <div className="space-y-2">
               {[
-                { task: "Test full flow: machine sleep → user interacts → machine wakes → works", done: false },
-                { task: "If API calls fail during sleep, show activity indicator until machine wakes", done: false },
+                { task: "Test: machine asleep → visit app → cached UI loads → send chat → machine wakes → works", done: false },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
                   {item.done ? (
@@ -391,9 +384,7 @@ export default function WakeUpUXTab() {
                 </div>
               ))}
               <div className="text-xs text-[#6e7681] bg-[#1a1a1a] rounded p-2 mt-2">
-                <strong>Simple approach:</strong> API calls just wait with loading spinner while machine wakes up.
-                No fancy queuing - the request will complete once the machine is running. Vite HMR reconnection
-                should work automatically (check if it does before adding custom logic).
+                Chat already handles machine wake-up - no special handling needed.
               </div>
             </div>
           </div>
