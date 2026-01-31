@@ -342,9 +342,9 @@ export default function WakeUpUXTab() {
             <h3 className="text-sm font-medium text-[#a78bfa] mb-3">Phase 2: Service Worker</h3>
             <div className="space-y-2">
               {[
-                { task: "Create sw.js with cache-first strategy for app shell", done: false },
-                { task: "Register Service Worker in main.tsx", done: false },
-                { task: "Define cache manifest (HTML, CSS, JS, fonts)", done: false },
+                { task: "Create sw.js with cache-first strategy for app shell", done: true },
+                { task: "Register Service Worker in main.tsx", done: true },
+                { task: "Define cache manifest (HTML, CSS, JS, fonts)", done: true },
                 { task: "Test: visit with machine running, stop machine, reload - should show cached UI", done: false },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
