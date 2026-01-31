@@ -100,6 +100,75 @@ export default function RoadmapTab() {
 
   return (
     <div className="space-y-6">
+      {/* Current State Summary - Jan 31, 2026 */}
+      <section className="bg-[#f0883e]/20 border-2 border-[#f0883e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Current State (Jan 31, 2026)</h2>
+
+        <div className="space-y-4">
+          {/* What's Working */}
+          <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-[#3fb950] mb-2">✅ What's Working</h3>
+            <ul className="text-sm text-[#8b949e] space-y-1">
+              <li>• Machine auto-stops after ~5.5 min of inactivity (WebSocket blocker works)</li>
+              <li>• Machine wakes when user returns to tab (visibilitychange triggers ensure API)</li>
+              <li>• HMR works after wake (iframe refresh resets Vite connection)</li>
+            </ul>
+          </div>
+
+          {/* Known Issues */}
+          <div className="bg-[#f85149]/10 border border-[#f85149]/30 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-[#f85149] mb-2">🐛 Known Issues</h3>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>
+                <strong className="text-[#e6edf3]">Unnecessary iframe refresh:</strong> We set isSleepingRef=true when sending sleep command,
+                but machine takes 5+ min to stop. Tab switches during this window trigger unnecessary refreshes.
+              </li>
+              <li>
+                <strong className="text-[#e6edf3]">Hard refresh on wake:</strong> iframe.src reset causes full React re-init.
+                User loses scroll position, form state, etc.
+              </li>
+            </ul>
+          </div>
+
+          {/* Caching Clarification */}
+          <div className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-[#58a6ff] mb-2">📦 Caching Status</h3>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>
+                <strong className="text-[#e6edf3]">Service Worker:</strong> vite-plugin-pwa is CONFIGURED but only works in production builds.
+                We run Vite in dev mode (for HMR), so SW is never generated.
+              </li>
+              <li>
+                <strong className="text-[#e6edf3]">Why UI stays visible:</strong> Browser keeps iframe in memory.
+                Not SW caching - just React app still running until we force refresh.
+              </li>
+              <li>
+                <strong className="text-[#e6edf3]">Trade-off:</strong> Can't have both HMR (dev mode) AND Service Worker (prod mode) with current setup.
+              </li>
+            </ul>
+          </div>
+
+          {/* Potential Fixes */}
+          <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-[#a78bfa] mb-2">🔧 Potential Fixes</h3>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>
+                <strong className="text-[#e6edf3]">Fix unnecessary refresh:</strong> Only set isSleepingRef=true when machine ACTUALLY stops,
+                not when we send sleep command. Or: don't refresh if machine is still running.
+              </li>
+              <li>
+                <strong className="text-[#e6edf3]">Softer wake:</strong> Instead of iframe refresh, try sending wake postMessage
+                and let Vite reconnect naturally. May not work if Vite is stuck in polling mode.
+              </li>
+              <li>
+                <strong className="text-[#e6edf3]">State persistence:</strong> Save route to sessionStorage before sleep,
+                restore on wake. At least user lands on same page.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Three Goals */}
       <section className="bg-[#1e1e1e] border border-[#333] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Goals</h2>
