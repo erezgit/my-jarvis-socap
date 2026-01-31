@@ -11,7 +11,7 @@ import ArchitectureTab from "./architecture-tab";
 
 type ViewId = "roadmap" | "architecture";
 
-export default function Ticket003OpusSonnetFallback() {
+export default function Ticket002OpusSonnetFallback() {
   const [activeView, setActiveView] = useState<ViewId>("roadmap");
 
   const views = [
@@ -39,7 +39,7 @@ export default function Ticket003OpusSonnetFallback() {
             <div>
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono bg-[#3fb950]/20 text-[#3fb950] px-2 py-0.5 rounded">
-                  TICKET-003
+                  TICKET-002
                 </span>
                 <h1 className="text-2xl font-bold text-[#e6edf3]">Opus/Sonnet Auto-Fallback</h1>
               </div>

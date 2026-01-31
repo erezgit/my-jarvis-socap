@@ -222,38 +222,58 @@ export default function NarrativeTab() {
         </div>
 
         {/* CURRENT FOCUS - READ THIS */}
-        <div className="bg-[#a78bfa]/20 border-2 border-[#a78bfa] rounded-lg p-4 mb-4">
+        <div className="bg-[#f85149]/20 border-2 border-[#f85149] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#a78bfa]">🎯 FOCUS: MVP Features - Deploy & Test</span>
+            <span className="text-lg font-bold text-[#f85149]">🎯 CURRENT TICKET: 001 - Vite Integration & Create New App</span>
           </div>
           <p className="text-sm text-[#e6edf3] mb-3">
-            <strong>Done:</strong> Opus/Sonnet auto-switching (Ticket 003) ready to deploy.<br />
-            <strong>Testing:</strong> Large PDF reading - needs CLAUDE.md behavioral fix tested.<br />
-            <strong>Up Next:</strong> Internal voice recording (replace Wispr Flow).
+            <strong>Status:</strong> HMR broken on ALL machines (erezdev and yaronapp).<br />
+            <strong>Root Cause Found:</strong> WebSocket path mismatch - proxy connects to wrong URL.<br />
+            <strong>Fix Ready:</strong> One-line change in vite-proxy-handler.ts
           </p>
           <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs text-[#8b949e]">
-            MVP Roadmap: 1/8 done (12%). Kanban board at /roadmap.<br />
-            Next deploy includes Ticket 003 Opus/Sonnet fallback.
+            <strong className="text-[#f59e0b]">NEXT STEPS FOR NEW CHAT:</strong><br />
+            1. Apply fix: Update VITE_WS_URL to include /preview/vite-ws path<br />
+            2. Deploy new agent version to Fly.io<br />
+            3. Delete yaronapp (Fly machine + Supabase database)<br />
+            4. Provision new user via admin panel<br />
+            5. Verify: New user has working HMR on first load
           </div>
         </div>
 
-        {/* Completed Tickets */}
+        {/* The Fix */}
+        <div className="bg-[#252525] rounded-lg p-4 mb-4">
+          <div className="text-sm font-medium text-[#58a6ff] mb-2">The Fix (in my-jarvis-agent)</div>
+          <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs">
+            <div className="text-[#6e7681]">File: vite/vite-proxy-handler.ts, line 10</div>
+            <div className="text-[#f85149] mt-2">// BEFORE:</div>
+            <div className="text-[#8b949e]">const VITE_WS_URL = `ws://${'{'}VITE_HOST{'}'}:${'{'}VITE_PORT{'}'}`;</div>
+            <div className="text-[#3fb950] mt-2">// AFTER:</div>
+            <div className="text-[#e6edf3]">const VITE_WS_URL = `ws://${'{'}VITE_HOST{'}'}:${'{'}VITE_PORT{'}'}/preview/vite-ws`;</div>
+          </div>
+          <p className="text-xs text-[#6e7681] mt-2">
+            Because vite.config.ts has base: '/preview/', Vite moves its HMR WebSocket to /preview/vite-ws.
+          </p>
+        </div>
+
+        {/* Active Tickets */}
+        <div className="bg-[#f59e0b]/10 border border-[#f59e0b]/30 rounded-lg p-4 mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-sm font-medium text-[#f59e0b]">🔄 TICKET 001 - Vite Integration & Create New App (IN PROGRESS)</span>
+          </div>
+          <p className="text-xs text-[#8b949e]">
+            Phases 1-3 done. Phase 4 current: Fix HMR for all machines.
+            Root cause found, fix ready to implement.
+          </p>
+        </div>
+
         <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-sm font-medium text-[#3fb950]">✅ TICKET 003 - Opus/Sonnet Fallback (DONE)</span>
+            <span className="text-sm font-medium text-[#3fb950]">✅ TICKET 002 - Opus/Sonnet Fallback (DONE)</span>
           </div>
           <p className="text-xs text-[#8b949e]">
             Per-user model state, auto-switch on 429 rate limit, 2.5hr reset timer.
             Ready to deploy with next release.
-          </p>
-        </div>
-
-        <div className="bg-[#252525] rounded-lg p-4 mb-4">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-sm font-medium text-[#3fb950]">✅ TICKET 001 - Vite Integration (85%)</span>
-          </div>
-          <p className="text-xs text-[#8b949e]">
-            HMR working, settings in hamburger menu, FileTree hides in app preview.
           </p>
         </div>
 
@@ -303,17 +323,17 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "Ticket 003 done - Opus/Sonnet auto-switching ready to deploy. Roadmap simplified to Kanban.
-            PDF issue is Claude Code's limit, not ours - fix is CLAUDE.md instructions. Voice player stays collapsed now.
-            Next: deploy Ticket 003, then tackle internal voice recording."
-            <span className="text-[#6e7681] block mt-1">— MVP progress: 1/8 done, January 30, 2026</span>
+            "Deep dive into HMR issues. Consolidated 4 tickets into TK001. Root cause finally found:
+            WebSocket path mismatch - proxy connects to ws://localhost:5173 but Vite listens on /preview/vite-ws.
+            One-line fix ready to implement. Next chat: apply fix, deploy, test new user provisioning."
+            <span className="text-[#6e7681] block mt-1">— January 31, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 30, 2026 - Ticket 003 complete, Roadmap Kanban, PDF investigation done, VoicePlayer fix. Next: deploy + voice recording.
+        Last updated: January 31, 2026 - Ticket cleanup done (4→2 tickets). TK001 root cause found. Next: apply HMR fix, deploy, test new user provisioning.
       </div>
     </div>
   );

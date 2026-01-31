@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Circle, Clock } from "lucide-react";
+import { CheckCircle2, Circle, Clock, AlertTriangle } from "lucide-react";
 
 interface Task {
   text: string;
@@ -18,55 +18,52 @@ interface Phase {
 const phases: Phase[] = [
   {
     phase: "Phase 1",
-    title: "Backend: Add Vite Dev Server",
+    title: "Vite Server Setup on Fly.io",
     status: "completed",
-    color: "#58a6ff",
+    color: "#3fb950",
     tasks: [
-      { text: "Create vite-proxy-handler.ts with WebSocket and HTTP proxy handlers", done: true },
-      { text: "Register /vite-ws WebSocket handler in cli/node.ts", done: true },
-      { text: "Add /preview/* route for Vite static files in app.ts", done: true },
-      { text: "Update docker-entrypoint.sh to install deps if needed", done: true },
-      { text: "Update docker-entrypoint.sh to start Vite dev server on port 5173", done: true },
-      { text: "Configure Vite for Docker (host 0.0.0.0, HMR settings)", done: true },
+      { text: "Create vite-proxy-handler.ts with WebSocket + HTTP proxy", done: true },
+      { text: "Register /vite-ws WebSocket handler", done: true },
+      { text: "Add /preview/* route for Vite static files", done: true },
+      { text: "Update docker-entrypoint.sh to start Vite dev server", done: true },
+      { text: "Configure Vite for Docker (host 0.0.0.0, polling)", done: true },
     ],
   },
   {
     phase: "Phase 2",
-    title: "Frontend: Add App Preview",
+    title: "App Preview in Frontend",
     status: "completed",
     color: "#3fb950",
     tasks: [
-      { text: "Extend FilePreview props to support 'app' contentType", done: true },
       { text: "Create AppPreview component with iframe", done: true },
-      { text: "Add app preview toggle/button to DesktopLayout", done: true },
-      { text: "Handle loading states for iframe", done: true },
-      { text: "Test HMR updates in iframe", done: true },
+      { text: "Add app preview toggle in UI", done: true },
+      { text: "Handle loading states", done: true },
+      { text: "Test HMR updates in iframe (erezdev)", done: true },
     ],
   },
   {
     phase: "Phase 3",
-    title: "Integration & UX Polish",
+    title: "Fix HMR Issues (erezdev)",
     status: "completed",
-    color: "#f0883e",
+    color: "#3fb950",
     tasks: [
-      { text: "Test full flow: Jarvis edits file → Vite HMR → iframe updates", done: true },
       { text: "Fix WebSocket message type (Buffer→string for TEXT frames)", done: true },
-      { text: "Refactor UserMenu to composition pattern (children as trigger)", done: true },
-      { text: "Move settings to hamburger menu in ChatHeader", done: true },
-      { text: "Remove UserMenu from FileTree panel", done: true },
-      { text: "Hide FileTree panel when in app preview mode (key-based remount)", done: true },
-      { text: "Hide AppPreview header in fullScreen mode", done: true },
+      { text: "Verify HMR works on erezdev machine", done: true },
+      { text: "Deploy v2.0.12 with working HMR", done: true },
     ],
   },
   {
     phase: "Phase 4",
-    title: "Future Polish (Deferred)",
-    status: "planned",
-    color: "#a78bfa",
+    title: "Fix HMR for New Users (Provisioning)",
+    status: "current",
+    color: "#f59e0b",
     tasks: [
-      { text: "Add error boundary for iframe content", done: false },
-      { text: "Add Vite server health check endpoint", done: false },
-      { text: "Test on mobile viewport", done: false },
+      { text: "Identified: HMR broken on yaronapp (newly provisioned)", done: true },
+      { text: "Investigated: Compared erezdev vs yaronapp configs", done: true },
+      { text: "Root cause found: WebSocket path mismatch", done: true },
+      { text: "Fix VITE_WS_URL to include /preview/vite-ws path", done: false },
+      { text: "Deploy fix and verify on yaronapp", done: false },
+      { text: "Verify new user provisioning creates working HMR", done: false },
     ],
   },
 ];
@@ -83,19 +80,71 @@ function getStatusIcon(status: Phase["status"]) {
 }
 
 export default function RoadmapTab() {
+  const completedTasks = phases.flatMap(p => p.tasks).filter(t => t.done).length;
+  const totalTasks = phases.flatMap(p => p.tasks).length;
+  const progress = Math.round((completedTasks / totalTasks) * 100);
+
   return (
     <div className="space-y-6">
+      {/* Two Goals */}
+      <section className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Two Goals</h2>
+        <div className="space-y-3">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[#3fb950] mt-0.5" />
+            <div>
+              <div className="text-sm font-medium text-[#e6edf3]">1. Vite Server with HMR</div>
+              <div className="text-xs text-[#6e7681]">Set up Vite dev server with hot reload so agent edits = instant UI updates</div>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-[#f59e0b] mt-0.5" />
+            <div>
+              <div className="text-sm font-medium text-[#e6edf3]">2. Create New App Flow</div>
+              <div className="text-xs text-[#6e7681]">When admin provisions a new user, Vite + HMR works on first load</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Current Blocker */}
+      <section className="bg-[#f85149]/20 border-2 border-[#f85149] rounded-xl p-4">
+        <div className="flex items-center gap-2 mb-2">
+          <AlertTriangle className="w-5 h-5 text-[#f85149]" />
+          <span className="font-semibold text-[#f85149]">Current Blocker</span>
+        </div>
+        <p className="text-sm text-[#e6edf3]">
+          HMR is broken on ALL machines (erezdev and yaronapp both updated to newer agent version).
+          Root cause identified: WebSocket path mismatch. Fix ready to implement.
+        </p>
+      </section>
+
+      {/* Next Steps */}
+      <section className="bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-xl p-4">
+        <div className="flex items-center gap-2 mb-3">
+          <CheckCircle2 className="w-5 h-5 text-[#58a6ff]" />
+          <span className="font-semibold text-[#58a6ff]">Next Steps (New Chat)</span>
+        </div>
+        <ol className="text-sm text-[#e6edf3] space-y-2 list-decimal list-inside">
+          <li>Apply fix: Update VITE_WS_URL in vite-proxy-handler.ts to include /preview/vite-ws</li>
+          <li>Deploy new agent version to Fly.io</li>
+          <li>Delete yaronapp: Remove from Fly machine + Supabase database</li>
+          <li>Test: Provision new user via admin panel</li>
+          <li>Verify: New user has working HMR on first load</li>
+        </ol>
+      </section>
+
       {/* Progress Overview */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Implementation Progress</h2>
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Progress</h2>
         <div className="flex items-center gap-4 mb-4">
           <div className="flex-1 h-2 bg-[#252525] rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-[#3fb950] to-[#58a6ff]"
-              style={{ width: "85%" }}
+              className="h-full bg-gradient-to-r from-[#3fb950] to-[#f59e0b]"
+              style={{ width: `${progress}%` }}
             />
           </div>
-          <span className="text-sm text-[#6e7681]">85%</span>
+          <span className="text-sm text-[#6e7681]">{progress}%</span>
         </div>
         <div className="grid grid-cols-4 gap-4 text-center">
           {phases.map((phase) => (
@@ -151,7 +200,7 @@ export default function RoadmapTab() {
                 ) : (
                   <Circle className="w-4 h-4 text-[#6e7681] mt-0.5 flex-shrink-0" />
                 )}
-                <span className="text-sm text-[#e6edf3]">
+                <span className={`text-sm ${task.done ? "text-[#8b949e]" : "text-[#e6edf3]"}`}>
                   {task.text}
                 </span>
               </div>

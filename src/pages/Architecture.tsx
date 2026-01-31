@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense } from "react";
-import { Box, Layers, Layout, Server, Cpu, GitBranch, Store, RefreshCw, Search, PlayCircle } from "lucide-react";
+import { Box, Layers, Layout, Server, Cpu, GitBranch, RefreshCw } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileSheet } from "../components/ui/mobile-sheet";
 
@@ -18,10 +18,7 @@ const Frontend = lazy(() => import("../components/docs/architecture/frontend/ind
 const Backend = lazy(() => import("../components/docs/architecture/backend/index"));
 const Agent = lazy(() => import("../components/docs/architecture/agent/index"));
 const Ticket001ViteIntegration = lazy(() => import("../components/docs/architecture/tickets/001-vite-integration/index"));
-const Ticket002AppStoreTemplates = lazy(() => import("../components/docs/architecture/tickets/002-app-store-templates/index"));
-const Ticket003OpusSonnetFallback = lazy(() => import("../components/docs/architecture/tickets/003-opus-sonnet-fallback/index"));
-const Ticket004HmrInvestigation = lazy(() => import("../components/docs/architecture/tickets/004-hmr-investigation/index"));
-const Ticket005CreateNewAppFlow = lazy(() => import("../components/docs/architecture/tickets/005-create-new-app-flow/index"));
+const Ticket002OpusSonnetFallback = lazy(() => import("../components/docs/architecture/tickets/002-opus-sonnet-fallback/index"));
 
 // Types for document items (labels vs clickable docs)
 type LabelItem = { type: 'label'; title: string };
@@ -36,11 +33,8 @@ const documents: DocumentItem[] = [
   { id: "backend", title: "Backend", icon: Server, color: "#58a6ff" },
   { id: "agent", title: "Agent", icon: Cpu, color: "#f0883e" },
   { type: 'label', title: 'Tickets' },
-  { id: "ticket-001", title: "001: Vite Integration", icon: GitBranch, color: "#a78bfa" },
-  { id: "ticket-002", title: "002: App Store & Templates", icon: Store, color: "#f59e0b" },
-  { id: "ticket-003", title: "003: Opus/Sonnet Fallback", icon: RefreshCw, color: "#3fb950" },
-  { id: "ticket-004", title: "004: HMR Investigation", icon: Search, color: "#f59e0b" },
-  { id: "ticket-005", title: "005: Create New App Flow", icon: PlayCircle, color: "#3fb950" },
+  { id: "ticket-001", title: "001: Vite Integration & Create New App", icon: GitBranch, color: "#a78bfa" },
+  { id: "ticket-002", title: "002: Opus/Sonnet Fallback", icon: RefreshCw, color: "#3fb950" },
 ];
 
 // Component map
@@ -50,10 +44,7 @@ const componentMap: Record<string, React.ComponentType> = {
   "backend": Backend,
   "agent": Agent,
   "ticket-001": Ticket001ViteIntegration,
-  "ticket-002": Ticket002AppStoreTemplates,
-  "ticket-003": Ticket003OpusSonnetFallback,
-  "ticket-004": Ticket004HmrInvestigation,
-  "ticket-005": Ticket005CreateNewAppFlow,
+  "ticket-002": Ticket002OpusSonnetFallback,
 };
 
 // Document list component - reused in sidebar and sheet
