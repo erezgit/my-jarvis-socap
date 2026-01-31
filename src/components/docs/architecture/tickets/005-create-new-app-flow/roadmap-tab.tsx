@@ -89,32 +89,97 @@ const ITERATION_HISTORY: IterationCycle[] = [
     result: '.claude folder now created - chat should work. But iframe still not showing app.',
     files_changed: ['scripts/setup-new-app.sh'],
   },
+  {
+    version: '2.0.23',
+    date: '2026-01-31',
+    issue: 'Vite running in production mode - NODE_ENV=production caused React Refresh to be disabled',
+    fix: 'Explicitly set NODE_ENV=development when starting Vite in both docker-entrypoint.sh and setup-new-app.sh',
+    result: 'PARTIAL - Iframe shows app (NODE_ENV fix works), but HMR still not working.',
+    files_changed: ['scripts/docker-entrypoint.sh', 'scripts/setup-new-app.sh'],
+  },
 ];
+
+// Test credentials for Playwright testing
+const TEST_CREDENTIALS = {
+  url: 'https://my-jarvis-web-dev.vercel.app/',
+  accounts: [
+    { email: 'yaronapp@myjarvis.io', password: '&cX8Kx9d5L#i', status: 'HMR broken', version: '2.0.23' },
+    { email: 'erezdev@myjarvis.io', password: 'e^v6BqRIXRn2', status: 'HMR working', version: '2.0.17' },
+  ],
+};
 
 const CURRENT_STATE = {
   test_app: 'my-jarvis-yaronapp',
-  version: '2.0.22',
+  version: '2.0.23',
   date: '2026-01-31',
-  status: 'PARTIALLY WORKING',
+  status: 'ROOT CAUSE: VITE 6 WEBSOCKET TOKEN NOT FORWARDED',
   what_works: [
     'Provisioning completes (all 11 steps)',
-    '.claude folder exists',
-    '.claude.json exists',
-    'my-jarvis-app directory exists with files',
-    'Vite dev server is running on port 5173',
-    '/preview/ endpoint returns 200 with correct HTML',
-    '/preview/@vite/client returns 200',
-    '/preview/src/main.tsx returns 200',
+    'Machine env vars correct: NODE_ENV=development, DISABLE_AUTH=true (provisioning fix worked!)',
+    'Vite dev server running on port 5173',
+    '/preview/ endpoint returns 200 with HTML',
+    'React Refresh injected into page HTML',
+    'Vite client script included (/preview/@vite/client)',
+    'Iframe renders the app correctly',
+    'Agent responds to messages',
+    'Vite DETECTS file changes (log shows: hmr update /src/pages/Home.tsx)',
+    'ViteProxy WebSocket handler registered',
+    'Browser WebSocket connection reaches our server',
+    'voice-log.json returns 404 (not 302) - DISABLE_AUTH working',
   ],
   what_broken: [
-    'Iframe does not render the app content',
-    'Need to investigate: browser console errors? React hydration? CSS?',
+    'HMR NOT WORKING - Proxy cannot connect to Vite internal WebSocket',
+    'Missing "Connected to Vite HMR server" log - Vite rejects the connection',
+    'Browser changes require full page refresh to see updates',
   ],
-  next_investigation: [
-    'Compare erezdev vs yaronapp network requests in browser DevTools',
-    'Check browser console for JavaScript errors',
-    'Check if React is mounting correctly',
-    'Compare my-jarvis-app source between erezdev and yaronapp',
+  ssh_investigation: [
+    'VERIFIED: Machine env vars now correct after provisioning fix:',
+    '  NODE_ENV=development',
+    '  DISABLE_AUTH=true',
+    '  ANTHROPIC_API_KEY=set',
+    '',
+    'Vite log: "VITE v6.4.1 ready, Local: http://localhost:5173/preview/"',
+    'Vite detects changes: "[vite] (client) hmr update /src/pages/Home.tsx"',
+    '',
+    'Server receives WebSocket: "[ViteProxy] New WebSocket connection"',
+    'But NEVER logs: "[ViteProxy] Connected to Vite HMR server"',
+    'This means proxy-to-Vite connection fails silently',
+  ],
+  root_cause: [
+    '**VITE 6.x SECURITY TOKEN REQUIREMENT**',
+    '',
+    'Vite 6.x introduced WebSocket authentication tokens (CVE security fix)',
+    'to prevent Cross-Site WebSocket Hijacking attacks.',
+    '',
+    'Browser sends: wss://fly.dev:443/preview/vite-ws?token=rNy630SBqAzQ',
+    'Proxy connects: ws://localhost:5173 (NO TOKEN!)',
+    'Vite rejects the proxy connection because token is missing.',
+    '',
+    'Evidence in @vite/client script:',
+    '  const wsToken = "rNy630SBqAzQ";',
+    '  createConnection: () => new WebSocket(',
+    '    `${socketProtocol}://${socketHost}?token=${wsToken}`,',
+    '    "vite-hmr"',
+    '  )',
+    '',
+    'Our vite-proxy-handler.ts line 59:',
+    '  const viteWs = new WSWebSocket(VITE_WS_URL, "vite-hmr");',
+    '  // VITE_WS_URL = ws://localhost:5173 - NO TOKEN!',
+  ],
+  proposed_fix: [
+    '**FIX: Forward the token from browser to Vite**',
+    '',
+    'In vite-proxy-handler.ts handleViteWebSocket():',
+    '',
+    '1. Extract token from incoming request URL:',
+    '   const url = new URL(request.url, "http://localhost");',
+    '   const token = url.searchParams.get("token");',
+    '',
+    '2. Append token to Vite connection URL:',
+    '   const viteUrl = token ? `${VITE_WS_URL}?token=${token}` : VITE_WS_URL;',
+    '   const viteWs = new WSWebSocket(viteUrl, "vite-hmr");',
+    '',
+    'This forwards the browser token to Vite, authenticating the proxy.',
   ],
 };
 
@@ -137,8 +202,11 @@ const PHASES: Phase[] = [
     tasks: [
       { name: 'HTML loads in iframe', done: true },
       { name: 'JavaScript files load', done: true },
-      { name: 'React app mounts and renders', done: false, notes: 'CURRENT BLOCKER' },
-      { name: 'App content visible in iframe', done: false },
+      { name: 'NODE_ENV=development set', done: true, notes: 'v2.0.23' },
+      { name: 'React Refresh injected', done: true, notes: 'v2.0.23' },
+      { name: 'jsx-dev-runtime used', done: true, notes: 'v2.0.23' },
+      { name: 'React app mounts and renders', done: false, notes: 'Need user confirmation' },
+      { name: 'App content visible in iframe', done: false, notes: 'Need user confirmation' },
     ],
   },
   {
@@ -259,6 +327,30 @@ export const Roadmap: React.FC = () => {
         </div>
 
         <div className="mt-4">
+          <h3 className="text-sm font-medium text-[#a78bfa] mb-2">Playwright Findings</h3>
+          <ul className="space-y-1">
+            {CURRENT_STATE.playwright_findings.map((item, i) => (
+              <li key={i} className="text-gray-400 text-xs flex items-start gap-2">
+                <span className="text-[#a78bfa]">•</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-4">
+          <h3 className="text-sm font-medium text-[#f0883e] mb-2">Root Cause Hypothesis</h3>
+          <ul className="space-y-1">
+            {CURRENT_STATE.root_cause_hypothesis.map((item, i) => (
+              <li key={i} className="text-gray-400 text-xs flex items-start gap-2">
+                <span className="text-[#f0883e]">⚡</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-4">
           <h3 className="text-sm font-medium text-[#60a5fa] mb-2">Next Investigation</h3>
           <ul className="space-y-1">
             {CURRENT_STATE.next_investigation.map((item, i) => (
@@ -268,6 +360,29 @@ export const Roadmap: React.FC = () => {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Test Credentials */}
+      <section className="bg-[#252525] rounded-lg p-4">
+        <h2 className="text-lg font-semibold text-[#a78bfa] mb-3">Test Credentials</h2>
+        <p className="text-gray-400 text-sm mb-3">URL: <code className="text-[#60a5fa]">{TEST_CREDENTIALS.url}</code></p>
+        <div className="space-y-2">
+          {TEST_CREDENTIALS.accounts.map((account, i) => (
+            <div key={i} className="bg-[#1a1a1a] rounded p-3">
+              <div className="flex items-center justify-between mb-1">
+                <code className="text-[#60a5fa] text-sm">{account.email}</code>
+                <span className={`text-xs px-2 py-1 rounded ${
+                  account.status === 'HMR working' ? 'bg-[#3fb950]/20 text-[#3fb950]' : 'bg-[#f85149]/20 text-[#f85149]'
+                }`}>
+                  {account.status}
+                </span>
+              </div>
+              <div className="text-xs text-gray-500">
+                Password: <code className="text-gray-400">{account.password}</code> | Version: {account.version}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
