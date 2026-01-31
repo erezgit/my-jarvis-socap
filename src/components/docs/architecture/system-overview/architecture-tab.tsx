@@ -88,7 +88,7 @@ export default function ArchitectureTab() {
                 <div>• Pre-deployed</div>
                 <div>• User-specific</div>
               </div>
-              <div className="text-center mt-3 text-[#6e7681]">my-jarvis-dev.fly.dev</div>
+              <div className="text-center mt-3 text-[#6e7681]">my-jarvis-{"{user}"}.fly.dev</div>
             </div>
           </div>
 

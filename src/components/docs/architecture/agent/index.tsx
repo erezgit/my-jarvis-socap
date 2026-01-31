@@ -13,6 +13,7 @@ import {
   Cloud,
   Shield,
   FolderOpen,
+  LayoutTemplate,
 } from "lucide-react";
 
 import OverviewTab from "./overview-tab";
@@ -24,8 +25,9 @@ import McpTab from "./mcp-tab";
 import StorageTab from "./storage-tab";
 import LifecycleTab from "./lifecycle-tab";
 import DeploymentTab from "./deployment-tab";
+import TemplateTab from "./template-tab";
 
-type ViewId = "overview" | "server" | "claude-sdk" | "voice" | "composio" | "mcp" | "storage" | "lifecycle" | "deployment";
+type ViewId = "overview" | "server" | "claude-sdk" | "voice" | "composio" | "mcp" | "storage" | "lifecycle" | "deployment" | "template";
 
 // 7 Core responsibilities for the agent domain - My Jarvis specific
 export const coreResponsibilities = [
@@ -80,15 +82,15 @@ export const coreResponsibilities = [
   },
 ];
 
-// File locations for agent codebase
+// File locations for agent codebase (relative to my-jarvis-agent/)
 export const fileLocations = [
-  { path: "/my-jarvis-agent/lib/claude-webui-server/", desc: "Main server code", color: "#58a6ff" },
-  { path: "/lib/claude-webui-server/middleware/auth.ts", desc: "JWT validation middleware", color: "#3fb950" },
-  { path: "/lib/claude-webui-server/handlers/chat.ts", desc: "Chat request handling", color: "#a78bfa" },
-  { path: "/lib/claude-webui-server/cli/validation.ts", desc: "Claude CLI detection", color: "#f0883e" },
-  { path: "/lib/claude-webui-server/app.ts", desc: "Hono app configuration", color: "#d2a8ff" },
-  { path: "/middleware/keepalive.ts", desc: "Activity monitoring", color: "#79c0ff" },
-  { path: "/utils/voiceGenerator.ts", desc: "OpenAI TTS integration", color: "#3fb950" },
+  { path: "lib/claude-webui-server/", desc: "Main server code", color: "#58a6ff" },
+  { path: "lib/claude-webui-server/middleware/auth.ts", desc: "JWT validation middleware", color: "#3fb950" },
+  { path: "lib/claude-webui-server/handlers/chat.ts", desc: "Chat request handling", color: "#a78bfa" },
+  { path: "lib/claude-webui-server/cli/validation.ts", desc: "Claude CLI detection", color: "#f0883e" },
+  { path: "lib/claude-webui-server/app.ts", desc: "Hono app configuration", color: "#d2a8ff" },
+  { path: "lib/claude-webui-server/middleware/keepalive.ts", desc: "Activity monitoring", color: "#79c0ff" },
+  { path: "lib/claude-webui-server/utils/voiceGenerator.ts", desc: "OpenAI TTS integration", color: "#3fb950" },
 ];
 
 export default function Agent() {
@@ -104,6 +106,7 @@ export default function Agent() {
     { id: "storage" as ViewId, label: "Storage", icon: HardDrive },
     { id: "lifecycle" as ViewId, label: "Lifecycle", icon: Container },
     { id: "deployment" as ViewId, label: "Deployment", icon: Cloud },
+    { id: "template" as ViewId, label: "Template", icon: LayoutTemplate },
   ];
 
   const renderTab = () => {
@@ -126,6 +129,8 @@ export default function Agent() {
         return <LifecycleTab />;
       case "deployment":
         return <DeploymentTab />;
+      case "template":
+        return <TemplateTab />;
       default:
         return <OverviewTab />;
     }

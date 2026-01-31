@@ -1,6 +1,6 @@
 "use client";
 
-import { Server, Shield, Terminal, Box } from "lucide-react";
+import { Server, Shield, Terminal, Box, Eye } from "lucide-react";
 
 const authMiddlewareCode = `export const authMiddleware = createMiddleware<AuthContext>(async (c, next) => {
   // Check for JWT token in Authorization header or query params
@@ -23,11 +23,13 @@ const authMiddlewareCode = `export const authMiddleware = createMiddleware<AuthC
 const dockerfileCode = `WORKDIR /app
 COPY lib/claude-webui-server ./lib/claude-webui-server
 COPY lib/terminal ./lib/terminal
+COPY my-jarvis-app-basic /app/templates/my-jarvis-app-basic
 
 # Build backend server
 RUN npm run build:clean && npm run build:bundle
 
-# Expose ports for API (10000) and terminal WebSocket (3001)
+# Expose ports: API (10000), Terminal WS (3001)
+# Note: Vite (5173) is internal-only, proxied via /preview/*
 EXPOSE 10000 3001`;
 
 const honoMiddlewareCode = `export function createApp(runtime: Runtime, config: AppConfig) {
@@ -77,26 +79,40 @@ export default function ServerTab() {
         </div>
       </section>
 
-      {/* Dual-Service Architecture */}
+      {/* Three-Service Architecture */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Dual-Service Container Architecture</h2>
+        <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Three-Service Container Architecture</h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Each agent container runs three services: API server, terminal WebSocket, and Vite dev server for live preview.
+        </p>
 
-        <div className="grid grid-cols-2 gap-4 mb-6">
+        <div className="grid grid-cols-3 gap-4 mb-6">
           <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#a78bfa]">
             <div className="flex items-center gap-2 mb-3">
               <Server className="w-5 h-5 text-[#a78bfa]" />
               <h3 className="text-sm font-medium text-[#e6edf3]">Claude WebUI Server</h3>
             </div>
-            <p className="text-xs text-[#6e7681] mb-2">Hono-based API server for AI interactions</p>
+            <p className="text-xs text-[#6e7681] mb-2">Hono-based API for AI interactions</p>
             <code className="text-xs text-[#58a6ff] font-mono">Port 10000</code>
+            <p className="text-xs text-[#6e7681] mt-1">External (proxied from Next.js)</p>
           </div>
           <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#3fb950]">
             <div className="flex items-center gap-2 mb-3">
               <Terminal className="w-5 h-5 text-[#3fb950]" />
               <h3 className="text-sm font-medium text-[#e6edf3]">Terminal WebSocket</h3>
             </div>
-            <p className="text-xs text-[#6e7681] mb-2">Complete workspace with volume mounting</p>
+            <p className="text-xs text-[#6e7681] mb-2">Interactive shell access</p>
             <code className="text-xs text-[#58a6ff] font-mono">Port 3001</code>
+            <p className="text-xs text-[#6e7681] mt-1">External (WebSocket)</p>
+          </div>
+          <div className="bg-[#1e1e1e] rounded-lg p-4 border-l-2 border-[#f0883e]">
+            <div className="flex items-center gap-2 mb-3">
+              <Eye className="w-5 h-5 text-[#f0883e]" />
+              <h3 className="text-sm font-medium text-[#e6edf3]">Vite Dev Server</h3>
+            </div>
+            <p className="text-xs text-[#6e7681] mb-2">Live preview with HMR</p>
+            <code className="text-xs text-[#58a6ff] font-mono">Port 5173</code>
+            <p className="text-xs text-[#6e7681] mt-1">Internal (via /preview/* proxy)</p>
           </div>
         </div>
 

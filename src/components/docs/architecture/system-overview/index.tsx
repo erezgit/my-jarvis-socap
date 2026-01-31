@@ -8,7 +8,6 @@ import {
   Cpu,
   Layers,
   Settings,
-  UserPlus,
   Activity,
 } from "lucide-react";
 import PhilosophyTab from "./philosophy-tab";
@@ -16,10 +15,9 @@ import ArchitectureTab from "./architecture-tab";
 import TechnologyTab from "./technology-tab";
 import ConceptsTab from "./concepts-tab";
 import DecisionsTab from "./decisions-tab";
-import AdminTab from "./admin-tab";
 import MetricsTab from "./metrics-tab";
 
-type ViewId = "philosophy" | "architecture" | "technology" | "concepts" | "decisions" | "admin" | "metrics";
+type ViewId = "philosophy" | "architecture" | "technology" | "concepts" | "decisions" | "metrics";
 
 export default function SystemOverview() {
   const [activeView, setActiveView] = useState<ViewId>("philosophy");
@@ -30,7 +28,6 @@ export default function SystemOverview() {
     { id: "technology" as ViewId, label: "Technology", icon: Cpu },
     { id: "concepts" as ViewId, label: "Concepts", icon: Layers },
     { id: "decisions" as ViewId, label: "Decisions", icon: Settings },
-    { id: "admin" as ViewId, label: "Provisioning", icon: UserPlus },
     { id: "metrics" as ViewId, label: "Metrics", icon: Activity },
   ];
 
@@ -41,7 +38,6 @@ export default function SystemOverview() {
       case "technology": return <TechnologyTab />;
       case "concepts": return <ConceptsTab />;
       case "decisions": return <DecisionsTab />;
-      case "admin": return <AdminTab />;
       case "metrics": return <MetricsTab />;
       default: return <PhilosophyTab />;
     }

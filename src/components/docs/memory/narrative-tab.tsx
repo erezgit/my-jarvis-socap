@@ -52,6 +52,18 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "Architecture Docs Audit + Provisioning Consolidation",
+              story: "Full 5-cycle audit of architecture documentation. Found 6 issues: server-tab missing Vite (only showed 2 services, not 3), storage-tab had wrong workspace paths, provision-tab step names didn't match code, deployment-tab missing machine specs (2 CPU, 4GB RAM, 6GB volume, ~$22/mo), system-overview had duplicate provisioning tab. Also discovered Step 9 (setup-new-app.sh) copies my-jarvis-app-basic but docs didn't show this - added detailed breakdown of what the script does.",
+              outcome: "Consolidated provisioning to Backend only. Added Step 9 details showing template copy. Machine specs documented. All docs match code.",
+              date: "Jan 31, 2026"
+            },
+            {
+              challenge: "Fly.io 4GB RAM Fix",
+              story: "Provisioning failed with 'cannot exceed 2048 MiB' error. Root cause: Fly.io shared CPU type has a rule - max 2GB RAM per CPU. We had cpus:1 + 4GB RAM = invalid. Fixed by changing to cpus:2, which allows up to 4GB RAM (2GB × 2 CPUs). Also discovered the machine spec ($22/mo) includes autostop/autostart for cost optimization.",
+              outcome: "v2.0.25 deployed. New users provision correctly with 2 CPU, 4GB RAM, 6GB volume.",
+              date: "Jan 31, 2026"
+            },
+            {
               challenge: "Opus/Sonnet Auto-Switching (Ticket 003)",
               story: "Researched Claude Agent SDK model switching - found Bug #8413: fallback_model only triggers on 529 (overloaded), NOT on 429 (rate limit). Built custom solution: per-user model state with in-memory Map, time-based reset (2.5 hours = half of Anthropic's 5-hour window), error detection via message string matching. When Opus quota exhausted, user gets Sonnet until reset.",
               outcome: "Ticket 003 complete. Ready to deploy with next release. Roadmap updated with Kanban board.",
@@ -222,22 +234,34 @@ export default function NarrativeTab() {
         </div>
 
         {/* CURRENT FOCUS - READ THIS */}
-        <div className="bg-[#3fb950]/20 border-2 border-[#3fb950] rounded-lg p-4 mb-4">
+        <div className="bg-[#f0883e]/20 border-2 border-[#f0883e] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#3fb950]">✅ TICKET 001 COMPLETE - Vite Integration & Create New App</span>
+            <span className="text-lg font-bold text-[#f0883e]">🔄 NEXT: Service Worker for Wake-Up UX</span>
           </div>
           <p className="text-sm text-[#e6edf3] mb-3">
-            <strong>Status:</strong> RESOLVED in v2.0.24<br />
-            <strong>Root Cause:</strong> WebSocket path mismatch - Vite with base: '/preview/' listens at /preview/vite-ws<br />
-            <strong>Fix:</strong> Added /preview/vite-ws to VITE_WS_URL in vite-proxy-handler.ts
+            <strong>Solution:</strong> Implement Service Worker App Shell pattern in my-jarvis-app-basic<br />
+            <strong>How it works:</strong> SW caches UI in browser → serves cached UI even when machine is asleep<br />
+            <strong>Research:</strong> 24+ web searches completed. vite-plugin-pwa is production-ready. Confidence: 8/10
           </p>
           <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs text-[#8b949e]">
-            <strong className="text-[#3fb950]">WHAT'S WORKING NOW:</strong><br />
-            ✓ New user provisioning via admin panel<br />
-            ✓ Vite serves my-jarvis-app in iframe<br />
-            ✓ HMR works - agent edits = instant UI updates<br />
-            ✓ Live canvas architecture is real
+            <strong className="text-[#f0883e]">IMPLEMENTATION LOCATION:</strong><br />
+            • <strong>my-jarvis-app-basic</strong> = PRIMARY template (all changes go here)<br />
+            • Template path: /app/templates/my-jarvis-app-basic/<br />
+            • New users get copy of this template during provisioning<br />
+            • See Ticket 001 → Wake-Up UX tab for full architecture
           </div>
+        </div>
+
+        {/* Template Strategy */}
+        <div className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4 mb-4">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-sm font-medium text-[#a78bfa]">📦 TEMPLATE STRATEGY (Jan 31, 2026)</span>
+          </div>
+          <p className="text-xs text-[#8b949e]">
+            <strong className="text-[#e6edf3]">my-jarvis-app-basic is now the primary focus.</strong><br />
+            This is the first template for all users. We build features here, not in my-jarvis-app (local dev only).
+            Future variations will be created from this base template.
+          </p>
         </div>
 
         {/* Completed Tickets */}
@@ -246,8 +270,8 @@ export default function NarrativeTab() {
             <span className="text-sm font-medium text-[#3fb950]">✅ TICKET 001 - Vite Integration & Create New App (COMPLETE)</span>
           </div>
           <p className="text-xs text-[#8b949e]">
-            All 4 phases complete. HMR working for all users. v2.0.24 deployed.
-            The fix: Added /preview/vite-ws to VITE_WS_URL in vite-proxy-handler.ts.
+            All 4 phases complete. HMR working for all users. v2.0.25 deployed.
+            Machine specs: 2 CPU, 4GB RAM, 6GB volume (~$22/mo with autostop).
           </p>
         </div>
 
@@ -257,7 +281,7 @@ export default function NarrativeTab() {
           </div>
           <p className="text-xs text-[#8b949e]">
             Per-user model state, auto-switch on 429 rate limit, 2.5hr reset timer.
-            Deployed in v2.0.24.
+            Deployed in v2.0.25.
           </p>
         </div>
 
@@ -307,9 +331,10 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "Deep dive into HMR issues. Consolidated 4 tickets into TK001. Root cause finally found:
-            WebSocket path mismatch - proxy connects to ws://localhost:5173 but Vite listens on /preview/vite-ws.
-            One-line fix ready to implement. Next chat: apply fix, deploy, test new user provisioning."
+            "Deep research on Wake-Up UX: 24+ web searches analyzing cloud IDEs (Replit, CodeSandbox, StackBlitz).
+            Solution: Service Worker App Shell pattern - caches UI in browser, serves instantly even when machine is asleep.
+            Key realization: The SW runs in the USER'S BROWSER, not the server. Changes only needed in my-jarvis-app-basic.
+            This template is now our primary focus. All future user features go here first."
             <span className="text-[#6e7681] block mt-1">— January 31, 2026</span>
           </p>
         </div>
@@ -317,7 +342,7 @@ export default function NarrativeTab() {
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 31, 2026 - Ticket cleanup done (4→2 tickets). TK001 root cause found. Next: apply HMR fix, deploy, test new user provisioning.
+        Last updated: January 31, 2026 - Wake-Up UX researched. Next: implement Service Worker in my-jarvis-app-basic template.
       </div>
     </div>
   );

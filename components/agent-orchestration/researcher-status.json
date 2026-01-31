@@ -1,7 +1,7 @@
 {
   "agent": "researcher",
   "status": "done",
-  "task": "Deep research: Vite dev server integration into Express backend - analyzing VK Rust implementation, Express target, and industry best practices for HMR proxy patterns",
-  "result": "Comprehensive research report completed covering: (1) Architecture comparison between VK Rust and Express implementations, (2) Key patterns from VK that work (separate process model, vite-hmr subprotocol, path-based routing, graceful shutdown), (3) Industry best practices from 20+ sources including official Vite docs and community solutions, (4) Clear recommendation to port VK's separate process model to Express, (5) Detailed 6-step implementation plan with ~3.5 hour estimate, (6) Open questions with proposed decisions. Created React component with full citations and code examples. Report location: src/components/docs/architecture/tickets/001-vite-integration/research-findings-tab.tsx",
-  "lastUpdated": "2026-01-30T15:15:00Z"
+  "task": "Deep dive research on Service Worker + Vite + iframe implementation best practices - 24 searches across official docs, caching strategies, PWA patterns, and production considerations for my-jarvis-app offline capability",
+  "result": "Comprehensive research completed. VERDICT: Service Worker + Vite + iframe is SOUND and PROVEN. vite-plugin-pwa provides production-ready tooling. Key findings: (1) Use generateSW strategy with NetworkFirst caching for sleeping backends, (2) Precache minimal app shell for <100ms load, (3) Runtime cache API with 5s timeout to wake Fly.io backend, (4) Use prompt-based updates not auto-update, (5) Critical warnings documented (Safari 7-day eviction, opaque response quota, SW file must not be cached). Full report with 60+ sources: /Users/erezfern/Workspace/jarvis/research/service-worker-vite-implementation-deep-dive.md",
+  "lastUpdated": "2026-01-31T02:30:00Z"
 }

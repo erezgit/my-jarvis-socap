@@ -1,6 +1,6 @@
 "use client";
 
-import { FolderOpen, Folder, Key } from "lucide-react";
+import { FolderOpen, Folder, Eye, FileText, Volume2, Bot } from "lucide-react";
 
 const permissionCode = `# Docker entrypoint permission fixing
 if [ -d "/home/node" ] && [ "$(stat -c '%u' /home/node)" = "0" ]; then
@@ -23,9 +23,9 @@ export default function StorageTab() {
 
         <div className="grid grid-cols-3 gap-4">
           {[
-            { path: "/home/node/workspace", desc: "User project files and code", icon: FolderOpen, color: "#79c0ff" },
-            { path: "/home/node/projects/", desc: "Project directories", icon: Folder, color: "#3fb950" },
-            { path: "/home/node/.ssh/", desc: "SSH keys and configuration", icon: Key, color: "#a78bfa" },
+            { path: "/home/node/my-jarvis-app/", desc: "Vite React app for live preview", icon: Eye, color: "#f0883e" },
+            { path: "/home/node/my-jarvis/", desc: "User content (Docs, Tickets, Uploads)", icon: Folder, color: "#3fb950" },
+            { path: "/home/node/.claude/", desc: "Claude sessions and history", icon: Bot, color: "#a78bfa" },
           ].map((item) => {
             const Icon = item.icon;
             return (
@@ -42,14 +42,24 @@ export default function StorageTab() {
       {/* Workspace Organization */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Workspace Organization</h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Created by <code className="text-[#58a6ff] bg-[#252525] px-1 rounded">/app/scripts/setup-new-app.sh</code> during provisioning.
+        </p>
 
         <div className="bg-[#1e1e1e] rounded-lg p-4">
           <pre className="text-xs font-mono overflow-x-auto">
-            <span className="text-[#f0883e]">/home/node/</span>                    <span className="text-[#6e7681]"># Workspace root (volume-mounted)</span>{"\n"}
+            <span className="text-[#f0883e]">/home/node/</span>                    <span className="text-[#6e7681]"># Workspace root (6GB volume)</span>{"\n"}
+            <span className="text-[#6e7681]">├──</span> <span className="text-[#f0883e]">my-jarvis-app/</span>            <span className="text-[#6e7681]"># Vite React app (live preview)</span>{"\n"}
+            <span className="text-[#6e7681]">├──</span> <span className="text-[#3fb950]">my-jarvis/</span>                <span className="text-[#6e7681]"># User content directory</span>{"\n"}
+            <span className="text-[#6e7681]">│   ├──</span> <span className="text-[#3fb950]">Docs/</span>                 <span className="text-[#6e7681]"># Documents and notes</span>{"\n"}
+            <span className="text-[#6e7681]">│   ├──</span> <span className="text-[#3fb950]">Tickets/</span>              <span className="text-[#6e7681]"># Task tracking</span>{"\n"}
+            <span className="text-[#6e7681]">│   └──</span> <span className="text-[#3fb950]">Uploads/</span>              <span className="text-[#6e7681]"># User uploads</span>{"\n"}
+            <span className="text-[#6e7681]">├──</span> <span className="text-[#58a6ff]">tools/</span>                    <span className="text-[#6e7681]"># Voice generation scripts</span>{"\n"}
+            <span className="text-[#6e7681]">├──</span> <span className="text-[#58a6ff]">guides/</span>                   <span className="text-[#6e7681]"># User documentation</span>{"\n"}
+            <span className="text-[#6e7681]">├──</span> <span className="text-[#a78bfa]">voice/</span>                    <span className="text-[#6e7681]"># Generated audio files</span>{"\n"}
             <span className="text-[#6e7681]">├──</span> <span className="text-[#79c0ff]">.claude.json</span>              <span className="text-[#6e7681]"># Claude CLI configuration</span>{"\n"}
-            <span className="text-[#6e7681]">├──</span> <span className="text-[#3fb950]">projects/</span>                 <span className="text-[#6e7681]"># User project directories</span>{"\n"}
-            <span className="text-[#6e7681]">├──</span> <span className="text-[#a78bfa]">.ssh/</span>                     <span className="text-[#6e7681]"># SSH keys and configuration</span>{"\n"}
-            <span className="text-[#6e7681]">└──</span> <span className="text-[#58a6ff]">workspace/</span>                <span className="text-[#6e7681]"># Active development files</span>
+            <span className="text-[#6e7681]">├──</span> <span className="text-[#a78bfa]">.claude/</span>                  <span className="text-[#6e7681]"># Claude sessions and history</span>{"\n"}
+            <span className="text-[#6e7681]">└──</span> <span className="text-[#79c0ff]">CLAUDE.md</span>                 <span className="text-[#6e7681]"># Initialization marker file</span>
           </pre>
         </div>
       </section>

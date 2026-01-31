@@ -1,19 +1,28 @@
 "use client";
 
-import { Users } from "lucide-react";
+import { Users, Package, FolderOpen, Play } from "lucide-react";
 
 const provisioningSteps = [
-  { step: 1, name: "Generate Password", status: "Local crypto", check: "Always new" },
-  { step: 2, name: "Create Supabase User", status: "Supabase Admin API", check: "Skip if exists" },
-  { step: 3, name: "Insert DB Record", status: "Supabase SQL", check: "Upsert pattern" },
-  { step: 4, name: "Create Fly App", status: "Fly REST API", check: "Skip if exists" },
-  { step: 5, name: "Create Volume", status: "Fly REST API", check: "Skip if exists" },
-  { step: 6, name: "Allocate IP", status: "Fly GraphQL API", check: "Skip if exists" },
-  { step: 7, name: "Set Secrets", status: "Fly REST API", check: "Always update" },
-  { step: 8, name: "Deploy Machine", status: "Fly REST API", check: "Create or update" },
-  { step: 9, name: "Wait for Start", status: "Polling loop", check: "30s timeout" },
-  { step: 10, name: "Health Check", status: "HTTP GET /health", check: "5s timeout" },
-  { step: 11, name: "Update Status", status: "Supabase SQL", check: "Set active" },
+  { step: 1, name: "Generate secure password", status: "Local crypto", check: "Always new" },
+  { step: 2, name: "Create Supabase auth user", status: "Supabase Admin API", check: "Skip if exists" },
+  { step: 3, name: "Create Fly.io app", status: "Fly REST API", check: "Skip if exists" },
+  { step: 4, name: "Allocate public IP addresses", status: "Fly GraphQL API", check: "Skip if exists" },
+  { step: 5, name: "Create storage volume", status: "Fly REST API", check: "6GB, skip if exists" },
+  { step: 6, name: "Deploy or update machine", status: "Fly Machines API", check: "2 CPU, 4GB RAM" },
+  { step: 7, name: "Wait for machine to start", status: "Polling loop", check: "30s timeout" },
+  { step: 8, name: "Create database instance mapping", status: "Supabase SQL", check: "Upsert pattern" },
+  { step: 9, name: "Initialize workspace (setup-new-app.sh)", status: "fly exec", check: "Copies template + starts Vite" },
+  { step: 10, name: "Restart machine", status: "Fly Machines API", check: "Apply changes" },
+  { step: 11, name: "Verify health check", status: "HTTP GET /health", check: "60s timeout" },
+];
+
+// What Step 9 (setup-new-app.sh) actually does
+const step9Details = [
+  { task: "Copy CLAUDE.md, tools/, guides/", icon: FolderOpen, color: "#58a6ff" },
+  { task: "Create my-jarvis/ structure (Docs, Tickets, Uploads)", icon: FolderOpen, color: "#3fb950" },
+  { task: "Copy my-jarvis-app-basic template", icon: Package, color: "#f0883e" },
+  { task: "npm install (with devDependencies)", icon: Package, color: "#a78bfa" },
+  { task: "Start Vite dev server on port 5173", icon: Play, color: "#3fb950" },
 ];
 
 const idempotentCode = `// Example: Step 6 - Deploy or update machine
@@ -63,6 +72,28 @@ export default function ProvisionTab() {
               <p className="text-xs text-[#58a6ff]">{step.check}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Step 9 Details - What setup-new-app.sh Does */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Step 9: Initialize Workspace (setup-new-app.sh)</h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          This script runs via <code className="text-[#f0883e] bg-[#252525] px-1 rounded">fly exec</code> and sets up the user&apos;s workspace:
+        </p>
+        <div className="grid grid-cols-5 gap-3">
+          {step9Details.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.task} className="bg-[#252525] rounded-lg p-3 text-center">
+                <Icon className="w-5 h-5 mx-auto mb-2" style={{ color: item.color }} />
+                <div className="text-xs text-[#e6edf3]">{item.task}</div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-4 text-xs text-[#6e7681]">
+          Script location: <code className="text-[#58a6ff]">/app/scripts/setup-new-app.sh</code> (in my-jarvis-agent)
         </div>
       </section>
 

@@ -9,6 +9,7 @@ import {
   ScrollText,
   AlertTriangle,
   Rocket,
+  Zap,
 } from "lucide-react";
 import RoadmapTab from "./roadmap-tab";
 import ProductTab from "./product-tab";
@@ -16,8 +17,9 @@ import ArchitectureTab from "./architecture-tab";
 import TestingTab from "./testing-tab";
 import LogTab from "./log-tab";
 import ResearchFindingsTab from "./research-findings-tab";
+import WakeUpUXTab from "./wake-up-ux-tab";
 
-type ViewId = "roadmap" | "product" | "architecture" | "root-cause" | "log" | "research";
+type ViewId = "roadmap" | "product" | "architecture" | "root-cause" | "log" | "research" | "wake-up";
 
 export default function Ticket001ViteIntegration() {
   const [activeView, setActiveView] = useState<ViewId>("roadmap");
@@ -26,6 +28,7 @@ export default function Ticket001ViteIntegration() {
     { id: "roadmap" as ViewId, label: "Roadmap", icon: Map },
     { id: "product" as ViewId, label: "Product", icon: FileText },
     { id: "architecture" as ViewId, label: "Architecture", icon: GitBranch },
+    { id: "wake-up" as ViewId, label: "Wake-Up UX", icon: Zap },
     { id: "root-cause" as ViewId, label: "Root Cause", icon: AlertTriangle },
     { id: "log" as ViewId, label: "Log", icon: ScrollText },
     { id: "research" as ViewId, label: "Research", icon: TestTube },
@@ -36,6 +39,7 @@ export default function Ticket001ViteIntegration() {
       case "roadmap": return <RoadmapTab />;
       case "product": return <ProductTab />;
       case "architecture": return <ArchitectureTab />;
+      case "wake-up": return <WakeUpUXTab />;
       case "root-cause": return <TestingTab />;
       case "log": return <LogTab />;
       case "research": return <ResearchFindingsTab />;

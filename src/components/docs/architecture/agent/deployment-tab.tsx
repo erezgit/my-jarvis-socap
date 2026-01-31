@@ -1,14 +1,12 @@
 "use client";
 
-import { GitBranch, Package, Bot, ArrowRight, ArrowDown } from "lucide-react";
+import { GitBranch, Package, Bot, ArrowRight, ArrowDown, Cpu, HardDrive, MemoryStick, DollarSign } from "lucide-react";
 
-const provisioningSteps = [
-  { num: "1", label: "Create App", desc: "fly apps create" },
-  { num: "2", label: "Set Secrets", desc: "JWT, API keys" },
-  { num: "3", label: "Create Volume", desc: "Persistent storage" },
-  { num: "4", label: "Allocate IPs", desc: "IPv4 + IPv6" },
-  { num: "5", label: "Create Machine", desc: "From prod image" },
-  { num: "6", label: "Health Check", desc: "Verify /health" },
+const machineSpecs = [
+  { label: "CPU", value: "2 × shared", icon: Cpu, color: "#58a6ff", note: "shared-cpu-2x" },
+  { label: "RAM", value: "4 GB", icon: MemoryStick, color: "#3fb950", note: "4096 MB" },
+  { label: "Volume", value: "6 GB", icon: HardDrive, color: "#a78bfa", note: "Persistent storage" },
+  { label: "Cost", value: "~$22/mo", icon: DollarSign, color: "#f0883e", note: "Pay per use" },
 ];
 
 const machineConfigCode = `services: [{
@@ -115,6 +113,28 @@ export default function DeploymentTab() {
         </div>
       </section>
 
+      {/* Machine Specifications */}
+      <section className="bg-[#1e1e1e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#58a6ff] mb-4">Machine Specifications</h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Each user agent runs on a Fly.io machine with these specs:
+        </p>
+
+        <div className="grid grid-cols-4 gap-4 mb-6">
+          {machineSpecs.map((spec) => {
+            const Icon = spec.icon;
+            return (
+              <div key={spec.label} className="bg-[#252525] rounded-lg p-4 text-center">
+                <Icon className="w-6 h-6 mx-auto mb-2" style={{ color: spec.color }} />
+                <div className="text-lg font-bold" style={{ color: spec.color }}>{spec.value}</div>
+                <div className="text-xs text-[#e6edf3]">{spec.label}</div>
+                <div className="text-xs text-[#6e7681] mt-1">{spec.note}</div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Machine Configuration */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Machine Configuration via Machines API</h2>
@@ -149,28 +169,15 @@ export default function DeploymentTab() {
         </div>
       </section>
 
-      {/* Provisioning Steps */}
+      {/* Safe Operations */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Provisioning Workflow</h2>
+        <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">Safe Agent Operations</h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Commands for managing deployed user agents. Full 11-step provisioning workflow is in{" "}
+          <code className="text-[#a78bfa] bg-[#252525] px-1 rounded">Backend → Provisioning</code>
+        </p>
 
-        <div className="flex items-center justify-between gap-2 mb-6">
-          {provisioningSteps.map((step, i, arr) => (
-            <div key={step.num} className="flex items-center gap-2 flex-1">
-              <div className="flex-1 text-center">
-                <div className="w-8 h-8 rounded-full bg-[#a78bfa]/20 text-[#a78bfa] flex items-center justify-center mx-auto mb-1 text-sm font-bold">
-                  {step.num}
-                </div>
-                <div className="text-xs text-[#e6edf3] font-medium">{step.label}</div>
-                <div className="text-xs text-[#6e7681]">{step.desc}</div>
-              </div>
-              {i < arr.length - 1 && <ArrowRight className="w-4 h-4 text-[#6e7681] flex-shrink-0" />}
-            </div>
-          ))}
-        </div>
-
-        {/* Deployment Commands */}
         <div className="bg-[#252525] rounded-lg p-4">
-          <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Safe Agent Operations</h4>
           <pre className="text-xs text-[#8b949e] font-mono overflow-x-auto">
             {safeOperationsCode}
           </pre>
