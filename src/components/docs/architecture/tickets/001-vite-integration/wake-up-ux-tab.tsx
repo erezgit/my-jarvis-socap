@@ -103,6 +103,263 @@ export default function WakeUpUXTab() {
         </div>
       </section>
 
+      {/* Complete System Architecture Diagram */}
+      <section className="bg-[#0d1117] border-2 border-[#58a6ff] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#58a6ff] mb-2">Complete System Architecture</h2>
+        <p className="text-xs text-[#6e7681] mb-6">Engineering diagram: How Service Worker + WebSocket Blocker work together</p>
+
+        {/* The Big Picture */}
+        <div className="bg-[#161b22] rounded-lg p-4 mb-6">
+          <h3 className="text-sm font-medium text-[#e6edf3] mb-4 text-center">System Components</h3>
+          <div className="font-mono text-xs">
+            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
+{`┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              USER'S BROWSER                                      │
+│                                                                                  │
+│  ┌──────────────────────────────────────────────────────────────────────────┐   │
+│  │                        my-jarvis-web (Vercel)                             │   │
+│  │                                                                           │   │
+│  │   ┌─────────────────┐     ┌────────────────────────────────────────┐     │   │
+│  │   │ Activity        │     │              IFRAME                    │     │   │
+│  │   │ Tracker         │────▶│  src="https://[user].fly.dev/preview/" │     │   │
+│  │   │ (useKeepAlive)  │     │                                        │     │   │
+│  │   └─────────────────┘     │  ┌──────────────────────────────────┐  │     │   │
+│  │          │                │  │       my-jarvis-app               │  │     │   │
+│  │          │ inactive?      │  │  ┌─────────────┐ ┌─────────────┐  │  │     │   │
+│  │          ▼                │  │  │ React App   │ │ Service     │  │  │     │   │
+│  │   ┌─────────────────┐     │  │  │ (cached in  │ │ Worker      │  │  │     │   │
+│  │   │ postMessage:    │────▶│  │  │  memory)    │ │ (caches     │  │  │     │   │
+│  │   │ "sleep"/"wake"  │     │  │  └─────────────┘ │  assets)    │  │  │     │   │
+│  │   └─────────────────┘     │  │        │        └─────────────┘  │  │     │   │
+│  │                           │  │        │                          │  │     │   │
+│  └───────────────────────────│  │  ┌─────▼─────────────────────┐   │  │─────┘   │
+│                              │  │  │ WebSocket Blocker         │   │  │         │
+│                              │  │  │ (blocks Vite reconnects   │   │  │         │
+│                              │  │  │  when userActive=false)   │   │  │         │
+│                              │  │  └───────────────────────────┘   │  │         │
+│                              │  └──────────────────────────────────┘  │         │
+│                              └────────────────────────────────────────┘         │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                          │
+                                          │ HTTP / WebSocket
+                                          ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           FLY.IO: my-jarvis-agent                                │
+│                                                                                  │
+│   ┌────────────────────────────┐      ┌────────────────────────────────────┐    │
+│   │   Express Backend          │      │   Vite Dev Server (port 5173)      │    │
+│   │   - API routes (/api/*)    │      │   - Serves my-jarvis-app           │    │
+│   │   - Chat endpoint          │◀────▶│   - HMR WebSocket (/vite-ws)       │    │
+│   │   - Wakes machine!         │      │   - File watching                  │    │
+│   └────────────────────────────┘      └────────────────────────────────────┘    │
+│                                                                                  │
+│   Machine State: RUNNING ◉ ──(no connections for 5 min)──▶ STOPPED ○            │
+│                  STOPPED ○ ──(HTTP request received)──────▶ RUNNING ◉ (10-30s)  │
+└─────────────────────────────────────────────────────────────────────────────────┘`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Phase-by-Phase Timeline */}
+        <h3 className="text-sm font-medium text-[#e6edf3] mb-4">Lifecycle: Phase-by-Phase</h3>
+
+        {/* Phase 1: Active */}
+        <div className="mb-4 border-l-4 border-[#3fb950] pl-4">
+          <h4 className="text-sm font-bold text-[#3fb950] mb-2">Phase 1: User Active</h4>
+          <div className="font-mono text-xs bg-[#161b22] rounded p-3">
+            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
+{`User ──mouse/keyboard──▶ Activity Tracker: userActive = true
+                                │
+                                ▼
+                         WebSocket Blocker: ALLOWS connections
+                                │
+                                ▼
+┌─────────────┐         ┌───────────────┐         ┌─────────────────┐
+│ React App   │◀───────▶│ Vite WebSocket│◀───────▶│ Fly.io Machine  │
+│ (renders)   │   HMR   │ (connected)   │   WS    │ (RUNNING)       │
+└─────────────┘         └───────────────┘         └─────────────────┘
+
+State: ✅ Machine ON | ✅ WebSocket ON | ✅ HMR working | ✅ Live updates`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Phase 2: Going Inactive */}
+        <div className="mb-4 border-l-4 border-[#f0883e] pl-4">
+          <h4 className="text-sm font-bold text-[#f0883e] mb-2">Phase 2: User Goes Inactive (16 min no input)</h4>
+          <div className="font-mono text-xs bg-[#161b22] rounded p-3">
+            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
+{`Activity Tracker: 16 min no input
+        │
+        ▼
+userActive = false ──postMessage──▶ Iframe receives "sleep"
+                                          │
+                                          ▼
+                                   WebSocket Blocker: BLOCKS reconnects
+                                          │
+                                          ▼
+                                   Closes existing WebSocket
+                                          │
+                                          ▼
+                    Vite client tries to reconnect... ✖ BLOCKED
+                                          │
+                                          ▼
+                    No connections to Fly.io for 5 minutes
+                                          │
+                                          ▼
+                              ┌─────────────────────┐
+                              │ Fly.io auto-STOPS   │
+                              │ machine             │
+                              └─────────────────────┘
+
+State: 💰 Machine OFF (saving $) | ✖ WebSocket OFF | UI still rendered in browser`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Phase 3: Asleep */}
+        <div className="mb-4 border-l-4 border-[#8b949e] pl-4">
+          <h4 className="text-sm font-bold text-[#8b949e] mb-2">Phase 3: Machine Stopped, User Away</h4>
+          <div className="font-mono text-xs bg-[#161b22] rounded p-3">
+            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
+{`┌────────────────────────────────────────────────────────────────────┐
+│                        BROWSER (still open)                         │
+│                                                                     │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │                         IFRAME                               │   │
+│  │                                                              │   │
+│  │   ┌──────────────────┐    ┌─────────────────────────────┐   │   │
+│  │   │ React App        │    │ Service Worker               │   │   │
+│  │   │ ✅ Still rendered│    │ ✅ Assets cached             │   │   │
+│  │   │ ✅ Can navigate  │    │ ✅ Ready to serve on refresh │   │   │
+│  │   │ ✅ UI visible    │    │                              │   │   │
+│  │   └──────────────────┘    └─────────────────────────────┘   │   │
+│  │                                                              │   │
+│  │   ┌──────────────────────────────────────────────────────┐  │   │
+│  │   │ WebSocket Blocker: BLOCKING (userActive=false)       │  │   │
+│  │   │ Vite reconnect attempts: ✖ ✖ ✖ (all blocked)        │  │   │
+│  │   └──────────────────────────────────────────────────────┘  │   │
+│  └─────────────────────────────────────────────────────────────┘   │
+└────────────────────────────────────────────────────────────────────┘
+
+                              ✖ NO CONNECTION ✖
+
+┌────────────────────────────────────────────────────────────────────┐
+│                     FLY.IO MACHINE: STOPPED                         │
+│                         (saving money)                              │
+└────────────────────────────────────────────────────────────────────┘
+
+Key insight: App is STILL VISIBLE because it's JavaScript running in browser.
+             No server needed for the UI to stay rendered.`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Phase 4: Wake Up */}
+        <div className="mb-4 border-l-4 border-[#58a6ff] pl-4">
+          <h4 className="text-sm font-bold text-[#58a6ff] mb-2">Phase 4: User Returns</h4>
+          <div className="font-mono text-xs bg-[#161b22] rounded p-3">
+            <pre className="text-[#8b949e] overflow-x-auto whitespace-pre">
+{`User moves mouse / clicks
+        │
+        ▼
+Activity Tracker: userActive = true ──postMessage──▶ "wake"
+                                                        │
+        ┌───────────────────────────────────────────────┘
+        ▼
+WebSocket Blocker: ALLOWS connections again
+        │
+        │ (but machine is still stopped, so WebSocket can't connect yet)
+        │
+        ▼
+User sends chat message / interacts with agent
+        │
+        ▼
+HTTP POST /api/chat ─────────────────────────────────▶ Fly.io
+                                                         │
+                              ┌───────────────────────────┘
+                              ▼
+                    ┌─────────────────────┐
+                    │ Fly.io auto-STARTS  │
+                    │ machine (10-30 sec) │
+                    └─────────────────────┘
+                              │
+                              ▼
+                    Chat response returns
+                              │
+        ┌─────────────────────┘
+        ▼
+Vite WebSocket reconnects ─────────────────────────────▶ HMR restored
+        │
+        ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                    BACK TO PHASE 1: FULLY OPERATIONAL               │
+└─────────────────────────────────────────────────────────────────────┘`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Summary Table */}
+        <div className="mt-6 bg-[#161b22] rounded-lg p-4">
+          <h4 className="text-sm font-medium text-[#e6edf3] mb-3">Component Responsibilities</h4>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="text-left text-[#8b949e]">
+                  <th className="pb-2 pr-4">Component</th>
+                  <th className="pb-2 pr-4">Location</th>
+                  <th className="pb-2">Responsibility</th>
+                </tr>
+              </thead>
+              <tbody className="text-[#e6edf3]">
+                <tr className="border-t border-[#30363d]">
+                  <td className="py-2 pr-4 text-[#3fb950] font-medium">Service Worker</td>
+                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">my-jarvis-app-basic</td>
+                  <td className="py-2">Caches HTML/JS/CSS, serves on refresh when machine stopped</td>
+                </tr>
+                <tr className="border-t border-[#30363d]">
+                  <td className="py-2 pr-4 text-[#a78bfa] font-medium">WebSocket Blocker</td>
+                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">my-jarvis-app-basic</td>
+                  <td className="py-2">Blocks Vite reconnects when user inactive, allows machine to stop</td>
+                </tr>
+                <tr className="border-t border-[#30363d]">
+                  <td className="py-2 pr-4 text-[#f0883e] font-medium">Activity Tracker</td>
+                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">my-jarvis-web</td>
+                  <td className="py-2">Tracks mouse/keyboard, sends sleep/wake to iframe</td>
+                </tr>
+                <tr className="border-t border-[#30363d]">
+                  <td className="py-2 pr-4 text-[#58a6ff] font-medium">Fly.io auto-stop</td>
+                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">fly.toml</td>
+                  <td className="py-2">Stops machine after 5 min no connections</td>
+                </tr>
+                <tr className="border-t border-[#30363d]">
+                  <td className="py-2 pr-4 text-[#58a6ff] font-medium">Fly.io auto-start</td>
+                  <td className="py-2 pr-4 font-mono text-[#58a6ff]">fly.toml</td>
+                  <td className="py-2">Starts machine when HTTP request received</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Key Equations */}
+        <div className="mt-4 bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
+          <h4 className="text-sm font-medium text-[#3fb950] mb-2">The Formula</h4>
+          <div className="font-mono text-sm text-center space-y-2">
+            <div className="text-[#e6edf3]">
+              <span className="text-[#a78bfa]">WebSocket Blocker</span> = Machine CAN stop
+            </div>
+            <div className="text-[#e6edf3]">
+              <span className="text-[#3fb950]">Service Worker</span> = UI available when machine IS stopped
+            </div>
+            <div className="text-[#e6edf3] border-t border-[#3fb950]/30 pt-2 mt-2">
+              <span className="text-[#a78bfa]">Blocker</span> + <span className="text-[#3fb950]">SW</span> =
+              <span className="text-[#58a6ff]"> Seamless UX</span> + <span className="text-[#f0883e]">Cost savings</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Detailed Flow */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Complete Flow</h2>
@@ -367,7 +624,7 @@ export default function WakeUpUXTab() {
 
           {/* Phase 3 */}
           <div>
-            <h3 className="text-sm font-medium text-[#58a6ff] mb-3">Phase 3: Test</h3>
+            <h3 className="text-sm font-medium text-[#58a6ff] mb-3">Phase 3: Test Service Worker</h3>
             <div className="space-y-2">
               {[
                 { task: "Test: machine asleep → visit app → cached UI loads → send chat → machine wakes → works", done: false },
@@ -384,7 +641,36 @@ export default function WakeUpUXTab() {
                 </div>
               ))}
               <div className="text-xs text-[#6e7681] bg-[#1a1a1a] rounded p-2 mt-2">
-                Chat already handles machine wake-up - no special handling needed.
+                <strong>Blocker discovered:</strong> Vite's WebSocket keeps machine alive. Must implement Phase 4 first.
+              </div>
+            </div>
+          </div>
+
+          {/* Phase 4: WebSocket Blocker */}
+          <div>
+            <h3 className="text-sm font-medium text-[#a78bfa] mb-3">Phase 4: WebSocket Blocker (NEW - Required for auto-stop)</h3>
+            <div className="space-y-2">
+              {[
+                { task: "Add activity tracker to my-jarvis-web that sends postMessage to iframe", done: false },
+                { task: "Add WebSocket interceptor to my-jarvis-app-basic that blocks Vite reconnects when inactive", done: false },
+                { task: "Implement sleep/wake message handling in iframe", done: false },
+                { task: "Test: user inactive 16min → WebSocket blocked → machine stops after 5min", done: false },
+                { task: "Test: user returns → WebSocket unblocked → chat wakes machine → HMR reconnects", done: false },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
+                  {item.done ? (
+                    <CheckCircle2 className="w-5 h-5 text-[#3fb950]" />
+                  ) : (
+                    <Circle className="w-5 h-5 text-[#6e7681]" />
+                  )}
+                  <span className={`text-sm ${item.done ? 'text-[#6e7681] line-through' : 'text-[#e6edf3]'}`}>
+                    {item.task}
+                  </span>
+                </div>
+              ))}
+              <div className="text-xs text-[#6e7681] bg-[#1a1a1a] rounded p-2 mt-2">
+                <strong>Key insight:</strong> Without this, Vite's HMR WebSocket keeps the machine alive forever.
+                The WebSocket blocker is what enables Fly.io's auto-stop to actually work.
               </div>
             </div>
           </div>
