@@ -52,9 +52,15 @@ export default function NarrativeTab() {
         <div className="space-y-3">
           {[
             {
+              challenge: "v2.1.1 Deployment - Cleanup & Production Config",
+              story: "Removed dead service worker code (vite-plugin-pwa only runs in prod builds, we run vite dev). Updated keep-alive from test config (30 sec × 1 cycle) to production (4 min × 4 cycles = 16 min inactive before sleep). Documented potential no-blink wake solution in ticket 001: instead of refreshing iframe (which we do now), just send jarvis-wake and block location.reload() temporarily - Vite reconnects naturally without visual blink.",
+              outcome: "v2.1.1 deployed. Clean template, production timing. No-blink solution documented for future.",
+              date: "Feb 1, 2026"
+            },
+            {
               challenge: "WebSocket Blocker for Fly.io Auto-Stop",
               story: "Goal: Allow Fly.io machines to auto-stop when user is inactive to save costs (~$22/mo per machine). Problem: Vite HMR WebSocket keeps connection alive indefinitely. Solution: Monkey-patch WebSocket constructor in my-jarvis-app-basic index.html - when sleep mode is active, return dummy WebSocket objects that never connect. useKeepAlive hook tracks activity, calls onSleep after max inactive cycles. SessionProvider sends 'jarvis-sleep' postMessage to iframe. Key fix: Vite switches to HTTP polling when WebSocket blocked, but doesn't reconnect when unblocked - solved by refreshing iframe on wake to reset Vite connection.",
-              outcome: "Machine stops after ~5.5 min inactivity (30 sec + 5 min Fly timeout). Testing HMR after wake.",
+              outcome: "COMPLETE. Machine stops after ~21 min inactivity (16 min inactive + 5 min Fly timeout). HMR works after wake.",
               date: "Jan 31, 2026"
             },
             {
@@ -242,19 +248,19 @@ export default function NarrativeTab() {
         {/* CURRENT FOCUS - READ THIS */}
         <div className="bg-[#f0883e]/20 border-2 border-[#f0883e] rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-lg font-bold text-[#f0883e]">🔄 TESTING: WebSocket Blocker for Auto-Stop</span>
+            <span className="text-lg font-bold text-[#f0883e]">🎤 NEXT: Voice Input (like Wispr Flow)</span>
           </div>
           <p className="text-sm text-[#e6edf3] mb-3">
-            <strong>What:</strong> Implemented WebSocket blocker to allow Fly.io machines to auto-stop<br />
-            <strong>Status:</strong> Machine stops correctly (~5.5 min). Testing HMR recovery after wake.<br />
-            <strong>Fix Applied:</strong> Iframe refresh on wake resets Vite connection (iframe src reload)
+            <strong>What:</strong> Build voice-to-text for the product (like Wispr Flow does for our dev workflow)<br />
+            <strong>Status:</strong> Research phase - evaluating OpenAI Whisper API vs alternatives<br />
+            <strong>Goal:</strong> Users can speak to Jarvis instead of typing
           </p>
           <div className="bg-[#1a1a1a] rounded p-3 font-mono text-xs text-[#8b949e]">
-            <strong className="text-[#f0883e]">FILES CHANGED:</strong><br />
-            • my-jarvis-web/hooks/useKeepAlive.ts - onSleep/onWake callbacks<br />
-            • my-jarvis-web/lib/desktop/SessionProvider.tsx - iframe refresh on wake<br />
-            • my-jarvis-agent/my-jarvis-app-basic/index.html - WebSocket blocker script<br />
-            • Test machine: my-jarvis-erezdev2
+            <strong className="text-[#f0883e]">RESEARCH QUESTIONS:</strong><br />
+            • OpenAI Whisper API - most straightforward?<br />
+            • Build our own vs use existing solution?<br />
+            • Browser-based (WebRTC) vs server-side transcription?<br />
+            • Latency requirements for real-time conversation?
           </div>
         </div>
 
@@ -337,19 +343,18 @@ export default function NarrativeTab() {
         </div>
         <div className="bg-[#ec4899]/10 border border-[#ec4899]/30 rounded-lg p-4">
           <p className="text-sm text-[#8b949e] italic">
-            "WebSocket blocker works! Machines now auto-stop after ~5.5 min of inactivity.
-            Key debugging insight: When WebSocket is blocked, Vite switches to HTTP polling mode.
-            When we unblock, Vite doesn't automatically create a new WebSocket - it stays polling.
-            The fix: refresh the iframe on wake to force Vite to reinitialize from scratch.
-            Testing the full cycle: machine stops → user returns → HMR works."
-            <span className="text-[#6e7681] block mt-1">— January 31, 2026 (4:16 PM - test started)</span>
+            "v2.1.1 deployed - cleaned up dead service worker code and set production timing (16 min before sleep).
+            The iframe blink on wake? We're causing it ourselves by calling iframe.src = iframe.src.
+            Documented a potential fix: just send jarvis-wake without refreshing, temporarily block location.reload().
+            Now moving to voice input - building our own Wispr Flow for the product."
+            <span className="text-[#6e7681] block mt-1">— February 1, 2026</span>
           </p>
         </div>
       </section>
 
       {/* Last Updated */}
       <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Last updated: January 31, 2026 4:20 PM - WebSocket blocker implemented. Testing HMR after wake.
+        Last updated: February 1, 2026 - v2.1.1 deployed. Starting voice input research.
       </div>
     </div>
   );
