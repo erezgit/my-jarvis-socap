@@ -39,23 +39,30 @@ interface Feature {
 
 // MVP Feature Checklist
 const mvpFeatures: Feature[] = [
-  { id: "opus-sonnet", label: "Automatic Opus/Sonnet switching", icon: Cpu, status: "done", note: "Ticket 003" },
-  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "todo", tag: "Testing" },
-  { id: "voice-recording", label: "Internal voice recording (replace Wispr Flow)", icon: Mic, status: "todo", note: "Up next" },
-  { id: "auto-memory", label: "Auto memory system", icon: Database, status: "todo", note: "Need new approach" },
-  { id: "claude-md", label: "Define general purpose CLAUDE.md and skills", icon: BookOpen, status: "todo" },
-  { id: "user-skills", label: "Define general skills for users", icon: Users, status: "todo" },
-  { id: "onboarding", label: "Define new user onboarding", icon: UserPlus, status: "todo" },
-  { id: "file-download", label: "Download any file from Jarvis", icon: Download, status: "todo" },
+  // Done
+  { id: "opus-sonnet", label: "Implement Opus/Sonnet switching", icon: Cpu, status: "done", tag: "Build fallback" },
+  { id: "voice-recording", label: "Build internal voice recording", icon: Mic, status: "done", tag: "Replace Wispr" },
+  // In Progress
+  { id: "auto-memory", label: "Build auto memory system", icon: Database, status: "in_progress", tag: "Design architecture" },
+  // Todo - Core Features
+  { id: "token-tracking", label: "Track token usage precisely", icon: Cpu, status: "todo", tag: "Build tracking" },
+  { id: "payment-system", label: "Integrate payment system", icon: Rocket, status: "todo", tag: "Add Stripe" },
+  { id: "auth-system", label: "Add Google and email login", icon: Users, status: "todo", tag: "Integrate OAuth" },
+  // Todo - Quality & UX
+  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "todo", tag: "Fix reader" },
+  { id: "claude-md", label: "Define general purpose quality", icon: BookOpen, status: "todo", tag: "Define standards" },
+  { id: "user-skills", label: "Define general skills for users", icon: Users, status: "todo", tag: "Create templates" },
+  { id: "onboarding", label: "Design new user onboarding", icon: UserPlus, status: "todo", tag: "Design flow" },
+  { id: "file-download", label: "Enable file downloads from Jarvis", icon: Download, status: "todo", tag: "Build feature" },
 ];
 
 // Future Vision Features
 const futureFeatures: Feature[] = [
-  { id: "jarvis-in-jarvis", label: "My Jarvis App inside My Jarvis", icon: Bot, status: "todo" },
-  { id: "multi-agent", label: "Multi-agent orchestration", icon: Network, status: "todo" },
-  { id: "custom-tools", label: "Custom tool creation", icon: Wrench, status: "todo" },
-  { id: "team-collab", label: "Team collaboration features", icon: Share2, status: "todo" },
-  { id: "plugin-ecosystem", label: "Plugin ecosystem", icon: Puzzle, status: "todo" },
+  { id: "jarvis-in-jarvis", label: "Build Jarvis inside Jarvis", icon: Bot, status: "todo", tag: "Enable recursion" },
+  { id: "multi-agent", label: "Enable multi-agent orchestration", icon: Network, status: "todo", tag: "Build coordination" },
+  { id: "custom-tools", label: "Enable custom tool creation", icon: Wrench, status: "todo", tag: "Build tooling" },
+  { id: "team-collab", label: "Add team collaboration features", icon: Share2, status: "todo", tag: "Enable sharing" },
+  { id: "plugin-ecosystem", label: "Build plugin ecosystem", icon: Puzzle, status: "todo", tag: "Create marketplace" },
 ];
 
 // Kanban Column Component
