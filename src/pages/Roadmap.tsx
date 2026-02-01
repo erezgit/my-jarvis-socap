@@ -40,29 +40,31 @@ interface Feature {
 // MVP Feature Checklist
 const mvpFeatures: Feature[] = [
   // Done
-  { id: "opus-sonnet", label: "Implement Opus/Sonnet switching", icon: Cpu, status: "done", tag: "Build fallback" },
-  { id: "voice-recording", label: "Build internal voice recording", icon: Mic, status: "done", tag: "Replace Wispr" },
+  { id: "opus-sonnet", label: "Implement Opus/Sonnet switching", icon: Cpu, status: "done", tag: "Backend" },
   // In Progress
-  { id: "auto-memory", label: "Build auto memory system", icon: Database, status: "in_progress", tag: "Design architecture" },
-  // Todo - Core Features
-  { id: "token-tracking", label: "Track token usage precisely", icon: Cpu, status: "todo", tag: "Build tracking" },
-  { id: "payment-system", label: "Integrate payment system", icon: Rocket, status: "todo", tag: "Add Stripe" },
-  { id: "auth-system", label: "Add Google and email login", icon: Users, status: "todo", tag: "Integrate OAuth" },
-  // Todo - Quality & UX
-  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "todo", tag: "Fix reader" },
-  { id: "claude-md", label: "Define general purpose quality", icon: BookOpen, status: "todo", tag: "Define standards" },
-  { id: "user-skills", label: "Define general skills for users", icon: Users, status: "todo", tag: "Create templates" },
-  { id: "onboarding", label: "Design new user onboarding", icon: UserPlus, status: "todo", tag: "Design flow" },
-  { id: "file-download", label: "Enable file downloads from Jarvis", icon: Download, status: "todo", tag: "Build feature" },
+  { id: "voice-recording", label: "Build internal voice recording", icon: Mic, status: "in_progress", tag: "Product" },
+  // Todo - Agent
+  { id: "auto-memory", label: "Build auto memory system", icon: Database, status: "todo", tag: "Agent" },
+  // Todo - Backend
+  { id: "token-tracking", label: "Track token usage precisely", icon: Cpu, status: "todo", tag: "Backend" },
+  { id: "payment-system", label: "Integrate payment system", icon: Rocket, status: "todo", tag: "Backend" },
+  { id: "auth-system", label: "Add Google and email login", icon: Users, status: "todo", tag: "Backend" },
+  // Todo - Agent
+  { id: "pdf-reading", label: "Fix large PDF reading", icon: FileText, status: "todo", tag: "Agent" },
+  { id: "claude-md", label: "Define general purpose quality", icon: BookOpen, status: "todo", tag: "Agent" },
+  { id: "user-skills", label: "Define general skills for users", icon: Users, status: "todo", tag: "Agent" },
+  // Todo - Product
+  { id: "onboarding", label: "Design new user onboarding", icon: UserPlus, status: "todo", tag: "Product" },
+  { id: "file-download", label: "Enable file downloads from Jarvis", icon: Download, status: "todo", tag: "Product" },
 ];
 
 // Future Vision Features
 const futureFeatures: Feature[] = [
-  { id: "jarvis-in-jarvis", label: "Build Jarvis inside Jarvis", icon: Bot, status: "todo", tag: "Enable recursion" },
-  { id: "multi-agent", label: "Enable multi-agent orchestration", icon: Network, status: "todo", tag: "Build coordination" },
-  { id: "custom-tools", label: "Enable custom tool creation", icon: Wrench, status: "todo", tag: "Build tooling" },
-  { id: "team-collab", label: "Add team collaboration features", icon: Share2, status: "todo", tag: "Enable sharing" },
-  { id: "plugin-ecosystem", label: "Build plugin ecosystem", icon: Puzzle, status: "todo", tag: "Create marketplace" },
+  { id: "jarvis-in-jarvis", label: "Build Jarvis inside Jarvis", icon: Bot, status: "todo", tag: "Agent" },
+  { id: "multi-agent", label: "Enable multi-agent orchestration", icon: Network, status: "todo", tag: "Agent" },
+  { id: "custom-tools", label: "Enable custom tool creation", icon: Wrench, status: "todo", tag: "Agent" },
+  { id: "team-collab", label: "Add team collaboration features", icon: Share2, status: "todo", tag: "Product" },
+  { id: "plugin-ecosystem", label: "Build plugin ecosystem", icon: Puzzle, status: "todo", tag: "Backend" },
 ];
 
 // Kanban Column Component
@@ -110,7 +112,12 @@ function KanbanColumn({
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm text-[#e6edf3] leading-tight">{feature.label}</p>
                       {feature.tag && (
-                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#f59e0b]/20 text-[#f59e0b] flex-shrink-0">
+                        <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded flex-shrink-0 ${
+                          feature.tag === "Agent" ? "bg-[#3fb950]/20 text-[#3fb950]" :
+                          feature.tag === "Backend" ? "bg-[#58a6ff]/20 text-[#58a6ff]" :
+                          feature.tag === "Product" ? "bg-[#a78bfa]/20 text-[#a78bfa]" :
+                          "bg-[#f59e0b]/20 text-[#f59e0b]"
+                        }`}>
                           {feature.tag}
                         </span>
                       )}
@@ -228,16 +235,16 @@ const pillars = [
     icon: Target,
     color: "#58a6ff",
     status: "In Progress",
-    items: ["Voice + App working", "Opus/Sonnet done", "Onboarding flow"],
+    items: ["Voice done", "Opus/Sonnet done", "Onboarding flow", "Memory system"],
   },
   {
     id: "infrastructure",
-    title: "Infrastructure",
-    description: "Reliable & sustainable",
+    title: "Revenue Ready",
+    description: "Users can pay & use",
     icon: Server,
     color: "#f59e0b",
     status: "Needs Work",
-    items: ["Token management", "WebSocket caching", "Crash recovery"],
+    items: ["Token tracking", "Payment (Stripe)", "Auth (Google/email)"],
   },
   {
     id: "learning",
