@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { CheckCircle2, Circle, Mic, Square } from "lucide-react";
+import { CheckCircle2, Circle, Mic, Square, X } from "lucide-react";
 
 interface Task {
   name: string;
@@ -62,37 +62,57 @@ const phases: Phase[] = [
   },
 ];
 
-// Interactive UX Simulation Component
+// Waveform component that simulates audio response
+function Waveform({ isActive }: { isActive: boolean }) {
+  const [bars, setBars] = useState<number[]>([0.3, 0.5, 0.7, 0.4, 0.8, 0.5, 0.6, 0.3, 0.7, 0.5, 0.4, 0.6]);
+
+  useEffect(() => {
+    if (!isActive) return;
+    const interval = setInterval(() => {
+      setBars(prev => prev.map(() => 0.2 + Math.random() * 0.8));
+    }, 100);
+    return () => clearInterval(interval);
+  }, [isActive]);
+
+  return (
+    <div className="flex items-center gap-[2px] h-6">
+      {bars.map((height, i) => (
+        <div
+          key={i}
+          className="w-[2px] bg-[#8b949e] rounded-full transition-all duration-100"
+          style={{ height: isActive ? `${height * 100}%` : '20%' }}
+        />
+      ))}
+    </div>
+  );
+}
+
+// Interactive UX Simulation Component - Wispr Flow style
 function VoiceButtonSimulation() {
   const [state, setState] = useState<"idle" | "recording" | "processing" | "done">("idle");
   const [transcribedText, setTranscribedText] = useState("");
-  const [dots, setDots] = useState("");
 
-  // Animate processing dots
-  useEffect(() => {
-    if (state === "processing") {
-      const interval = setInterval(() => {
-        setDots(d => d.length >= 3 ? "" : d + ".");
-      }, 300);
-      return () => clearInterval(interval);
-    }
-  }, [state]);
-
-  // Simulate the full flow
-  const handleClick = () => {
+  const handleMicClick = () => {
     if (state === "idle") {
       setState("recording");
       setTranscribedText("");
-    } else if (state === "recording") {
+    }
+  };
+
+  const handleStop = () => {
+    if (state === "recording") {
       setState("processing");
-      // Simulate API call
       setTimeout(() => {
         setTranscribedText("Hey Jarvis, can you help me debug this component?");
         setState("done");
-        // Reset after showing result
         setTimeout(() => setState("idle"), 3000);
-      }, 1500);
+      }, 1200);
     }
+  };
+
+  const handleCancel = () => {
+    setState("idle");
+    setTranscribedText("");
   };
 
   return (
@@ -107,100 +127,107 @@ function VoiceButtonSimulation() {
           {/* Text Input Area */}
           <div className="flex-1 min-h-[40px] flex items-center">
             {state === "done" ? (
-              <span className="text-[#e6edf3] text-sm animate-pulse">{transcribedText}</span>
+              <span className="text-[#e6edf3] text-sm">{transcribedText}</span>
             ) : state === "processing" ? (
-              <span className="text-[#6e7681] text-sm">Transcribing{dots}</span>
+              <span className="text-[#6e7681] text-sm">Transcribing...</span>
             ) : (
               <span className="text-[#6e7681] text-sm">Message Jarvis...</span>
             )}
           </div>
 
-          {/* Microphone Button */}
-          <button
-            onClick={handleClick}
-            disabled={state === "processing" || state === "done"}
-            className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
-              state === "idle"
-                ? "bg-[#252525] hover:bg-[#333] text-[#6e7681] hover:text-[#e6edf3]"
-                : state === "recording"
-                ? "bg-[#3fb950] text-white"
-                : state === "processing"
-                ? "bg-[#f0883e] text-white"
-                : "bg-[#3fb950] text-white"
-            }`}
-          >
-            {/* Pulsing ring for recording */}
-            {state === "recording" && (
-              <>
-                <span className="absolute inset-0 rounded-full bg-[#3fb950] animate-ping opacity-30" />
-                <span className="absolute inset-[-4px] rounded-full border-2 border-[#3fb950] animate-pulse opacity-50" />
-              </>
-            )}
+          {/* Recording Controls - Wispr Flow style */}
+          {state === "recording" ? (
+            <div className="flex items-center gap-2 bg-[#252525] rounded-full px-2 py-1.5">
+              {/* Cancel button */}
+              <button
+                onClick={handleCancel}
+                className="w-7 h-7 rounded-full bg-[#333] hover:bg-[#444] flex items-center justify-center transition-colors"
+              >
+                <X className="w-3.5 h-3.5 text-[#8b949e]" />
+              </button>
 
-            {/* Processing spinner */}
-            {state === "processing" && (
-              <span className="absolute inset-[-2px] rounded-full border-2 border-t-transparent border-[#f0883e] animate-spin" />
-            )}
+              {/* Waveform */}
+              <div className="px-2">
+                <Waveform isActive={true} />
+              </div>
 
-            {/* Icon */}
-            {state === "recording" ? (
-              <Square className="w-4 h-4 relative z-10" />
-            ) : (
-              <Mic className="w-4 h-4 relative z-10" />
-            )}
-          </button>
+              {/* Stop button */}
+              <button
+                onClick={handleStop}
+                className="w-7 h-7 rounded-full bg-[#f85149] hover:bg-[#da3633] flex items-center justify-center transition-colors"
+              >
+                <Square className="w-3 h-3 text-white fill-white" />
+              </button>
+            </div>
+          ) : state === "processing" ? (
+            /* Processing state - subtle spinning border */
+            <div className="relative w-9 h-9 flex items-center justify-center">
+              <div className="absolute inset-0 rounded-full border-2 border-[#333]" />
+              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#58a6ff] animate-spin" />
+              <Mic className="w-4 h-4 text-[#6e7681]" />
+            </div>
+          ) : (
+            /* Idle state - just mic with hover */
+            <button
+              onClick={handleMicClick}
+              className="w-9 h-9 rounded-full bg-[#252525] hover:bg-[#333] flex items-center justify-center transition-colors group"
+            >
+              <Mic className="w-4 h-4 text-[#6e7681] group-hover:text-[#e6edf3] transition-colors" />
+            </button>
+          )}
         </div>
 
-        {/* State Labels */}
-        <div className="flex justify-center gap-4 mt-4 text-xs">
-          <div className={`flex items-center gap-1.5 px-2 py-1 rounded ${state === "idle" ? "bg-[#252525] text-[#e6edf3]" : "text-[#6e7681]"}`}>
-            <div className={`w-2 h-2 rounded-full ${state === "idle" ? "bg-[#6e7681]" : "bg-[#333]"}`} />
-            Ready
-          </div>
-          <div className={`flex items-center gap-1.5 px-2 py-1 rounded ${state === "recording" ? "bg-[#3fb950]/20 text-[#3fb950]" : "text-[#6e7681]"}`}>
-            <div className={`w-2 h-2 rounded-full ${state === "recording" ? "bg-[#3fb950]" : "bg-[#333]"}`} />
-            Recording
-          </div>
-          <div className={`flex items-center gap-1.5 px-2 py-1 rounded ${state === "processing" ? "bg-[#f0883e]/20 text-[#f0883e]" : "text-[#6e7681]"}`}>
-            <div className={`w-2 h-2 rounded-full ${state === "processing" ? "bg-[#f0883e]" : "bg-[#333]"}`} />
-            Processing
-          </div>
-          <div className={`flex items-center gap-1.5 px-2 py-1 rounded ${state === "done" ? "bg-[#58a6ff]/20 text-[#58a6ff]" : "text-[#6e7681]"}`}>
-            <div className={`w-2 h-2 rounded-full ${state === "done" ? "bg-[#58a6ff]" : "bg-[#333]"}`} />
-            Done
+        {/* State indicator - minimal */}
+        <div className="flex justify-center mt-4">
+          <div className="flex items-center gap-2 text-xs text-[#6e7681]">
+            <div className={`w-1.5 h-1.5 rounded-full transition-colors ${
+              state === "idle" ? "bg-[#6e7681]" :
+              state === "recording" ? "bg-[#f85149]" :
+              state === "processing" ? "bg-[#58a6ff]" :
+              "bg-[#3fb950]"
+            }`} />
+            <span>
+              {state === "idle" ? "Ready" :
+               state === "recording" ? "Listening..." :
+               state === "processing" ? "Processing" :
+               "Done"}
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Flow Diagram */}
+      {/* Simplified Flow Diagram */}
       <div className="mt-6 bg-[#0d1117] rounded-lg p-4">
-        <div className="flex items-center justify-between text-xs max-w-xl mx-auto">
-          <div className={`text-center p-3 rounded-lg transition-all ${state === "idle" ? "bg-[#252525] ring-2 ring-[#6e7681]" : "bg-[#1a1a1a]"}`}>
-            <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[#333] flex items-center justify-center">
+        <div className="flex items-center justify-center gap-6 text-xs">
+          <div className={`text-center transition-opacity ${state === "idle" ? "opacity-100" : "opacity-40"}`}>
+            <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center">
               <Mic className="w-4 h-4 text-[#6e7681]" />
             </div>
-            <div className="text-[#8b949e]">Click mic</div>
+            <div className="text-[#8b949e]">Click</div>
           </div>
-          <div className="text-[#6e7681]">→</div>
-          <div className={`text-center p-3 rounded-lg transition-all ${state === "recording" ? "bg-[#3fb950]/20 ring-2 ring-[#3fb950]" : "bg-[#1a1a1a]"}`}>
-            <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[#3fb950]/20 flex items-center justify-center">
-              <Mic className="w-4 h-4 text-[#3fb950]" />
+          <div className="text-[#333]">→</div>
+          <div className={`text-center transition-opacity ${state === "recording" ? "opacity-100" : "opacity-40"}`}>
+            <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center px-1">
+              <Waveform isActive={state === "recording"} />
             </div>
             <div className="text-[#8b949e]">Speak</div>
           </div>
-          <div className="text-[#6e7681]">→</div>
-          <div className={`text-center p-3 rounded-lg transition-all ${state === "processing" ? "bg-[#f0883e]/20 ring-2 ring-[#f0883e]" : "bg-[#1a1a1a]"}`}>
-            <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[#f0883e]/20 flex items-center justify-center">
-              <Square className="w-4 h-4 text-[#f0883e]" />
+          <div className="text-[#333]">→</div>
+          <div className={`text-center transition-opacity ${state === "processing" ? "opacity-100" : "opacity-40"}`}>
+            <div className="relative w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center">
+              {state === "processing" && (
+                <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#58a6ff] animate-spin" />
+              )}
+              <Mic className="w-4 h-4 text-[#6e7681]" />
             </div>
-            <div className="text-[#8b949e]">Click stop</div>
+            <div className="text-[#8b949e]">Process</div>
           </div>
-          <div className="text-[#6e7681]">→</div>
-          <div className={`text-center p-3 rounded-lg transition-all ${state === "done" ? "bg-[#58a6ff]/20 ring-2 ring-[#58a6ff]" : "bg-[#1a1a1a]"}`}>
-            <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[#58a6ff]/20 flex items-center justify-center">
-              <CheckCircle2 className="w-4 h-4 text-[#58a6ff]" />
+          <div className="text-[#333]">→</div>
+          <div className={`text-center transition-opacity ${state === "done" ? "opacity-100" : "opacity-40"}`}>
+            <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center">
+              <CheckCircle2 className="w-4 h-4 text-[#3fb950]" />
             </div>
-            <div className="text-[#8b949e]">Text appears</div>
+            <div className="text-[#8b949e]">Done</div>
           </div>
         </div>
       </div>
