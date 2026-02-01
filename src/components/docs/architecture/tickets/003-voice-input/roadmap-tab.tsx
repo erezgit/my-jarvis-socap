@@ -140,12 +140,16 @@ function VoiceButtonSimulation() {
                 : "bg-[#252525] hover:bg-[#333] text-[#6e7681] hover:text-[#e6edf3]"
             }`}
           >
-            {/* Processing spinner - subtle blue border */}
+            {/* Processing spinner - blue/purple gradient */}
             {state === "processing" && (
-              <>
-                <div className="absolute inset-0 rounded-full border border-[#333]" />
-                <div className="absolute inset-0 rounded-full border border-transparent border-t-[#58a6ff] animate-spin" />
-              </>
+              <div
+                className="absolute inset-0 rounded-full animate-spin"
+                style={{
+                  background: 'conic-gradient(from 0deg, transparent 0%, #58a6ff 25%, #a78bfa 50%, transparent 50%)',
+                  mask: 'radial-gradient(farthest-side, transparent calc(100% - 1.5px), black calc(100% - 1.5px))',
+                  WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 1.5px), black calc(100% - 1.5px))',
+                }}
+              />
             )}
 
             {/* Icon: waveform when recording, mic otherwise */}
@@ -196,7 +200,14 @@ function VoiceButtonSimulation() {
           <div className={`text-center transition-opacity ${state === "processing" ? "opacity-100" : "opacity-40"}`}>
             <div className="relative w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center text-[#6e7681]">
               {state === "processing" && (
-                <div className="absolute inset-0 rounded-full border border-transparent border-t-[#58a6ff] animate-spin" />
+                <div
+                  className="absolute inset-0 rounded-full animate-spin"
+                  style={{
+                    background: 'conic-gradient(from 0deg, transparent 0%, #58a6ff 25%, #a78bfa 50%, transparent 50%)',
+                    mask: 'radial-gradient(farthest-side, transparent calc(100% - 1.5px), black calc(100% - 1.5px))',
+                    WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 1.5px), black calc(100% - 1.5px))',
+                  }}
+                />
               )}
               <Mic className="w-4 h-4" />
             </div>
