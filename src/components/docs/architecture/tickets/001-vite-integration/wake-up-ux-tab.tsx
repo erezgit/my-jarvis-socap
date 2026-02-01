@@ -468,6 +468,46 @@ function SystemArchitectureDiagram() {
 export default function WakeUpUXTab() {
   return (
     <div className="space-y-6">
+      {/* Current Reality - Jan 31, 2026 */}
+      <section className="bg-[#f0883e]/20 border-2 border-[#f0883e] rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#f0883e] mb-4">Current Reality (Jan 31, 2026)</h2>
+
+        <div className="grid grid-cols-2 gap-4">
+          {/* What's Working */}
+          <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-[#3fb950] mb-2">✅ What's Actually Working</h3>
+            <ul className="text-xs text-[#8b949e] space-y-1">
+              <li>• <strong className="text-[#e6edf3]">WebSocket Blocker</strong> - Monkey-patches window.WebSocket in index.html</li>
+              <li>• <strong className="text-[#e6edf3]">Activity Tracker</strong> - useKeepAlive + SessionProvider with isSleepingRef</li>
+              <li>• <strong className="text-[#e6edf3]">Machine Auto-Stop</strong> - After ~5.5 min of blocked WebSocket</li>
+              <li>• <strong className="text-[#e6edf3]">Wake on Return</strong> - visibilitychange triggers ensure API + iframe refresh</li>
+              <li>• <strong className="text-[#e6edf3]">HMR After Wake</strong> - Iframe refresh resets Vite connection</li>
+            </ul>
+          </div>
+
+          {/* What's NOT Working */}
+          <div className="bg-[#f85149]/10 border border-[#f85149]/30 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-[#f85149] mb-2">❌ What's NOT Working</h3>
+            <ul className="text-xs text-[#8b949e] space-y-1">
+              <li>• <strong className="text-[#e6edf3]">Service Worker</strong> - vite-plugin-pwa only works in prod builds, we run dev mode</li>
+              <li>• <strong className="text-[#e6edf3]">UI Caching</strong> - Browser memory keeps iframe alive, NOT Service Worker</li>
+            </ul>
+            <div className="mt-2 text-xs text-[#f85149]">
+              The diagram below shows SW as part of the architecture, but it's <strong>dead code</strong> that never runs.
+            </div>
+          </div>
+        </div>
+
+        {/* Known Issues */}
+        <div className="mt-4 bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-lg p-4">
+          <h3 className="text-sm font-medium text-[#a78bfa] mb-2">⚠️ Known Issues</h3>
+          <ul className="text-xs text-[#8b949e] space-y-1">
+            <li>• <strong className="text-[#e6edf3]">Unnecessary refresh</strong> - We set isSleepingRef=true when sending sleep command, but machine takes 5+ min to actually stop. Tab switches during this window trigger unnecessary iframe refreshes.</li>
+            <li>• <strong className="text-[#e6edf3]">Hard refresh on wake</strong> - iframe.src reset causes full React re-init. User loses scroll position, form state, etc.</li>
+          </ul>
+        </div>
+      </section>
+
       {/* Problem Statement */}
       <section className="bg-[#f85149]/10 border border-[#f85149]/30 rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#f85149] mb-4">The Problem</h2>
@@ -805,13 +845,13 @@ export default function WakeUpUXTab() {
 
           {/* Phase 2 */}
           <div>
-            <h3 className="text-sm font-medium text-[#a78bfa] mb-3">Phase 2: Service Worker</h3>
+            <h3 className="text-sm font-medium text-[#f85149] mb-3">Phase 2: Service Worker (NOT WORKING)</h3>
             <div className="space-y-2">
               {[
-                { task: "Create sw.js with cache-first strategy for app shell", done: true },
-                { task: "Register Service Worker in main.tsx", done: true },
-                { task: "Define cache manifest (HTML, CSS, JS, fonts)", done: true },
-                { task: "Test: visit with machine running, stop machine, reload - should show cached UI", done: false },
+                { task: "vite-plugin-pwa config added to vite.config.ts", done: true },
+                { task: "Cache manifest defined (HTML, CSS, JS, fonts)", done: true },
+                { task: "SW actually generated and running", done: false },
+                { task: "Test: cached UI loads when machine stopped", done: false },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
                   {item.done ? (
@@ -824,9 +864,10 @@ export default function WakeUpUXTab() {
                   </span>
                 </div>
               ))}
-              <div className="text-xs text-[#6e7681] bg-[#1a1a1a] rounded p-2 mt-2">
-                <strong>Cache versioning:</strong> When deploying updates, change cache name (e.g., "app-v1" → "app-v2")
-                so browser knows to refresh. This is handled by vite-plugin-pwa automatically.
+              <div className="text-xs bg-[#f85149]/20 border border-[#f85149]/50 rounded p-2 mt-2">
+                <strong className="text-[#f85149]">BLOCKER:</strong> vite-plugin-pwa only generates SW during <code>vite build</code> (production).
+                We run <code>vite dev</code> on Fly.io for HMR. <strong>SW is configured but NEVER RUNS.</strong>
+                Consider removing this dead code or finding alternative approach.
               </div>
             </div>
           </div>
@@ -855,16 +896,18 @@ export default function WakeUpUXTab() {
             </div>
           </div>
 
-          {/* Phase 4: WebSocket Blocker */}
+          {/* Phase 4: WebSocket Blocker - COMPLETED */}
           <div>
-            <h3 className="text-sm font-medium text-[#a78bfa] mb-3">Phase 4: WebSocket Blocker (NEW - Required for auto-stop)</h3>
+            <h3 className="text-sm font-medium text-[#3fb950] mb-3">Phase 4: WebSocket Blocker ✅ COMPLETE</h3>
             <div className="space-y-2">
               {[
-                { task: "Add activity tracker to my-jarvis-web that sends postMessage to iframe", done: false },
-                { task: "Add WebSocket interceptor to my-jarvis-app-basic that blocks Vite reconnects when inactive", done: false },
-                { task: "Implement sleep/wake message handling in iframe", done: false },
-                { task: "Test: user inactive 16min → WebSocket blocked → machine stops after 5min", done: false },
-                { task: "Test: user returns → WebSocket unblocked → chat wakes machine → HMR reconnects", done: false },
+                { task: "Add activity tracker (useKeepAlive) to my-jarvis-web SessionProvider", done: true },
+                { task: "Add WebSocket interceptor to my-jarvis-app-basic index.html (monkey-patches window.WebSocket)", done: true },
+                { task: "Implement sleep/wake postMessage handling between parent and iframe", done: true },
+                { task: "Add isSleepingRef to SessionProvider for visibilitychange wake trigger", done: true },
+                { task: "Iframe refresh on wake to restore HMR connection", done: true },
+                { task: "Test: user inactive → WebSocket blocked → machine stops after ~5min", done: true },
+                { task: "Test: user returns → machine wakes → HMR works after iframe refresh", done: true },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 bg-[#252525] rounded-lg p-3">
                   {item.done ? (
@@ -877,9 +920,9 @@ export default function WakeUpUXTab() {
                   </span>
                 </div>
               ))}
-              <div className="text-xs text-[#6e7681] bg-[#1a1a1a] rounded p-2 mt-2">
-                <strong>Key insight:</strong> Without this, Vite's HMR WebSocket keeps the machine alive forever.
-                The WebSocket blocker is what enables Fly.io's auto-stop to actually work.
+              <div className="text-xs text-[#3fb950]/80 bg-[#3fb950]/10 border border-[#3fb950]/30 rounded p-2 mt-2">
+                <strong>Status (Jan 31, 2026):</strong> WebSocket blocker is fully working. Machines stop after inactivity,
+                wake when user returns, and HMR reconnects via iframe refresh. The blocker is what enables Fly.io auto-stop.
               </div>
             </div>
           </div>
