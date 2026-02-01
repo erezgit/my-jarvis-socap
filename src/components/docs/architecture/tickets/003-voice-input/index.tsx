@@ -51,7 +51,7 @@ export default function Ticket003VoiceInput() {
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs bg-[#3fb950]/20 text-[#3fb950] px-2 py-1 rounded-full">
-              Ready for Implementation
+              Implementation Complete
             </span>
           </div>
         </div>
@@ -73,12 +73,12 @@ export default function Ticket003VoiceInput() {
             <div className="text-xl font-bold text-[#3fb950]">✓</div>
             <div className="text-xs text-[#8b949e]">Architecture</div>
           </div>
-          <div className="bg-[#6e7681]/10 border border-[#6e7681]/30 rounded-lg p-3 text-center">
-            <div className="text-xl font-bold text-[#6e7681]">○</div>
+          <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center">
+            <div className="text-xl font-bold text-[#3fb950]">✓</div>
             <div className="text-xs text-[#8b949e]">Implementation</div>
           </div>
-          <div className="bg-[#6e7681]/10 border border-[#6e7681]/30 rounded-lg p-3 text-center">
-            <div className="text-xl font-bold text-[#6e7681]">○</div>
+          <div className="bg-[#f0883e]/10 border border-[#f0883e]/30 rounded-lg p-3 text-center">
+            <div className="text-xl font-bold text-[#f0883e]">◐</div>
             <div className="text-xs text-[#8b949e]">Testing</div>
           </div>
         </div>
