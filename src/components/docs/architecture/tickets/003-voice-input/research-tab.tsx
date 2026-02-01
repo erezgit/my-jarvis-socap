@@ -1,6 +1,200 @@
 "use client";
 
-import { CheckCircle2, XCircle, AlertTriangle, Zap, DollarSign, Clock, Shield } from "lucide-react";
+import { CheckCircle2, XCircle, AlertTriangle, Zap, DollarSign, Clock, Shield, Play } from "lucide-react";
+import { useCallback } from "react";
+
+// Sound generator using Web Audio API
+function useSoundGenerator() {
+  const playSound = useCallback((type: string) => {
+    const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+
+    switch (type) {
+      // START sounds
+      case 'soft-chime': {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.value = 880;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0, audioContext.currentTime);
+        gain.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.2);
+        break;
+      }
+      case 'double-blip': {
+        [0, 0.08].forEach((delay, i) => {
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.frequency.value = i === 0 ? 440 : 880;
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0, audioContext.currentTime + delay);
+          gain.gain.linearRampToValueAtTime(0.25, audioContext.currentTime + delay + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + delay + 0.07);
+          osc.start(audioContext.currentTime + delay);
+          osc.stop(audioContext.currentTime + delay + 0.07);
+        });
+        break;
+      }
+      case 'breath-in': {
+        const bufferSize = audioContext.sampleRate * 0.3;
+        const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (i / bufferSize) * 0.3;
+        }
+        const source = audioContext.createBufferSource();
+        const filter = audioContext.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 2000;
+        source.buffer = buffer;
+        source.connect(filter);
+        filter.connect(audioContext.destination);
+        source.start();
+        break;
+      }
+      case 'crystal-tap': {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.value = 1200;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.4, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.1);
+        break;
+      }
+      case 'warm-hum': {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.setValueAtTime(220, audioContext.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, audioContext.currentTime + 0.25);
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0, audioContext.currentTime);
+        gain.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.05);
+        gain.gain.linearRampToValueAtTime(0.2, audioContext.currentTime + 0.2);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.25);
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.25);
+        break;
+      }
+      case 'spark': {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.setValueAtTime(2000, audioContext.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(3000, audioContext.currentTime + 0.04);
+        osc.frequency.exponentialRampToValueAtTime(1500, audioContext.currentTime + 0.08);
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.08);
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.08);
+        break;
+      }
+      // STOP sounds
+      case 'soft-release': {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.setValueAtTime(880, audioContext.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, audioContext.currentTime + 0.2);
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.2);
+        break;
+      }
+      case 'completion-ding': {
+        [261.63, 329.63, 392].forEach((freq, i) => {
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.frequency.value = freq;
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0, audioContext.currentTime);
+          gain.gain.linearRampToValueAtTime(0.15, audioContext.currentTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+          osc.start();
+          osc.stop(audioContext.currentTime + 0.3);
+        });
+        break;
+      }
+      case 'breath-out': {
+        const bufferSize = audioContext.sampleRate * 0.3;
+        const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize) * 0.3;
+        }
+        const source = audioContext.createBufferSource();
+        const filter = audioContext.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 2000;
+        source.buffer = buffer;
+        source.connect(filter);
+        filter.connect(audioContext.destination);
+        source.start();
+        break;
+      }
+      case 'click-off': {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.value = 150;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.4, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.05);
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.05);
+        break;
+      }
+      case 'fade-away': {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.value = 880;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+        osc.start();
+        osc.stop(audioContext.currentTime + 0.3);
+        break;
+      }
+    }
+  }, []);
+
+  return playSound;
+}
+
+// Play button component
+function PlayButton({ soundType }: { soundType: string }) {
+  const playSound = useSoundGenerator();
+
+  return (
+    <button
+      onClick={() => playSound(soundType)}
+      className="p-1.5 bg-[#58a6ff]/20 hover:bg-[#58a6ff]/40 rounded-full transition-colors"
+      title="Play sound"
+    >
+      <Play className="w-3 h-3 text-[#58a6ff]" fill="currentColor" />
+    </button>
+  );
+}
 
 export default function ResearchTab() {
   return (
@@ -265,32 +459,50 @@ chatInput.value = text;`}</pre>
           <h3 className="text-sm font-semibold text-[#3fb950] mb-3">▶️ START Recording Options</h3>
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">A. Soft Chime</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">A. Soft Chime</div>
+                <PlayButton soundType="soft-chime" />
+              </div>
               <div className="text-xs text-[#6e7681]">Single gentle high-pitched tone, like Siri activation</div>
               <div className="text-xs text-[#58a6ff] mt-1">~200ms, 880Hz sine wave with fade</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">B. Double Blip</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">B. Double Blip</div>
+                <PlayButton soundType="double-blip" />
+              </div>
               <div className="text-xs text-[#6e7681]">Two quick ascending tones, like iOS keyboard click</div>
               <div className="text-xs text-[#58a6ff] mt-1">~150ms, 440Hz→880Hz</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">C. Breath In</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">C. Breath In</div>
+                <PlayButton soundType="breath-in" />
+              </div>
               <div className="text-xs text-[#6e7681]">Soft white noise fade-in, organic feel</div>
               <div className="text-xs text-[#58a6ff] mt-1">~300ms, filtered noise</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">D. Crystal Tap</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">D. Crystal Tap</div>
+                <PlayButton soundType="crystal-tap" />
+              </div>
               <div className="text-xs text-[#6e7681]">Crisp digital tap, like touching glass</div>
               <div className="text-xs text-[#58a6ff] mt-1">~100ms, 1200Hz with fast decay</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">E. Warm Hum</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">E. Warm Hum</div>
+                <PlayButton soundType="warm-hum" />
+              </div>
               <div className="text-xs text-[#6e7681]">Low warm tone rising, like powering on</div>
               <div className="text-xs text-[#58a6ff] mt-1">~250ms, 220Hz→440Hz</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">F. Spark</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">F. Spark</div>
+                <PlayButton soundType="spark" />
+              </div>
               <div className="text-xs text-[#6e7681]">Quick bright spark, minimal and modern</div>
               <div className="text-xs text-[#58a6ff] mt-1">~80ms, 2000Hz chirp</div>
             </div>
@@ -302,32 +514,50 @@ chatInput.value = text;`}</pre>
           <h3 className="text-sm font-semibold text-[#f85149] mb-3">⏹️ STOP Recording Options</h3>
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">1. Soft Release</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">1. Soft Release</div>
+                <PlayButton soundType="soft-release" />
+              </div>
               <div className="text-xs text-[#6e7681]">Gentle descending tone, like setting something down</div>
               <div className="text-xs text-[#58a6ff] mt-1">~200ms, 880Hz→440Hz</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">2. Completion Ding</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">2. Completion Ding</div>
+                <PlayButton soundType="completion-ding" />
+              </div>
               <div className="text-xs text-[#6e7681]">Satisfying confirmation, like task complete</div>
               <div className="text-xs text-[#58a6ff] mt-1">~300ms, chord (C-E-G)</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">3. Breath Out</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">3. Breath Out</div>
+                <PlayButton soundType="breath-out" />
+              </div>
               <div className="text-xs text-[#6e7681]">Soft white noise fade-out, pairs with Breath In</div>
               <div className="text-xs text-[#58a6ff] mt-1">~300ms, filtered noise decay</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">4. Click Off</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">4. Click Off</div>
+                <PlayButton soundType="click-off" />
+              </div>
               <div className="text-xs text-[#6e7681]">Quick muted click, like button release</div>
               <div className="text-xs text-[#58a6ff] mt-1">~50ms, low thud</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">5. Fade Away</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">5. Fade Away</div>
+                <PlayButton soundType="fade-away" />
+              </div>
               <div className="text-xs text-[#6e7681]">The start sound in reverse, symmetrical</div>
               <div className="text-xs text-[#58a6ff] mt-1">Matches start sound</div>
             </div>
             <div className="bg-[#252525] rounded-lg p-3">
-              <div className="text-sm text-[#e6edf3] font-medium">6. Silent</div>
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm text-[#e6edf3] font-medium">6. Silent</div>
+                <span className="text-xs text-[#6e7681] italic">No sound</span>
+              </div>
               <div className="text-xs text-[#6e7681]">No sound - visual feedback only</div>
               <div className="text-xs text-[#58a6ff] mt-1">0ms</div>
             </div>
