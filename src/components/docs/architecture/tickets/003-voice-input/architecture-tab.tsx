@@ -23,8 +23,8 @@ export default function ArchitectureTab() {
             <ArrowRight className="w-5 h-5 text-[#6e7681]" />
             <div className="text-center p-4 bg-[#252525] rounded-lg border border-[#333] min-w-[120px]">
               <Server className="w-6 h-6 mx-auto mb-2 text-[#a78bfa]" />
-              <div className="text-[#e6edf3] font-medium">my-jarvis-agent</div>
-              <div className="text-xs text-[#6e7681] mt-1">/api/transcribe</div>
+              <div className="text-[#e6edf3] font-medium">my-jarvis-web</div>
+              <div className="text-xs text-[#6e7681] mt-1">Next.js API Route</div>
             </div>
             <ArrowRight className="w-5 h-5 text-[#6e7681]" />
             <div className="text-center p-4 bg-[#252525] rounded-lg border border-[#333] min-w-[120px]">
@@ -34,7 +34,7 @@ export default function ArchitectureTab() {
             </div>
           </div>
           <p className="text-center text-xs text-[#6e7681] mt-4">
-            Audio blob → Backend proxy → Whisper API → Transcribed text
+            Audio blob → Next.js API (Vercel) → Whisper API → Transcribed text
           </p>
         </div>
 
@@ -112,42 +112,40 @@ export default function ArchitectureTab() {
         </h2>
 
         <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-sm">
-          <div className="text-[#6e7681]"># Backend (my-jarvis-agent)</div>
+          <div className="text-[#6e7681]"># Backend (my-jarvis-web - Next.js API Routes)</div>
           <div className="mt-2 space-y-1">
-            <div className="text-[#8b949e]">lib/claude-webui-server/</div>
-            <div className="text-[#8b949e] pl-4">├── handlers/</div>
-            <div className="pl-8">
-              <span className="text-[#6e7681]">│   ├── </span>
-              <span className="text-[#8b949e]">voice.ts</span>
-              <span className="text-[#6e7681]"> (existing - serves audio)</span>
+            <div className="text-[#8b949e]">app/api/desktop/[userId]/</div>
+            <div className="pl-4">
+              <span className="text-[#8b949e]">├── </span>
+              <span className="text-[#8b949e]">voice/</span>
+              <span className="text-[#6e7681]"> (existing - TTS)</span>
             </div>
-            <div className="pl-8">
-              <span className="text-[#6e7681]">│   └── </span>
-              <span className="text-[#3fb950]">transcribe.ts</span>
-              <span className="text-[#3fb950]"> ← NEW</span>
-            </div>
-            <div className="text-[#8b949e] pl-4">├── middleware/</div>
-            <div className="pl-8">
-              <span className="text-[#6e7681]">│   └── </span>
-              <span className="text-[#8b949e]">auth.ts</span>
-              <span className="text-[#6e7681]"> (existing - JWT validation)</span>
+            <div className="pl-4">
+              <span className="text-[#8b949e]">├── </span>
+              <span className="text-[#8b949e]">upload/</span>
+              <span className="text-[#6e7681]"> (existing - file upload)</span>
             </div>
             <div className="pl-4">
               <span className="text-[#8b949e]">└── </span>
-              <span className="text-[#f0883e]">app.ts</span>
-              <span className="text-[#6e7681]"> ← add route here</span>
+              <span className="text-[#3fb950]">transcribe/route.ts</span>
+              <span className="text-[#3fb950]"> ← NEW (Whisper API)</span>
             </div>
           </div>
 
-          <div className="text-[#6e7681] mt-6"># Frontend (my-jarvis-app or my-jarvis-web)</div>
+          <div className="text-[#6e7681] mt-6"># Frontend (my-jarvis-web)</div>
           <div className="mt-2 space-y-1">
-            <div className="text-[#8b949e]">src/components/</div>
+            <div className="text-[#8b949e]">components/desktop/chat/</div>
             <div className="pl-4">
-              <span className="text-[#8b949e]">└── </span>
+              <span className="text-[#8b949e]">├── </span>
               <span className="text-[#3fb950]">VoiceInput.tsx</span>
               <span className="text-[#3fb950]"> ← NEW</span>
             </div>
-            <div className="text-[#8b949e]">src/hooks/</div>
+            <div className="pl-4">
+              <span className="text-[#8b949e]">└── </span>
+              <span className="text-[#f0883e]">ChatInput.tsx</span>
+              <span className="text-[#6e7681]"> ← integrated</span>
+            </div>
+            <div className="text-[#8b949e]">hooks/</div>
             <div className="pl-4">
               <span className="text-[#8b949e]">└── </span>
               <span className="text-[#3fb950]">useVoiceRecorder.ts</span>
@@ -159,54 +157,66 @@ export default function ArchitectureTab() {
 
       {/* Backend Code Example */}
       <section className="bg-[#1e1e1e] rounded-xl p-6">
-        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Backend: transcribe.ts</h2>
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Backend: transcribe/route.ts (Next.js API Route)</h2>
         <div className="bg-[#0d1117] rounded-lg p-4 overflow-x-auto">
-          <pre className="text-xs text-[#e6edf3] font-mono whitespace-pre">{`import { Context } from "hono";
-import OpenAI from "openai";
-import { ConfigContext } from "../middleware/config";
+          <pre className="text-xs text-[#e6edf3] font-mono whitespace-pre">{`// app/api/desktop/[userId]/transcribe/route.ts
+import { NextRequest } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import OpenAI from 'openai'
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
-});
+})
 
-export async function handleTranscribeRequest(c: Context<ConfigContext>) {
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ userId: string }> }
+) {
   try {
+    const { userId } = await params
+
+    // Auth via Supabase cookies
+    const supabase = await createClient()
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    if (authError || !user || user.id !== userId) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     // Get audio file from multipart form
-    const formData = await c.req.formData();
-    const audioFile = formData.get("audio") as File;
+    const formData = await request.formData()
+    const audioFile = formData.get('audio') as File | null
 
     if (!audioFile) {
-      return c.json({ success: false, error: "No audio file provided" }, 400);
+      return Response.json(
+        { success: false, error: 'No audio file provided' },
+        { status: 400 }
+      )
     }
 
     // Call Whisper API
     const transcription = await openai.audio.transcriptions.create({
       file: audioFile,
-      model: "whisper-1",
-      language: "en", // Optional: auto-detect if omitted
-      response_format: "json",
-    });
+      model: 'whisper-1',
+      response_format: 'json',
+    })
 
-    return c.json({
+    return Response.json({
       success: true,
       text: transcription.text,
-    });
+    })
   } catch (error) {
-    console.error("Transcription error:", error);
-    return c.json({
-      success: false,
-      error: "Transcription failed"
-    }, 500);
+    console.error('Transcription error:', error)
+    return Response.json(
+      { success: false, error: 'Transcription failed' },
+      { status: 500 }
+    )
   }
 }`}</pre>
         </div>
 
-        <div className="mt-4 bg-[#0d1117] rounded-lg p-4">
-          <div className="text-xs text-[#6e7681] mb-2">Register route in app.ts:</div>
-          <pre className="text-xs text-[#e6edf3] font-mono">{`import { handleTranscribeRequest } from "./handlers/transcribe";
-
-// Add after other routes (~line 145)
-app.post("/api/transcribe", requireAuth, (c) => handleTranscribeRequest(c));`}</pre>
+        <div className="mt-4 bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-4">
+          <div className="text-xs text-[#3fb950] font-medium mb-2">✓ No registration needed!</div>
+          <div className="text-xs text-[#8b949e]">Next.js App Router auto-discovers routes. Just create the file and deploy.</div>
         </div>
       </section>
 
@@ -363,13 +373,14 @@ export function VoiceInput({ onTranscription }: VoiceInputProps) {
 
         <div className="space-y-4">
           <div className="bg-[#0d1117] rounded-lg p-4">
-            <div className="text-xs text-[#6e7681] mb-2">Local Development (.env.development):</div>
+            <div className="text-xs text-[#6e7681] mb-2">Local Development (.env.local):</div>
             <pre className="text-xs text-[#e6edf3] font-mono">{`OPENAI_API_KEY=sk-...your-key-here`}</pre>
           </div>
 
           <div className="bg-[#0d1117] rounded-lg p-4">
-            <div className="text-xs text-[#6e7681] mb-2">Production (Fly.io):</div>
-            <pre className="text-xs text-[#e6edf3] font-mono">{`fly secrets set OPENAI_API_KEY=sk-...your-key-here`}</pre>
+            <div className="text-xs text-[#6e7681] mb-2">Production (Vercel Dashboard):</div>
+            <pre className="text-xs text-[#e6edf3] font-mono">{`Settings → Environment Variables → OPENAI_API_KEY`}</pre>
+            <div className="text-xs text-[#3fb950] mt-2">✓ Already configured in Vercel</div>
           </div>
 
           <div className="bg-[#f85149]/10 border border-[#f85149]/30 rounded-lg p-3">
