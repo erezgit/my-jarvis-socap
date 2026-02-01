@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { CheckCircle2, Circle, Mic, Square, X } from "lucide-react";
+import { CheckCircle2, Circle, Mic } from "lucide-react";
 
 interface Task {
   name: string;
@@ -62,45 +62,41 @@ const phases: Phase[] = [
   },
 ];
 
-// Waveform component that simulates audio response
+// Waveform component - fits inside the circle button
 function Waveform({ isActive }: { isActive: boolean }) {
-  const [bars, setBars] = useState<number[]>([0.3, 0.5, 0.7, 0.4, 0.8, 0.5, 0.6, 0.3, 0.7, 0.5, 0.4, 0.6]);
+  const [bars, setBars] = useState<number[]>([0.4, 0.6, 0.8, 0.5, 0.7, 0.4]);
 
   useEffect(() => {
     if (!isActive) return;
     const interval = setInterval(() => {
-      setBars(prev => prev.map(() => 0.2 + Math.random() * 0.8));
+      setBars(prev => prev.map(() => 0.3 + Math.random() * 0.7));
     }, 100);
     return () => clearInterval(interval);
   }, [isActive]);
 
   return (
-    <div className="flex items-center gap-[2px] h-6">
+    <div className="flex items-center justify-center gap-[2px] h-4">
       {bars.map((height, i) => (
         <div
           key={i}
-          className="w-[2px] bg-[#8b949e] rounded-full transition-all duration-100"
-          style={{ height: isActive ? `${height * 100}%` : '20%' }}
+          className="w-[2px] bg-current rounded-full transition-all duration-100"
+          style={{ height: isActive ? `${height * 100}%` : '30%' }}
         />
       ))}
     </div>
   );
 }
 
-// Interactive UX Simulation Component - Wispr Flow style
+// Interactive UX Simulation Component - Single button, waveform replaces mic
 function VoiceButtonSimulation() {
   const [state, setState] = useState<"idle" | "recording" | "processing" | "done">("idle");
   const [transcribedText, setTranscribedText] = useState("");
 
-  const handleMicClick = () => {
+  const handleClick = () => {
     if (state === "idle") {
       setState("recording");
       setTranscribedText("");
-    }
-  };
-
-  const handleStop = () => {
-    if (state === "recording") {
+    } else if (state === "recording") {
       setState("processing");
       setTimeout(() => {
         setTranscribedText("Hey Jarvis, can you help me debug this component?");
@@ -108,11 +104,6 @@ function VoiceButtonSimulation() {
         setTimeout(() => setState("idle"), 3000);
       }, 1200);
     }
-  };
-
-  const handleCancel = () => {
-    setState("idle");
-    setTranscribedText("");
   };
 
   return (
@@ -135,46 +126,31 @@ function VoiceButtonSimulation() {
             )}
           </div>
 
-          {/* Recording Controls - Wispr Flow style */}
-          {state === "recording" ? (
-            <div className="flex items-center gap-2 bg-[#252525] rounded-full px-2 py-1.5">
-              {/* Cancel button */}
-              <button
-                onClick={handleCancel}
-                className="w-7 h-7 rounded-full bg-[#333] hover:bg-[#444] flex items-center justify-center transition-colors"
-              >
-                <X className="w-3.5 h-3.5 text-[#8b949e]" />
-              </button>
+          {/* Single Circle Button - mic or waveform */}
+          <button
+            onClick={handleClick}
+            disabled={state === "processing" || state === "done"}
+            className={`relative w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+              state === "recording"
+                ? "bg-[#252525] text-[#e6edf3]"
+                : "bg-[#252525] hover:bg-[#333] text-[#6e7681] hover:text-[#e6edf3]"
+            }`}
+          >
+            {/* Processing spinner - subtle blue border */}
+            {state === "processing" && (
+              <>
+                <div className="absolute inset-0 rounded-full border-2 border-[#333]" />
+                <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#58a6ff] animate-spin" />
+              </>
+            )}
 
-              {/* Waveform */}
-              <div className="px-2">
-                <Waveform isActive={true} />
-              </div>
-
-              {/* Stop button */}
-              <button
-                onClick={handleStop}
-                className="w-7 h-7 rounded-full bg-[#f85149] hover:bg-[#da3633] flex items-center justify-center transition-colors"
-              >
-                <Square className="w-3 h-3 text-white fill-white" />
-              </button>
-            </div>
-          ) : state === "processing" ? (
-            /* Processing state - subtle spinning border */
-            <div className="relative w-9 h-9 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border-2 border-[#333]" />
-              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#58a6ff] animate-spin" />
-              <Mic className="w-4 h-4 text-[#6e7681]" />
-            </div>
-          ) : (
-            /* Idle state - just mic with hover */
-            <button
-              onClick={handleMicClick}
-              className="w-9 h-9 rounded-full bg-[#252525] hover:bg-[#333] flex items-center justify-center transition-colors group"
-            >
-              <Mic className="w-4 h-4 text-[#6e7681] group-hover:text-[#e6edf3] transition-colors" />
-            </button>
-          )}
+            {/* Icon: waveform when recording, mic otherwise */}
+            {state === "recording" ? (
+              <Waveform isActive={true} />
+            ) : (
+              <Mic className="w-4 h-4" />
+            )}
+          </button>
         </div>
 
         {/* State indicator - minimal */}
@@ -182,13 +158,13 @@ function VoiceButtonSimulation() {
           <div className="flex items-center gap-2 text-xs text-[#6e7681]">
             <div className={`w-1.5 h-1.5 rounded-full transition-colors ${
               state === "idle" ? "bg-[#6e7681]" :
-              state === "recording" ? "bg-[#f85149]" :
+              state === "recording" ? "bg-[#e6edf3]" :
               state === "processing" ? "bg-[#58a6ff]" :
               "bg-[#3fb950]"
             }`} />
             <span>
               {state === "idle" ? "Ready" :
-               state === "recording" ? "Listening..." :
+               state === "recording" ? "Listening... (click to stop)" :
                state === "processing" ? "Processing" :
                "Done"}
             </span>
@@ -200,25 +176,25 @@ function VoiceButtonSimulation() {
       <div className="mt-6 bg-[#0d1117] rounded-lg p-4">
         <div className="flex items-center justify-center gap-6 text-xs">
           <div className={`text-center transition-opacity ${state === "idle" ? "opacity-100" : "opacity-40"}`}>
-            <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center">
-              <Mic className="w-4 h-4 text-[#6e7681]" />
+            <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center text-[#6e7681]">
+              <Mic className="w-4 h-4" />
             </div>
             <div className="text-[#8b949e]">Click</div>
           </div>
           <div className="text-[#333]">→</div>
           <div className={`text-center transition-opacity ${state === "recording" ? "opacity-100" : "opacity-40"}`}>
-            <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center px-1">
+            <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center text-[#e6edf3]">
               <Waveform isActive={state === "recording"} />
             </div>
             <div className="text-[#8b949e]">Speak</div>
           </div>
           <div className="text-[#333]">→</div>
           <div className={`text-center transition-opacity ${state === "processing" ? "opacity-100" : "opacity-40"}`}>
-            <div className="relative w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center">
+            <div className="relative w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center text-[#6e7681]">
               {state === "processing" && (
                 <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#58a6ff] animate-spin" />
               )}
-              <Mic className="w-4 h-4 text-[#6e7681]" />
+              <Mic className="w-4 h-4" />
             </div>
             <div className="text-[#8b949e]">Process</div>
           </div>
