@@ -77,7 +77,7 @@ const phases: Phase[] = [
       { text: "SessionProvider sleep/wake handling with postMessage", done: true },
       { text: "Iframe refresh on wake to restore HMR connection", done: true },
       { text: "Verified: Machine stops after inactivity (5.5 min total)", done: true },
-      { text: "Testing: HMR works after wake (in progress)", done: false },
+      { text: "Verified: HMR works after wake (iframe refresh resets Vite connection)", done: true },
     ],
   },
 ];
