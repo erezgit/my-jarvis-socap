@@ -252,6 +252,98 @@ chatInput.value = text;`}</pre>
           At 300k+ min/month, consider self-hosted faster-whisper (~$300-500/mo).
         </p>
       </section>
+
+      {/* UI Feedback Sounds */}
+      <section className="bg-[#a78bfa]/10 border border-[#a78bfa]/30 rounded-xl p-6">
+        <h2 className="text-lg font-semibold text-[#a78bfa] mb-4">🔊 Microphone Feedback Sounds</h2>
+        <p className="text-sm text-[#8b949e] mb-4">
+          Choose sounds for recording start/stop. Goal: subtle, elegant, Apple-like.
+        </p>
+
+        {/* START Sounds */}
+        <div className="mb-6">
+          <h3 className="text-sm font-semibold text-[#3fb950] mb-3">▶️ START Recording Options</h3>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">A. Soft Chime</div>
+              <div className="text-xs text-[#6e7681]">Single gentle high-pitched tone, like Siri activation</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~200ms, 880Hz sine wave with fade</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">B. Double Blip</div>
+              <div className="text-xs text-[#6e7681]">Two quick ascending tones, like iOS keyboard click</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~150ms, 440Hz→880Hz</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">C. Breath In</div>
+              <div className="text-xs text-[#6e7681]">Soft white noise fade-in, organic feel</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~300ms, filtered noise</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">D. Crystal Tap</div>
+              <div className="text-xs text-[#6e7681]">Crisp digital tap, like touching glass</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~100ms, 1200Hz with fast decay</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">E. Warm Hum</div>
+              <div className="text-xs text-[#6e7681]">Low warm tone rising, like powering on</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~250ms, 220Hz→440Hz</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">F. Spark</div>
+              <div className="text-xs text-[#6e7681]">Quick bright spark, minimal and modern</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~80ms, 2000Hz chirp</div>
+            </div>
+          </div>
+        </div>
+
+        {/* STOP Sounds */}
+        <div>
+          <h3 className="text-sm font-semibold text-[#f85149] mb-3">⏹️ STOP Recording Options</h3>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">1. Soft Release</div>
+              <div className="text-xs text-[#6e7681]">Gentle descending tone, like setting something down</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~200ms, 880Hz→440Hz</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">2. Completion Ding</div>
+              <div className="text-xs text-[#6e7681]">Satisfying confirmation, like task complete</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~300ms, chord (C-E-G)</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">3. Breath Out</div>
+              <div className="text-xs text-[#6e7681]">Soft white noise fade-out, pairs with Breath In</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~300ms, filtered noise decay</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">4. Click Off</div>
+              <div className="text-xs text-[#6e7681]">Quick muted click, like button release</div>
+              <div className="text-xs text-[#58a6ff] mt-1">~50ms, low thud</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">5. Fade Away</div>
+              <div className="text-xs text-[#6e7681]">The start sound in reverse, symmetrical</div>
+              <div className="text-xs text-[#58a6ff] mt-1">Matches start sound</div>
+            </div>
+            <div className="bg-[#252525] rounded-lg p-3">
+              <div className="text-sm text-[#e6edf3] font-medium">6. Silent</div>
+              <div className="text-xs text-[#6e7681]">No sound - visual feedback only</div>
+              <div className="text-xs text-[#58a6ff] mt-1">0ms</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Recommended Pairings */}
+        <div className="mt-4 p-3 bg-[#0d1117] rounded-lg">
+          <div className="text-xs text-[#6e7681] mb-2">💡 Recommended Pairings:</div>
+          <div className="grid grid-cols-3 gap-2 text-xs">
+            <div className="text-[#e6edf3]"><strong>Apple-like:</strong> A + 1</div>
+            <div className="text-[#e6edf3]"><strong>Minimal:</strong> D + 4</div>
+            <div className="text-[#e6edf3]"><strong>Organic:</strong> C + 3</div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
