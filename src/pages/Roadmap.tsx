@@ -56,6 +56,7 @@ const mvpFeatures: Feature[] = [
   // Todo - Product
   { id: "onboarding", label: "Design new user onboarding", icon: UserPlus, status: "todo", tag: "Product" },
   { id: "file-download", label: "Enable file downloads from Jarvis", icon: Download, status: "todo", tag: "Product" },
+  { id: "doc-viewers", label: "Add document viewers (PDF, Docs)", icon: FileText, status: "todo", tag: "Product" },
 ];
 
 // Future Vision Features

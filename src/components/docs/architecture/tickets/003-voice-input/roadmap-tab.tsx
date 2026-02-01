@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, Circle } from "lucide-react";
+import { useState, useEffect } from "react";
+import { CheckCircle2, Circle, Mic, Square } from "lucide-react";
 
 interface Task {
   name: string;
@@ -61,9 +62,158 @@ const phases: Phase[] = [
   },
 ];
 
+// Interactive UX Simulation Component
+function VoiceButtonSimulation() {
+  const [state, setState] = useState<"idle" | "recording" | "processing" | "done">("idle");
+  const [transcribedText, setTranscribedText] = useState("");
+  const [dots, setDots] = useState("");
+
+  // Animate processing dots
+  useEffect(() => {
+    if (state === "processing") {
+      const interval = setInterval(() => {
+        setDots(d => d.length >= 3 ? "" : d + ".");
+      }, 300);
+      return () => clearInterval(interval);
+    }
+  }, [state]);
+
+  // Simulate the full flow
+  const handleClick = () => {
+    if (state === "idle") {
+      setState("recording");
+      setTranscribedText("");
+    } else if (state === "recording") {
+      setState("processing");
+      // Simulate API call
+      setTimeout(() => {
+        setTranscribedText("Hey Jarvis, can you help me debug this component?");
+        setState("done");
+        // Reset after showing result
+        setTimeout(() => setState("idle"), 3000);
+      }, 1500);
+    }
+  };
+
+  return (
+    <section className="bg-[#1e1e1e] rounded-xl p-6">
+      <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Interactive UX Simulation</h2>
+      <p className="text-sm text-[#6e7681] mb-6">Click the microphone to try the voice input flow:</p>
+
+      {/* Chat Input Simulation */}
+      <div className="bg-[#0d1117] rounded-xl p-4 max-w-2xl mx-auto">
+        {/* Simulated Chat Input */}
+        <div className="flex items-center gap-3 bg-[#161616] rounded-lg p-3 border border-[#333]">
+          {/* Text Input Area */}
+          <div className="flex-1 min-h-[40px] flex items-center">
+            {state === "done" ? (
+              <span className="text-[#e6edf3] text-sm animate-pulse">{transcribedText}</span>
+            ) : state === "processing" ? (
+              <span className="text-[#6e7681] text-sm">Transcribing{dots}</span>
+            ) : (
+              <span className="text-[#6e7681] text-sm">Message Jarvis...</span>
+            )}
+          </div>
+
+          {/* Microphone Button */}
+          <button
+            onClick={handleClick}
+            disabled={state === "processing" || state === "done"}
+            className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
+              state === "idle"
+                ? "bg-[#252525] hover:bg-[#333] text-[#6e7681] hover:text-[#e6edf3]"
+                : state === "recording"
+                ? "bg-[#3fb950] text-white"
+                : state === "processing"
+                ? "bg-[#f0883e] text-white"
+                : "bg-[#3fb950] text-white"
+            }`}
+          >
+            {/* Pulsing ring for recording */}
+            {state === "recording" && (
+              <>
+                <span className="absolute inset-0 rounded-full bg-[#3fb950] animate-ping opacity-30" />
+                <span className="absolute inset-[-4px] rounded-full border-2 border-[#3fb950] animate-pulse opacity-50" />
+              </>
+            )}
+
+            {/* Processing spinner */}
+            {state === "processing" && (
+              <span className="absolute inset-[-2px] rounded-full border-2 border-t-transparent border-[#f0883e] animate-spin" />
+            )}
+
+            {/* Icon */}
+            {state === "recording" ? (
+              <Square className="w-4 h-4 relative z-10" />
+            ) : (
+              <Mic className="w-4 h-4 relative z-10" />
+            )}
+          </button>
+        </div>
+
+        {/* State Labels */}
+        <div className="flex justify-center gap-4 mt-4 text-xs">
+          <div className={`flex items-center gap-1.5 px-2 py-1 rounded ${state === "idle" ? "bg-[#252525] text-[#e6edf3]" : "text-[#6e7681]"}`}>
+            <div className={`w-2 h-2 rounded-full ${state === "idle" ? "bg-[#6e7681]" : "bg-[#333]"}`} />
+            Ready
+          </div>
+          <div className={`flex items-center gap-1.5 px-2 py-1 rounded ${state === "recording" ? "bg-[#3fb950]/20 text-[#3fb950]" : "text-[#6e7681]"}`}>
+            <div className={`w-2 h-2 rounded-full ${state === "recording" ? "bg-[#3fb950]" : "bg-[#333]"}`} />
+            Recording
+          </div>
+          <div className={`flex items-center gap-1.5 px-2 py-1 rounded ${state === "processing" ? "bg-[#f0883e]/20 text-[#f0883e]" : "text-[#6e7681]"}`}>
+            <div className={`w-2 h-2 rounded-full ${state === "processing" ? "bg-[#f0883e]" : "bg-[#333]"}`} />
+            Processing
+          </div>
+          <div className={`flex items-center gap-1.5 px-2 py-1 rounded ${state === "done" ? "bg-[#58a6ff]/20 text-[#58a6ff]" : "text-[#6e7681]"}`}>
+            <div className={`w-2 h-2 rounded-full ${state === "done" ? "bg-[#58a6ff]" : "bg-[#333]"}`} />
+            Done
+          </div>
+        </div>
+      </div>
+
+      {/* Flow Diagram */}
+      <div className="mt-6 bg-[#0d1117] rounded-lg p-4">
+        <div className="flex items-center justify-between text-xs max-w-xl mx-auto">
+          <div className={`text-center p-3 rounded-lg transition-all ${state === "idle" ? "bg-[#252525] ring-2 ring-[#6e7681]" : "bg-[#1a1a1a]"}`}>
+            <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[#333] flex items-center justify-center">
+              <Mic className="w-4 h-4 text-[#6e7681]" />
+            </div>
+            <div className="text-[#8b949e]">Click mic</div>
+          </div>
+          <div className="text-[#6e7681]">→</div>
+          <div className={`text-center p-3 rounded-lg transition-all ${state === "recording" ? "bg-[#3fb950]/20 ring-2 ring-[#3fb950]" : "bg-[#1a1a1a]"}`}>
+            <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[#3fb950]/20 flex items-center justify-center">
+              <Mic className="w-4 h-4 text-[#3fb950]" />
+            </div>
+            <div className="text-[#8b949e]">Speak</div>
+          </div>
+          <div className="text-[#6e7681]">→</div>
+          <div className={`text-center p-3 rounded-lg transition-all ${state === "processing" ? "bg-[#f0883e]/20 ring-2 ring-[#f0883e]" : "bg-[#1a1a1a]"}`}>
+            <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[#f0883e]/20 flex items-center justify-center">
+              <Square className="w-4 h-4 text-[#f0883e]" />
+            </div>
+            <div className="text-[#8b949e]">Click stop</div>
+          </div>
+          <div className="text-[#6e7681]">→</div>
+          <div className={`text-center p-3 rounded-lg transition-all ${state === "done" ? "bg-[#58a6ff]/20 ring-2 ring-[#58a6ff]" : "bg-[#1a1a1a]"}`}>
+            <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-[#58a6ff]/20 flex items-center justify-center">
+              <CheckCircle2 className="w-4 h-4 text-[#58a6ff]" />
+            </div>
+            <div className="text-[#8b949e]">Text appears</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function RoadmapTab() {
   return (
     <div className="space-y-6">
+      {/* Interactive UX Simulation */}
+      <VoiceButtonSimulation />
+
       {/* Recommendation Banner */}
       <section className="bg-[#3fb950]/10 border-2 border-[#3fb950] rounded-xl p-6">
         <h2 className="text-lg font-semibold text-[#3fb950] mb-4">Recommendation: OpenAI Whisper API</h2>
