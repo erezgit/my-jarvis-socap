@@ -506,6 +506,60 @@ export default function WakeUpUXTab() {
             <li>• <strong className="text-[#e6edf3]">Hard refresh on wake</strong> - iframe.src reset causes full React re-init. User loses scroll position, form state, etc.</li>
           </ul>
         </div>
+
+        {/* Potential Solution for Blink - Jan 31, 2026 */}
+        <div className="mt-4 bg-[#58a6ff]/10 border border-[#58a6ff]/30 rounded-lg p-4">
+          <h3 className="text-sm font-medium text-[#58a6ff] mb-2">💡 Potential Solution: No-Blink Wake (Jan 31, 2026)</h3>
+          <p className="text-xs text-[#8b949e] mb-3">
+            We discovered that WE cause the blink by calling <code className="text-[#e6edf3]">refreshIframes()</code> which does <code className="text-[#e6edf3]">iframe.src = iframe.src</code> - a full page reload.
+            There may be a simpler approach that avoids the blink entirely.
+          </p>
+
+          <div className="space-y-3">
+            <div className="bg-[#0d1117] rounded p-3">
+              <div className="text-xs font-medium text-[#3fb950] mb-2">Proposed Fix:</div>
+              <ol className="text-xs text-[#8b949e] space-y-1 list-decimal list-inside">
+                <li>Remove <code className="text-[#e6edf3]">refreshIframes()</code> call from <code className="text-[#e6edf3]">handleWake</code> in SessionProvider</li>
+                <li>Just send <code className="text-[#e6edf3]">jarvis-wake</code> postMessage to unblock WebSocket</li>
+                <li>On iframe side, temporarily block <code className="text-[#e6edf3]">location.reload()</code> for 5 seconds</li>
+                <li>Vite reconnects naturally via WebSocket - no blink!</li>
+              </ol>
+            </div>
+
+            <div className="bg-[#0d1117] rounded p-3">
+              <div className="text-xs font-medium text-[#a78bfa] mb-2">Code Changes:</div>
+              <div className="space-y-2">
+                <div>
+                  <div className="text-xs text-[#6e7681]">SessionProvider.tsx - handleWake:</div>
+                  <pre className="text-xs text-[#e6edf3] font-mono mt-1 bg-[#161b22] p-2 rounded overflow-x-auto">{`const handleWake = useCallback(() => {
+  if (!isSleepingRef.current) return
+  isSleepingRef.current = false
+  fetch(\`/api/desktop/\${userId}/infrastructure/ensure\`, { method: 'POST' })
+  // Just send wake - no iframe refresh!
+  sendToIframes({ type: 'jarvis-wake' })
+}, [userId])`}</pre>
+                </div>
+
+                <div>
+                  <div className="text-xs text-[#6e7681]">index.html - on jarvis-wake:</div>
+                  <pre className="text-xs text-[#e6edf3] font-mono mt-1 bg-[#161b22] p-2 rounded overflow-x-auto">{`if (event.data.type === 'jarvis-wake') {
+  sleepMode = false;
+
+  // Block any reload Vite might try
+  const originalReload = location.reload.bind(location);
+  location.reload = () => console.log('[Blocked reload]');
+  setTimeout(() => { location.reload = originalReload; }, 5000);
+}`}</pre>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-xs text-[#f0883e] bg-[#f0883e]/10 rounded p-2">
+              <strong>Status:</strong> Not implemented. Documented for future consideration.
+              Current behavior (iframe refresh on wake) works but causes a visual blink.
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Problem Statement */}
