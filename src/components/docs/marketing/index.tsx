@@ -49,9 +49,9 @@ export default function MarketingHub() {
         </div>
 
         {/* Philosophy Banner */}
-        <div className="bg-[#a855f7]/10 rounded-xl p-4 text-center">
-          <p className="text-lg text-[#a855f7] italic font-medium">
-            &quot;First 100 users at $10-20/month - who are they and where do they hang out?&quot;
+        <div className="bg-[#3fb950]/10 rounded-xl p-4 text-center">
+          <p className="text-lg text-[#3fb950] italic font-medium">
+            &quot;We already made $400 - now let&apos;s scale the consulting service while building the product.&quot;
           </p>
         </div>
 
