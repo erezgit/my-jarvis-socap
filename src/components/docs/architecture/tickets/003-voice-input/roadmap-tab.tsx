@@ -83,7 +83,7 @@ function Waveform({ isActive }: { isActive: boolean }) {
       {bars.map((height, i) => (
         <div
           key={i}
-          className="w-[2px] bg-current rounded-full transition-all duration-150"
+          className="w-[2px] bg-[#e6edf3] rounded-full transition-all duration-150"
           style={{ height: isActive ? `${height * 100}%` : '30%' }}
         />
       ))}
