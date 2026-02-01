@@ -64,22 +64,26 @@ const phases: Phase[] = [
 
 // Waveform component - fits inside the circle button
 function Waveform({ isActive }: { isActive: boolean }) {
-  const [bars, setBars] = useState<number[]>([0.4, 0.6, 0.8, 0.5, 0.7, 0.4]);
+  const [bars, setBars] = useState<number[]>([0.5, 0.6, 0.7, 0.6, 0.5]);
 
   useEffect(() => {
     if (!isActive) return;
     const interval = setInterval(() => {
-      setBars(prev => prev.map(() => 0.3 + Math.random() * 0.7));
-    }, 100);
+      setBars(prev => prev.map((_, i) => {
+        // Subtle variation - center bars slightly taller
+        const base = i === 2 ? 0.55 : i === 1 || i === 3 ? 0.45 : 0.35;
+        return base + Math.random() * 0.3;
+      }));
+    }, 150);
     return () => clearInterval(interval);
   }, [isActive]);
 
   return (
-    <div className="flex items-center justify-center gap-[2px] h-4">
+    <div className="flex items-center justify-center gap-[1px] h-3">
       {bars.map((height, i) => (
         <div
           key={i}
-          className="w-[2px] bg-current rounded-full transition-all duration-100"
+          className="w-[1.5px] bg-current rounded-full transition-all duration-150"
           style={{ height: isActive ? `${height * 100}%` : '30%' }}
         />
       ))}
