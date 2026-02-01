@@ -143,8 +143,8 @@ function VoiceButtonSimulation() {
             {/* Processing spinner - subtle blue border */}
             {state === "processing" && (
               <>
-                <div className="absolute inset-0 rounded-full border-2 border-[#333]" />
-                <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#58a6ff] animate-spin" />
+                <div className="absolute inset-0 rounded-full border border-[#333]" />
+                <div className="absolute inset-0 rounded-full border border-transparent border-t-[#58a6ff] animate-spin" />
               </>
             )}
 
@@ -196,7 +196,7 @@ function VoiceButtonSimulation() {
           <div className={`text-center transition-opacity ${state === "processing" ? "opacity-100" : "opacity-40"}`}>
             <div className="relative w-10 h-10 mx-auto mb-2 rounded-full bg-[#252525] flex items-center justify-center text-[#6e7681]">
               {state === "processing" && (
-                <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#58a6ff] animate-spin" />
+                <div className="absolute inset-0 rounded-full border border-transparent border-t-[#58a6ff] animate-spin" />
               )}
               <Mic className="w-4 h-4" />
             </div>
