@@ -1,7 +1,7 @@
 {
   "agent": "researcher",
   "status": "done",
-  "task": "Voice-to-text solutions research for Wispr Flow-like feature: OpenAI Whisper, alternative APIs, browser-native options, self-hosted solutions, architecture patterns, and implementation recommendations",
-  "result": "Comprehensive research report completed with 25 searches and 60+ sources. RECOMMENDATION: Start with OpenAI Whisper API ($0.006/min) for MVP simplicity, upgrade to Deepgram (<300ms latency) if real-time becomes critical, consider self-hosted faster-whisper only at 100k+ min/month. Report covers: (1) OpenAI Whisper API + new Realtime API, (2) Alternative APIs (Google Cloud, Azure, Deepgram, AssemblyAI), (3) Web Speech API + on-device mode, (4) Self-hosted options (faster-whisper, whisper.cpp, Fly.io deployment), (5) WebSocket streaming architecture, (6) MediaRecorder best practices, (7) Push-to-talk UI/UX, (8) VAD libraries, (9) Cost comparison (100 users = $180/month Whisper, $231/month Deepgram), (10) Privacy analysis, (11) How Wispr Flow works, (12) Phase-by-phase implementation roadmap. Full report: /Users/erezfern/Workspace/jarvis/research/voice-to-text-wispr-flow-research.md",
-  "lastUpdated": "2026-02-01T14:30:00Z"
+  "task": "OpenAI Whisper API best practices for React/Next.js (2026): MediaRecorder setup, API architecture, React hooks/libraries, streaming vs batch, error handling, performance optimization",
+  "result": "Comprehensive research completed with 20+ searches and 60+ sources. Key findings: (1) WebM/Opus at 16kHz mono 32kbps optimal for Whisper, (2) Backend proxy REQUIRED - never expose API keys, (3) use-whisper React hook recommended for production, (4) Batch processing preferred over streaming (Whisper doesn't support real-time), (5) VAD reduces costs 30-50%, (6) Next.js 15 Server Actions or API Routes for secure uploads, (7) $0.006/min pricing with GPT-4o Mini at $0.003/min, (8) HTTPS required even on localhost. Full report: /Users/erezfern/Workspace/jarvis/research/whisper-api-react-nextjs-best-practices-2026.md",
+  "lastUpdated": "2026-02-01T15:45:00Z"
 }

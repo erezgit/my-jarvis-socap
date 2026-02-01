@@ -1,23 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { Map, TestTube, Mic } from "lucide-react";
+import { Map, TestTube, Mic, Code } from "lucide-react";
 import RoadmapTab from "./roadmap-tab";
 import ResearchTab from "./research-tab";
+import ArchitectureTab from "./architecture-tab";
 
-type ViewId = "roadmap" | "research";
+type ViewId = "roadmap" | "architecture" | "research";
 
 export default function Ticket003VoiceInput() {
   const [activeView, setActiveView] = useState<ViewId>("roadmap");
 
   const views = [
     { id: "roadmap" as ViewId, label: "Roadmap", icon: Map },
+    { id: "architecture" as ViewId, label: "Architecture", icon: Code },
     { id: "research" as ViewId, label: "Research", icon: TestTube },
   ];
 
   const renderTab = () => {
     switch (activeView) {
       case "roadmap": return <RoadmapTab />;
+      case "architecture": return <ArchitectureTab />;
       case "research": return <ResearchTab />;
       default: return <RoadmapTab />;
     }
@@ -47,8 +50,8 @@ export default function Ticket003VoiceInput() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs bg-[#f0883e]/20 text-[#f0883e] px-2 py-1 rounded-full">
-              Research Phase
+            <span className="text-xs bg-[#3fb950]/20 text-[#3fb950] px-2 py-1 rounded-full">
+              Ready for Implementation
             </span>
           </div>
         </div>
@@ -66,9 +69,9 @@ export default function Ticket003VoiceInput() {
             <div className="text-xl font-bold text-[#3fb950]">✓</div>
             <div className="text-xs text-[#8b949e]">Research Done</div>
           </div>
-          <div className="bg-[#6e7681]/10 border border-[#6e7681]/30 rounded-lg p-3 text-center">
-            <div className="text-xl font-bold text-[#6e7681]">○</div>
-            <div className="text-xs text-[#8b949e]">API Choice</div>
+          <div className="bg-[#3fb950]/10 border border-[#3fb950]/30 rounded-lg p-3 text-center">
+            <div className="text-xl font-bold text-[#3fb950]">✓</div>
+            <div className="text-xs text-[#8b949e]">Architecture</div>
           </div>
           <div className="bg-[#6e7681]/10 border border-[#6e7681]/30 rounded-lg p-3 text-center">
             <div className="text-xl font-bold text-[#6e7681]">○</div>
