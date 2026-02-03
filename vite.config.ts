@@ -97,7 +97,7 @@ export default defineConfig({
     },
   },
   server: {
-    port: isFlydeploy ? 5173 : 3200,
+    port: isFlydeploy ? 5173 : 3400,
     host: '0.0.0.0', // Allow external connections
     hmr: isFlydeploy ? {
       // On Fly.io: HMR goes through Rust proxy at /vite-ws

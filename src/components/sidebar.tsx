@@ -1,28 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Box, Users, Settings, BookOpen, Map, FileCode, Brain, GraduationCap } from "lucide-react";
-import { Orb, oceanDepthsPreset, galaxyPreset, emeraldPreset, goldenGlowPreset } from "react-ai-orb";
-
-// Jarvis state for the sidebar orb - LIVE CANVAS: edit this to change orb state
-type JarvisState = "idle" | "thinking" | "listening" | "talking";
-const JARVIS_STATE: JarvisState = "idle";
-
-// State configurations for the orb - Apple-inspired: subtle, understated
-const stateConfigs: Record<JarvisState, { preset: typeof oceanDepthsPreset; speed: number }> = {
-  idle: { preset: oceanDepthsPreset, speed: 0.15 },
-  thinking: { preset: galaxyPreset, speed: 0.8 },
-  listening: { preset: emeraldPreset, speed: 0.4 },
-  talking: { preset: goldenGlowPreset, speed: 0.6 },
-};
+import { Package, Settings, Network, Search, Scale, FileText } from "lucide-react";
 
 const navItems = [
-  { href: "/", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/roadmap", icon: Map, label: "Roadmap" },
-  { href: "/learning", icon: GraduationCap, label: "Learning" },
-  { href: "/architecture", icon: Box, label: "Architecture" },
-  { href: "/memory", icon: Brain, label: "Memory" },
-  { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
-  { href: "/knowledge-base", icon: BookOpen, label: "Knowledge Base" },
-  { href: "/users", icon: Users, label: "Users" },
+  { href: "/", icon: Package, label: "Product" },
+  { href: "/research", icon: Search, label: "Research" },
+  { href: "/legal", icon: Scale, label: "Legal Analysis" },
+  { href: "/notes", icon: FileText, label: "Session Notes" },
 ];
 
 export function Sidebar() {
@@ -31,13 +14,9 @@ export function Sidebar() {
 
   return (
     <div className="hidden md:flex w-14 bg-[#1a1a1a] flex-col items-center py-4 gap-2">
-      {/* Jarvis Orb - LIVE CANVAS: controlled by JARVIS_STATE variable */}
-      <div className="w-6 h-6 flex items-center justify-center mt-2 mb-4">
-        <Orb
-          {...stateConfigs[JARVIS_STATE].preset}
-          size={0.28}
-          animationSpeedBase={stateConfigs[JARVIS_STATE].speed}
-        />
+      {/* SoCap Logo */}
+      <div className="w-8 h-8 flex items-center justify-center mt-2 mb-4 rounded-lg bg-[#7c3aed]/20">
+        <Network className="w-5 h-5 text-[#7c3aed]" />
       </div>
 
       {/* Nav Items */}
@@ -52,7 +31,7 @@ export function Sidebar() {
             to={item.href}
             className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
               isActive
-                ? "bg-[#333] text-white"
+                ? "bg-[#7c3aed]/20 text-[#7c3aed]"
                 : "text-[#6e7681] hover:bg-[#252525] hover:text-white"
             }`}
             title={item.label}

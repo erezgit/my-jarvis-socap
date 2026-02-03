@@ -1,442 +1,1121 @@
-import { Search, FileText, FileCode, Lightbulb, CheckCircle2, BookOpen, Sparkles, Code2, FolderCode } from "lucide-react";
-import { useMobileNav } from "../contexts/mobile-nav";
-import { MobileSheet } from "../components/ui/mobile-sheet";
 import { useState } from "react";
+import { Search, Shield, Users, AlertTriangle, CheckCircle, ExternalLink, Database, Lock, Globe, Zap, Target, XCircle } from "lucide-react";
 
-// Research entries - agents add new entries here
-// ====== AGENTS ADD RESEARCH ENTRIES HERE ======
-const researchEntries: {
-  id: string;
-  title: string;
-  date: string;
-  agent: string;
-  summary: string;
-  findings: string[];
-  codeRefs?: { file: string; lines: string; description: string }[];
-}[] = [
-  {
-    id: 'apache-2-vk-licensing-research',
-    title: 'Apache 2.0 & Vibe Kanban Licensing Analysis',
-    date: '2026-01-22',
-    agent: 'Atlas',
-    summary: 'YES - You can absolutely use Vibe Kanban as the base for My Jarvis commercial product. VK is Apache 2.0 licensed, which explicitly allows commercial use, modification, and proprietary derivative works. AG Grid purchase ($160/year) has no licensing conflict.',
-    findings: [
-      'VIBE KANBAN LICENSE CONFIRMED: VK is Apache 2.0 licensed (verified at github.com/BloopAI/vibe-kanban/blob/main/LICENSE). Apache 2.0 is a permissive license that explicitly allows commercial use.',
-      'COMMERCIAL USE IS EXPLICITLY PERMITTED: "You can incorporate Apache-licensed code into proprietary software, modify it, and sell it" - this is the core grant of Apache 2.0.',
-      'DERIVATIVE WORKS CAN BE PROPRIETARY: Unlike copyleft licenses (GPL), Apache 2.0 does NOT require your modifications to be open-sourced. You can keep your "secret sauce" proprietary.',
-      'PATENT PROTECTION INCLUDED: Apache 2.0 grants patent rights from contributors, protecting you from patent litigation. "The user is granted a patent license from each contributor to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work."',
-      'REAL-WORLD PRECEDENT: Major companies use Apache 2.0 projects commercially: AWS uses OpenSearch (Apache 2.0 fork of Elasticsearch), Kubernetes is Apache 2.0 (used by every cloud provider), TensorFlow is Apache 2.0.',
-      'ATTRIBUTION REQUIREMENTS (what you MUST do): 1) Include copy of Apache 2.0 LICENSE file, 2) Preserve original copyright notices, 3) If VK has a NOTICE file, include it, 4) State any significant modifications you made.',
-      'WHERE TO PUT ATTRIBUTION: Either in a NOTICE/LICENSE file in your distribution, OR in documentation, OR in an "About" screen where third-party notices normally appear.',
-      'AG GRID COMPATIBILITY: No conflict. AG Grid Community is MIT (compatible with Apache 2.0). AG Grid Enterprise is commercial/EULA which is completely separate. You purchase a license for AG Grid, comply with Apache 2.0 for VK - they don\'t interact.',
-      'VK TERMS OF SERVICE: vibekanban.com/terms confirms VK is "free and open source" - you only pay for underlying AI services (Claude, etc.), not for VK itself.',
-      'BLOOP AI LIMITED OWNS THE SERVICE: Company registered in England/Wales (13362018). The IP belongs to them, but Apache 2.0 license grants you broad rights to use.',
-      'NO TRADEMARK RIGHTS: Apache 2.0 explicitly does NOT grant trademark rights. You cannot call your product "Vibe Kanban" or use their branding. My Jarvis naming is fine.',
-      'MODIFICATION DISCLOSURE: You must state significant changes made (not release source code, just describe changes). This is typically done in a NOTICE file or changelog.',
-      'APACHE 2.0 IS THE MOST POPULAR LICENSE: According to Mend.io research, 30% of open source projects use Apache 2.0. It\'s trusted by both developers and enterprises.',
-      'PATENT TERMINATION CLAUSE: If you sue anyone claiming the software infringes patents, your license terminates. This is a defensive measure - don\'t sue and you\'re fine.',
-      'NO KNOWN LEGAL ISSUES: No major lawsuits or legal problems found with Apache 2.0 in 2025-2026. It\'s a well-tested, mature license since 2004.',
-    ],
-  },
-  {
-    id: 'vk-session-workspace',
-    title: 'VK Session vs Workspace Architecture',
-    date: '2026-01-22',
-    agent: 'Atlas',
-    summary: 'Deep analysis of how VK structures Tasks, Workspaces, Sessions, and Worktrees. Discovered that the + button flow differs between Normal mode (creates git worktree) and Jarvis mode (skip_worktree: true to work on main).',
-    findings: [
-      'TASK: Top-level entity containing title/description. Created via tasksApi.createAndStart(). Has a project_id and status.',
-      'WORKSPACE: Container for git work. One Task can have multiple Workspaces (attempts). Has branch name, container_ref (file path), and is stored in DB as task_attempts.',
-      'SESSION: Chat conversation within a Workspace. Multiple sessions per workspace. Has executor (agent type). Sessions API: /api/sessions. Follow-ups go to specific session.',
-      'WORKTREE: Git feature for parallel branches. VK creates worktrees in temp dirs for isolation. The Workspace.branch field names the worktree branch.',
-      'The + button calls navigateToCreate() from WorkspaceContext.tsx. In Jarvis mode, it navigates to existing workspace with ?newSession=true instead of /workspaces/create.',
-      'skip_worktree mode: When isJarvisMode=true, CreateChatBoxContainer passes skip_worktree: true and main_working_dir: /data/app. This skips git worktree creation.',
-      'Jarvis Mode is set via VITE_JARVIS_MODE env var, NOT persisted in local storage. Check useLayoutStore.ts:61-66.',
-      'Session switching: useWorkspaceSessions hook manages which session is selected. Sessions are ordered by most recently used. startNewSession() enters new session mode.',
-      'Workspace creation flow: CreateChatBoxContainer → useCreateWorkspace → tasksApi.createAndStart() → backend creates Task + Workspace + Session → navigates to /workspaces/{id}.',
-    ],
-    codeRefs: [
-      { file: 'my-jarvis-web-vk/src/components/ui-new/views/JarvisNavbar.tsx', lines: '64-67', description: 'Plus button click handler calls navigateToCreate() then sets view to chat' },
-      { file: 'my-jarvis-web-vk/src/contexts/WorkspaceContext.tsx', lines: '145-158', description: 'navigateToCreate(): In Jarvis mode goes to existing workspace with ?newSession=true, otherwise /workspaces/create' },
-      { file: 'my-jarvis-web-vk/src/contexts/WorkspaceContext.tsx', lines: '110-118', description: 'Handles ?newSession=true by calling startNewSession() and clearing the URL param' },
-      { file: 'my-jarvis-web-vk/src/hooks/useWorkspaceSessions.ts', lines: '33-100', description: 'Session management hook with selection state, startNewSession(), and session loading' },
-      { file: 'my-jarvis-web-vk/src/components/ui-new/containers/CreateChatBoxContainer.tsx', lines: '168-170', description: 'skip_worktree and main_working_dir set when isJarvisMode is true' },
-      { file: 'my-jarvis-web-vk/src/stores/useLayoutStore.ts', lines: '61-66', description: 'isJarvisMode reads from VITE_JARVIS_MODE env var at startup, not persisted' },
-      { file: 'my-jarvis-web-vk/shared/types.ts', lines: '81-85', description: 'Workspace and Session type definitions from Rust backend' },
-      { file: 'my-jarvis-web-vk/src/hooks/useCreateWorkspace.ts', lines: '14-17', description: 'Mutation calls tasksApi.createAndStart then fetches workspaces to get new ID' },
-    ],
-  },
-  {
-    id: 'plus-button-vs-new-session',
-    title: 'Plus Button vs New Session Deep Dive',
-    date: '2026-01-22',
-    agent: 'Atlas',
-    summary: 'The + button and "New Session" in the session dropdown are IDENTICAL in behavior. Both call startNewSession() which only sets client-side UI state. No database write happens until the user sends their first message.',
-    findings: [
-      'BOTH PATHS ARE IDENTICAL: + button (via navigateToCreate → ?newSession=true → startNewSession()) and session dropdown "New Session" button (directly calls startNewSession()) converge to the same function.',
-      'startNewSession() is CLIENT-SIDE ONLY: It just sets selection state to { mode: "new" }. No API call, no database write. See useWorkspaceSessions.ts:86-88.',
-      'SESSION CREATION HAPPENS ON FIRST MESSAGE: When user sends a message in isNewSessionMode=true, useSessionSend calls useCreateSession mutation which: 1) Creates session via sessionsApi.create(), 2) Sends first message via sessionsApi.followUp(). See useCreateSession.ts:26-42.',
-      'DATABASE WRITES: sessionsApi.create() writes the Session row with workspace_id and executor. Then sessionsApi.followUp() creates the first execution process.',
-      'isNewSessionMode is a DERIVED VALUE: Computed from selection.mode === "new". When a session is created, onSelectSession is called which sets selection to { mode: "existing", sessionId }.',
-      'NO DIFFERENCE IN DATABASE CREATION: Both paths result in identical Session rows being created when the user sends their first message.',
-      'THE + BUTTON DOES ONE EXTRA THING IN JARVIS MODE: It navigates to the workspace URL with ?newSession=true param, which is then detected and calls startNewSession(). The session dropdown skips this navigation since you are already on the workspace.',
-    ],
-    codeRefs: [
-      { file: 'my-jarvis-web-vk/src/contexts/WorkspaceContext.tsx', lines: '145-158', description: 'navigateToCreate(): In Jarvis mode, navigates to workspace with ?newSession=true' },
-      { file: 'my-jarvis-web-vk/src/contexts/WorkspaceContext.tsx', lines: '109-118', description: 'useEffect detects ?newSession=true and calls startNewSession(), then clears URL param' },
-      { file: 'my-jarvis-web-vk/src/hooks/useWorkspaceSessions.ts', lines: '86-88', description: 'startNewSession() just sets selection to { mode: "new" } - no API call!' },
-      { file: 'my-jarvis-web-vk/src/hooks/useSessionSend.ts', lines: '58-79', description: 'When isNewSessionMode=true, send() calls createSession mutation instead of followUp' },
-      { file: 'my-jarvis-web-vk/src/hooks/useCreateSession.ts', lines: '19-51', description: 'Creates session via API, sends first message as follow-up, invalidates session cache' },
-      { file: 'my-jarvis-web-vk/src/components/ui-new/primitives/SessionChatBox.tsx', lines: '583-589', description: 'Session dropdown "New Session" menu item calls onNewSession which is startNewSession' },
-      { file: 'my-jarvis-web-vk/src/components/ui-new/containers/SessionChatBoxContainer.tsx', lines: '550-551', description: 'onNewSession prop maps to onStartNewSession from props (which is startNewSession)' },
-    ],
-  },
-  {
-    id: 'vk-overview-research',
-    title: 'Vibe Kanban Overview',
-    date: '2026-01-22',
-    agent: 'Atlas',
-    summary: 'High-level overview of what Vibe Kanban is, its architecture, tech stack, and how it orchestrates AI coding agents. VK is an open-source tool that enables developers to manage and orchestrate multiple AI coding agents (Claude Code, Gemini CLI, Codex, Cursor, etc.) from a single dashboard.',
-    findings: [
-      'WHAT IS VK: Vibe Kanban is an orchestration tool for AI coding agents. It enables switching between agents, running them in parallel/sequence, reviewing work, starting dev servers, and tracking task status.',
-      'PROBLEM IT SOLVES: As AI agents write more code, engineers spend more time planning/reviewing/orchestrating. VK centralizes this workflow instead of managing each agent separately.',
-      'TECH STACK - BACKEND: Rust with Axum web framework. SQLite database via sqlx. Uses tokio for async. The server binary is in crates/server.',
-      'TECH STACK - FRONTEND: React + TypeScript + Vite. Uses TailwindCSS, React Router, TanStack Query, Zustand for state. Located in frontend/ directory.',
-      'WORKSPACE STRUCTURE: crates/ contains Rust modules (server, db, executors, services, utils, deployment, remote, review). frontend/ has the React app. docs/ has documentation.',
-      'DATA MODEL: Projects contain Tasks. Tasks have Workspaces (attempts). Workspaces have Sessions (conversations). Sessions have ExecutionProcesses (agent runs). Each level has its own DB table.',
-      'SUPPORTED AGENTS: ClaudeCode, Amp, Gemini, Codex, Opencode, CursorAgent, QwenCode, Copilot, Droid. Each has its own executor implementation in crates/executors/src/executors/.',
-      'MCP INTEGRATION: VK exposes an MCP server (task_server.rs) that provides tools: list_projects, list_repos, list_tasks, create_task, get_task, update_task, delete_task, start_workspace_session. This allows agents to interact with VK.',
-      'API STRUCTURE: REST API under /api with routes for: projects, tasks, task_attempts, sessions, containers, execution_processes, tags, repos, filesystem, approvals, events.',
-      'GIT WORKTREES: VK creates isolated git worktrees for each workspace. This allows parallel work on different branches without conflicts. Worktrees are cleaned up after 72 hours of inactivity.',
-      'AGENT EXECUTION: ExecutionProcess tracks each agent run with status (running/completed/failed/killed), run_reason (setupscript/cleanupscript/codingagent/devserver), and logs.',
-      'SESSION FOLLOW-UPS: Sessions support follow-up messages via /api/sessions/{id}/follow-up. This enables multi-turn conversations with agents.',
-    ],
-    codeRefs: [
-      { file: 'vibe-kanban/Cargo.toml', lines: '1-13', description: 'Workspace definition showing all Rust crates: server, db, executors, services, utils, deployment, remote, review' },
-      { file: 'vibe-kanban/crates/server/src/main.rs', lines: '28-143', description: 'Main server startup: creates deployment, starts Axum server, handles graceful shutdown' },
-      { file: 'vibe-kanban/crates/server/src/routes/mod.rs', lines: '29-57', description: 'API router setup with all route modules: projects, tasks, sessions, containers, etc.' },
-      { file: 'vibe-kanban/crates/server/src/mcp/task_server.rs', lines: '1-200', description: 'MCP server implementation with tool definitions for project/task management' },
-      { file: 'vibe-kanban/crates/db/src/models/', lines: '-', description: 'Database models: workspace.rs, session.rs, task.rs, project.rs define the data structures' },
-      { file: 'vibe-kanban/crates/executors/src/executors/mod.rs', lines: '90-100', description: 'CodingAgent enum listing all supported agents: ClaudeCode, Amp, Gemini, Codex, etc.' },
-      { file: 'vibe-kanban/frontend/package.json', lines: '1-50', description: 'Frontend dependencies: React, Vite, TailwindCSS, TanStack Query, Zustand, React Router' },
-    ],
-  },
-  {
-    id: 'web-agent-mcp-investigation',
-    title: 'Web Agent MCP Investigation - Why Web Jarvis Cannot Dispatch Sub-Agents',
-    date: '2026-01-23',
-    agent: 'Nova',
-    summary: 'ROOT CAUSE FOUND: Web Jarvis on Fly.io cannot dispatch sub-agents because the .mcp.json file is MISSING from /data/app/. Claude Code loads MCP server configs from two locations: ~/.claude.json (user-level) and .mcp.json (project-level). The Fly.io setup creates ~/.claude.json with MCP config in start.sh, BUT Claude Code overwrites this file with its own format, losing the mcpServers configuration. The solution is to add a persistent .mcp.json file to /data/app/ that defines the vibe_kanban MCP server.',
-    findings: [
-      'DISCOVERY 1: The .claude.json on Fly.io (/data/.claude.json since HOME=/data) exists but does NOT contain the mcpServers configuration. Claude Code has overwritten the initial config from start.sh with its own cached stats and feature flags.',
-      'DISCOVERY 2: start.sh attempts to create ~/.claude.json with MCP config (lines 21-41), but only IF the file does not exist. Since Claude Code creates/modifies this file on first run, the MCP config gets lost.',
-      'DISCOVERY 3: NO .mcp.json file exists in /data/app/ on Fly.io. This is the project-scoped MCP config file that Claude Code reads.',
-      'DISCOVERY 4: Local Jarvis works because: (1) ~/.claude.json has mcpServers.vibe_kanban at the root level, and (2) the jarvis repo has .mcp.json with vibe_kanban config pointing to localhost:3102.',
-      'DISCOVERY 5: Claude Code MCP config hierarchy has THREE scopes: Local (project-specific in ~/.claude.json), Project (shared in .mcp.json at repo root), User (global in ~/.claude.json). All three are read at session start.',
-      'DISCOVERY 6: The VK backend on Fly.io runs on port 3100 (see Dockerfile line 101: PORT=3100). The MCP server should connect to http://localhost:3100 inside the container.',
-      'DISCOVERY 7: vibe-kanban NPM package is installed globally in the container (Dockerfile line 80: npm install -g vibe-kanban). The MCP server command npx -y vibe-kanban --mcp should work.',
-      'DISCOVERY 8: The VK MCP server is NOT a background process. It is spawned by Claude Code on-demand when a session starts, based on the mcpServers config in either ~/.claude.json or .mcp.json.',
-      'ROOT CAUSE: Web agents cannot dispatch sub-agents because they have no MCP tools available. No MCP tools = no mcp__vibe_kanban__* functions.',
-      'SOLUTION: Add .mcp.json to /data/app/ on Fly.io with the vibe_kanban MCP server config pointing to http://localhost:3100. This can be done via: (1) fly sftp to upload the file, (2) add it to the my-jarvis-app repo and redeploy, or (3) create it in start.sh before Vite starts.',
-    ],
-    codeRefs: [
-      { file: 'my-jarvis-agent-vk/start.sh', lines: '21-41', description: 'Creates ~/.claude.json with MCP config only if file does not exist - but Claude Code overwrites it' },
-      { file: 'my-jarvis-agent-vk/Dockerfile', lines: '74', description: 'ENV HOME=/data - makes ~/.claude.json actually /data/.claude.json' },
-      { file: 'my-jarvis-agent-vk/Dockerfile', lines: '80', description: 'npm install -g vibe-kanban - installs VK MCP globally' },
-      { file: 'my-jarvis-agent-vk/Dockerfile', lines: '100-101', description: 'PORT=3100 - VK backend runs on this port' },
-      { file: 'jarvis/.mcp.json', lines: '2-9', description: 'Local .mcp.json shows correct vibe_kanban config structure with VK_API_BASE_URL env var' },
-    ],
-  },
-  {
-    id: 'mcp-architecture-comparison',
-    title: 'MCP Architecture Comparison: Filesystem Config vs Backend-Embedded',
-    date: '2026-01-23',
-    agent: 'Nova',
-    summary: 'CRITICAL FINDING: my-jarvis-agent and my-jarvis-agent-vk use FUNDAMENTALLY DIFFERENT MCP architectures. The original my-jarvis-agent uses Strategy B (Backend-Embedded) - MCP servers are created IN-PROCESS using @anthropic-ai/claude-agent-sdk createSdkMcpServer() and passed directly to the query() function. The VK-based my-jarvis-agent-vk uses Strategy A (Filesystem Config) - MCP servers are defined in JSON config files read by Claude Code CLI. The previous investigation correctly identified the filesystem approach for VK. Voice MCP was NEVER a separate file - it was always backend logic.',
-    findings: [
-      'STRATEGY A (Filesystem Config - used by my-jarvis-agent-vk): MCP servers defined in .claude.json or .mcp.json. Claude Code CLI reads these files at startup. Config specifies "command" and "args" for subprocess MCP servers, or "type":"http" for remote servers.',
-      'STRATEGY B (Backend-Embedded - used by my-jarvis-agent): MCP servers created in TypeScript using createSdkMcpServer() from @anthropic-ai/claude-agent-sdk. Servers passed directly to query() options as mcpServers object. No filesystem config needed.',
-      'MY-JARVIS-AGENT COMPOSIO IMPLEMENTATION: Uses createSdkMcpServer() in lib/claude-webui-server/services/composio-triggers.ts. The MCP server is a JavaScript object with tools defined using tool() function and zod schemas. Passed to query() at chat time.',
-      'MY-JARVIS-AGENT SUPABASE IMPLEMENTATION: Same pattern - createSdkMcpServer() in lib/claude-webui-server/services/supabase-triggers.ts. Both Composio and Supabase MCP servers are combined in mcpServers object passed to query() in chat.ts.',
-      'VOICE MCP WAS NEVER A FILE: Voice generation in my-jarvis-agent is NOT an MCP server at all. It is backend logic in voiceGenerator.ts called directly in the chat handler. The user was mistaken about "voice MCP in the user folder."',
-      'JARVIS-TOOLS MCP IN .CLAUDE.JSON: The .claude.json in my-jarvis-agent does reference a jarvis-mcp-server.js, but this is a DIFFERENT use case - it is for tools used BY Claude Code when running in the container, not for the web agent dispatch.',
-      'MY-JARVIS-AGENT-VK USES DIFFERENT ARCHITECTURE: VK is a Rust backend that spawns Claude Code CLI as subprocess. It cannot use the claude-agent-sdk approach because it is not a Node.js/TypeScript process calling query().',
-      'VK MCP CONFIG SOURCES: VK reads default_mcp.json (compiled into binary via include_str!) which defines vibe_kanban, context7, playwright, exa, and chrome_devtools. These are STDIO/HTTP MCP servers spawned as subprocesses.',
-      'VK START.SH CREATES .CLAUDE.JSON: The start.sh script creates ~/.claude.json with mcpServers.vibe_kanban config. But Claude Code can overwrite this file, losing the MCP config.',
-      'THE TWO APPROACHES ARE COMPLEMENTARY: Strategy A is for CLI-based agents (Claude Code spawned as subprocess). Strategy B is for SDK-based agents (direct API calls with claude-agent-sdk). VK spawns CLI, my-jarvis-agent uses SDK.',
-      'PREVIOUS INVESTIGATION WAS CORRECT FOR VK: Adding .mcp.json to /data/app IS the right solution for my-jarvis-agent-vk because VK runs Claude Code CLI, which reads filesystem configs.',
-      'FOR CUSTOM MCP SERVERS IN VK: Options are (1) Add to default_mcp.json and rebuild, (2) Add to .claude.json/.mcp.json in workspace, (3) Create HTTP MCP server and add URL to config.',
-      'KEY INSIGHT: The confusion arose because there are TWO different products (my-jarvis-agent vs my-jarvis-agent-vk) using TWO different approaches. The original my-jarvis-agent bypasses the CLI entirely.',
-    ],
-    codeRefs: [
-      { file: 'my-jarvis-agent/lib/claude-webui-server/services/composio-triggers.ts', lines: '1-10', description: 'Backend-embedded MCP: createSdkMcpServer() creates MCP server in-process' },
-      { file: 'my-jarvis-agent/lib/claude-webui-server/services/supabase-triggers.ts', lines: '1-10', description: 'Backend-embedded MCP: Same pattern for Supabase trigger storage' },
-      { file: 'my-jarvis-agent/lib/claude-webui-server/handlers/chat.ts', lines: '104-146', description: 'mcpServers object built with composio, composioTriggers, supabaseTriggers and passed to query()' },
-      { file: 'my-jarvis-agent/.claude.json', lines: '1-27', description: 'Filesystem config for jarvis-tools MCP server (different use case - for Claude Code in container)' },
-      { file: 'my-jarvis-agent-vk/crates/executors/default_mcp.json', lines: '1-72', description: 'VK default MCP servers: vibe_kanban, context7, playwright, exa, chrome_devtools' },
-      { file: 'my-jarvis-agent-vk/crates/executors/src/mcp_config.rs', lines: '14-17', description: 'VK loads default_mcp.json via include_str! and PRECONFIGURED_MCP_SERVERS LazyLock' },
-      { file: 'my-jarvis-agent-vk/start.sh', lines: '21-41', description: 'Creates ~/.claude.json with vibe_kanban MCP config on startup' },
-      { file: 'my-jarvis-agent-vk/crates/executors/src/executors/claude.rs', lines: '211-212', description: 'default_mcp_config_path returns ~/.claude.json - used for filesystem config' },
-    ],
-  },
-];
-// =============================================
+type ResearchView = "overview" | "competitors" | "deep-dive" | "privacy" | "chicken-egg" | "insights";
 
-// Document list component
-function DocumentList({
-  selectedDoc,
-  onSelect
-}: {
-  selectedDoc: string;
-  onSelect: (id: string) => void;
-}) {
-  return (
-    <div className="space-y-1 p-4">
-      <div className="pt-4 pb-2 first:pt-0">
-        <span className="text-xs font-semibold text-[#6e7681] uppercase tracking-wider">
-          Research Entries
-        </span>
-      </div>
+export default function Research() {
+  const [activeView, setActiveView] = useState<ResearchView>("overview");
 
-      {researchEntries.length === 0 ? (
-        <div className="px-3 py-4 text-sm text-[#6e7681] italic">
-          No research yet. Dispatch Atlas to investigate something.
-        </div>
-      ) : (
-        researchEntries.map((entry) => {
-          const isSelected = selectedDoc === entry.id;
-          return (
-            <button
-              key={entry.id}
-              onClick={() => onSelect(entry.id)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all ${
-                isSelected
-                  ? "bg-[#1e1e1e] border border-[#333]"
-                  : "hover:bg-[#1e1e1e]/50"
-              }`}
-            >
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: isSelected ? "#60a5fa20" : "transparent" }}
-              >
-                <FileText
-                  className="w-4 h-4"
-                  style={{ color: isSelected ? "#60a5fa" : "#6e7681" }}
-                />
-              </div>
-              <div className="flex-1 min-w-0">
-                <span
-                  className={`text-sm block truncate ${
-                    isSelected ? "text-[#e6edf3] font-medium" : "text-[#8b949e]"
-                  }`}
-                >
-                  {entry.title}
-                </span>
-                <span className="text-xs text-[#6e7681]">{entry.date} · {entry.agent}</span>
-              </div>
-            </button>
-          );
-        })
-      )}
-    </div>
-  );
-}
-
-// Categorize findings by first word pattern (detect categories like "LICENSE:", "COMMERCIAL:", etc.)
-function categorizeFinding(finding: string): { category: string; content: string; color: string } {
-  const colonIndex = finding.indexOf(':');
-  if (colonIndex > 0 && colonIndex < 40) {
-    const potentialCategory = finding.substring(0, colonIndex).toUpperCase();
-    // Skip if it looks like a file path or URL
-    if (!potentialCategory.includes('/') && !potentialCategory.includes('.')) {
-      const content = finding.substring(colonIndex + 1).trim();
-      // Assign colors based on category patterns
-      let color = '#8b949e';
-      if (potentialCategory.includes('LICENSE') || potentialCategory.includes('CONFIRMED')) color = '#3fb950';
-      else if (potentialCategory.includes('COMMERCIAL') || potentialCategory.includes('PERMITTED') || potentialCategory.includes('YES')) color = '#3fb950';
-      else if (potentialCategory.includes('WHAT') || potentialCategory.includes('TECH') || potentialCategory.includes('PROBLEM')) color = '#60a5fa';
-      else if (potentialCategory.includes('NO') || potentialCategory.includes('CRITICAL') || potentialCategory.includes('IMPORTANT')) color = '#f0883e';
-      else if (potentialCategory.includes('PATENT') || potentialCategory.includes('LEGAL')) color = '#a78bfa';
-      else if (potentialCategory.includes('ATTRIBUTION') || potentialCategory.includes('WHERE')) color = '#f472b6';
-      else if (potentialCategory.includes('RULE') || potentialCategory.includes('BOTH')) color = '#58a6ff';
-      else color = '#6e7681';
-
-      return { category: potentialCategory, content, color };
-    }
-  }
-  return { category: '', content: finding, color: '#8b949e' };
-}
-
-// Research entry detail view
-function ResearchDetail({ entry }: { entry: typeof researchEntries[0] | null }) {
-  if (!entry) {
-    return (
-      <div className="h-full flex items-center justify-center text-[#6e7681]">
-        <div className="text-center">
-          <Search className="w-16 h-16 mx-auto mb-4 opacity-30" />
-          <p className="text-xl font-semibold text-[#e6edf3]">No research selected</p>
-          <p className="text-sm mt-2">Select an entry from the sidebar or dispatch Atlas</p>
-        </div>
-      </div>
-    );
-  }
+  const views: { id: ResearchView; label: string; icon: React.ElementType }[] = [
+    { id: "overview", label: "Overview", icon: Search },
+    { id: "competitors", label: "Competitors", icon: Users },
+    { id: "deep-dive", label: "Dex vs Apollo", icon: Target },
+    { id: "privacy", label: "Privacy & GDPR", icon: Shield },
+    { id: "chicken-egg", label: "Cold Start Problem", icon: AlertTriangle },
+    { id: "insights", label: "Key Insights", icon: Zap },
+  ];
 
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
-      {/* Header Section */}
-      <section className="bg-[#1e1e1e] rounded-xl p-6">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="w-12 h-12 rounded-lg bg-[#60a5fa]/20 flex items-center justify-center">
-            <BookOpen className="w-6 h-6 text-[#60a5fa]" />
-          </div>
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-1">
-              <span className="px-2.5 py-1 bg-[#3fb950]/20 text-[#3fb950] rounded-md text-sm font-medium">
-                {entry.agent}
-              </span>
-              <span className="text-sm text-[#6e7681]">{entry.date}</span>
-            </div>
-            <h1 className="text-xl font-bold text-[#e6edf3]">{entry.title}</h1>
-          </div>
+    <div className="h-full overflow-auto bg-[#0d1117]">
+      {/* Header */}
+      <div className="border-b border-[#30363d] bg-[#161b22] px-6 py-4">
+        <div className="flex items-center gap-3">
+          <Search className="w-6 h-6 text-[#7c3aed]" />
+          <h1 className="text-xl font-semibold text-[#e6edf3]">Research & Competitive Analysis</h1>
         </div>
-      </section>
+        <p className="text-sm text-[#8b949e] mt-1">
+          Market research, competitor analysis, and strategic considerations for Socap
+        </p>
+      </div>
 
-      {/* Summary Section */}
-      <section className="bg-[#1e1e1e] rounded-xl p-6">
-        <div className="flex items-center gap-3 mb-4">
-          <Lightbulb className="w-5 h-5 text-[#f0883e]" />
-          <h2 className="text-lg font-semibold text-[#e6edf3]">Summary</h2>
-        </div>
-        <div className="bg-[#252525] rounded-lg p-4 border-l-4 border-[#f0883e]">
-          <p className="text-sm text-[#e6edf3] leading-relaxed">{entry.summary}</p>
-        </div>
-      </section>
-
-      {/* Key Findings Section */}
-      <section className="bg-[#1e1e1e] rounded-xl p-6">
-        <div className="flex items-center gap-3 mb-4">
-          <Sparkles className="w-5 h-5 text-[#3fb950]" />
-          <h2 className="text-lg font-semibold text-[#e6edf3]">Key Findings</h2>
-          <span className="ml-auto text-xs text-[#6e7681] bg-[#252525] px-2 py-1 rounded">
-            {entry.findings.length} findings
-          </span>
-        </div>
-        <div className="space-y-3">
-          {entry.findings.map((finding, i) => {
-            const { category, content, color } = categorizeFinding(finding);
+      {/* View Tabs */}
+      <div className="border-b border-[#30363d] bg-[#161b22] px-6">
+        <div className="flex gap-1 overflow-x-auto">
+          {views.map((view) => {
+            const Icon = view.icon;
             return (
-              <div
-                key={i}
-                className="bg-[#252525] rounded-lg p-4 border-l-4"
-                style={{ borderColor: color }}
+              <button
+                key={view.id}
+                onClick={() => setActiveView(view.id)}
+                className={`flex items-center gap-2 px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors ${
+                  activeView === view.id
+                    ? "text-[#7c3aed] border-b-2 border-[#7c3aed]"
+                    : "text-[#8b949e] hover:text-[#e6edf3]"
+                }`}
               >
-                <div className="flex items-start gap-3">
-                  <div
-                    className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
-                    style={{ backgroundColor: `${color}20`, color }}
-                  >
-                    {i + 1}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    {category && (
-                      <span
-                        className="text-xs font-semibold uppercase mb-1 block"
-                        style={{ color }}
-                      >
-                        {category}
-                      </span>
-                    )}
-                    <p className="text-sm text-[#e6edf3] leading-relaxed">{content}</p>
-                  </div>
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color }} />
-                </div>
-              </div>
+                <Icon className="w-4 h-4" />
+                {view.label}
+              </button>
             );
           })}
         </div>
-      </section>
+      </div>
 
-      {/* Code References Section */}
-      {entry.codeRefs && entry.codeRefs.length > 0 && (
-        <section className="bg-[#1e1e1e] rounded-xl p-6">
-          <div className="flex items-center gap-3 mb-4">
-            <Code2 className="w-5 h-5 text-[#a78bfa]" />
-            <h2 className="text-lg font-semibold text-[#e6edf3]">Code References</h2>
-            <span className="ml-auto text-xs text-[#6e7681] bg-[#252525] px-2 py-1 rounded">
-              {entry.codeRefs.length} files
-            </span>
-          </div>
-          <div className="grid gap-3">
-            {entry.codeRefs.map((ref, i) => (
-              <div
-                key={i}
-                className="bg-[#252525] rounded-lg p-4 border-l-4 border-[#a78bfa]"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#a78bfa]/20 flex items-center justify-center flex-shrink-0">
-                    <FolderCode className="w-4 h-4 text-[#a78bfa]" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="font-mono text-sm text-[#60a5fa] mb-1 break-all">
-                      {ref.file}
-                      <span className="text-[#f0883e]">:{ref.lines}</span>
-                    </div>
-                    <p className="text-sm text-[#8b949e]">{ref.description}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Footer */}
-      <div className="text-center text-xs text-[#6e7681] pt-4 border-t border-[#333]">
-        Research conducted by {entry.agent} agent • {entry.date}
+      {/* Content */}
+      <div className="p-6">
+        {activeView === "overview" && <OverviewView />}
+        {activeView === "competitors" && <CompetitorsView />}
+        {activeView === "deep-dive" && <DeepDiveView />}
+        {activeView === "privacy" && <PrivacyView />}
+        {activeView === "chicken-egg" && <ChickenEggView />}
+        {activeView === "insights" && <InsightsView />}
       </div>
     </div>
   );
 }
 
-export default function ResearchPage() {
-  const { fileListOpen, closeFileList } = useMobileNav();
-  const [selectedDoc, setSelectedDoc] = useState<string>(researchEntries[0]?.id || "");
+function OverviewView() {
+  return (
+    <div className="space-y-6 max-w-4xl">
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Research Scope</h2>
+        <p className="text-[#8b949e] mb-4">
+          This research explores the personal CRM and networking app landscape, analyzing how competitors
+          handle data acquisition, privacy compliance, and the fundamental "cold start" challenge that
+          all networking platforms face.
+        </p>
 
-  const handleSelectDoc = (id: string) => {
-    setSelectedDoc(id);
-    closeFileList();
-  };
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h3 className="text-[#7c3aed] font-medium mb-2">Key Questions</h3>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• How do competitors build network data?</li>
+              <li>• What's their approach to privacy/GDPR?</li>
+              <li>• How do they solve the cold start problem?</li>
+              <li>• What differentiates successful players?</li>
+            </ul>
+          </div>
 
-  const selectedEntry = researchEntries.find(e => e.id === selectedDoc) || null;
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h3 className="text-[#06b6d4] font-medium mb-2">Competitors Analyzed</h3>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• <strong>Dex</strong> - Personal CRM</li>
+              <li>• <strong>Apollo.io</strong> - B2B Sales Platform</li>
+              <li>• <strong>Clay</strong> - Data Enrichment</li>
+              <li>• <strong>Monica</strong> - Open Source Personal CRM</li>
+              <li>• <strong>Folk</strong> - Team CRM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Market Landscape</h2>
+        <p className="text-[#8b949e] mb-4">
+          The personal CRM / relationship management space is fragmented, with solutions ranging from
+          simple contact managers to AI-powered networking platforms. Key trends include:
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="text-center p-4 bg-[#0d1117] rounded-lg border border-[#30363d]">
+            <div className="text-2xl font-bold text-[#7c3aed]">$1.2B+</div>
+            <div className="text-sm text-[#8b949e]">Personal CRM Market (2024)</div>
+          </div>
+          <div className="text-center p-4 bg-[#0d1117] rounded-lg border border-[#30363d]">
+            <div className="text-2xl font-bold text-[#06b6d4]">23%</div>
+            <div className="text-sm text-[#8b949e]">Annual Growth Rate</div>
+          </div>
+          <div className="text-center p-4 bg-[#0d1117] rounded-lg border border-[#30363d]">
+            <div className="text-2xl font-bold text-[#3fb950]">65%</div>
+            <div className="text-sm text-[#8b949e]">Users Want AI Features</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CompetitorsView() {
+  const competitors = [
+    {
+      name: "Dex",
+      url: "getdex.com",
+      category: "Personal CRM",
+      pricing: "$12-20/month",
+      description: "Personal CRM that syncs with LinkedIn, email, and calendar. Focuses on helping professionals nurture relationships with reminders and notes.",
+      dataApproach: [
+        "LinkedIn profile sync via browser extension",
+        "Email contact import (Gmail, Outlook)",
+        "Calendar integration for meeting history",
+        "Manual contact addition",
+      ],
+      privacyApproach: [
+        "Privacy-first messaging",
+        "Data stored on user's account only",
+        "No data selling or sharing",
+        "GDPR compliant",
+      ],
+      strengths: ["Clean UX", "LinkedIn integration", "Reminder system", "Mobile app"],
+      weaknesses: ["Limited AI features", "No network visualization", "Single-user focus"],
+    },
+    {
+      name: "Apollo.io",
+      url: "apollo.io",
+      category: "B2B Sales Platform",
+      pricing: "$49-99/month",
+      description: "Sales intelligence platform with 210M+ contacts database. Focuses on prospecting and outreach for sales teams.",
+      dataApproach: [
+        "Massive proprietary contact database (210M+)",
+        "Web scraping and data partnerships",
+        "User-contributed data (enrichment)",
+        "Public data aggregation",
+      ],
+      privacyApproach: [
+        "SOC 2 Type II certified",
+        "ISO 27001 certified",
+        "GDPR compliant with DPA",
+        "Data opt-out process available",
+      ],
+      strengths: ["Huge database", "Email finding", "Sequence automation", "Intent data"],
+      weaknesses: ["B2B focus only", "Not personal networking", "Data accuracy concerns"],
+    },
+    {
+      name: "Clay",
+      url: "clay.com",
+      category: "Data Enrichment",
+      pricing: "$149-349/month",
+      description: "Data enrichment platform that pulls from 50+ data sources to build rich contact profiles for outreach.",
+      dataApproach: [
+        "Aggregates 50+ data providers",
+        "Waterfall enrichment (tries multiple sources)",
+        "API integrations",
+        "AI-powered data synthesis",
+      ],
+      privacyApproach: [
+        "Uses licensed data sources",
+        "Customer owns their data",
+        "GDPR compliance through partners",
+        "Enterprise security features",
+      ],
+      strengths: ["Rich data", "Flexible workflows", "AI features", "Integrations"],
+      weaknesses: ["Expensive", "Complex", "B2B focus", "Requires setup"],
+    },
+    {
+      name: "Monica",
+      url: "monicahq.com",
+      category: "Personal CRM (Open Source)",
+      pricing: "Free (self-hosted) or $9/month",
+      description: "Open-source personal CRM for managing relationships with friends, family, and acquaintances. Privacy-focused by design.",
+      dataApproach: [
+        "100% manual data entry",
+        "User owns all data",
+        "Self-hosted option",
+        "No automated imports",
+      ],
+      privacyApproach: [
+        "Open source code",
+        "Self-hosting available",
+        "No data collection",
+        "GDPR compliant by design",
+      ],
+      strengths: ["Privacy-first", "Open source", "Self-hostable", "No vendor lock-in"],
+      weaknesses: ["Manual entry only", "Limited features", "No AI", "Small user base"],
+    },
+    {
+      name: "Folk",
+      url: "folk.app",
+      category: "Team CRM",
+      pricing: "$18-39/month",
+      description: "Collaborative CRM for teams to manage contacts together. Focuses on simplicity and team workflows.",
+      dataApproach: [
+        "Chrome extension for capture",
+        "Email sync",
+        "LinkedIn scraping",
+        "Team data sharing",
+      ],
+      privacyApproach: [
+        "EU-based company",
+        "GDPR native",
+        "Team data isolation",
+        "Data export available",
+      ],
+      strengths: ["Team collaboration", "Simple UX", "Quick capture", "Pipelines"],
+      weaknesses: ["Team focus", "Limited AI", "No network mapping", "Basic reporting"],
+    },
+  ];
 
   return (
-    <div className="h-full flex">
-      {/* Left Sidebar - hidden on mobile */}
-      <div className="hidden md:block w-64 flex-shrink-0 bg-[#161616] overflow-y-auto">
-        {/* Header */}
-        <div className="flex items-center gap-3 p-4 mb-2">
-          <div className="p-2 rounded-lg bg-[#60a5fa]/20 text-[#60a5fa]">
-            <Search className="w-5 h-5" />
+    <div className="space-y-6">
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4">Competitive Landscape</h2>
+        <p className="text-[#8b949e]">
+          Analysis of key players in the personal CRM, networking, and relationship management space.
+        </p>
+      </div>
+
+      {competitors.map((comp) => (
+        <div key={comp.name} className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+          <div className="flex items-start justify-between mb-4">
+            <div>
+              <h3 className="text-xl font-semibold text-[#e6edf3] flex items-center gap-2">
+                {comp.name}
+                <a href={`https://${comp.url}`} target="_blank" rel="noopener noreferrer"
+                   className="text-[#8b949e] hover:text-[#7c3aed]">
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </h3>
+              <p className="text-sm text-[#8b949e]">{comp.category} • {comp.pricing}</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-lg font-bold text-[#e6edf3]">Research</h1>
-            <p className="text-xs text-[#6e7681]">Agent investigations</p>
+
+          <p className="text-[#8b949e] mb-4">{comp.description}</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+              <h4 className="text-[#06b6d4] font-medium mb-2 flex items-center gap-2">
+                <Database className="w-4 h-4" />
+                Data Acquisition
+              </h4>
+              <ul className="text-sm text-[#8b949e] space-y-1">
+                {comp.dataApproach.map((item, i) => (
+                  <li key={i}>• {item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+              <h4 className="text-[#7c3aed] font-medium mb-2 flex items-center gap-2">
+                <Lock className="w-4 h-4" />
+                Privacy Approach
+              </h4>
+              <ul className="text-sm text-[#8b949e] space-y-1">
+                {comp.privacyApproach.map((item, i) => (
+                  <li key={i}>• {item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 mt-4">
+            <div>
+              <h4 className="text-[#3fb950] font-medium mb-2">Strengths</h4>
+              <div className="flex flex-wrap gap-2">
+                {comp.strengths.map((s, i) => (
+                  <span key={i} className="text-xs bg-[#238636]/20 text-[#3fb950] px-2 py-1 rounded">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h4 className="text-[#f85149] font-medium mb-2">Weaknesses</h4>
+              <div className="flex flex-wrap gap-2">
+                {comp.weaknesses.map((w, i) => (
+                  <span key={i} className="text-xs bg-[#da3633]/20 text-[#f85149] px-2 py-1 rounded">
+                    {w}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DeepDiveView() {
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <Target className="w-5 h-5 text-[#7c3aed]" />
+          Deep Dive: Dex vs Apollo
+        </h2>
+        <p className="text-[#8b949e]">
+          Comprehensive analysis of two contrasting approaches to personal/professional networking.
+          Dex represents the privacy-first personal CRM model. Apollo represents the aggressive data aggregation model.
+          <strong className="text-[#e6edf3]"> This analysis is critical for Socap's strategic direction.</strong>
+        </p>
+      </div>
+
+      {/* Comparison Summary */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">Quick Comparison</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left border-b border-[#30363d]">
+                <th className="py-3 px-4 text-[#8b949e] font-medium">Metric</th>
+                <th className="py-3 px-4 text-[#3fb950] font-medium">Dex</th>
+                <th className="py-3 px-4 text-[#f85149] font-medium">Apollo</th>
+              </tr>
+            </thead>
+            <tbody className="text-[#8b949e]">
+              <tr className="border-b border-[#30363d]/50">
+                <td className="py-3 px-4 font-medium text-[#e6edf3]">Company Size</td>
+                <td className="py-3 px-4">2-9 employees</td>
+                <td className="py-3 px-4">1,600+ employees</td>
+              </tr>
+              <tr className="border-b border-[#30363d]/50">
+                <td className="py-3 px-4 font-medium text-[#e6edf3]">Funding</td>
+                <td className="py-3 px-4">$309K (Y Combinator)</td>
+                <td className="py-3 px-4">$251M raised, $1.6B valuation</td>
+              </tr>
+              <tr className="border-b border-[#30363d]/50">
+                <td className="py-3 px-4 font-medium text-[#e6edf3]">Revenue</td>
+                <td className="py-3 px-4">~$1-2M (estimated)</td>
+                <td className="py-3 px-4">$150M ARR (2025)</td>
+              </tr>
+              <tr className="border-b border-[#30363d]/50">
+                <td className="py-3 px-4 font-medium text-[#e6edf3]">Users</td>
+                <td className="py-3 px-4">~10K-50K (estimated)</td>
+                <td className="py-3 px-4">500K+ companies</td>
+              </tr>
+              <tr className="border-b border-[#30363d]/50">
+                <td className="py-3 px-4 font-medium text-[#e6edf3]">Database</td>
+                <td className="py-3 px-4">User's own contacts only</td>
+                <td className="py-3 px-4">210M+ contacts</td>
+              </tr>
+              <tr className="border-b border-[#30363d]/50">
+                <td className="py-3 px-4 font-medium text-[#e6edf3]">Pricing</td>
+                <td className="py-3 px-4">$12-20/month</td>
+                <td className="py-3 px-4">$49-99/month</td>
+              </tr>
+              <tr className="border-b border-[#30363d]/50">
+                <td className="py-3 px-4 font-medium text-[#e6edf3]">Legal Issues</td>
+                <td className="py-3 px-4 text-[#3fb950]">None found</td>
+                <td className="py-3 px-4 text-[#f85149]">Multiple complaints, LinkedIn ban</td>
+              </tr>
+              <tr>
+                <td className="py-3 px-4 font-medium text-[#e6edf3]">Data Selling</td>
+                <td className="py-3 px-4 text-[#3fb950]">Never (subscription model)</td>
+                <td className="py-3 px-4 text-[#f85149]">Core business model</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Dex Deep Dive */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#238636]/50">
+        <h3 className="text-xl font-semibold text-[#3fb950] mb-4 flex items-center gap-2">
+          <CheckCircle className="w-5 h-5" />
+          Dex (getdex.com) - The Privacy-First Model
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#06b6d4] font-medium mb-3">Company Profile</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• <strong>Legal name:</strong> Dana HQ Inc.</li>
+              <li>• <strong>Founded:</strong> 2019, San Francisco</li>
+              <li>• <strong>YC batch:</strong> S19</li>
+              <li>• <strong>Team size:</strong> 2-9 employees</li>
+              <li>• <strong>Funding:</strong> $309K from YC, Amino Capital, ESO Fund, Tapas Capital, Republic (crowdfunding)</li>
+            </ul>
+          </div>
+
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#06b6d4] font-medium mb-3">Target Users</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• Solopreneurs & freelancers</li>
+              <li>• MBA students building networks</li>
+              <li>• Angel investors & VCs</li>
+              <li>• Creators & influencers</li>
+              <li>• Professionals who value relationships</li>
+            </ul>
           </div>
         </div>
 
-        {/* Document List */}
-        <DocumentList selectedDoc={selectedDoc} onSelect={handleSelectDoc} />
+        <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d] mb-4">
+          <h4 className="text-[#7c3aed] font-medium mb-3">Data Collection Methods</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h5 className="text-sm font-medium text-[#e6edf3] mb-2">LinkedIn Sync</h5>
+              <ul className="text-sm text-[#8b949e] space-y-1">
+                <li>• Browser extension scrapes LinkedIn</li>
+                <li>• <strong>Only collects:</strong> Name + headline</li>
+                <li>• Continuous sync for updates</li>
+                <li>• No deep profile data</li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="text-sm font-medium text-[#e6edf3] mb-2">Email Import</h5>
+              <ul className="text-sm text-[#8b949e] space-y-1">
+                <li>• Gmail & Outlook integration</li>
+                <li>• Collects: email addresses, names</li>
+                <li>• Third-party account info via OAuth</li>
+                <li>• User explicitly triggers import</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-[#0d1117] rounded-lg p-4 border border-[#238636]/30">
+          <h4 className="text-[#3fb950] font-medium mb-3">Privacy Approach (Why No Legal Issues)</h4>
+          <ul className="text-sm text-[#8b949e] space-y-2">
+            <li className="flex items-start gap-2">
+              <CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
+              <span><strong>Subscription-based revenue</strong> - no incentive to monetize data</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
+              <span><strong>Never sells data</strong> - explicitly stated in privacy policy</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
+              <span><strong>User owns data</strong> - can export and delete anytime</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
+              <span><strong>Minimal data collection</strong> - only what's needed for features</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" />
+              <span><strong>Security:</strong> AES256 encryption at rest, TLS in transit, US servers (SOC 2/ISO 27001)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="mt-4 bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+          <h4 className="text-[#3fb950] font-medium mb-2">Legal Status</h4>
+          <p className="text-sm text-[#8b949e]">
+            <strong>Zero lawsuits or GDPR complaints found.</strong> Only found one Trustpilot complaint
+            about data retention after account deletion, but no regulatory action.
+            The subscription model removes the conflict of interest that causes most data privacy issues.
+          </p>
+        </div>
       </div>
 
-      {/* Right Content Area */}
-      <div className="flex-1 overflow-y-auto bg-[#121212]">
-        <ResearchDetail entry={selectedEntry} />
+      {/* Apollo Deep Dive */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#da3633]/50">
+        <h3 className="text-xl font-semibold text-[#f85149] mb-4 flex items-center gap-2">
+          <XCircle className="w-5 h-5" />
+          Apollo.io - The Aggressive Data Model
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#06b6d4] font-medium mb-3">Company Profile</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• <strong>Founded:</strong> 2015, San Francisco</li>
+              <li>• <strong>Team size:</strong> 1,600+ employees</li>
+              <li>• <strong>Valuation:</strong> $1.6B</li>
+              <li>• <strong>Funding:</strong> $251.3M raised</li>
+              <li>• <strong>Revenue:</strong> $150M ARR (2025), 752% growth 2021-2024</li>
+            </ul>
+          </div>
+
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#06b6d4] font-medium mb-3">Target Users</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• B2B sales teams</li>
+              <li>• SDRs and account executives</li>
+              <li>• Marketing teams</li>
+              <li>• Recruiters</li>
+              <li>• 500K+ companies use Apollo</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d] mb-4">
+          <h4 className="text-[#7c3aed] font-medium mb-3">Data Collection Methods</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h5 className="text-sm font-medium text-[#e6edf3] mb-2">Data Contributor Network</h5>
+              <ul className="text-sm text-[#8b949e] space-y-1">
+                <li>• <strong>2M+ contributors</strong> who upload contacts</li>
+                <li>• When you link mailbox/calendar...</li>
+                <li>• ToS allows Apollo to extract contact data</li>
+                <li>• Data becomes part of commercial database</li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="text-sm font-medium text-[#e6edf3] mb-2">Other Sources</h5>
+              <ul className="text-sm text-[#8b949e] space-y-1">
+                <li>• Public data crawling (web scraping)</li>
+                <li>• Third-party data providers</li>
+                <li>• User email/calendar analysis</li>
+                <li>• <strong>Result:</strong> 210M+ contacts, 35M companies</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-[#0d1117] rounded-lg p-4 border border-[#da3633]/30 mb-4">
+          <h4 className="text-[#f85149] font-medium mb-3">Critical Consent Issue</h4>
+          <p className="text-sm text-[#8b949e] mb-3">
+            When users link their mailbox to Apollo, the ToS states:
+          </p>
+          <blockquote className="text-sm text-[#8b949e] italic border-l-2 border-[#f85149] pl-4 mb-3">
+            "You grant Apollo a non-exclusive, royalty-free license to use the data from your integrated
+            accounts to grow, enrich, and verify the Contributor Database."
+          </blockquote>
+          <p className="text-sm text-[#f85149]">
+            This means your contacts' data (people who never signed up for Apollo) becomes part of their
+            commercial database that they sell to other companies.
+          </p>
+        </div>
+
+        <div className="bg-[#0d1117] rounded-lg p-4 border border-[#da3633]/30">
+          <h4 className="text-[#f85149] font-medium mb-3">Legal Issues & Problems</h4>
+          <div className="space-y-3">
+            <div className="flex items-start gap-2 text-sm text-[#8b949e]">
+              <XCircle className="w-4 h-4 text-[#f85149] mt-0.5 flex-shrink-0" />
+              <span><strong>2018 Data Breach:</strong> 212M contacts, 9B data points exposed (unsecured database)</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm text-[#8b949e]">
+              <XCircle className="w-4 h-4 text-[#f85149] mt-0.5 flex-shrink-0" />
+              <span><strong>NOYB GDPR Complaints:</strong> Filed against Apollo, Luxembourg CNPD dismissed due to "no EU presence"</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm text-[#8b949e]">
+              <XCircle className="w-4 h-4 text-[#f85149] mt-0.5 flex-shrink-0" />
+              <span><strong>NOYB Appeal:</strong> Currently at administrative tribunal (ongoing)</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm text-[#8b949e]">
+              <XCircle className="w-4 h-4 text-[#f85149] mt-0.5 flex-shrink-0" />
+              <span><strong>LinkedIn Ban (March 2025):</strong> 265K+ European sales teams affected. Apollo no longer works with LinkedIn.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm text-[#8b949e]">
+              <XCircle className="w-4 h-4 text-[#f85149] mt-0.5 flex-shrink-0" />
+              <span><strong>Swiss Data Protection:</strong> UK specialist filed complaint, pending</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm text-[#8b949e]">
+              <XCircle className="w-4 h-4 text-[#f85149] mt-0.5 flex-shrink-0" />
+              <span><strong>Registered Data Broker:</strong> In CA, OR, TX, VT (required due to their practices)</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm text-[#8b949e]">
+              <XCircle className="w-4 h-4 text-[#f85149] mt-0.5 flex-shrink-0" />
+              <span><strong>Listed in "Top 100 Most Aggressive Data Sellers"</strong> by privacy advocacy groups</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4 bg-[#da3633]/10 rounded-lg p-4 border border-[#da3633]/30">
+          <h4 className="text-[#f85149] font-medium mb-2">Why Apollo Survives Despite This</h4>
+          <ul className="text-sm text-[#8b949e] space-y-2">
+            <li>• <strong>Scale protects them:</strong> Too big, too many customers to easily shut down</li>
+            <li>• <strong>Legal resources:</strong> $1.6B valuation means massive legal budget</li>
+            <li>• <strong>Jurisdiction hopping:</strong> US company, claims no EU presence</li>
+            <li>• <strong>Value proposition:</strong> Users willing to overlook issues for the data</li>
+          </ul>
+        </div>
       </div>
 
-      {/* Mobile Sheet for Document Selection */}
-      <MobileSheet open={fileListOpen} onClose={closeFileList} title="Research Entries">
-        <DocumentList selectedDoc={selectedDoc} onSelect={handleSelectDoc} />
-      </MobileSheet>
+      {/* Strategic Implications for Socap */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#7c3aed]/50">
+        <h3 className="text-xl font-semibold text-[#7c3aed] mb-4">Strategic Implications for Socap</h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">Follow the Dex Model</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• Subscription-based revenue (no data selling)</li>
+              <li>• Minimal data collection (name + headline)</li>
+              <li>• User owns their data</li>
+              <li>• Never share between users without consent</li>
+              <li>• Privacy as a marketing feature</li>
+            </ul>
+          </div>
+
+          <div className="bg-[#da3633]/10 rounded-lg p-4 border border-[#da3633]/30">
+            <h4 className="text-[#f85149] font-medium mb-2">Avoid the Apollo Model</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• No "contributor network" data pooling</li>
+              <li>• No selling contact data</li>
+              <li>• No scraping without consent</li>
+              <li>• Don't claim contacts own you data via ToS</li>
+              <li>• Socap can't afford Apollo's legal budget</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="bg-[#0d1117] rounded-lg p-4 border border-[#7c3aed]/30">
+          <h4 className="text-[#7c3aed] font-medium mb-3">The Key Insight</h4>
+          <p className="text-[#8b949e] text-sm mb-3">
+            Dex proves you can build a sustainable personal CRM business on $12-20/month subscriptions
+            without ever touching the gray areas of data privacy. Apollo proves that aggressive data
+            practices lead to legal challenges, platform bans, and regulatory scrutiny.
+          </p>
+          <p className="text-[#e6edf3] font-medium">
+            For Socap: The Dex model is both more ethical AND more sustainable for a startup.
+            You can compete on features (goal-oriented networking, warm path discovery, gamification)
+            rather than competing on who has the most data.
+          </p>
+        </div>
+      </div>
+
+      {/* Sources */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">Research Sources</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#8b949e]">
+          <div>
+            <h4 className="text-[#06b6d4] font-medium mb-2">Dex Sources</h4>
+            <ul className="space-y-1">
+              <li>• Y Combinator company directory</li>
+              <li>• Dex official privacy policy</li>
+              <li>• Crunchbase funding data</li>
+              <li>• Trustpilot reviews</li>
+              <li>• Product Hunt launch</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-[#06b6d4] font-medium mb-2">Apollo Sources</h4>
+            <ul className="space-y-1">
+              <li>• NOYB complaint filings (noyb.eu)</li>
+              <li>• TechCrunch & VentureBeat articles</li>
+              <li>• Apollo official ToS and privacy policy</li>
+              <li>• LinkedIn platform updates (March 2025)</li>
+              <li>• HaveIBeenPwned breach records</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PrivacyView() {
+  return (
+    <div className="space-y-6 max-w-4xl">
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <Globe className="w-5 h-5 text-[#7c3aed]" />
+          Privacy Regulations Overview
+        </h2>
+        <p className="text-[#8b949e] mb-4">
+          Any networking app handling personal contact data must navigate complex privacy regulations.
+          Here's what applies to Socap:
+        </p>
+      </div>
+
+      {/* GDPR Section */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">GDPR (EU/EEA)</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#f85149] font-medium mb-2">Key Requirements</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• <strong>Lawful Basis:</strong> Need consent OR legitimate interest for processing</li>
+              <li>• <strong>Data Minimization:</strong> Only collect what's necessary</li>
+              <li>• <strong>Right to Access:</strong> Users can request their data</li>
+              <li>• <strong>Right to Erasure:</strong> Users can request deletion</li>
+              <li>• <strong>Data Portability:</strong> Users can export their data</li>
+              <li>• <strong>Consent Clarity:</strong> Must be explicit, not bundled</li>
+            </ul>
+          </div>
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#3fb950] font-medium mb-2">For Socap This Means</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• User explicitly consents to contact import</li>
+              <li>• Contacts stored about others need legitimate interest basis</li>
+              <li>• Must offer data export and deletion</li>
+              <li>• Third-party contacts have rights too</li>
+              <li>• Need clear privacy policy explaining data use</li>
+              <li>• Consider Data Protection Officer if scaling in EU</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* CCPA Section */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">CCPA (California)</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#f85149] font-medium mb-2">Key Requirements</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• <strong>Right to Know:</strong> What data is collected and why</li>
+              <li>• <strong>Right to Delete:</strong> Request data deletion</li>
+              <li>• <strong>Right to Opt-Out:</strong> Of sale of personal info</li>
+              <li>• <strong>Non-Discrimination:</strong> Can't penalize users for exercising rights</li>
+            </ul>
+          </div>
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#3fb950] font-medium mb-2">For Socap This Means</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• Clear disclosure of data practices</li>
+              <li>• "Do Not Sell" option if monetizing data</li>
+              <li>• Applies if any California users</li>
+              <li>• Less strict than GDPR but still significant</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Third-Party Data Challenge */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <AlertTriangle className="w-5 h-5 text-[#f0883e]" />
+          The Third-Party Contact Challenge
+        </h3>
+        <p className="text-[#8b949e] mb-4">
+          The biggest privacy complexity for Socap: <strong>you're storing data about people who never
+          signed up</strong>. When User A imports their contacts, you have data about User B who never
+          consented.
+        </p>
+
+        <div className="bg-[#0d1117] rounded-lg p-4 border border-[#f0883e]/30">
+          <h4 className="text-[#f0883e] font-medium mb-2">How Competitors Handle This</h4>
+          <ul className="text-sm text-[#8b949e] space-y-2">
+            <li>• <strong>Dex:</strong> User's personal data only, not shared with others</li>
+            <li>• <strong>Apollo:</strong> Uses "legitimate interest" basis, offers opt-out</li>
+            <li>• <strong>Monica:</strong> Self-hosted = no third-party concerns</li>
+            <li>• <strong>LinkedIn:</strong> Users agree contacts may import them via ToS</li>
+          </ul>
+        </div>
+
+        <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d] mt-4">
+          <h4 className="text-[#7c3aed] font-medium mb-2">Recommended Approach for Socap</h4>
+          <ul className="text-sm text-[#8b949e] space-y-2">
+            <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" /> Store third-party contacts as "private notes" not public profiles</li>
+            <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" /> Don't share contact data between users unless both consent</li>
+            <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" /> Offer opt-out mechanism (email to request removal)</li>
+            <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" /> Claim "legitimate interest" for personal networking</li>
+            <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-[#3fb950] mt-0.5 flex-shrink-0" /> Be transparent in privacy policy about data practices</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Compliance Checklist */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">Compliance Checklist</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <h4 className="text-[#06b6d4] font-medium">Day 1 Requirements</h4>
+            {[
+              "Privacy policy page",
+              "Cookie consent banner",
+              "Data deletion request process",
+              "Clear consent for data import",
+              "Secure data storage (encryption)",
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-2 text-sm text-[#8b949e]">
+                <CheckCircle className="w-4 h-4 text-[#3fb950]" />
+                {item}
+              </div>
+            ))}
+          </div>
+          <div className="space-y-2">
+            <h4 className="text-[#7c3aed] font-medium">As You Scale</h4>
+            {[
+              "Data Processing Agreement (DPA)",
+              "SOC 2 Type II certification",
+              "GDPR representative in EU",
+              "Privacy impact assessment",
+              "Regular security audits",
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-2 text-sm text-[#8b949e]">
+                <div className="w-4 h-4 rounded-full border border-[#8b949e]" />
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ChickenEggView() {
+  return (
+    <div className="space-y-6 max-w-4xl">
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <AlertTriangle className="w-5 h-5 text-[#f0883e]" />
+          The Cold Start Problem
+        </h2>
+        <p className="text-[#8b949e]">
+          Socap's AI value proposition depends on having rich network data. But to get users to import
+          their networks, you need to show value. This is the classic chicken-and-egg problem.
+        </p>
+      </div>
+
+      {/* The Problem */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">The Core Tension</h3>
+        <div className="bg-[#0d1117] rounded-lg p-4 border border-[#f0883e]/30 mb-4">
+          <div className="text-center space-y-4">
+            <div className="text-[#f0883e] font-medium">
+              AI recommendations require data → Data requires user trust → Trust requires proven value → Value requires AI
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#f85149] font-medium mb-2">Without Network Data</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• AI can't find warm paths</li>
+              <li>• No network visualization to show</li>
+              <li>• Can't identify connection patterns</li>
+              <li>• Product feels empty</li>
+            </ul>
+          </div>
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#f85149] font-medium mb-2">Why Users Hesitate</h4>
+            <ul className="text-sm text-[#8b949e] space-y-2">
+              <li>• Privacy concerns</li>
+              <li>• Effort of importing/tagging</li>
+              <li>• Unclear immediate benefit</li>
+              <li>• LinkedIn fatigue</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* How Competitors Solve It */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">How Competitors Solve It</h3>
+
+        <div className="space-y-4">
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#7c3aed] font-medium mb-2">Dex: Immediate Value First</h4>
+            <ul className="text-sm text-[#8b949e] space-y-1">
+              <li>• LinkedIn sync is one-click, immediate visualization</li>
+              <li>• Relationship reminders work even with few contacts</li>
+              <li>• Notes and history are valuable from Day 1</li>
+              <li>• <span className="text-[#3fb950]">Strategy: Value before AI</span></li>
+            </ul>
+          </div>
+
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#7c3aed] font-medium mb-2">Apollo: Pre-built Database</h4>
+            <ul className="text-sm text-[#8b949e] space-y-1">
+              <li>• 210M+ contacts already in system</li>
+              <li>• Value exists before user adds anything</li>
+              <li>• User's own data enriches the base</li>
+              <li>• <span className="text-[#3fb950]">Strategy: Network effects from Day 0</span></li>
+            </ul>
+          </div>
+
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#30363d]">
+            <h4 className="text-[#7c3aed] font-medium mb-2">Clay: Gradual Enrichment</h4>
+            <ul className="text-sm text-[#8b949e] space-y-1">
+              <li>• Start with a small list, show enrichment magic</li>
+              <li>• Wow factor from first few contacts</li>
+              <li>• Build trust incrementally</li>
+              <li>• <span className="text-[#3fb950]">Strategy: Small wins build trust</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Recommended Strategies */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">Recommended Strategies for Socap</h3>
+
+        <div className="space-y-4">
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">1. Value Before Data</h4>
+            <p className="text-sm text-[#8b949e]">
+              Offer something useful that doesn't require network import. Goal setting, networking tips,
+              event discovery. Let users experience the app before asking for their contacts.
+            </p>
+          </div>
+
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">2. Minimal Viable Network</h4>
+            <p className="text-sm text-[#8b949e]">
+              Start with just 10-20 key contacts. Show powerful insights on a small set to prove value,
+              then expand. "Add your 10 most important professional contacts" is less scary than "Import everything."
+            </p>
+          </div>
+
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">3. Progressive Disclosure</h4>
+            <p className="text-sm text-[#8b949e]">
+              Unlock features as users add more data. "Add 5 more contacts to unlock network mapping."
+              Gamification creates motivation and shows value incrementally.
+            </p>
+          </div>
+
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">4. Demo Mode with Fake Data</h4>
+            <p className="text-sm text-[#8b949e]">
+              Show what the app looks like with a full network. Let users explore a demo account
+              with sample data to understand the value before committing their own data.
+            </p>
+          </div>
+
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">5. Community/Events First</h4>
+            <p className="text-sm text-[#8b949e]">
+              Start with events as the entry point. Users meet people at events, then track those
+              connections in Socap. The network builds organically from new connections, not imports.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Critical Questions */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#f0883e]/30">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">Critical Questions to Answer</h3>
+        <ul className="text-[#8b949e] space-y-3">
+          <li className="flex items-start gap-2">
+            <span className="text-[#f0883e]">?</span>
+            What's the minimum viable network size for AI to provide useful recommendations?
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="text-[#f0883e]">?</span>
+            Can we provide value with 0 contacts? (Goal tracking, networking tips, event discovery)
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="text-[#f0883e]">?</span>
+            What's the killer feature that works without any imported data?
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="text-[#f0883e]">?</span>
+            Should events be the entry point rather than contact import?
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function InsightsView() {
+  return (
+    <div className="space-y-6 max-w-4xl">
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h2 className="text-lg font-semibold text-[#e6edf3] mb-4 flex items-center gap-2">
+          <Zap className="w-5 h-5 text-[#7c3aed]" />
+          Key Research Insights
+        </h2>
+        <p className="text-[#8b949e]">
+          Synthesized findings and strategic recommendations from the competitive and market analysis.
+        </p>
+      </div>
+
+      {/* Key Findings */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">Key Findings</h3>
+        <div className="space-y-4">
+          <div className="flex items-start gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#7c3aed]/20 flex items-center justify-center flex-shrink-0">
+              <span className="text-[#7c3aed] font-bold">1</span>
+            </div>
+            <div>
+              <h4 className="text-[#e6edf3] font-medium">No One Does "Goal-Oriented Networking" Well</h4>
+              <p className="text-sm text-[#8b949e] mt-1">
+                Competitors focus on relationship maintenance (Dex) or sales prospecting (Apollo).
+                Socap's goal-first approach is genuinely differentiated.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#7c3aed]/20 flex items-center justify-center flex-shrink-0">
+              <span className="text-[#7c3aed] font-bold">2</span>
+            </div>
+            <div>
+              <h4 className="text-[#e6edf3] font-medium">Privacy is a Feature, Not a Constraint</h4>
+              <p className="text-sm text-[#8b949e] mt-1">
+                Monica (open source, self-hosted) has a loyal following despite limited features.
+                Privacy-first can be a selling point against Apollo's data-hungry approach.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#7c3aed]/20 flex items-center justify-center flex-shrink-0">
+              <span className="text-[#7c3aed] font-bold">3</span>
+            </div>
+            <div>
+              <h4 className="text-[#e6edf3] font-medium">LinkedIn Integration is Table Stakes</h4>
+              <p className="text-sm text-[#8b949e] mt-1">
+                Every competitor offers LinkedIn sync. It's the fastest path to network data.
+                But LinkedIn limits API access, so browser extensions are common workaround.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#7c3aed]/20 flex items-center justify-center flex-shrink-0">
+              <span className="text-[#7c3aed] font-bold">4</span>
+            </div>
+            <div>
+              <h4 className="text-[#e6edf3] font-medium">The Value Gap is Real</h4>
+              <p className="text-sm text-[#8b949e] mt-1">
+                Reviews of personal CRMs consistently mention: "Great idea but I stopped using it."
+                The habit loop is weak. Socap's gamification and goal tracking could solve this.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Socap Differentiators */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">Socap's Potential Differentiators</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">Goal-First Architecture</h4>
+            <p className="text-sm text-[#8b949e]">
+              "I want to find a co-founder" vs "Here's everyone I know." Unique positioning.
+            </p>
+          </div>
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">Warm Path Discovery</h4>
+            <p className="text-sm text-[#8b949e]">
+              AI-powered intro chains. Apollo finds contacts; Socap finds paths TO contacts.
+            </p>
+          </div>
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">Events Integration</h4>
+            <p className="text-sm text-[#8b949e]">
+              Pre/post event optimization. Most CRMs ignore events entirely.
+            </p>
+          </div>
+          <div className="bg-[#238636]/10 rounded-lg p-4 border border-[#238636]/30">
+            <h4 className="text-[#3fb950] font-medium mb-2">Gamification</h4>
+            <p className="text-sm text-[#8b949e]">
+              Network health scores, streaks, achievements. Solves the "I stopped using it" problem.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Strategic Recommendations */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">Strategic Recommendations</h3>
+        <div className="space-y-4">
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#7c3aed]/30">
+            <h4 className="text-[#7c3aed] font-medium mb-2">MVP Focus: Events + Goals</h4>
+            <p className="text-sm text-[#8b949e]">
+              Start with events as entry point. User sets a goal ("find 3 potential investors"),
+              attends events, logs connections, tracks progress. Build network organically vs bulk import.
+            </p>
+          </div>
+
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#7c3aed]/30">
+            <h4 className="text-[#7c3aed] font-medium mb-2">Privacy as Positioning</h4>
+            <p className="text-sm text-[#8b949e]">
+              Market as "your private network coach" vs Apollo's "we know everyone."
+              GDPR compliance isn't just legal—it's marketing.
+            </p>
+          </div>
+
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#7c3aed]/30">
+            <h4 className="text-[#7c3aed] font-medium mb-2">Delay LinkedIn Import</h4>
+            <p className="text-sm text-[#8b949e]">
+              Counter-intuitive: don't build LinkedIn sync first. Start with manual entry + events.
+              Prove value with small networks, then add bulk import once users are hooked.
+            </p>
+          </div>
+
+          <div className="bg-[#0d1117] rounded-lg p-4 border border-[#7c3aed]/30">
+            <h4 className="text-[#7c3aed] font-medium mb-2">Demo Mode for Onboarding</h4>
+            <p className="text-sm text-[#8b949e]">
+              Show a rich demo network to new users. Let them feel the product before asking
+              for their data. Reduces cold start friction.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Next Research Areas */}
+      <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d]">
+        <h3 className="text-lg font-semibold text-[#e6edf3] mb-4">Next Research Areas</h3>
+        <ul className="text-[#8b949e] space-y-2">
+          <li>• User interviews: Why do people stop using personal CRMs?</li>
+          <li>• Technical: LinkedIn API limitations and workarounds</li>
+          <li>• Legal: Specific GDPR requirements for contact data processing</li>
+          <li>• Competition: Deep dive on Clay's data enrichment approach</li>
+          <li>• Market: Event networking apps (Bizzabo, Brella, Grip)</li>
+        </ul>
+      </div>
     </div>
   );
 }

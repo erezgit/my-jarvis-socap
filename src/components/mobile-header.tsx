@@ -1,30 +1,19 @@
-import { Menu, FileText } from "lucide-react";
+import { Menu, FileText, Network, Search, Scale } from "lucide-react";
 import { useMobileNav } from "../contexts/mobile-nav";
 import { MobileDrawer } from "./ui/mobile-drawer";
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Box, Package, Users, Settings, BookOpen, Map, FileCode, Network, Volume2, Zap } from "lucide-react";
+import { Package, Settings } from "lucide-react";
 
 const navItems = [
-  { href: "/", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/agent-orchestration", icon: Network, label: "Agent Orchestration" },
-  { href: "/jarvis-on-vk", icon: Zap, label: "Jarvis on VK" },
-  { href: "/roadmap", icon: Map, label: "Roadmap" },
-  { href: "/claudemd", icon: FileCode, label: "CLAUDE.md" },
-  { href: "/skills", icon: BookOpen, label: "Skills" },
-  { href: "/voice-history", icon: Volume2, label: "Voice History" },
-  { href: "/architecture", icon: Box, label: "Architecture" },
-  { href: "/product", icon: Package, label: "Product" },
-  { href: "/users", icon: Users, label: "Users" },
+  { href: "/", icon: Package, label: "Product" },
+  { href: "/research", icon: Search, label: "Research" },
+  { href: "/legal", icon: Scale, label: "Legal Analysis" },
+  { href: "/notes", icon: FileText, label: "Session Notes" },
 ];
 
 // Pages that have a file list panel
 const pagesWithFileList = [
-  "/roadmap",
-  "/skills",
-  "/architecture",
-  "/claudemd",
   "/product",
-  "/users",
 ];
 
 export function MobileHeader() {
@@ -34,12 +23,6 @@ export function MobileHeader() {
 
   // Check if current page has a file list
   const hasFileList = pagesWithFileList.some(path => pathname.startsWith(path));
-
-  // Get current page title
-  const currentPage = navItems.find(item =>
-    pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
-  );
-  const pageTitle = currentPage?.label || "Jarvis";
 
   return (
     <>
@@ -54,8 +37,11 @@ export function MobileHeader() {
           <Menu className="w-6 h-6" />
         </button>
 
-        {/* Page Title */}
-        <span className="text-sm font-medium text-[#e6edf3]">{pageTitle}</span>
+        {/* SoCap Logo & Title */}
+        <div className="flex items-center gap-2">
+          <Network className="w-5 h-5 text-[#7c3aed]" />
+          <span className="text-sm font-medium text-[#e6edf3]">SoCap</span>
+        </div>
 
         {/* File list button (only on pages with file lists) */}
         {hasFileList ? (
@@ -72,7 +58,7 @@ export function MobileHeader() {
       </header>
 
       {/* Sidebar Drawer for Mobile */}
-      <MobileDrawer open={sidebarOpen} onClose={closeSidebar} side="left" title="Navigation">
+      <MobileDrawer open={sidebarOpen} onClose={closeSidebar} side="left" title="SoCap">
         <nav className="py-2">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -86,7 +72,7 @@ export function MobileHeader() {
                 onClick={closeSidebar}
                 className={`flex items-center gap-3 px-4 py-3 transition-colors ${
                   isActive
-                    ? "bg-[#252525] text-white"
+                    ? "bg-[#7c3aed]/20 text-[#7c3aed]"
                     : "text-[#8b949e] hover:bg-[#252525] hover:text-white"
                 }`}
               >
